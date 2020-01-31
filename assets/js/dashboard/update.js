@@ -16,11 +16,7 @@ function updateStudentData(id) {
   
   if (document.getElementById('coinDropDown' + index).innerText == 'Coin Selection' || document.getElementById('reasonDropDown' + index).innerText == 'Reason Selection') {
     alert('Please enter the required information before submitting the form');
-<<<<<<< HEAD
-  }else{
-=======
   }else{    
->>>>>>> 588e1d63e0244a577844e129f7f8f2afa9055d8b
     coinReference.once('value', function(snapshot) {
       if (document.getElementById('coinDropDown' + index).innerText == 'Other') {
         if(document.getElementById('coinDropDown' + index).value == ''){
