@@ -343,8 +343,12 @@ function loadInterface() {
     p5.innerText = 'Undefined Error';
     div19.appendChild(p5);
   }
-
+  
   var script0 = document.createElement('SCRIPT');
   script0.src = 'assets/js/dashboard/events.js';
   document.body.appendChild(script0);
 }
+
+
+
+    
