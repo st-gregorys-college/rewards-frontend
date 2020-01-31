@@ -19,7 +19,7 @@ function updateStudentData(id) {
   }else{    
     coinReference.once('value', function(snapshot) {
       if (document.getElementById('coinDropDown' + index).innerText == 'Other') {
-        if(document.getElementById('coinDropDown' + index).value == ''){
+        if(document.getElementById('coinInput' + index).value.length == 0){
           alert("Please fill in all required fields")
         }else{
           coins = parseInt(snapshot.child('Coins').val(), 10) + parseInt(document.getElementById('coinInput' + index).value, 10);
@@ -36,7 +36,7 @@ function updateStudentData(id) {
     var teacher = 'Teacher Placeholder';
 
     if (document.getElementById('reasonDropDown' + index).innerText == 'Other') {
-      if(document.getElementById('reasonField' + index).value == ''){
+      if(document.getElementById('reasonField' + index).value.length == 0){
         console.log("empty")
          alert("Please fill in all required fields")
       }else{
