@@ -16,11 +16,20 @@ function updateStudentData(id) {
   
   if (document.getElementById('coinDropDown' + index).innerText == 'Coin Selection' || document.getElementById('reasonDropDown' + index).innerText == 'Reason Selection') {
     alert('Please enter the required information before submitting the form');
-  }else{    w
+<<<<<<< HEAD
+  }else{
+=======
+  }else{    
+>>>>>>> 588e1d63e0244a577844e129f7f8f2afa9055d8b
     coinReference.once('value', function(snapshot) {
       if (document.getElementById('coinDropDown' + index).innerText == 'Other') {
-        coins = parseInt(snapshot.child('Coins').val(), 10) + parseInt(document.getElementById('coinInput' + index).value, 10);
-        coinReference.update({'Coins': coins})
+        if(document.getElementById('coinDropDown' + index).value == ''){
+          alert("Please fill in all required fields")
+        }else{
+          coins = parseInt(snapshot.child('Coins').val(), 10) + parseInt(document.getElementById('coinInput' + index).value, 10);
+          coinReference.update({'Coins': coins})
+        }
+    
       }else{
         coins = parseInt(snapshot.child('Coins').val(), 10) + parseInt(document.getElementById('coinDropDown' + index).innerText.replace('Coins: +', ''), 10);
         coinReference.update({'Coins': coins});
@@ -31,7 +40,13 @@ function updateStudentData(id) {
     var teacher = 'Teacher Placeholder';
 
     if (document.getElementById('reasonDropDown' + index).innerText == 'Other') {
-      reason = document.getElementById('reasonField' + index).value;
+      if(document.getElementById('reasonField' + index).value == ''){
+        console.log("empty")
+         alert("Please fill in all required fields")
+      }else{
+        reason = document.getElementById('reasonField' + index).value;
+      }
+      
     }else{
       reason = document.getElementById('reasonDropDown' + index).innerText.replace('Reason: ', '');
     }
