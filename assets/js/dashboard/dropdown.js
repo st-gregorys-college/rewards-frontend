@@ -1,0 +1,26 @@
+//
+//  dropdown.js
+//  St Gregory's College Wellbeing Application
+//
+//  Created by Cristian Lustri on 31/01/2020
+//  Copyright (c) 2020 Cristian Lustri All Rights Reserved.
+//
+var database = firebase.database();
+var reasonQuery = firebase.database().ref('Reasons/')
+
+
+function getReasons(){
+    var index = 0;
+    var reasonsData = [];
+    reasonQuery.once('value', function(snapshot){
+        snapshot.forEach(function(childSnapshot){
+            
+        
+           reasonData[index] = childSnapshot.val()
+           index++;
+           
+        });
+        
+    })
+   
+}
