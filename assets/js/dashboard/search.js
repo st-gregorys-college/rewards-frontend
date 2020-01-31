@@ -33,7 +33,7 @@ function searchStudentData() {
             if (index < 5) {
               studentData.push(childSnapshot.child('FirstName').val(), childSnapshot.child('LastName').val(), childSnapshot.child('StudentNumber').val());
               studentCount[index] = 'Student';
-              document.getElementById('studentName' + index).innerText = childSnapshot.child('FirstName').val() + ' ' + childSnapshot.child('LastName').val() + ' (' + childSnapshot.child('StudentNumber').val() + ')' + ' - ' + 'Coins: ' + childSnapshot.child('Coins').val();
+              document.getElementById('studentName' + index).innerText = childSnapshot.child('FirstName').val() + ' ' + childSnapshot.child('LastName').val() + ' (' + childSnapshot.child('StudentNumber').val() + ')' + ' - ' + childSnapshot.child('Coins').val() + ' coins';
               document.getElementById('studentObject' + index).style = 'display: block';
 
               index++;
@@ -48,7 +48,7 @@ function searchStudentData() {
             if (index < 5) {
               studentData.push([childSnapshot.child('FirstName').val(), childSnapshot.child('LastName').val(), childSnapshot.child('StudentNumber').val()]);
               studentCount[index] = 'Student';
-              document.getElementById('studentName' + index).innerText = childSnapshot.child('FirstName').val() + ' ' + childSnapshot.child('LastName').val() + ' (' + childSnapshot.child('StudentNumber').val() + ')' + ' - ' + 'Coins: ' + childSnapshot.child('Coins').val();
+              document.getElementById('studentName' + index).innerText = childSnapshot.child('FirstName').val() + ' ' + childSnapshot.child('LastName').val() + ' (' + childSnapshot.child('StudentNumber').val() + ')' + ' - ' + childSnapshot.child('Coins').val() + ' coins';
               document.getElementById('studentObject' + index).style = 'display: block';
 
               index++;

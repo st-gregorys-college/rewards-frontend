@@ -143,9 +143,9 @@ function loadInterface() {
 
   var p1 = document.createElement('P')
   p1.className = 'error';
-  p1.id = 'error-text';
+  p1.id = 'error-text-search';
   p1.innerText = 'Undefined Error';
-  div6.appendChild(p1);
+  div5.appendChild(p1);
 
   for (i = 0; i < 5; i++) {
     var div9 = document.createElement('DIV');
@@ -339,7 +339,7 @@ function loadInterface() {
 
     var p5 = document.createElement('P');
     p5.className = 'error';
-    p5.id = 'save-error';
+    p5.id = 'error-text-save';
     p5.innerText = 'Undefined Error';
     div19.appendChild(p5);
   }
