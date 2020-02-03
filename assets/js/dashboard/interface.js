@@ -279,7 +279,8 @@ function loadInterface() {
 
     var a7 = document.createElement('A');
     a7.className = 'dropdown-item';
-    a7.innerText = 'Green Stamp';
+    a7.innerText = '';
+    a7.id = 'reason0';
     div21.appendChild(a7);
     a7.addEventListener('click', function() {
       modifyReasons(0);
@@ -287,7 +288,8 @@ function loadInterface() {
 
     var a8 = document.createElement('A');
     a8.className = 'dropdown-item';
-    a8.innerText = 'Helping Another Student';
+    a8.innerText = '';
+    a8.id = 'reason1';
     div21.appendChild(a8);
     a8.addEventListener('click', function() {
       modifyReasons(1);
@@ -295,7 +297,8 @@ function loadInterface() {
 
     var a9 = document.createElement('A');
     a9.className = 'dropdown-item';
-    a9.innerText = 'Picking Up Rubbish';
+    a9.innerText = '';
+    a9.id = '';
     div21.appendChild(a9);
     a9.addEventListener('click', function() {
       modifyReasons(2);
@@ -343,8 +346,12 @@ function loadInterface() {
     p5.innerText = 'Undefined Error';
     div19.appendChild(p5);
   }
-
+  
   var script0 = document.createElement('SCRIPT');
   script0.src = 'assets/js/dashboard/events.js';
   document.body.appendChild(script0);
 }
+
+
+
+    

@@ -112,30 +112,30 @@ function modifyCoins(index) {
 }
 
 // TODO: Dynamically load reasons from database
-function modifyReasons(index) {
-  clearReasonInputs();
+// function modifyReasons(index) {
+//   clearReasonInputs();
 
-  if (index == 0) {
-    for (i = 0; i < 5; i++) {
-      document.getElementById('reasonDropDown' + i).innerText = 'Reason: Green Stamp';
-    }
+//   if (index == 0) {
+//     for (i = 0; i < 5; i++) {
+//       document.getElementById('reasonDropDown' + i).innerText = 'Reason: Green Stamp';
+//     }
 
-  }else if (index == 1) {
-    for (i = 0; i < 5; i++) {
-      document.getElementById('reasonDropDown' + i).innerText = 'Reason: Helping Another Student';
-    }
+//   }else if (index == 1) {
+//     for (i = 0; i < 5; i++) {
+//       document.getElementById('reasonDropDown' + i).innerText = 'Reason: Helping Another Student';
+//     }
 
-  }else if (index == 2) {
-    for (i = 0; i < 5; i++) {
-      document.getElementById('reasonDropDown' + i).innerText = 'Reason: Picking Up Rubbish';
-    }
+//   }else if (index == 2) {
+//     for (i = 0; i < 5; i++) {
+//       document.getElementById('reasonDropDown' + i).innerText = 'Reason: Picking Up Rubbish';
+//     }
 
-  }else if (index == 3) {
-    for (i = 0; i < 5; i++) {
-      document.getElementById('reasonDropDown' + i).innerText = 'Reason: Nil';
-    }
-  }
-}
+//   }else if (index == 3) {
+//     for (i = 0; i < 5; i++) {
+//       document.getElementById('reasonDropDown' + i).innerText = 'Reason: Nil';
+//     }
+//   }
+// }
 
 function clearAll() {
   clearStudentInformation();
