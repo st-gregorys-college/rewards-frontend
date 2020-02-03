@@ -17,9 +17,13 @@ function searchStudentData() {
   studentCount = [];
 
   clearAll();
+  document.getElementById('error-text-search').style = "display: none";
+  document.getElementById('error-text-search').innerText = "";
 
   if (document.getElementById('inputField').value.length == 0) {
-    // TODO: Produce error, no search term has been entered.
+    clearAll();
+    document.getElementById('error-text-search').style = "display: block";
+    document.getElementById('error-text-search').innerText = "Please enter a correct search query.";
   }else{
     var studentNumberQuery = firebase.database().ref('Students/').orderByChild('StudentNumber');
     var studentNameQuery = firebase.database().ref('Students/').orderByChild('FirstName');
