@@ -20,7 +20,6 @@ function getReasons(){
         index++;
         });
     })
-   return reasonData
 }
 
 function fillDropdown(theArray){    
