@@ -1,5 +1,5 @@
 //
-//  admin_upload.js
+//  upload.js
 //  St Gregory's College Wellbeing Application
 //
 //  Created by Cooper Beltrami on 09/01/2020
@@ -18,6 +18,7 @@ function readFile() {
     reader.onload = fileLoaded;
     reader.onerror = errorHandler;
   }
+  // TODO: Close File
 }
 
 function fileLoaded(event) {
