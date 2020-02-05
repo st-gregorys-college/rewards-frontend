@@ -17,6 +17,8 @@ function searchStudentData() {
   studentCount = [];
 
   clearAll();
+  document.getElementById('error-text-search').style = "display: none";
+  document.getElementById('error-text-search').innerText = "";
   
   if (document.getElementById('inputField').value.length == 0) {
     document.getElementById('error-text-search').style() = "display:block"
