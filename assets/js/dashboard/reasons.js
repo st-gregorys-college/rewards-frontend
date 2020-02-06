@@ -7,38 +7,24 @@
 //
 
 var database = firebase.database();
+
 var reasonQuery = firebase.database().ref('Reasons/')
 
-function getReasons(){
+
+
+function coinReasons() {
     var index = 0;
     var reasonData = [];
 
-    reasonQuery.once('value', function(snapshot){
-        snapshot.forEach(function(childSnapshot){                  
+    reasonQuery.once('value', function(snapshot) {
+        snapshot.forEach(function(childSnapshot) {                  
         reasonData[index] = childSnapshot.val()
+
         index++;
         });
     })
-    return reasonData
-
-}
-
-
-function coinReasons(){
-    var index = 0;
-    var reasonData = []
-    reasonQuery.once('value', function(snapshot){
-        snapshot.forEach(function(childSnapshot){                  
-        reasonData[index] = childSnapshot.val()
-        index++;
-        });
-    })
-   
-    console.log(reasonData);
-    // var newReason = document.getElementById("reasonData").value
-
-    // firebase.database.ref("/Reasons" + ).set({
-
-    // })
-
+        var reasonData1 = document.getElementById("reasonData").value
+        firebase.database.ref("Reasons/").set("Reason" + index)({
+            value: reasonData1
+        })
 }
