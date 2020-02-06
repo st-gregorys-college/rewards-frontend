@@ -1,5 +1,5 @@
 //
-//  dashboard_update.js
+//  update.js
 //  St Gregory's College Wellbeing Application
 //
 //  Created by Cooper Beltrami on 08/01/2020
