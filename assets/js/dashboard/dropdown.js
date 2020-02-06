@@ -10,36 +10,46 @@ var database = firebase.database();
 var reasonQuery = firebase.database().ref('Reasons/')
 var coinQuery = firebase.database().ref('Coins/')
 
-function getReasons(){
-    var index = 0;
-    var reasonData = [];
+function getReasons() {
+ var index = 0;
 
-    reasonQuery.once('value', function(snapshot){
-        snapshot.forEach(function(childSnapshot){                  
-        reasonData[index] = childSnapshot.val()
-        index++;
-        });
-    })
-}
-
-function fillDropdown(theArray){    
-    for (i = 0; i < theArray.length; i++){
-        var ii = theArray[i];
+    reasonQuery.once('value', function(snapshot) {
+        snapshot.forEach(function(childSnapshot) {                  
         
-        document.getElementById('reasonDropDown' + i).innerText = ii;        
-    }
-}
+            // Add reasons into dropdown
+            fillDropdown(childSnapshot.val(), index);
 
-function getReasons2(){
-    var index = 0;
-    var coinData = [];
-
-    coinQuery.once('value', function(snapshot){
-        snapshot.forEach(function(childSnapshot){                  
-        coinData[index] = childSnapshot.val()
-        index++;
+            index++;
         });
     })
 
-    console.log(coinData)
+    var a6 = document.createElement('A');
+    a6.className = 'dropdown-item';
+    a6.innerText = 'Other';
+    document.getElementById('reasonDropdownMenu').appendChild(a6);
+    // a6.addEventListener('click', function() {
+    //   showCoinInput();
+    // });
 }
+
+function fillDropdown(dropdownReason, index) {
+    var a = document.createElement('A');
+    a.className = 'dropdown-item';
+    a.innerText = dropdownReason;
+    a.id = "reasonItem" + index;
+    document.getElementById('reasonDropdownMenu').appendChild(a);
+}
+
+// function getReasons2(){
+//     var index = 0;
+//     var coinData = [];
+
+//     coinQuery.once('value', function(snapshot){
+//         snapshot.forEach(function(childSnapshot){                  
+//         coinData[index] = childSnapshot.val()
+//         index++;
+//         });
+//     })
+
+//     console.log(coinData)
+// }

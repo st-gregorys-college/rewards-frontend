@@ -23,7 +23,7 @@ function updateStudentData(id) {
           alert("Please fill in all required fields")
         }else{
           coins = parseInt(snapshot.child('Coins').val(), 10) + parseInt(document.getElementById('coinInput' + index).value, 10);
-          coinReference.update({'Coins': coins})
+          coinReference.update({'Coins': coins});
         }
     
       }else{

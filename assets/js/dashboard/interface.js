@@ -184,6 +184,7 @@ function loadInterface() {
     button2.innerText = 'Coin Selection';
     div11.appendChild(button2);
 
+    // Menu items are appended below
     var div13 = document.createElement('DIV');
     div13.className = 'dropdown-menu';
     div11.appendChild(div13);
@@ -275,52 +276,53 @@ function loadInterface() {
 
     var div21 = document.createElement('DIV');
     div21.className = 'dropdown-menu';
+    div21.id = 'reasonDropdownMenu';
     div20.appendChild(div21);
 
-    var a7 = document.createElement('A');
-    a7.className = 'dropdown-item';
-    a7.innerText = '';
-    a7.id = 'reason0';
-    div21.appendChild(a7);
-    a7.addEventListener('click', function() {
-      modifyReasons(0);
-    });
+    // var a7 = document.createElement('A');
+    // a7.className = 'dropdown-item';
+    // a7.innerText = '';
+    // a7.id = 'reason0';
+    // div21.appendChild(a7);
+    // a7.addEventListener('click', function() {
+    //   modifyReasons(0);
+    // });
 
-    var a8 = document.createElement('A');
-    a8.className = 'dropdown-item';
-    a8.innerText = '';
-    a8.id = 'reason1';
-    div21.appendChild(a8);
-    a8.addEventListener('click', function() {
-      modifyReasons(1);
-    });
+    // var a8 = document.createElement('A');
+    // a8.className = 'dropdown-item';
+    // a8.innerText = '';
+    // a8.id = 'reason1';
+    // div21.appendChild(a8);
+    // a8.addEventListener('click', function() {
+    //   modifyReasons(1);
+    // });
 
-    var a9 = document.createElement('A');
-    a9.className = 'dropdown-item';
-    a9.innerText = '';
-    a9.id = '';
-    div21.appendChild(a9);
-    a9.addEventListener('click', function() {
-      modifyReasons(2);
-    });
+    // var a9 = document.createElement('A');
+    // a9.className = 'dropdown-item';
+    // a9.innerText = '';
+    // a9.id = '';
+    // div21.appendChild(a9);
+    // a9.addEventListener('click', function() {
+    //   modifyReasons(2);
+    // });
 
-    var div22 = document.createElement('DIV');
-    div22.className = 'dropdown-divider';
-    div21.appendChild(div22);
+    // var div22 = document.createElement('DIV');
+    // div22.className = 'dropdown-divider';
+    // div21.appendChild(div22);
 
-    var a10 = document.createElement('A');
-    a10.className = 'dropdown-item';
-    a10.innerText = 'Nil';
-    div21.appendChild(a10);
-    a10.addEventListener('click', function() {
-      modifyReasons(3);
-    });
+    // var a10 = document.createElement('A');
+    // a10.className = 'dropdown-item';
+    // a10.innerText = 'Nil';
+    // div21.appendChild(a10);
+    // a10.addEventListener('click', function() {
+    //   modifyReasons(3);
+    // });
 
-    var a11 = document.createElement('A');
-    a11.className = 'dropdown-item';
-    a11.innerText = 'Other';
-    div21.appendChild(a11);
-    a11.addEventListener('click', showReasonInput);
+    // var a11 = document.createElement('A');
+    // a11.className = 'dropdown-item';
+    // a11.innerText = 'Other';
+    // div21.appendChild(a11);
+    // a11.addEventListener('click', showReasonInput);
 
     var input2 = document.createElement('INPUT');
     input2.className = 'form-control input-reason input-properties';
