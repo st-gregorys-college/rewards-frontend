@@ -7,38 +7,9 @@
 //
 
 var database = firebase.database();
-var reasonQuery = firebase.database().ref('Reasons/')
+var reasonQuery = firebase.database().ref('Reasons1/')
 
-function getReasons(){
-    var index = 0;
-    var reasonData = [];
-
-    reasonQuery.once('value', function(snapshot){
-        snapshot.forEach(function(childSnapshot){                  
-        reasonData[index] = childSnapshot.val()
-        index++;
-        });
-    })
-    return reasonData
-
-}
-
-
-function coinReasons(){
-    var index = 0;
-    var reasonData = []
-    reasonQuery.once('value', function(snapshot){
-        snapshot.forEach(function(childSnapshot){                  
-        reasonData[index] = childSnapshot.val()
-        index++;
-        });
-    })
-   
-    console.log(reasonData);
-    // var newReason = document.getElementById("reasonData").value
-
-    // firebase.database.ref("/Reasons" + ).set({
-
-    // })
+function postCoinReason(){
+    reasonQuery.push(document.getElementById("reasonData").value)
 
 }
