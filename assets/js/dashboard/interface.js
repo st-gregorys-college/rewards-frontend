@@ -7,91 +7,10 @@
 //
 
 function loadInterface() {
-  var div0 = document.createElement('DIV');
-  div0.id = 'content';
-  div0.style = 'display: none';
-  document.body.appendChild(div0);
-
-  var nav0 = document.createElement('NAV');
-  nav0.className = 'navbar navbar-expand-lg navbar-light bg-white';
-  nav0.style = 'margin-bottom: 10px';
-  div0.appendChild(nav0);
-
-  var img0 = document.createElement('IMG');
-  img0.className = 'd-inline-block align-top';
-  img0.style = 'margin-right: 10px';
-  img0.width = 30;
-  img0.height = 30;
-  img0.src = '/assets/img/logo.png';
-  nav0.appendChild(img0);
-
-  var a0 = document.createElement('A');
-  a0.className = 'navbar-brand';
-  a0.innerText = 'Coin Dashboard';
-  nav0.appendChild(a0);
-
-  var button0 = document.createElement('BUTTON');
-  button0.className = 'navbar-toggler';
-  button0.type = 'button';
-  button0.setAttribute('data-toggle', 'collapse');
-  button0.setAttribute('data-target', '#navbarText');
-  nav0.appendChild(button0);
-
-  var span0 = document.createElement('SPAN');
-  span0.className = 'navbar-toggler-icon';
-  button0.appendChild(span0);
-
-  var div100 = document.createElement('DIV');
-  div100.className = 'collapse navbar-collapse';
-  div100.id = 'navbarText';
-  nav0.appendChild(div100);
-
-  var ul0 = document.createElement('UL');
-  ul0.className = 'navbar-nav mr-auto';
-  div100.appendChild(ul0);
-
-  var li0 = document.createElement('LI');
-  li0.className = 'nav-item active';
-  ul0.appendChild(li0);
-
-  // var a1 = document.createElement('A');
-  // a1.className = 'nav-link';
-  // a1.innerText = 'Home';
-  // a1.style = 'cursor: hand';
-  // a1.setAttribute('href', 'index.html');
-  // li0.appendChild(a1);
-
-  var li1 = document.createElement('LI');
-  li1.className = 'nav-item';
-  ul0.appendChild(li1);
-
-  // var a2 = document.createElement('A');
-  // a2.className = 'nav-link';
-  // a2.innerText = 'Admin Panel';
-  // a2.id = 'admin-panel';
-  // a2.style = 'cursor: hand';
-  // a2.setAttribute('href', '/pages/admin/');
-  // li1.appendChild(a2);
-
-  var ul1 = document.createElement('UL');
-  ul1.className = 'navbar-nav ml-auto';
-  div100.appendChild(ul1);
-
-  var li2 = document.createElement('LI');
-  li2.className = 'nav-item';
-  li2.style = 'padding-right: 8px;';
-  ul1.appendChild(li2);
-
-  var a100 = document.createElement('A');
-  a100.className = 'd-inline-block align-top';
-  a100.style = 'cursor: hand; text-align: center; background-color: lightgrey; border-radius: 0%;';
-  a100.addEventListener('click', logout);
-  li2.appendChild(a100);
-
   var div1 = document.createElement('DIV');
   div1.className = 'container-fluid container-properties text-dark';
   div1.style = 'margin-bottom: 25px';
-  div0.appendChild(div1);
+  document.getElementById('content').appendChild(div1);
 
   var div2 = document.createElement('DIV');
   div2.className = 'row';
