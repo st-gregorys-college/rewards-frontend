@@ -9,7 +9,7 @@
 var database = firebase.database();
 
 function readFile() {
-  const uploadFile = document.getElementById('admin-panel').files[0];
+  const uploadFile = document.getElementById('inputGroupFile01').files[0];
   var reader = new FileReader();
 
   if (uploadFile) {
