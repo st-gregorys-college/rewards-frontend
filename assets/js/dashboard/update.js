@@ -6,13 +6,17 @@
 //  Copyright (c) 2020 Cooper Beltrami All Rights Reserved.
 //
 
+var reason = '';
+var teacher = 'Teacher Placeholder';
+
+var coins = 0;
+var index = '';
+
 function updateStudentData(id) {
   var database = firebase.database();
-
-  var coins = 0;
-  var index = id.replace('save', '');
-  var coinReference = database.ref('Students/').child(studentData[index][2]);
-  var reasonReference = database.ref('Incidents/').child(studentData[index][2]);
+  index = id.replace('save', '');
+  
+  var coinReference = database.ref('Students/').child(studentData[index][1]);
   
   document.getElementById('error-text-save').style = 'display: none;';
 
@@ -35,9 +39,6 @@ function updateStudentData(id) {
       }
     });
 
-    var reason = '';
-    var teacher = 'Teacher Placeholder';
-
     if (document.getElementById('reasonDropDown' + index).innerText == 'Other') {
       console.log(document.getElementById('reasonField' + index).value.length);
       if (document.getElementById('reasonField' + index).value.length == 0) {
@@ -56,6 +57,9 @@ function updateStudentData(id) {
 }
 
 function writeIncident() {
+  console.log(studentData[index][1]);
+  var reasonReference = database.ref('Incidents/').child(studentData[index][1]);
+
   // TODO: Replace with a proper function which returns the part of the date requried for this function to operate
   var time = new Date();
   time = time.toString().replace('GMT+1100 (Australian Eastern Daylight Time)', '')

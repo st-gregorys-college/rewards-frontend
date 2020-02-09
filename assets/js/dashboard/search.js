@@ -29,7 +29,7 @@ function searchStudentData() {
     document.getElementById('error-text-search').innerText = "Please enter a correct search query."
   }else{
     var studentNumberQuery = firebase.database().ref('Students/').orderByChild('StudentNumber');
-    var studentNameQuery = firebase.database().ref('Students/').orderByChild('FirstName');
+    var studentNameQuery = firebase.database().ref('Students/').orderByChild('FullName');
 
     // TODO: Check if input is an integer and search for student number (isInteger())
     // TODO: Change forEach to only retreive top five re`sults instead of getting all records and adding five to the array.
@@ -38,9 +38,9 @@ function searchStudentData() {
         snapshot.forEach(function(childSnapshot) {
           if (childSnapshot.child('StudentNumber').val().toString().startsWith(inputField.value.toString())) {
             if (index < 5) {
-              studentData.push(childSnapshot.child('FirstName').val(), childSnapshot.child('LastName').val(), childSnapshot.child('StudentNumber').val());
+              studentData.push(childSnapshot.child('FullName').val(), childSnapshot.child('StudentNumber').val());
               studentCount[index] = 'Student';
-              document.getElementById('studentName' + index).innerText = childSnapshot.child('FirstName').val() + ' ' + childSnapshot.child('LastName').val() + ' (' + childSnapshot.child('StudentNumber').val() + ')' + ' - ' + childSnapshot.child('Coins').val() + ' coins';
+              document.getElementById('studentName' + index).innerText = childSnapshot.child('FullName').val() + ' (' + childSnapshot.child('StudentNumber').val() + ')' + ' - ' + childSnapshot.child('Coins').val() + ' coins';
               document.getElementById('studentObject' + index).style = 'display: block';
 
               index++;
@@ -49,13 +49,14 @@ function searchStudentData() {
         })
       })
     }else{
+      // Student Name
       studentNameQuery.once('value', function(snapshot) {
         snapshot.forEach(function(childSnapshot) {
-          if (childSnapshot.child('FirstName').val().toLowerCase().startsWith(inputField.value.toLowerCase()) || childSnapshot.child('LastName').val().toLowerCase().replace(" ", "").replace("'", "").startsWith(inputField.value.toLowerCase())) {
+          if (childSnapshot.child('FullName').val().toLowerCase().includes(inputField.value.toLowerCase())) {
             if (index < 5) {
-              studentData.push([childSnapshot.child('FirstName').val(), childSnapshot.child('LastName').val(), childSnapshot.child('StudentNumber').val()]);
+              studentData.push([childSnapshot.child('FullName').val(), childSnapshot.child('StudentNumber').val()]);
               studentCount[index] = 'Student';
-              document.getElementById('studentName' + index).innerText = childSnapshot.child('FirstName').val() + ' ' + childSnapshot.child('LastName').val() + ' (' + childSnapshot.child('StudentNumber').val() + ')' + ' - ' + childSnapshot.child('Coins').val() + ' coins';
+              document.getElementById('studentName' + index).innerText = childSnapshot.child('FullName').val() + ' (' + childSnapshot.child('StudentNumber').val() + ')' + ' - ' + childSnapshot.child('Coins').val() + ' coins';
               document.getElementById('studentObject' + index).style = 'display: block';
 
               index++;
