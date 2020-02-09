@@ -56,8 +56,8 @@ function parseString(parsedString) {
     if (parsedString[i][0] != "") {
       var coins = parsedString[i][0];
       var yearGroup = parsedString[i][1];
-      var firstName = parsedString[i][2];
-      var lastName = parsedString[i][3];
+      var firstName = parsedString[i][3];
+      var lastName = parsedString[i][2];
       var studentNumber = parsedString[i][4];
 
       removeNode(coins, firstName, lastName, studentNumber, yearGroup)

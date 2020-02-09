@@ -17,19 +17,18 @@ function updateStudentData(id) {
   document.getElementById('error-text-save').style = 'display: none;';
 
   if (document.getElementById('coinDropDown' + index).innerText == 'Coin Selection' || document.getElementById('reasonDropDown' + index).innerText == 'Reason Selection') {
-    document.getElementById('error-text-save').style = 'display: block; color: red;';
+    document.getElementById('error-text-save').style = 'display: block; color: red; margin-bottom: 0px;';
     document.getElementById('error-text-save').innerText = 'Please enter the required information before submitting';
-  }else{    
+  }else {    
     coinReference.once('value', function(snapshot) {
       if (document.getElementById('coinDropDown' + index).innerText == 'Other') {
-        if(document.getElementById('coinInput' + index).value.length == 0){
-          document.getElementById('error-text-save').style = 'display: block; color: red;';
+        if (document.getElementById('coinInput' + index).value.length == 0) {
+          document.getElementById('error-text-save').style = 'display: block; color: red; margin-bottom: 0px;';
           document.getElementById('error-text-save').innerText = 'Please select a coin modification';
-        }else{
+        }else {
           coins = parseInt(snapshot.child('Coins').val(), 10) + parseInt(document.getElementById('coinInput' + index).value, 10);
           coinReference.update({'Coins': coins});
-        }
-    
+        }    
       }else{
         coins = parseInt(snapshot.child('Coins').val(), 10) + parseInt(document.getElementById('coinDropDown' + index).innerText.replace('Coins: +', ''), 10);
         coinReference.update({'Coins': coins});
@@ -40,30 +39,35 @@ function updateStudentData(id) {
     var teacher = 'Teacher Placeholder';
 
     if (document.getElementById('reasonDropDown' + index).innerText == 'Other') {
-      if(document.getElementById('reasonField' + index).value.length == 0) {
-        document.getElementById('error-text-save').style = 'display: block; color: red;';
+      console.log(document.getElementById('reasonField' + index).value.length);
+      if (document.getElementById('reasonField' + index).value.length == 0) {
+        document.getElementById('error-text-save').style = 'display: block; color: red margin-bottom: 0px';
         document.getElementById('error-text-save').innerText = 'Please enter a reason modification';
-      }else{
+      }else {
         reason = document.getElementById('reasonField' + index).value;
+        writeIncident();
       }
       
     }else{
       reason = document.getElementById('reasonDropDown' + index).innerText;
+      writeIncident();
     }
-
-    // TODO: Replace with a proper function which returns the part of the date requried for this function to operate
-    var time = new Date();
-    time = time.toString().replace('GMT+1100 (Australian Eastern Daylight Time)', '')
-
-    var newPushRequest = reasonReference.push();
-
-    newPushRequest.set({
-      Reason: reason,
-      TimeDate: time,
-      RecordedBy: teacher
-    });
-
-    document.getElementById('error-text-save').style = 'display: block; color: green;';
-    document.getElementById('error-text-save').innerText = 'Changes made successfully!';
   }
+}
+
+function writeIncident() {
+  // TODO: Replace with a proper function which returns the part of the date requried for this function to operate
+  var time = new Date();
+  time = time.toString().replace('GMT+1100 (Australian Eastern Daylight Time)', '')
+
+  var newPushRequest = reasonReference.push();
+
+  newPushRequest.set({
+    Reason: reason,
+    TimeDate: time,
+    RecordedBy: teacher
+  });
+
+  document.getElementById('error-text-save').style = 'display: block; color: green; margin-bottom: 0px;';
+  document.getElementById('error-text-save').innerText = 'Changes made successfully!';
 }
