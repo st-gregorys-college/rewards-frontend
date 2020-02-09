@@ -12,15 +12,19 @@ function updateStudentData(id) {
   var coins = 0;
   var index = id.replace('save', '');
   var coinReference = database.ref('Students/').child(studentData[index][2]);
-  var reasonReference = database.ref('Incidents/').child(studentData[index][2]).child('/Positive/');
+  var reasonReference = database.ref('Incidents/').child(studentData[index][2]);
   
+  document.getElementById('error-text-save').style = 'display: none;';
+
   if (document.getElementById('coinDropDown' + index).innerText == 'Coin Selection' || document.getElementById('reasonDropDown' + index).innerText == 'Reason Selection') {
-    alert('Please enter the required information before submitting the form');
+    document.getElementById('error-text-save').style = 'display: block; color: red;';
+    document.getElementById('error-text-save').innerText = 'Please enter the required information before submitting';
   }else{    
     coinReference.once('value', function(snapshot) {
       if (document.getElementById('coinDropDown' + index).innerText == 'Other') {
         if(document.getElementById('coinInput' + index).value.length == 0){
-          alert("Please fill in all required fields")
+          document.getElementById('error-text-save').style = 'display: block; color: red;';
+          document.getElementById('error-text-save').innerText = 'Please select a coin modification';
         }else{
           coins = parseInt(snapshot.child('Coins').val(), 10) + parseInt(document.getElementById('coinInput' + index).value, 10);
           coinReference.update({'Coins': coins});
@@ -37,8 +41,8 @@ function updateStudentData(id) {
 
     if (document.getElementById('reasonDropDown' + index).innerText == 'Other') {
       if(document.getElementById('reasonField' + index).value.length == 0) {
-        console.log("empty")
-         alert("Please fill in all required fields")
+        document.getElementById('error-text-save').style = 'display: block; color: red;';
+        document.getElementById('error-text-save').innerText = 'Please enter a reason modification';
       }else{
         reason = document.getElementById('reasonField' + index).value;
       }
@@ -59,7 +63,7 @@ function updateStudentData(id) {
       RecordedBy: teacher
     });
 
-    document.getElementById('error-text-save').style = 'display: block';
+    document.getElementById('error-text-save').style = 'display: block; color: green;';
     document.getElementById('error-text-save').innerText = 'Changes made successfully!';
   }
 }
