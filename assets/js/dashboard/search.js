@@ -19,6 +19,10 @@ function searchStudentData() {
   clearAll();
   document.getElementById('error-text-search').style = "display: none";
   document.getElementById('error-text-search').innerText = "";
+
+  // Clear save message
+  document.getElementById('error-text-save').style = 'display: none';
+  document.getElementById('error-text-save').innerText = '';
   
   if (document.getElementById('inputField').value.length == 0) {
     document.getElementById('error-text-search').style = "display:block; margin-bottom: 0px;"

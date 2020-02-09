@@ -36,7 +36,7 @@ function updateStudentData(id) {
     var teacher = 'Teacher Placeholder';
 
     if (document.getElementById('reasonDropDown' + index).innerText == 'Other') {
-      if(document.getElementById('reasonField' + index).value.length == 0){
+      if(document.getElementById('reasonField' + index).value.length == 0) {
         console.log("empty")
          alert("Please fill in all required fields")
       }else{
@@ -44,7 +44,7 @@ function updateStudentData(id) {
       }
       
     }else{
-      reason = document.getElementById('reasonDropDown' + index).innerText.replace('Reason: ', '');
+      reason = document.getElementById('reasonDropDown' + index).innerText;
     }
 
     // TODO: Replace with a proper function which returns the part of the date requried for this function to operate
@@ -58,5 +58,8 @@ function updateStudentData(id) {
       TimeDate: time,
       RecordedBy: teacher
     });
+
+    document.getElementById('error-text-save').style = 'display: block';
+    document.getElementById('error-text-save').innerText = 'Changes made successfully!';
   }
 }

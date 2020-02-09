@@ -46,6 +46,7 @@ function clearStudents() {
 function clearCoinInputs() {
   for (i = 0; i < 5; i++) {
     document.getElementById('coinDisplayInput' + i).style = 'display: none';
+    document.getElementById('coinInput' + i).value = '';
   }
 }
 
