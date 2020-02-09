@@ -45,11 +45,35 @@
                 <div class="input-group">
                     <div class="custom-file">
                         <input type="file" class="custom-file-input" id="importFile" onchange="readFile()" accept=".csv">
-                        <label for="importFile" class="custom-file-label" style="font-weight: bold; font-size: medium;">Import Student Data CSV File</label>
+                        <label for="importFile" class="custom-file-label" style="font-weight: bold; font-size: medium;" id="fileLabel">Import Student Data CSV File</label>
                     </div>
                </div>
 
                <p class="error" id="incorrect-input-error">Undefined Error</p>
+            </div>
+        </div>
+
+        <!-- Modal Trigger Button -->
+        <button style="display: none" id="displayModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">Launch Modal</button>
+  
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="color: black;">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLongTitle">Student Data Import</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                        <div class="modal-body">
+                            Are you sure you want to continue? </br></br>Importing new student data will <b>overwrite</b> current student data. By click 'Accept' you understand that previous student data will be overwritten!
+                        </div>
+                    <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="uploadCancelled()">Cancel</button>
+                    <button type="button" class="btn btn-primary"  data-dismiss="modal" onclick="confirmParse()">Accept</button>
+                    </div>
+                </div>
             </div>
         </div>
 

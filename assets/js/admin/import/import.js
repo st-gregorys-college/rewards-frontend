@@ -7,11 +7,18 @@
 //
 
 var database = firebase.database();
+var parsedString;
+
+function uploadCancelled() {
+  // Refresh page in case user wants to try again
+  document.location.href = '/pages/admin/import/';
+}
 
 function readFile() {
   const uploadFile = document.getElementById('importFile').files[0];
   var reader = new FileReader();
   
+  document.getElementById('fileLabel').innerText = uploadFile.name;
   document.getElementById('incorrect-input-error').style = 'display: none;';
 
   // Check file type
@@ -30,7 +37,17 @@ function readFile() {
 
 function fileLoaded(event) {
   var fileString = event.target.result;
-  var parsedString = Papa.parse(fileString);
+  parsedString = Papa.parse(fileString);
+  
+  importConfirmation();
+}
+
+function importConfirmation() {
+  document.getElementById('displayModalButton').click();
+  
+}
+
+function confirmParse() {
   parseString(parsedString.data);
 }
 
