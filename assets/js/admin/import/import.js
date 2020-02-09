@@ -2,35 +2,39 @@
 //  upload.js
 //  St Gregory's College Wellbeing Application
 //
-//  Created by Cooper Beltrami on 09/01/2020
+//  Created by Cooper Beltrami on 09/02/2020
 //  Copyright (c) 2020 Cooper Beltrami All Rights Reserved.
 //
 
 var database = firebase.database();
 
 function readFile() {
-  const uploadFile = document.getElementById('inputGroupFile01').files[0];
+  const uploadFile = document.getElementById('importFile').files[0];
   var reader = new FileReader();
+  
+  document.getElementById('incorrect-input-error').style = 'display: none;';
 
-  if (uploadFile) {
-    reader.readAsText(readFile, 'UTF-16');
-
-    reader.onload = fileLoaded;
-    reader.onerror = errorHandler;
+  // Check file type
+  if (uploadFile.name.includes('.csv')) {
+    if (uploadFile) {
+      reader.readAsText(uploadFile, 'UTF-8');
+  
+      reader.onload = fileLoaded;
+      reader.onerror = errorHandler;
+    }
+  }else{
+    document.getElementById('incorrect-input-error').style = 'display: block; color: red; margin-bottom: 0px;';
+    document.getElementById('incorrect-input-error').innerText = 'Please import a CSV file, CSV file type supported only';
   }
-  // TODO: Close File
 }
 
 function fileLoaded(event) {
   var fileString = event.target.result;
   var parsedString = Papa.parse(fileString);
-
   parseString(parsedString.data);
 }
 
 function parseString(parsedString) {
-  var arrayLength = parsedString.length;
-
   for (i = 1; i < parsedString.length; i++) {
     if (parsedString[i][0] != "") {
       var coins = parsedString[i][0];
@@ -39,23 +43,50 @@ function parseString(parsedString) {
       var lastName = parsedString[i][3];
       var studentNumber = parsedString[i][4];
 
-      writeUserData(coins, firstName, lastName, studentNumber, yearGroup);
+      removeNode(coins, firstName, lastName, studentNumber, yearGroup)
     }
   }
 }
 
-function writeUserData(coins, firstName, lastName, studentNumber, yearGroup) {
-  firebase.database().ref('Students/' + studentNumber).set({
+function removeNode(coins, firstName, lastName, studentNumber, yearGroup) {
+  firebase.database().ref('Students/').set({
+    // Set nothing to remove node
+  }, function(error) {
+    if (error) {
+      // Error while remove node
+      document.getElementById('incorrect-input-error').style = 'display: block; color: red; margin-bottom: 0px;';
+      document.getElementById('incorrect-input-error').innerText = 'Unexpected error while removing node from firebase: ' + error;
+    } else {
+      // Node successfully removed
+      writeUserData(coins, firstName, lastName, studentNumber, yearGroup);
+    }
+  });
+}
+
+function writeUserData(coins, firstName, lastName, studentNumber, yearGroup) {  
+  // Write to firebase database
+  firebase.database().ref('Students/').child(studentNumber).set({
     Coins: coins,
     YearGroup: yearGroup,
     FirstName: firstName,
     LastName: lastName,
     StudentNumber: studentNumber
+  }, function(error) {
+    if (error) {
+      // Error while adding data
+      document.getElementById('incorrect-input-error').style = 'display: block; color: red; margin-bottom: 0px;';
+      document.getElementById('incorrect-input-error').innerText = 'Unexpected error: ' + error;
+    } else {
+      // Data successfully imported
+      document.getElementById('incorrect-input-error').style = 'display: block; color: green; margin-bottom: 0px;';
+      document.getElementById('incorrect-input-error').innerText = 'Data successfully imported.';
+    }
   });
 }
 
 function errorHandler(event) {
   if (event.target.error.name == 'NotReadableError') {
-    console.log('File could not be read');
+    document.getElementById('incorrect-input-error').style = 'display: block; color: red; margin-bottom: 0px;';
+    document.getElementById('incorrect-input-error').innerText = 'File could not be read. Please import a valid file type.';
   }
 }
