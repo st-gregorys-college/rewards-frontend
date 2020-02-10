@@ -14,8 +14,8 @@ function loadInterface() {
   }
 
   var div0 = document.createElement('DIV');
-  var divWidth = 500;
-  var divHeight = 500;
+  var divWidth = 520;
+  var divHeight = 520;
   var windowWidth = document.documentElement.clientWidth;
   var windowHeight = document.documentElement.clientHeight;
   div0.style = 'background-color: white; width: ' + divWidth + 'px; height: ' + divHeight + 'px; margin-left: ' + ((windowWidth / 2) - (divWidth / 2)) + 'px; margin-top: ' + ((windowHeight / 2) - (divHeight / 2)) + 'px;';
@@ -36,7 +36,8 @@ function loadInterface() {
   div2.appendChild(img0);
 
   var h30 = document.createElement('H3');
-  h30.innerText = 'Greg\'s Coin Login';
+  h30.style = 'margin-top: 35px;'
+  h30.innerText = 'St Greg\'s Rewards Login';
   div1.appendChild(h30);
 
   var input0 = document.createElement('INPUT');
@@ -62,10 +63,16 @@ function loadInterface() {
   div1.appendChild(input1);
 
   var button0 = document.createElement('BUTTON');
-  button0.innerText = 'Login';
+  button0.innerText = 'Local Login';
   button0.id = 'login';
   button0.addEventListener('click', login);
   div1.appendChild(button0);
+
+  var button1 = document.createElement('BUTTON');
+  button1.innerText = 'Sign in with Microsoft';
+  button1.id = 'microsoftLogin';
+  button1.addEventListener('click', loginWithMicrosoft);
+  div1.appendChild(button1);
 
   var p0 = document.createElement('P');
   p0.className = 'error-red';

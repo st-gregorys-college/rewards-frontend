@@ -79,7 +79,7 @@ function removeNode(coins, name, studentNumber, yearGroup) {
   });
 }
 
-function writeUserData(coins, name, studentNumber, yearGroup) {  
+function writeUserData(coins, name, studentNumber, yearGroup) {
   // Write to firebase database
   firebase.database().ref('Students/').child(studentNumber).set({
     Coins: coins,
