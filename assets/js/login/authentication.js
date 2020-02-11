@@ -8,6 +8,7 @@
 
 firebase.auth().onAuthStateChanged(function(user) {
   if (user) {
+    document.getElementById('login').style = 'display: none';
     showError('green', 'Signing into account...');
     document.location.href = '../../';
   }
@@ -17,7 +18,7 @@ function login() {
   // Hide the Microsoft login button
   document.getElementById('microsoftLogin').style = 'display: none';
 
-  showError('green', 'Signing into account...');
+showError('green', 'Signing into account...');
 
   firebase.auth().setPersistence(firebase.auth.Auth.Persistence.SESSION)
   .then(function() {
@@ -29,12 +30,6 @@ function login() {
 }
 
 function loginWithMicrosoft() {
-  // Hide the standard login button
-  document.getElementById('login').style = 'display: none';
-
-  // Show success message
-  showError('green', 'Signing into account...');
-
   // Create instance of OAuthProvider using Microsoft ID
   var provider = new firebase.auth.OAuthProvider('microsoft.com');
 
@@ -47,6 +42,12 @@ function loginWithMicrosoft() {
     // User is signed in
 
     // IdP data available in result.additionalUserInfo.profile.
+    var localStorage = window.localStorage;
+    
+    localStorage.setItem('userId', result.user.uid);
+    localStorage.setItem('userEmail', result.additionalUserInfo.profile.mail);
+    localStorage.setItem('userName', result.additionalUserInfo.profile.displayName);
+    localStorage.setItem('userType', result.additionalUserInfo.profile.jobTitle);
 
     // OAuth access token can also be retrieved:
     // result.credential.accessToken

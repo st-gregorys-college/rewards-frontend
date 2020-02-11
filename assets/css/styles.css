@@ -32,3 +32,17 @@ body {
     padding: 2px;
     padding-bottom: 5px;
   }
+
+  .avatar {
+    height: 45px;
+    width: 45px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .avatar-text {
+    text-align: center;
+    margin-top: 7.5px;
+    font-size: 20px;
+  }

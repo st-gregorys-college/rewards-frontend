@@ -6,7 +6,7 @@
 //  Copyright (c) 2020 Cooper Beltrami All Rights Reserved.
 //
 
-function loadInterface() {
+function loadStaffInterface() {
   var div1 = document.createElement('DIV');
   div1.className = 'container-fluid container-properties text-dark';
   div1.style = 'margin-bottom: 25px';
@@ -22,7 +22,7 @@ function loadInterface() {
 
   var div4 = document.createElement('DIV');
   div4.className = 'card';
-  div4.style = 'margin-top: 8px';
+  div4.style = 'margin-left: 10px; margin-right: 10px;';
   div3.appendChild(div4);
 
   var div5 = document.createElement('DIV');
@@ -191,6 +191,10 @@ function loadInterface() {
   var script0 = document.createElement('SCRIPT');
   script0.src = 'assets/js/dashboard/events.js';
   document.body.appendChild(script0);
+}
+
+function loadStudentInterface() {
+  // Load student interface
 }
 
 

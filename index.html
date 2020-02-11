@@ -25,9 +25,9 @@
      <link rel="stylesheet" href="/assets/css/dashboard/style.css">
   </head>
   
-  <body onload="loadInterface()">
-    <div id="content" style="display: none">
-      <nav class="navbar navbar-expand-lg navbar-light bg-white" style="margin-bottom: 10px;">
+  <body onload="checkUserAccessLevel()">
+    <div id="content">
+      <nav class="navbar navbar-expand-lg navbar-light bg-white" style="margin-bottom: 25px; box-shadow: 0px 1px 20px black">
         <img src="/assets/img/logo.png" class="d-inline-block align-top" style="margin-right: 10px;" height="30" width="30">
         <a class="navbar-brand" style="text-align: left;">Coin Dashboard</a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarText">
@@ -42,18 +42,24 @@
               <a href="/pages/admin/import/" class="nav-link">Import</a>
             </li>
             <li class="nav-item">
-              <a href="/pages/admin/users/" class="nav-link">Users</a>
-            </li>
-            <li class="nav-item">
               <a href="/pages/admin/input/reasons/" class="nav-link">Reasons</a>
             </li>
             <li class="nav-item">
               <a href="/pages/admin/input/coins/" class="nav-link">Coins</a>
             </li>
           </ul>
+
+          <!-- Logout Link -->
+          <ul class="navbar-nav mr">
+            <li class="nav-item">
+              <span class="avatar" onclick="logout()" style="cursor: hand;">
+                <p class="avatar-text" id="avatarInitials">CB</p>
+              </span>
+            </li>
+          </ul>
         </div>
       </nav>
-    </div>    
+    </div>
 
     <script src="https://www.gstatic.com/firebasejs/4.8.1/firebase.js"></script>
     <script src="/assets/js/config.js"></script>
@@ -65,11 +71,6 @@
     <script src="/assets/js/dashboard/interface.js"></script>
     <script src="/assets/js/dashboard/reason_dropdown.js"></script>
     <script src="/assets/js/dashboard/coin_dropdown.js"></script>
-
-    <script>
-      getReasons();
-      getCoins();
-    </script>
   </body>
 </html>
 </html>

@@ -7,7 +7,6 @@
 //
 
 var reason = '';
-var teacher = 'Teacher Placeholder';
 
 var coins = 0;
 var index = '';
@@ -58,18 +57,22 @@ function updateStudentData(id) {
 
 function writeIncident() {
   console.log(studentData[index][1]);
-  var reasonReference = database.ref('Incidents/').child(studentData[index][1]);
+  var reasonReference = database.ref('Logs/').child(studentData[index][1]);
 
   // TODO: Replace with a proper function which returns the part of the date requried for this function to operate
   var time = new Date();
   time = time.toString().replace('GMT+1100 (Australian Eastern Daylight Time)', '')
+
+  // TODO: Check to make sure storage contains name, if not, report default teacher id
+  var localStorage = window.localStorage;
+  var loggedByTeacher = localStorage.getItem('userName');
 
   var newPushRequest = reasonReference.push();
 
   newPushRequest.set({
     Reason: reason,
     TimeDate: time,
-    RecordedBy: teacher
+    RecordedBy: loggedByTeacher
   });
 
   document.getElementById('error-text-save').style = 'display: block; color: green; margin-bottom: 0px;';
