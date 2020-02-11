@@ -32,3 +32,11 @@ body {
     padding: 2px;
     padding-bottom: 5px;
   }
+
+  .rewards-cards {
+    margin-top: 10px; 
+    margin-right: 15px; 
+    color: black; 
+    max-width: 200px;
+    box-shadow: 0 0 7px #333;
+  }
