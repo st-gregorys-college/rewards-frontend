@@ -1,5 +1,5 @@
 //
-//  dashboard_authentication.js
+//  authentication.js
 //  St Gregory's College Wellbeing Application
 //
 //  Created by Cooper Beltrami on 08/01/2020
@@ -18,40 +18,46 @@ function logout() {
   firebase.auth().signOut();
 }
 
+// TODO: Function needs to check in this order:
+// Check in database is user is an administrator or not
+// Check if user is staff member or not
+// Check if user is a student or not
+// If user is none of the following produce error which states user must seek admin assistance
+
 function checkUserAccessLevel() {
   var localStorage = window.localStorage;
-      
-  console.log(localStorage.getItem('userId'));
-  console.log(localStorage.getItem('userEmail'));
-  console.log(localStorage.getItem('userName'));
+  var flag = true;
 
-  if (localStorage.getItem('userType') == 'Day Student' || 'Boarder') {
-    if (localStorage.getItem('userEmail') == '63895@stgregs.nsw.edu.au') {
-      isStaff();
-    }else{
-      isStudent();
-    }    
-  }else{
+  if (localStorage.getItem('userEmail') == '63895@stgregs.nsw.edu.au' || localStorage.getItem('userEmail') == 'bvetrano@stgregs.nsw.edu.au' || localStorage.getItem('userEmail') == 'rbisset@stgregs.nsw.edu.au' || localStorage.getItem('userEmail') == 'pputland@stgregs.nsw.edu.au' || localStorage.getItem('userEmail') == 'hmcwilliams@stgregs.nsw.edu.au') {
+    // Administrator access
+    isAdministrator();
+  }else if (localStorage.getItem('userType') == 'Day Student' || localStorage.getItem('userType') == 'Boarder' || localStorage.getItem('userEmail') == 'itsupport@stgregs.nsw.edu.au') {
+    // Student access
+    isStudent();
+  }else if (flag == true) {
     isStaff();
+  }else {
+    // Guest user
   }
+
+  loginAvatar();
 }
 
 function isAdministrator() {
   console.log('Administrator Access Rights');
-  loadStaff();
+  loadPrivilleged();
 }
 
 function isStaff() {
   console.log('Staff Access Rights');
-  loadStaff();
+  loadPrivilleged();
   checkStaffExists();
 }
 
-function loadStaff() {
-  loadStaffInterface();
+function loadPrivilleged() {
+  loadPrivillegedInterface();
   getReasons();
   getCoins();
-  loginAvatar();
 }
 
 function checkStaffExists() {
@@ -59,9 +65,8 @@ function checkStaffExists() {
 }
 
 function isStudent() {
-
-
   console.log('Student Access Rights');
+  loadStudentInterface();
 }
 
 function addStaffToDatabase(userType) {
@@ -71,12 +76,7 @@ function addStaffToDatabase(userType) {
 
 function loginAvatar() {
   var localStorage = window.localStorage;
-  var name = '';
-  var initials = '';
-
-  name = localStorage.getItem('userName');
-  initials = name.charAt(0) + name.charAt(" " + 1);
-
-  console.log(initials)
-  //document.getElementById('avatarInitials').innerText = initials;
+  var initials;
+  initials = localStorage.getItem('userFirst').charAt(0).toUpperCase() + localStorage.getItem('userLast').charAt(0).toUpperCase();
+  document.getElementById('avatarInitials').innerText = initials;
 }

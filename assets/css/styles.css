@@ -34,16 +34,16 @@ body {
   }
 
   .avatar {
-    height: 45px;
-    width: 45px;
-    background-color: #bbb;
+    height: 40px;
+    width: 40px;
+    background-color: rgb(114, 114, 114);
     border-radius: 50%;
     display: inline-block;
   }
 
   .avatar-text {
     text-align: center;
-    margin-top: 7.5px;
+    margin-top: 6px;
     font-size: 20px;
   }
 

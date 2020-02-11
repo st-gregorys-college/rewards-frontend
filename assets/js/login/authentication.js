@@ -18,15 +18,24 @@ function login() {
   // Hide the Microsoft login button
   document.getElementById('microsoftLogin').style = 'display: none';
 
-showError('green', 'Signing into account...');
-
-  firebase.auth().setPersistence(firebase.auth.Auth.Persistence.SESSION)
-  .then(function() {
-    return firebase.auth().signInWithEmailAndPassword(userField.value + "@stgregs.nsw.edu.au", passwordField.value);
-  })
-.catch(function(error) {
+  showError('green', 'Signing into account...');
+  firebase.auth().setPersistence(firebase.auth.Auth.Persistence.SESSION);
+  firebase.auth().signInWithEmailAndPassword(userField.value + '@stgregs.nsw.edu.au', passwordField.value).catch(function(error) {
     showError('red', error.message);
   });
+
+  firebase.auth().onAuthStateChanged(function(user) {
+    if (user) {
+      var localStorage = window.localStorage;
+      var uid = user.uid;
+      var email = user.email;
+
+      localStorage.setItem('userId', uid);
+      localStorage.setItem('userEmail', email);
+      localStorage.setItem('userFirst', email.charAt(0).toUpperCase());
+      localStorage.setItem('userLast', email.charAt(1).toUpperCase());
+    }
+  })
 }
 
 function loginWithMicrosoft() {
@@ -46,8 +55,9 @@ function loginWithMicrosoft() {
     
     localStorage.setItem('userId', result.user.uid);
     localStorage.setItem('userEmail', result.additionalUserInfo.profile.mail);
-    localStorage.setItem('userName', result.additionalUserInfo.profile.displayName);
     localStorage.setItem('userType', result.additionalUserInfo.profile.jobTitle);
+    localStorage.setItem('userFirst', result.additionalUserInfo.profile.givenName);
+    localStorage.setItem('userLast', result.additionalUserInfo.profile.surname);
 
     // OAuth access token can also be retrieved:
     // result.credential.accessToken

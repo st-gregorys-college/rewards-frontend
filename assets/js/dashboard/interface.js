@@ -6,7 +6,7 @@
 //  Copyright (c) 2020 Cooper Beltrami All Rights Reserved.
 //
 
-function loadStaffInterface() {
+function loadPrivillegedInterface() {
   var div1 = document.createElement('DIV');
   div1.className = 'container-fluid container-properties text-dark';
   div1.style = 'margin-bottom: 25px';
@@ -22,7 +22,7 @@ function loadStaffInterface() {
 
   var div4 = document.createElement('DIV');
   div4.className = 'card';
-  div4.style = 'margin-left: 10px; margin-right: 10px;';
+  div4.style = 'margin-left: 10px; margin-right: 10px; box-shadow: 0px 2px 10px grey';
   div3.appendChild(div4);
 
   var div5 = document.createElement('DIV');
@@ -188,6 +188,54 @@ function loadStaffInterface() {
     div19.appendChild(p5);
   }
   
+
+  // Load QR Code Interface
+  var div4 = document.createElement('DIV');
+  div4.className = 'card';
+  div4.style = 'margin-left: 10px; margin-right: 10px; box-shadow: 0px 2px 10px grey; margin-top: 20px;';
+  div3.appendChild(div4);
+
+  var div5 = document.createElement('DIV');
+  div5.className = 'card-body';
+  div4.appendChild(div5);
+
+  var h50 = document.createElement('H5');
+  h50.className = 'card-title';
+  h50.innerText = 'QR Search';
+  div5.appendChild(h50);
+
+  var p0 = document.createElement('P');
+  p0.className = 'card-text';
+  p0.innerText = 'Search for a student by scanning the QR code placed on a students ID card.';
+  div5.appendChild(p0);
+
+  var div6 = document.createElement('DIV');
+  div6.className = 'form-row align-items-center';
+  div5.appendChild(div6);
+
+  var div7 = document.createElement('DIV');
+  div7.className = 'col';
+  div6.appendChild(div7);
+
+  var div8 = document.createElement('DIV');
+  div8.className = 'input-group';
+  div7.appendChild(div8);
+
+  var button0 = document.createElement('BUTTON');
+  button0.className = 'btn btn-primary';
+  button0.innerText = 'Scan';
+  button0.addEventListener('click', function() {
+    alert('Your too quick! This feature is not developed yet, please check back later.')
+  });
+  div8.appendChild(button0);
+
+  var p1 = document.createElement('P')
+  p1.className = 'error';
+  p1.id = 'error-text-search';
+  p1.innerText = 'Undefined Error';
+  div5.appendChild(p1);
+
+  // Load Scripts
   var script0 = document.createElement('SCRIPT');
   script0.src = 'assets/js/dashboard/events.js';
   document.body.appendChild(script0);
@@ -195,6 +243,37 @@ function loadStaffInterface() {
 
 function loadStudentInterface() {
   // Load student interface
+  var div1 = document.createElement('DIV');
+  div1.className = 'container-fluid container-properties text-dark';
+  div1.style = 'margin-bottom: 25px';
+  document.getElementById('content').appendChild(div1);
+
+  var div2 = document.createElement('DIV');
+  div2.className = 'row';
+  div1.appendChild(div2);
+
+  var div3 = document.createElement('DIV');
+  div3.className = 'col';
+  div2.appendChild(div3);
+
+  var div4 = document.createElement('DIV');
+  div4.className = 'card';
+  div4.style = 'margin-left: 10px; margin-right: 10px; box-shadow: 0px 2px 10px grey';
+  div3.appendChild(div4);
+
+  var div5 = document.createElement('DIV');
+  div5.className = 'card-body';
+  div4.appendChild(div5);
+
+  var h50 = document.createElement('H5');
+  h50.className = 'card-title';
+  h50.innerText = 'Student Dashboard';
+  div5.appendChild(h50);
+
+  var p0 = document.createElement('P');
+  p0.className = 'card-text';
+  p0.innerText = 'Woah, hold on! The student interface is not yet developed, coding takes time. Please check back again later or pester Cooper about coding faster. :)';
+  div5.appendChild(p0);
 }
 
 

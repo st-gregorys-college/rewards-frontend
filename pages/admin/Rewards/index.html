@@ -8,10 +8,8 @@
 
  <html>
     <head>
-        <title>St Greg's Rewards - Admin Dashboard</title>
-        <script>
-          
-        </script>
+        <title>St Greg's Rewards - Rewards</title>
+
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
    
         <link href="/assets/img/favicon.png" rel="icon" type="image/x-icon" />
@@ -26,43 +24,44 @@
         <link rel="stylesheet" href="../../../../assets/css/styles.css">
         <link rel="stylesheet" href="../../../../assets/css/dashboard/style.css">
      </head>
-    <body>
-        
-            <nav class="navbar navbar-expand-lg navbar-light bg-white" style="filter: drop-shadow(0 0 15px #333);">
-              <img src="/assets/img/logo.png" class="d-inline-block align-top" style="margin-right: 10px;" height="30" width="auto">
-              <a class="navbar-brand" style="text-align: left;">Rewards</a>
-              <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarText">
-                <span class="navbar-toggler-icon"></span>
-              </button>
-              <div class="collapse navbar-collapse" id="navbarText">
-                <ul class="navbar-nav mr-auto">
-                  <li class="nav-item active">
-                    <a href="/" class="nav-link">Home</a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="/pages/admin/import/" class="nav-link">Import</a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="/pages/admin/users/" class="nav-link">Users</a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="/pages/admin/input/reasons/" class="nav-link">Reasons</a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="/pages/admin/input/coins/" class="nav-link">Coins</a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="/pages/admin/rewards/" class="nav-link">Rewards</a>
-                  </li>
-                </ul>
-              </div>
-            </nav>
-
-        <div style="background-color: #820024; height: 8px; width: auto"> </div>
-        <div style="background-color: #edae12 ; height: 3px; width: auto; filter: drop-shadow(0 0 15px #333);"> </div>
+    <body>        
+        <nav class="navbar navbar-expand-lg navbar-light bg-white" style="margin-bottom: 25px; box-shadow: 0px 1px 20px black">
+            <img src="/assets/img/logo.png" class="d-inline-block align-top" style="margin-right: 15px;" height="30" width="auto">
+            <a class="navbar-brand" style="text-align: left;">Rewards</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarText">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarText">
+              <ul class="navbar-nav mr-auto">
+                <li class="nav-item">
+                  <a href="/" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a href="/pages/admin/import/" class="nav-link">Import</a>
+                </li>
+                <li class="nav-item">
+                  <a href="/pages/admin/input/reasons/" class="nav-link">Reasons</a>
+                </li>
+                <li class="nav-item">
+                  <a href="/pages/admin/input/coins/" class="nav-link">Coins</a>
+                </li>
+                <li class="nav-item active">
+                  <a href="/pages/admin/rewards/" class="nav-link">Rewards</a>
+                </li>
+              </ul>
+    
+              <!-- Logout Link -->
+              <ul class="navbar-nav mr">
+                <li class="nav-item">
+                  <span class="avatar" onclick="logout()" style="cursor: hand;">
+                    <p class="avatar-text" id="avatarInitials">CB</p>
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </nav>
 
         <div class="row" style="margin: 18px;">
-
             <div class="card rewards-cards" style="color: white; background-color: #edae12; width: 415px; text-shadow: 1px 1px 5px #333">
                 <div class="card-body">
                     <h5 class="card-title">VIP Gold Card</h5>
@@ -71,9 +70,7 @@
                 <div class="card-body" style="margin-bottom: 0px; padding-bottom: 0;">
                     <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
-            </div>
-
-            
+            </div>            
             <div class="card rewards-cards">
                 <div class="card-body">
                     <h5 class="card-title">$5 Canteen Voucher</h5>
@@ -83,7 +80,6 @@
                     <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
-
             <div class="card rewards-cards">
                 <div class="card-body">
                     <h5 class="card-title">College Laptop Sticker</h5>
@@ -93,7 +89,6 @@
                     <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
-
             <div class="card rewards-cards">
                 <div class="card-body">
                     <h5 class="card-title">Canteen Line Pass (1 week)</h5>
@@ -103,7 +98,6 @@
                     <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
-
             <div class="card rewards-cards">
                 <div class="card-body">
                     <h5 class="card-title">Lunch Detention Pass</h5>
@@ -113,7 +107,6 @@
                     <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
-
             <div class="card rewards-cards">
                 <div class="card-body">
                     <h5 class="card-title">$2 Printing Credits</h5>
@@ -123,7 +116,6 @@
                     <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
-
             <div class="card rewards-cards">
                 <div class="card-body">
                     <h5 class="card-title">200 House points</h5>
@@ -133,12 +125,9 @@
                     <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
-
         </div>
-
 
         <script src="https://www.gstatic.com/firebasejs/4.8.1/firebase.js"></script>
         <script src="../../../../assets/js/config.js"></script>
-        <script src="../../../../assets/js/dashboard/reason_input.js"></script>
     </body>
 </html>
