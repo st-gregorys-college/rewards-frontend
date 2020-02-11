@@ -8,7 +8,7 @@
 
 firebase.auth().onAuthStateChanged(function(user) {
   if (user) {
-    document.getElementById('login').style = 'display: none';
+    //document.getElementById('login').style = 'display: none';
     showError('green', 'Signing into account...');
     document.location.href = '../../';
   }
@@ -16,7 +16,7 @@ firebase.auth().onAuthStateChanged(function(user) {
 
 function login() {
   // Hide the Microsoft login button
-  document.getElementById('microsoftLogin').style = 'display: none';
+  // document.getElementById('microsoftLogin').style = 'display: none';
 
   showError('green', 'Signing into account...');
   firebase.auth().setPersistence(firebase.auth.Auth.Persistence.SESSION);
@@ -65,6 +65,10 @@ function loginWithMicrosoft() {
     // result.credential.idToken
   }).catch(function(error) {
     // Handle error
-    showError('red', 'An error occured: ' + error)
+    if (error.message == 'The popup has been closed by the user before finalizing the operation.') {
+      showError('red', 'User cancelled sign in attempt. Please refesh page and try again.');
+    }else{
+      showError('red', 'An error occured: ' + error.message);
+    }    
   })
 }

@@ -225,7 +225,7 @@ function loadPrivillegedInterface() {
   button0.className = 'btn btn-primary';
   button0.innerText = 'Scan';
   button0.addEventListener('click', function() {
-    alert('Your too quick! This feature is not developed yet, please check back later.')
+    alert('Woah slow down! This feature is not developed yet, please check back later.')
   });
   div8.appendChild(button0);
 
