@@ -27,7 +27,7 @@
   
   <body onload="checkUserAccessLevel()">
     <div id="content">
-      <nav class="navbar navbar-expand-lg navbar-light bg-white" style="margin-bottom: 25px; box-shadow: 0px 1px 20px black">
+      <nav class="navbar navbar-expand-lg navbar-light bg-dark" style="margin-bottom: 25px; box-shadow: 0px 1px 20px black">
         <img src="/assets/img/logo.png" class="d-inline-block align-top" style="margin-right: 15px;" height="30" width="auto">
         <a class="navbar-brand" style="text-align: left;">Dashboard</a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarText">
@@ -63,6 +63,22 @@
         </div>
       </nav>
 
+      <!--<div class="card" style="margin-top: 18px; margin-left: 15px; margin-right: 15px; color: black;">
+        <div class="card-body">
+            <h5 class="card-title">Import Student Data</h5>
+            <p class="card-text">Upload a Microsoft Excel Comma Separated Values file (CSV). </br>Make sure the file is formatted in the following manner: Coins, YearGroup, FirstName, LastName, StudentNumber.</p>
+
+            <div class="input-group">
+                <div class="custom-file">
+                    <input type="file" capture="environment" class="custom-file-input" id="importFile" onchange="openQRCamera(this)" accept="image/*" tabindex=-1>
+                    <label for="importFile" class="custom-file-label" style="font-weight: bold; font-size: medium;" id="fileLabel">Scan QR Code</label>
+                </div>
+            </div>
+
+            <p class="error" id="incorrect-input-error">Undefined Error</p>
+        </div>
+      </div>-->
+    </div>
     <script src="https://www.gstatic.com/firebasejs/4.8.1/firebase.js"></script>
     <script src="/assets/js/config.js"></script>
 
@@ -73,8 +89,24 @@
     <script src="/assets/js/dashboard/interface.js"></script>
     <script src="/assets/js/dashboard/reason_dropdown.js"></script>
     <script src="/assets/js/dashboard/coin_dropdown.js"></script>
+    <script src="/assets/js/dashboard/qrscan.js"></script>
+    
+    <script type="text/javascript" src="/assets/frameworks/qrscanner/grid.js"></script>
+    <script type="text/javascript" src="/assets/frameworks/qrscanner/version.js"></script>
+    <script type="text/javascript" src="/assets/frameworks/qrscanner/detector.js"></script>
+    <script type="text/javascript" src="/assets/frameworks/qrscanner/formatinf.js"></script>
+    <script type="text/javascript" src="/assets/frameworks/qrscanner/errorlevel.js"></script>
+    <script type="text/javascript" src="/assets/frameworks/qrscanner/bitmat.js"></script>
+    <script type="text/javascript" src="/assets/frameworks/qrscanner/datablock.js"></script>
+    <script type="text/javascript" src="/assets/frameworks/qrscanner/bmparser.js"></script>
+    <script type="text/javascript" src="/assets/frameworks/qrscanner/datamask.js"></script>
+    <script type="text/javascript" src="/assets/frameworks/qrscanner/rsdecoder.js"></script>
+    <script type="text/javascript" src="/assets/frameworks/qrscanner/gf256poly.js"></script>
+    <script type="text/javascript" src="/assets/frameworks/qrscanner/gf256.js"></script>
+    <script type="text/javascript" src="/assets/frameworks/qrscanner/decoder.js"></script>
+    <script type="text/javascript" src="/assets/frameworks/qrscanner/qrcode.js"></script>
+    <script type="text/javascript" src="/assets/frameworks/qrscanner/findpat.js"></script>
+    <script type="text/javascript" src="/assets/frameworks/qrscanner/alignpat.js"></script>
+    <script type="text/javascript" src="/assets/frameworks/qrscanner/databr.js"></script>
   </body>
 </html>
-</html>
-
-

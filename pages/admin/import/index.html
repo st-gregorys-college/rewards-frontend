@@ -63,21 +63,21 @@
         </div>
       </nav>
 
-        <div class="card" style="margin-top: 18px; margin-left: 15px; margin-right: 15px; color: black;">
-            <div class="card-body">
-                <h5 class="card-title">Import Student Data</h5>
-                <p class="card-text">Upload a Microsoft Excel Comma Separated Values file (CSV). </br>Make sure the file is formatted in the following manner: Coins, YearGroup, FirstName, LastName, StudentNumber.</p>
+      <div class="card" style="margin-top: 18px; margin-left: 15px; margin-right: 15px; color: black;">
+          <div class="card-body">
+              <h5 class="card-title">Import Student Data</h5>
+              <p class="card-text">Upload a Microsoft Excel Comma Separated Values file (CSV). </br>Make sure the file is formatted in the following manner: Coins, YearGroup, FirstName, LastName, StudentNumber.</p>
 
-                <div class="input-group">
-                    <div class="custom-file">
-                        <input type="file" class="custom-file-input" id="importFile" onchange="readFile()" accept=".csv">
-                        <label for="importFile" class="custom-file-label" style="font-weight: bold; font-size: medium;" id="fileLabel">Import Student Data CSV File</label>
-                    </div>
-               </div>
+              <div class="input-group">
+                  <div class="custom-file">
+                      <input type="file" class="custom-file-input" id="importFile" onchange="readFile()" accept=".csv">
+                      <label for="importFile" class="custom-file-label" style="font-weight: bold; font-size: medium;" id="fileLabel">Import Student Data CSV File</label>
+                  </div>
+              </div>
 
-               <p class="error" id="incorrect-input-error">Undefined Error</p>
-            </div>
-        </div>
+              <p class="error" id="incorrect-input-error">Undefined Error</p>
+          </div>
+      </div>
 
         <!-- Modal Trigger Button -->
         <button style="display: none" id="displayModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">Launch Modal</button>
