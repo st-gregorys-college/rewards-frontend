@@ -45,17 +45,17 @@ function checkUserAccessLevel() {
 
 function isAdministrator() {
   console.log('Administrator Access Rights');
-  loadPrivilleged();
+  loadPrivileged();
 }
 
 function isStaff() {
   console.log('Staff Access Rights');
-  loadPrivilleged();
+  loadPrivileged();
   checkStaffExists();
 }
 
-function loadPrivilleged() {
-  loadPrivillegedInterface();
+function loadPrivileged() {
+  loadPrivilegedInterface();
   getReasons();
   getCoins();
 }
@@ -67,6 +67,13 @@ function checkStaffExists() {
 function isStudent() {
   console.log('Student Access Rights');
   loadStudentInterface();
+  hideNavBar();
+}
+
+function hideNavBar() {
+  for (i = 0; i < 3; i++) {
+    document.getElementById('adminLink' + i).style = 'display: none';
+  }
 }
 
 function addStaffToDatabase(userType) {

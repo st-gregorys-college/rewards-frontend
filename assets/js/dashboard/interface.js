@@ -6,7 +6,7 @@
 //  Copyright (c) 2020 Cooper Beltrami All Rights Reserved.
 //
 
-function loadPrivillegedInterface() {
+function loadPrivilegedInterface() {
   var div1 = document.createElement('DIV');
   div1.className = 'container-fluid container-properties text-dark';
   div1.style = 'margin-bottom: 25px';

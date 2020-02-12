@@ -8,26 +8,26 @@
 
 <html>
   <head>
-     <title>St Greg's Rewards - Dashboard</title>
-     
-     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St Greg's Rewards - Dashboard</title>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-     <link href="/assets/img/favicon.png" rel="icon" type="image/x-icon" />
-     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-     <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700" rel="stylesheet">
-     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <link href="/assets/img/favicon.png" rel="icon" type="image/x-icon" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
 
-     <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
-     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
-     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
 
-     <link rel="stylesheet" href="/assets/css/styles.css">
-     <link rel="stylesheet" href="/assets/css/dashboard/style.css">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/assets/css/dashboard/style.css">
   </head>
   
   <body onload="checkUserAccessLevel()">
     <div id="content">
-      <nav class="navbar navbar-expand-lg navbar-light bg-dark" style="margin-bottom: 25px; box-shadow: 0px 1px 20px black">
+      <nav class="navbar navbar-expand-lg navbar-light bg-light" style="margin-bottom: 25px; box-shadow: 0px 1px 20px black">
         <img src="/assets/img/logo.png" class="d-inline-block align-top" style="margin-right: 15px;" height="30" width="auto">
         <a class="navbar-brand" style="text-align: left;">Dashboard</a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarText">
@@ -38,13 +38,13 @@
             <li class="nav-item active">
               <a href="/" class="nav-link">Home</a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item" id="adminLink0">
               <a href="/pages/admin/import/" class="nav-link">Import</a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item" id="adminLink1">
               <a href="/pages/admin/input/reasons/" class="nav-link">Reasons</a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item" id="adminLink2">
               <a href="/pages/admin/input/coins/" class="nav-link">Coins</a>
             </li>
             <li class="nav-item">
@@ -91,7 +91,7 @@
     <script src="/assets/js/dashboard/coin_dropdown.js"></script>
     <script src="/assets/js/dashboard/qrscan.js"></script>
     
-    <script type="text/javascript" src="/assets/frameworks/qrscanner/grid.js"></script>
+    <!--<script type="text/javascript" src="/assets/frameworks/qrscanner/grid.js"></script>
     <script type="text/javascript" src="/assets/frameworks/qrscanner/version.js"></script>
     <script type="text/javascript" src="/assets/frameworks/qrscanner/detector.js"></script>
     <script type="text/javascript" src="/assets/frameworks/qrscanner/formatinf.js"></script>
@@ -107,6 +107,6 @@
     <script type="text/javascript" src="/assets/frameworks/qrscanner/qrcode.js"></script>
     <script type="text/javascript" src="/assets/frameworks/qrscanner/findpat.js"></script>
     <script type="text/javascript" src="/assets/frameworks/qrscanner/alignpat.js"></script>
-    <script type="text/javascript" src="/assets/frameworks/qrscanner/databr.js"></script>
+    <script type="text/javascript" src="/assets/frameworks/qrscanner/databr.js"></script>-->
   </body>
 </html>
