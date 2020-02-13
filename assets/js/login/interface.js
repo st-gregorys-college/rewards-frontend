@@ -80,11 +80,11 @@ function loadInterface() {
   });
   div1.appendChild(button1);
 
-  var button1 = document.createElement('BUTTON');
-  button1.innerText = 'Microsoft Login';
-  button1.id = 'microsoftLogin';
-  button1.addEventListener('click', loginWithMicrosoft);
-  div1.appendChild(button1);
+  var img1 = document.createElement('IMG');
+  img1.style = 'height: auto; width: auto; margin-left: auto; margin-right: auto';
+  img1.src = '../../assets/img/microsoft_signin.png';
+  img1.addEventListener('click', loginWithMicrosoft);
+  div1.appendChild(img1);
 
   var p0 = document.createElement('P');
   p0.className = 'error-red';
