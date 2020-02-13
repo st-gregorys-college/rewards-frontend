@@ -20,7 +20,22 @@
    <link rel="stylesheet" href="/../../assets/css/login/style.css">
  </head>
 
- <body onload="loadInterface()" onresize="loadInterface()">
+ <body onload="sizeInterface()" onresize="sizeInterface()">
+  <div class="container" id="loginContainer">
+    <div style="text-align: center; padding: 30px">
+        <img src="../../assets/img/logo.png" alt="St Gregory's College Logo" style="height: 115px; width: auto">
+        <h3 style="margin-top: 35px;">St Greg's Rewards</h3>
+  
+        <input type="user" placeholder="User Name..." id="userField"/>
+        <input type="password" placeholder="Password..." id="passwordField"/>
+  
+        <button id="login" onclick="login()">Administrator Login</button>
+        <img src="../../assets/img/microsoft_signin.png" onclick="loginWithMicrosoft()">
+  
+        <p class="error-red" id="error">Undefined Error</p>
+    </div>
+  </div>
+
   <script src="https://www.gstatic.com/firebasejs/4.8.1/firebase.js"></script>
   <script src="/../../assets/js/config.js"></script>
 

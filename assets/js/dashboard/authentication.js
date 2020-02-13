@@ -9,6 +9,7 @@
 firebase.auth().onAuthStateChanged(function(user) {
   if (user != null) {
     // User logged in successfully
+    document.getElementById('content').style = 'display: block;';
   }else {
     window.location.href = '/pages/login/';
   }
@@ -25,6 +26,8 @@ function logout() {
 // If user is none of the following produce error which states user must seek admin assistance
 
 function checkUserAccessLevel() {
+  checkInterfaceSize();
+
   var localStorage = window.localStorage;
   var flag = true;
 
@@ -46,6 +49,7 @@ function checkUserAccessLevel() {
 function isAdministrator() {
   console.log('Administrator Access Rights');
   loadPrivileged();
+  showNavBar();
 }
 
 function isStaff() {
@@ -55,7 +59,8 @@ function isStaff() {
 }
 
 function loadPrivileged() {
-  loadPrivilegedInterface();
+  document.getElementById('privilegedInterface').style = 'display: block';
+  loadPrivilegedInterface();  
   getReasons();
   getCoins();
 }
@@ -66,13 +71,12 @@ function checkStaffExists() {
 
 function isStudent() {
   console.log('Student Access Rights');
-  loadStudentInterface();
-  hideNavBar();
+  document.getElementById('studentInterface').style = 'display: block';
 }
 
-function hideNavBar() {
+function showNavBar() {
   for (i = 0; i < 3; i++) {
-    document.getElementById('adminLink' + i).style = 'display: none';
+    document.getElementById('adminLink' + i).style = 'display: block';
   }
 }
 

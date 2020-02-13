@@ -66,9 +66,9 @@ function loginWithMicrosoft() {
   }).catch(function(error) {
     // Handle error
     if (error.message == 'The popup has been closed by the user before finalizing the operation.') {
-      showError('red', 'User cancelled sign in attempt. Please refesh page and try again.');
+      showError('red', 'User cancelled sign in attempt. Please refresh page and try again.');
     }else{
-      showError('red', 'An error occured: ' + error.message);
+      showError('red', 'An error occurred: ' + error.message);
     }    
   })
 }

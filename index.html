@@ -25,26 +25,26 @@
     <link rel="stylesheet" href="/assets/css/dashboard/style.css">
   </head>
   
-  <body onload="checkUserAccessLevel()">
-    <div id="content">
+  <body onload="checkUserAccessLevel()" onresize="checkInterfaceSize()">
+    <div id="content" style="display: none;">
       <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #820024; filter: drop-shadow(0 0 15px #333);">
         <img src="/assets/img/logo.png" class="d-inline-block align-top" style="margin-right: 10px;" height="40" width="auto">
-        <a class="navbar-brand" style="text-align: left; margin-left: 12px;">Dashboard</a>
+        <a class="navbar-brand" style="text-align: left; margin-left: 12px; font-size: 22px;">Dashboard</a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarText">
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarText">
-          <ul class="navbar-nav mr-auto">
+          <ul class="navbar-nav mr-auto" style="font-size: 17px;">
             <li class="nav-item active">
               <a href="/" class="nav-link">Home</a>
             </li>
-            <li class="nav-item" id="adminLink0">
+            <li class="nav-item" id="adminLink0" style="display: none;">
               <a href="/pages/admin/import/" class="nav-link">Import</a>
             </li>
-            <li class="nav-item" id="adminLink1">
+            <li class="nav-item" id="adminLink1" style="display: none">
               <a href="/pages/admin/input/reasons/" class="nav-link">Reasons</a>
             </li>
-            <li class="nav-item" id="adminLink2">
+            <li class="nav-item" id="adminLink2" style="display: none">
               <a href="/pages/admin/input/coins/" class="nav-link">Coins</a>
             </li>
             <li class="nav-item">
@@ -56,32 +56,94 @@
           <ul class="navbar-nav mr">
             <li class="nav-item">
               <span class="avatar" onclick="logout()" style="cursor: hand;">
-                <p class="avatar-text" id="avatarInitials">CB</p>
+                <p class="avatar-text" id="avatarInitials"></p>
               </span>
             </li>
           </ul>
-          
         </div>
-
       </nav>
-      <div style="background-color: #7CB6E1 ; height: 5px; width: auto;filter: drop-shadow(0 0 15px #333)"> </div>
+      <div style="background-color: #7CB6E1 ; height: 3px; width: auto;filter: drop-shadow(0 0 15px #333)"> </div>
 
-      <!--<div class="card" style="margin-top: 18px; margin-left: 15px; margin-right: 15px; color: black;">
-        <div class="card-body">
-            <h5 class="card-title">Import Student Data</h5>
-            <p class="card-text">Upload a Microsoft Excel Comma Separated Values file (CSV). </br>Make sure the file is formatted in the following manner: Coins, YearGroup, FirstName, LastName, StudentNumber.</p>
-
-            <div class="input-group">
-                <div class="custom-file">
-                    <input type="file" capture="environment" class="custom-file-input" id="importFile" onchange="openQRCamera(this)" accept="image/*" tabindex=-1>
-                    <label for="importFile" class="custom-file-label" style="font-weight: bold; font-size: medium;" id="fileLabel">Scan QR Code</label>
+      <div id="privilegedInterface" style="display: none;">
+        <div class="container-fluid" style="padding-top: 15px; padding-left: 20px; padding-right: 20px;">
+          <div style="display: none" id="QRSection">
+            <div class="text-dark" style="margin-bottom: 10px; margin-top: 8px;" >
+              <div class="card" style="box-shadow: 0px 2px 10px grey">
+                <div class="card-body">
+                  <h5 class="card-title">QR Search</h5>
+                  <p class="card-text">Search for a student by scanning a students ID card.</p>
+                  <div class="form-row align-items-center">
+                    <div class="col">
+                      <div class="input-group">
+                      <button class="btn btn-primary" onclick="alert('Woah slow down! This feature is not developed yet, please check back later.')">Scan</button>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="error" id="error-text-qr">Undefined Search</p>
                 </div>
+              </div>
             </div>
+          </div>
 
-            <p class="error" id="incorrect-input-error">Undefined Error</p>
+          <div class="row">
+            <div class="col-8" id="searchGrid">
+              <div class="text-dark" style="margin-bottom: 25px; margin-top: 8px;">
+                <div class="card" style="box-shadow: 0px 2px 10px grey">
+                  <div class="card-body" id="cardPanel">
+                    <h5 class="card-title">Student Search</h5>
+                    <p class="card-text">Search for a student using their first name, last name or their student number.</p>
+                    <div class="form-row align-items-center">
+                      <div class="col">
+                        <div class="input-group">
+                          <input type="text" class="form-control" style="font-weight: bold;" id="inputField" placeholder="Student"/>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="error" id="error-text-search">Undefined Search</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-4" id="QRGrid">
+              <div id="QRSectionGrid">
+                <div class="text-dark" style="margin-bottom: 25px; margin-top: 8px;">
+                  <div class="card" style="box-shadow: 0px 2px 10px grey">
+                    <div class="card-body">
+                      <h5 class="card-title">QR Search</h5>
+                      <p class="card-text">Search for a student by scanning a students ID card.</p>
+                      <div class="form-row align-items-center">
+                        <div class="col">
+                          <div class="input-group">
+                          <button class="btn btn-primary" onclick="alert('Woah slow down! This feature is not developed yet, please check back later.')">Scan</button>
+                          </div>
+                        </div>
+                      </div>
+                      <p class="error" id="error-text-qr">Undefined Search</p>
+                    </div>
+                  </div>
+                </div>
+              </div>              
+            </div>
+          </div>          
         </div>
-      </div>-->
+      </div>
+      
+      <div id="studentInterface" style="display: none;">
+        <div class="container-fluid container-properties text-dark" style="margin-bottom: 25px; margin-top: 20px;">
+          <div class="row">
+            <div class="col">
+              <div class="card" style="margin-left: 10px; margin-right: 10px; box-shadow: 0px 2px 10px grey">
+                <div class="card-body">
+                  <h5 class="card-title">Student Dashboard</h5>
+                  <p class="card-text">Woah, hold on! The student interface is not yet developed, coding takes time. Please check back again later or pester Cooper about coding faster. :)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>      
     </div>
+
     <script src="https://www.gstatic.com/firebasejs/4.8.1/firebase.js"></script>
     <script src="/assets/js/config.js"></script>
 
@@ -92,24 +154,5 @@
     <script src="/assets/js/dashboard/interface.js"></script>
     <script src="/assets/js/dashboard/reason_dropdown.js"></script>
     <script src="/assets/js/dashboard/coin_dropdown.js"></script>
-    <script src="/assets/js/dashboard/qrscan.js"></script>
-    
-    <!--<script type="text/javascript" src="/assets/frameworks/qrscanner/grid.js"></script>
-    <script type="text/javascript" src="/assets/frameworks/qrscanner/version.js"></script>
-    <script type="text/javascript" src="/assets/frameworks/qrscanner/detector.js"></script>
-    <script type="text/javascript" src="/assets/frameworks/qrscanner/formatinf.js"></script>
-    <script type="text/javascript" src="/assets/frameworks/qrscanner/errorlevel.js"></script>
-    <script type="text/javascript" src="/assets/frameworks/qrscanner/bitmat.js"></script>
-    <script type="text/javascript" src="/assets/frameworks/qrscanner/datablock.js"></script>
-    <script type="text/javascript" src="/assets/frameworks/qrscanner/bmparser.js"></script>
-    <script type="text/javascript" src="/assets/frameworks/qrscanner/datamask.js"></script>
-    <script type="text/javascript" src="/assets/frameworks/qrscanner/rsdecoder.js"></script>
-    <script type="text/javascript" src="/assets/frameworks/qrscanner/gf256poly.js"></script>
-    <script type="text/javascript" src="/assets/frameworks/qrscanner/gf256.js"></script>
-    <script type="text/javascript" src="/assets/frameworks/qrscanner/decoder.js"></script>
-    <script type="text/javascript" src="/assets/frameworks/qrscanner/qrcode.js"></script>
-    <script type="text/javascript" src="/assets/frameworks/qrscanner/findpat.js"></script>
-    <script type="text/javascript" src="/assets/frameworks/qrscanner/alignpat.js"></script>
-    <script type="text/javascript" src="/assets/frameworks/qrscanner/databr.js"></script>-->
   </body>
 </html>

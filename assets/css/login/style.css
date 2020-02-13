@@ -10,6 +10,11 @@ input, button {
   font-family: 'Nunito', sans-serif;
   margin: 0px 0px 10px 0px;
   font-weight: 700;
+  font-size: 16px;
+}
+
+button {
+  font-size: 14px;
 }
 
 .container input {
@@ -50,8 +55,6 @@ input, button {
 }
 
 .container button:hover {
-  background: #90b3ff;
-  border: 1px solid #90b3ff;
   cursor: pointer;
 }
 
@@ -59,4 +62,8 @@ input, button {
   text-align: center;
   color: black;
   padding-bottom: 15px;
+}
+
+.container img:hover {
+  cursor: hand;
 }

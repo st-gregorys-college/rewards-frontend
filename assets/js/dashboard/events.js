@@ -25,3 +25,7 @@ document.getElementById('studentName3').addEventListener('click', function() {
 document.getElementById('studentName4').addEventListener('click', function() {
   showDropDown(4);
 });
+
+document.getElementById('inputField').addEventListener('input', function() {
+  searchStudentData();
+});

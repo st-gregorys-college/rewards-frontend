@@ -9,6 +9,7 @@
 body {
     background-image: url("../img/bg.png");
     background-size: cover;
+    background-position: center;
 
     padding: 0px;
     margin: 0px;
@@ -36,7 +37,7 @@ body {
   .avatar {
     height: 40px;
     width: 40px;
-    background-color: rgb(114, 114, 114);
+    background-color: #7CB6E1;
     border-radius: 50%;
     display: inline-block;
   }
@@ -54,10 +55,4 @@ body {
     max-width: 200px;
     box-shadow: 0 0 7px #333;
   }
-
-  body, input {font-size:14pt}
-input, label {vertical-align:middle}
-.qrcode-text {padding-right:1.7em; margin-right:0}
-.qrcode-text-btn {display:inline-block; background:url(//dab1nmslvvntp.cloudfront.net/wp-content/uploads/2017/07/1499401426qr_icon.svg) 50% 50% no-repeat; height:1em; width:1.7em; margin-left:-1.7em; cursor:pointer}
-.qrcode-text-btn > input[type=file] {position:absolute; overflow:hidden; width:1px; height:1px; opacity:0}
 

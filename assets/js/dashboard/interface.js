@@ -7,71 +7,12 @@
 //
 
 function loadPrivilegedInterface() {
-  var div1 = document.createElement('DIV');
-  div1.className = 'container-fluid container-properties text-dark';
-  div1.style = 'margin-bottom: 25px';
-  document.getElementById('content').appendChild(div1);
-
-  var div2 = document.createElement('DIV');
-  div2.className = 'row';
-  div1.appendChild(div2);
-
-  var div3 = document.createElement('DIV');
-  div3.className = 'col';
-  div2.appendChild(div3);
-
-  var div4 = document.createElement('DIV');
-  div4.className = 'card';
-  div4.style = 'margin-left: 10px; margin-right: 10px; box-shadow: 0px 2px 10px grey';
-  div3.appendChild(div4);
-
-  var div5 = document.createElement('DIV');
-  div5.className = 'card-body';
-  div4.appendChild(div5);
-
-  var h50 = document.createElement('H5');
-  h50.className = 'card-title';
-  h50.innerText = 'Student Search';
-  div5.appendChild(h50);
-
-  var p0 = document.createElement('P');
-  p0.className = 'card-text';
-  p0.innerText = 'Search for a student using their first name, last name or their student number.';
-  div5.appendChild(p0);
-
-  var div6 = document.createElement('DIV');
-  div6.className = 'form-row align-items-center';
-  div5.appendChild(div6);
-
-  var div7 = document.createElement('DIV');
-  div7.className = 'col';
-  div6.appendChild(div7);
-
-  var div8 = document.createElement('DIV');
-  div8.className = 'input-group';
-  div7.appendChild(div8);
-
-  var input0 = document.createElement('INPUT');
-  input0.className = 'form-control';
-  input0.style = 'font-weight: bold';
-  input0.type = 'text';
-  input0.id = 'inputField';
-  input0.placeholder = 'Student';
-  input0.addEventListener('input', searchStudentData);
-  div8.appendChild(input0);
-
-  var p1 = document.createElement('P')
-  p1.className = 'error';
-  p1.id = 'error-text-search';
-  p1.innerText = 'Undefined Error';
-  div5.appendChild(p1);
-
   for (i = 0; i < 5; i++) {
     var div9 = document.createElement('DIV');
     div9.className = 'card collapse collapse-properties';
     div9.id = 'studentObject' + i;
     div9.style = 'display: none';
-    div5.appendChild(div9);
+    document.getElementById('cardPanel').appendChild(div9);
 
     var div10 = document.createElement('DIV');
     div10.className = 'card-header';
@@ -186,96 +127,25 @@ function loadPrivilegedInterface() {
     p5.id = 'error-text-save';
     p5.innerText = 'Undefined Error';
     div19.appendChild(p5);
+
+    var script0 = document.createElement('SCRIPT');
+    script0.src = '/assets/js/dashboard/events.js';
+    document.body.appendChild(script0)
   }
-  
-
-  // Load QR Code Interface
-  var div4 = document.createElement('DIV');
-  div4.className = 'card';
-  div4.style = 'margin-left: 10px; margin-right: 10px; box-shadow: 0px 2px 10px grey; margin-top: 20px;';
-  div3.appendChild(div4);
-
-  var div5 = document.createElement('DIV');
-  div5.className = 'card-body';
-  div4.appendChild(div5);
-
-  var h50 = document.createElement('H5');
-  h50.className = 'card-title';
-  h50.innerText = 'QR Search';
-  div5.appendChild(h50);
-
-  var p0 = document.createElement('P');
-  p0.className = 'card-text';
-  p0.innerText = 'Search for a student by scanning the QR code placed on a students ID card.';
-  div5.appendChild(p0);
-
-  var div6 = document.createElement('DIV');
-  div6.className = 'form-row align-items-center';
-  div5.appendChild(div6);
-
-  var div7 = document.createElement('DIV');
-  div7.className = 'col';
-  div6.appendChild(div7);
-
-  var div8 = document.createElement('DIV');
-  div8.className = 'input-group';
-  div7.appendChild(div8);
-
-  var button0 = document.createElement('BUTTON');
-  button0.className = 'btn btn-primary';
-  button0.innerText = 'Scan';
-  button0.addEventListener('click', function() {
-    alert('Woah slow down! This feature is not developed yet, please check back later.')
-  });
-  div8.appendChild(button0);
-
-  var p1 = document.createElement('P')
-  p1.className = 'error';
-  p1.id = 'error-text-search';
-  p1.innerText = 'Undefined Error';
-  div5.appendChild(p1);
-
-  // Load Scripts
-  var script0 = document.createElement('SCRIPT');
-  script0.src = 'assets/js/dashboard/events.js';
-  document.body.appendChild(script0);
 }
 
-function loadStudentInterface() {
-  // Load student interface
-  var div1 = document.createElement('DIV');
-  div1.className = 'container-fluid container-properties text-dark';
-  div1.style = 'margin-bottom: 25px';
-  document.getElementById('content').appendChild(div1);
+function checkInterfaceSize() {
+  // Reset before checking
+  document.getElementById('QRSectionGrid').style = "display: block";
+  document.getElementById('QRSection').style = "display: none";
+  document.getElementById('searchGrid').className = "col-8";
+  document.getElementById('QRGrid').className = "col-4";
+   
 
-  var div2 = document.createElement('DIV');
-  div2.className = 'row';
-  div1.appendChild(div2);
-
-  var div3 = document.createElement('DIV');
-  div3.className = 'col';
-  div2.appendChild(div3);
-
-  var div4 = document.createElement('DIV');
-  div4.className = 'card';
-  div4.style = 'margin-left: 10px; margin-right: 10px; box-shadow: 0px 2px 10px grey';
-  div3.appendChild(div4);
-
-  var div5 = document.createElement('DIV');
-  div5.className = 'card-body';
-  div4.appendChild(div5);
-
-  var h50 = document.createElement('H5');
-  h50.className = 'card-title';
-  h50.innerText = 'Student Dashboard';
-  div5.appendChild(h50);
-
-  var p0 = document.createElement('P');
-  p0.className = 'card-text';
-  p0.innerText = 'Woah, hold on! The student interface is not yet developed, coding takes time. Please check back again later or pester Cooper about coding faster. :)';
-  div5.appendChild(p0);
+  if( /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ) {
+    document.getElementById('QRSectionGrid').style = "display: none";
+    document.getElementById('QRSection').style = "display: block";
+    document.getElementById('searchGrid').className = "col-12";
+    document.getElementById('QRGrid').className = "col";
+   }
 }
-
-
-
-    
