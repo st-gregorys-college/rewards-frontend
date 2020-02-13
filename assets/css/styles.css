@@ -8,7 +8,7 @@
 
 body {
     background-image: url("../img/bg.png");
-    background-position: auto;
+    background-size: cover;
 
     padding: 0px;
     margin: 0px;
