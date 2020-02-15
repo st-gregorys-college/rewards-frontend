@@ -17,6 +17,8 @@
     <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700" rel="stylesheet">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
 
+    <script src="https://code.jquery.com/jquery-1.10.2.js"></script>
+
     <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
@@ -26,7 +28,7 @@
   </head>
   
   <body onload="checkUserAccessLevel()" onresize="checkInterfaceSize()">
-    <div id="content" style="display: none;">
+    <div id="content">
       <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #820024; filter: drop-shadow(0 0 15px #333);">
         <img src="/assets/img/logo.png" class="d-inline-block align-top" style="margin-right: 10px;" height="40" width="auto">
         <a class="navbar-brand" style="text-align: left; margin-left: 12px; font-size: 22px;">Dashboard</a>
@@ -51,18 +53,18 @@
               <a href="/pages/admin/rewards/" class="nav-link">Rewards</a>
             </li>
           </ul>
-
+      
           <!-- Logout Link -->
           <ul class="navbar-nav mr">
             <li class="nav-item">
-              <span class="avatar" onclick="logout()" style="cursor: hand;">
+              <span class="avatar" onclick="logOut()" style="cursor: hand;">
                 <p class="avatar-text" id="avatarInitials"></p>
               </span>
             </li>
           </ul>
         </div>
       </nav>
-      <div style="background-color: #7CB6E1 ; height: 3px; width: auto;filter: drop-shadow(0 0 15px #333)"> </div>
+      <div style="background-color: #7CB6E1 ; height: 3px; width: auto;filter: drop-shadow(0 0 15px #333)"></div>
 
       <div id="privilegedInterface" style="display: none;">
         <div class="container-fluid" style="padding-top: 15px; padding-left: 20px; padding-right: 20px;">
@@ -95,7 +97,7 @@
                     <div class="form-row align-items-center">
                       <div class="col">
                         <div class="input-group">
-                          <input type="text" class="form-control" style="font-weight: bold;" id="inputField" placeholder="Student"/>
+                          <input type="text" class="form-control" style="font-weight: bold;" id="inputField" oninput="searchStudentData();" placeholder="Student"/>
                         </div>
                       </div>
                     </div>
@@ -142,17 +144,9 @@
           </div>
         </div>
       </div>      
-    </div>
-
+    </div>    
     <script src="https://www.gstatic.com/firebasejs/4.8.1/firebase.js"></script>
     <script src="/assets/js/config.js"></script>
-
-    <script src="/assets/js/dashboard/authentication.js"></script>
-    <script src="/assets/js/dashboard/elements.js"></script>
-    <script src="/assets/js/dashboard/search.js"></script>
-    <script src="/assets/js/dashboard/update.js"></script>
-    <script src="/assets/js/dashboard/interface.js"></script>
-    <script src="/assets/js/dashboard/reason_dropdown.js"></script>
-    <script src="/assets/js/dashboard/coin_dropdown.js"></script>
+    <script src="/assets/js/dashboard/script.js"></script>
   </body>
 </html>

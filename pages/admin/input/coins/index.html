@@ -27,41 +27,42 @@
         <link rel="stylesheet" href="../../../../assets/css/dashboard/style.css">
      </head>
     <body>
-      <nav class="navbar navbar-expand-lg navbar-light bg-white" style="margin-bottom: 25px; box-shadow: 0px 1px 20px black">
-        <img src="/assets/img/logo.png" class="d-inline-block align-top" style="margin-right: 15px;" height="30" width="auto">
-        <a class="navbar-brand" style="text-align: left;">Coins</a>
+      <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #820024; filter: drop-shadow(0 0 15px #333);">
+        <img src="/assets/img/logo.png" class="d-inline-block align-top" style="margin-right: 10px;" height="40" width="auto">
+        <a class="navbar-brand" style="text-align: left; margin-left: 12px; font-size: 22px;">Dashboard</a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarText">
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarText">
-          <ul class="navbar-nav mr-auto">
-            <li class="nav-item">
+          <ul class="navbar-nav mr-auto" style="font-size: 17px;">
+            <li class="nav-item active">
               <a href="/" class="nav-link">Home</a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item" id="adminLink0" style="display: none;">
               <a href="/pages/admin/import/" class="nav-link">Import</a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item" id="adminLink1" style="display: none">
               <a href="/pages/admin/input/reasons/" class="nav-link">Reasons</a>
             </li>
-            <li class="nav-item active">
+            <li class="nav-item" id="adminLink2" style="display: none">
               <a href="/pages/admin/input/coins/" class="nav-link">Coins</a>
             </li>
             <li class="nav-item">
               <a href="/pages/admin/rewards/" class="nav-link">Rewards</a>
             </li>
           </ul>
-
+      
           <!-- Logout Link -->
           <ul class="navbar-nav mr">
             <li class="nav-item">
               <span class="avatar" onclick="logout()" style="cursor: hand;">
-                <p class="avatar-text" id="avatarInitials">CB</p>
+                <p class="avatar-text" id="avatarInitials"></p>
               </span>
             </li>
           </ul>
         </div>
       </nav>
+      <div style="background-color: #7CB6E1 ; height: 3px; width: auto;filter: drop-shadow(0 0 15px #333)"></div>
         
         <div class="card" style="margin-top: 18px; margin-left: 15px; margin-right: 15px; color: black;">
             <div class="card-body">
