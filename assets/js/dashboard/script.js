@@ -13,6 +13,7 @@
 // -------------------------------------
 
 var localStorage = window.localStorage;
+var database = firebase.database();
 
 //  ------------------------------------
 //  AUTHENTICATION
@@ -42,6 +43,8 @@ function checkUserAccessLevel() {
 
     // On load functions
     loadAvatar();
+    getUrlQuery();
+
 }
 
 function isAdministrator() {
@@ -53,6 +56,7 @@ function loadPrivileged() {
     document.getElementById('privilegedInterface').style = "display: block";
 
     loadPrivilegedInterface();
+    showNavBar();
     getReasons();
     getCoins();
 }
@@ -79,6 +83,71 @@ function loadAvatar() {
   document.getElementById('avatarInitials').innerText = localStorage.getItem('userFirst').charAt(0).toUpperCase() + localStorage.getItem('userLast').charAt(0).toUpperCase();
 }
 
+//  ------------------------------------
+//  URL QUERY
+//  ------------------------------------
+
+var currentQrNumber;
+
+function getUrlQuery() {
+  var url = window.location.href;
+
+  if (url.includes('/?=')) {
+    currentQrNumber = url.substring(url.length - 5, url.length);
+
+    studentQuery(currentQrNumber);       
+  }
+}
+
+function studentQuery(studentNumber) {
+  var studentNumQuery = firebase.database().ref('Students/').child(studentNumber);
+
+  studentNumQuery.once('value', function(snapshot) {
+    var studentName = snapshot.child('FullName').val();
+
+    document.getElementById('exampleModalLongTitle').innerText =  studentName + ' - ' + studentNumber;
+    document.getElementById('studentNameModal').innerText =  studentName;
+    document.getElementById('displayModalButton').click();   
+  })
+}
+
+function acceptQr() {
+  var studentNumQuery = firebase.database().ref('Students/').child(currentQrNumber);
+  var logQuery = firebase.database().ref('Logs/').child(currentQrNumber);
+    
+  // TODO: Replace with a proper function which returns the part of the date requried for this function to operate
+  var time = new Date();
+  time = time.toString().replace(' GMT+1100 (Australian Eastern Daylight Time)', '')
+
+  // TODO: Check to make sure storage contains name, if not, report default teacher id
+  var loggedByTeacher = localStorage.getItem('userFirst') + ' ' + localStorage.getItem('userLast');
+
+  var newPushRequest = logQuery.push();
+
+  newPushRequest.set({
+    Reason: 'QR Search',
+    TimeDate: time,
+    RecordedBy: loggedByTeacher
+  });
+
+
+  studentNumQuery.once('value', function(snapshot) {
+    var coins = parseInt(snapshot.child('Coins').val(), 10) + parseInt(document.getElementById('modalCoinInput').value, 10);
+    studentNumQuery.update(
+      {
+        'Coins': coins
+      }, function(error) {
+        if (error) {
+          // Error, failed to write data
+          alert(error.message)
+        }else{
+          // Successfully saved, refeshing page to remove page query
+          window.location.href = '/';
+        }
+      }
+    );
+  })  
+}
 
 //  ------------------------------------
 //  INTERFACE
@@ -200,7 +269,7 @@ function loadPrivilegedInterface() {
         button4.innerText = 'Save';
         div19.appendChild(button4);
         button4.addEventListener('click', function() {
-          updateStudentData(this.id);
+          updateStudentData(this.id.replace('save', ''));
         })
 
         var p5 = document.createElement('P');
@@ -208,22 +277,6 @@ function loadPrivilegedInterface() {
         p5.id = 'error-text-save';
         p5.innerText = 'Undefined Error';
         div19.appendChild(p5);
-    }
-}
-
-function checkInterfaceSize() {
-    // Reset before checking
-    document.getElementById('QRSectionGrid').style = "display: block";
-    document.getElementById('QRSection').style = "display: none";
-    document.getElementById('searchGrid').className = "col-8";
-    document.getElementById('QRGrid').className = "col-4";
-   
-    // 
-    if( /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ) {
-        document.getElementById('QRSectionGrid').style = "display: none";
-        document.getElementById('QRSection').style = "display: block";
-        document.getElementById('searchGrid').className = "col-12";
-        document.getElementById('QRGrid').className = "col";
     }
 }
 
@@ -350,7 +403,7 @@ function getReasons() {
     var index = 0;
 
     // Get reason from database
-    reasonQuery.once('value', function(snapshot) {        
+    reasonQuery.once('value', function(snapshot) {
         snapshot.forEach(function(childSnapshot) {
             reasonData.push(childSnapshot.val());
             index++;
@@ -515,8 +568,6 @@ function openQRCamera(node) {
 //  ------------------------------------
 //  SEARCH
 //  ------------------------------------
-
-var database = firebase.database();
 var studentData = [];
 var studentCount = [];
 
@@ -580,9 +631,35 @@ function searchStudentData() {
 //  UPDATE
 //  ------------------------------------
 
-var reason = '';
-var coins = 0;
-var index = '';
+// function validateStudentData(id) {
+//   // Update coins reference data
+//   updateStudentData(id);
+// }
+
+
+// function updateStudentData(id) {
+//   updateCoins(10);
+// }
+
+// function updateCoins(amount) {
+//   var coins = 0;
+
+//   // Reference using student number
+//   var coinQuery = database.ref('Students/').child(studentData[id][1]);
+
+//   coinQuery.once('value', function(snapshot) {
+//     console.log(snapshot.val());
+//   })
+// }
+
+// function updateReasons(reason) {
+
+// }
+
+// function writeNewLog(reason, loggedby) {
+  
+// }
+
 
 function updateStudentData(id) {
   var database = firebase.database();
@@ -595,21 +672,25 @@ function updateStudentData(id) {
   if (document.getElementById('coinDropDown' + index).innerText == 'Coin Selection' || document.getElementById('reasonDropDown' + index).innerText == 'Reason Selection') {
     document.getElementById('error-text-save').style = 'display: block; color: red; margin-bottom: 0px;';
     document.getElementById('error-text-save').innerText = 'Please enter the required information before submitting';
-  }else {    
-    coinReference.once('value', function(snapshot) {
-      if (document.getElementById('coinDropDown' + index).innerText == 'Other') {
-        if (document.getElementById('coinInput' + index).value.length == 0) {
-          document.getElementById('error-text-save').style = 'display: block; color: red; margin-bottom: 0px;';
-          document.getElementById('error-text-save').innerText = 'Please select a coin modification';
-        }else {
-          coins = parseInt(snapshot.child('Coins').val(), 10) + parseInt(document.getElementById('coinInput' + index).value, 10);
+  }else {
+    if (document.getElementById('coinDropDown' + index).innerText == 'Other') {
+      if (document.getElementById('coinInput' + index).value.length == 0) {
+        document.getElementById('error-text-save').style = 'display: block; color: red; margin-bottom: 0px;';
+        document.getElementById('error-text-save').innerText = 'Please select a coin modification';
+      }else {
+        // Coin update database
+        coinReference.once('value', function(snapshot) {
+           coins = parseInt(snapshot.child('Coins').val(), 10) + parseInt(document.getElementById('coinInput' + index).value, 10);
           coinReference.update({'Coins': coins});
-        }    
-      }else{
+        });
+      }
+    }else{
+      // Coin update database
+      coinReference.once('value', function(snapshot) {
         coins = parseInt(snapshot.child('Coins').val(), 10) + parseInt(document.getElementById('coinDropDown' + index).innerText.replace('Coins: +', ''), 10);
         coinReference.update({'Coins': coins});
-      }
-    });
+      });      
+    }
 
     if (document.getElementById('reasonDropDown' + index).innerText == 'Other') {
       if (document.getElementById('reasonField' + index).value.length == 0) {

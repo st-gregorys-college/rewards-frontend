@@ -1,10 +1,14 @@
 /*
-  global_style.css
+  style.css
   St Gregory's College Wellbeing Application
 
   Created by Cooper Beltrami on 05/12/2019
   Copyright (c) 2020 Cooper Beltrami All Rights Reserved.
 */
+
+/* --------------------------------------------
+  GLOBAL STYLES
+  --------------------------------------------*/
 
 body {
     background-image: url("../img/bg.png");
@@ -55,4 +59,97 @@ body {
     max-width: 200px;
     box-shadow: 0 0 7px #333;
   }
+
+/* --------------------------------------------
+  LOGIN PAGE
+  --------------------------------------------*/
+
+  .loginButton, .loginInput {
+    font-family: 'Nunito', sans-serif;
+    margin: 0px 0px 10px 0px;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  
+  .loginButton{
+    font-size: 14px;
+    background: #5d8ffc;
+    color: #fff;
+    border: 1px solid #5d8ffc;
+    padding: 12px;
+    display: block;
+    width: 100%;
+    transition: 0.3s;
+    -webkit-transition: 0.3s;
+    -moz-transition: 0.3s;
+  }
+
+  .loginButton:hover {
+    cursor: pointer;
+  }
+  
+  .loginInput {
+    border: 1px solid #ccc;
+    background: #fff;
+    padding: 12px;
+    outline: none;
+    width: 100%;
+    margin-bottom: 20px;
+    transition: 0.3s;
+    -webkit-transition: 0.3s;
+    -moz-transition: 0.3s;
+  }
+  
+  .loginInput:hover, .loginInput:focus  {
+     border: 1px solid #777;
+  }
+  
+  .studentLoginButton {
+    color: #fff;
+    display: block;
+    width: 100%;
+    transition: 0.3s;
+    -webkit-transition: 0.3s;
+    -moz-transition: 0.3s;
+  }
+  
+  .loginTitle {
+    text-align: center;
+    color: black;
+    padding-bottom: 15px;
+  }
+  
+  .microsoftButton:hover {
+    cursor: hand;
+  }
+
+  /* --------------------------------------------
+  DASHBOARD PAGE
+  --------------------------------------------*/
+
+  .card-header {
+    cursor: pointer;
+  }
+
+  .card-header:hover {
+    text-decoration: underline;
+  }
+
+  .card-body {
+    font-size: 13px;
+  }
+
+  .error {
+    display: none;
+    padding-top: 14px;
+    padding-left: 4px;
+    color: red;
+    font-size: 13px;
+  }
+
+  .input-properties {
+    margin-top: 10px;
+  }
+  
+
 

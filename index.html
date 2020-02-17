@@ -24,10 +24,9 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
 
     <link rel="stylesheet" href="/assets/css/styles.css">
-    <link rel="stylesheet" href="/assets/css/dashboard/style.css">
   </head>
   
-  <body onload="checkUserAccessLevel()" onresize="checkInterfaceSize()">
+  <body onload="checkUserAccessLevel()">
     <div id="content">
       <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #820024; filter: drop-shadow(0 0 15px #333);">
         <img src="/assets/img/logo.png" class="d-inline-block align-top" style="margin-right: 10px;" height="40" width="auto">
@@ -67,28 +66,9 @@
       <div style="background-color: #7CB6E1 ; height: 3px; width: auto;filter: drop-shadow(0 0 15px #333)"></div>
 
       <div id="privilegedInterface" style="display: none;">
-        <div class="container-fluid" style="padding-top: 15px; padding-left: 20px; padding-right: 20px;">
-          <div style="display: none" id="QRSection">
-            <div class="text-dark" style="margin-bottom: 10px; margin-top: 8px;" >
-              <div class="card" style="box-shadow: 0px 2px 10px grey">
-                <div class="card-body">
-                  <h5 class="card-title">QR Search</h5>
-                  <p class="card-text">Search for a student by scanning a students ID card.</p>
-                  <div class="form-row align-items-center">
-                    <div class="col">
-                      <div class="input-group">
-                      <button class="btn btn-primary" onclick="alert('Woah slow down! This feature is not developed yet, please check back later.')">Scan</button>
-                      </div>
-                    </div>
-                  </div>
-                  <p class="error" id="error-text-qr">Undefined Search</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
+        <div class="container-fluid" style="padding-top: 15px; padding-left: 20px; padding-right: 20px;">  
           <div class="row">
-            <div class="col-8" id="searchGrid">
+            <div class="col-12" id="searchGrid">
               <div class="text-dark" style="margin-bottom: 25px; margin-top: 8px;">
                 <div class="card" style="box-shadow: 0px 2px 10px grey">
                   <div class="card-body" id="cardPanel">
@@ -105,26 +85,6 @@
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="col-4" id="QRGrid">
-              <div id="QRSectionGrid">
-                <div class="text-dark" style="margin-bottom: 25px; margin-top: 8px;">
-                  <div class="card" style="box-shadow: 0px 2px 10px grey">
-                    <div class="card-body">
-                      <h5 class="card-title">QR Search</h5>
-                      <p class="card-text">Search for a student by scanning a students ID card.</p>
-                      <div class="form-row align-items-center">
-                        <div class="col">
-                          <div class="input-group">
-                          <button class="btn btn-primary" onclick="alert('Woah slow down! This feature is not developed yet, please check back later.')">Scan</button>
-                          </div>
-                        </div>
-                      </div>
-                      <p class="error" id="error-text-qr">Undefined Search</p>
-                    </div>
-                  </div>
-                </div>
-              </div>              
             </div>
           </div>          
         </div>
@@ -143,7 +103,37 @@
             </div>
           </div>
         </div>
-      </div>      
+      </div>
+
+        <!-- Modal Trigger Button -->
+        <button style="display: none" id="displayModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">Launch Modal</button>
+  
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="color: black;">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLongTitle">Student</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                        <div class="modal-body">
+                            <h6 style="padding-bottom: 12px;">Are you sure you would like to add a coin to <b id="studentNameModal">Cooper Beltrami (63895)</b>.</h6>
+                            <div class="input-group mb-3">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text" id="inputGroup-sizing-default">Coins</span>
+                              </div>
+                              <input type="number" class="form-control" id="modalCoinInput" aria-label="Default" aria-describedby="inputGroup-sizing-default" value="1">
+                            </div>
+                        </div>
+                    <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-success"  data-dismiss="modal" onclick="acceptQr()">Accept</button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>    
     <script src="https://www.gstatic.com/firebasejs/4.8.1/firebase.js"></script>
     <script src="/assets/js/config.js"></script>
