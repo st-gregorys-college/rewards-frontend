@@ -24,10 +24,6 @@ function showAdministratorLogin(){
 }
 
 function login() {
-  // Hide the Microsoft login button
-  // document.getElementById('microsoftLogin').style = 'display: none';
-  
-
   showError('green', 'Signing into account...');
   firebase.auth().setPersistence(firebase.auth.Auth.Persistence.SESSION);
   firebase.auth().signInWithEmailAndPassword(userField.value + '@stgregs.nsw.edu.au', passwordField.value).catch(function(error) {
@@ -53,11 +49,11 @@ function loginWithMicrosoft() {
   var provider = new firebase.auth.OAuthProvider('microsoft.com');
 
   provider.setCustomParameters({
-    // Optional "tenant" parameter in case you are using an Azure AD tenant.
+    // Optional "tenant" parameter for Azure AD
     tenant: 'de214aaf-7042-482c-a00c-fab6d7cae45f'
   });
 
-  firebase.auth().signInWithPopup(provider).then(function(result) {    
+  firebase.auth().signInWithPopup(provider).then(function(result) {
     // IdP data available in result.additionalUserInfo.profile.
     var localStorage = window.localStorage;
     
@@ -67,10 +63,10 @@ function loginWithMicrosoft() {
     localStorage.setItem('userFirst', result.additionalUserInfo.profile.givenName);
     localStorage.setItem('userLast', result.additionalUserInfo.profile.surname);
 
-    // OAuth access token can also be retrieved:
-    // result.credential.accessToken
-    // OAuth ID token can also be retrieved:
-    // result.credential.idToken
+    // ! OAuth access token can also be retrieved:
+    // ! result.credential.accessToken
+    // ! OAuth ID token can also be retrieved:
+    // ! result.credential.idToken
   }).catch(function(error) {
     // Handle error
     if (error.message == 'The popup has been closed by the user before finalizing the operation.') {
