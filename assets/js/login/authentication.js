@@ -8,7 +8,6 @@
 
 firebase.auth().onAuthStateChanged(function(user) {
   if (user) {
-    //document.getElementById('login').style = 'display: none';
     showError('green', 'Signing into account...');
     document.location.href = '../../';
   }
@@ -47,14 +46,12 @@ function loginWithMicrosoft() {
     tenant: 'de214aaf-7042-482c-a00c-fab6d7cae45f'
   });
 
-  firebase.auth().signInWithPopup(provider).then(function(result) {
-    // User is signed in
-
+  firebase.auth().signInWithPopup(provider).then(function(result) {    
     // IdP data available in result.additionalUserInfo.profile.
     var localStorage = window.localStorage;
     
     localStorage.setItem('userId', result.user.uid);
-    localStorage.setItem('userEmail', result.additionalUserInfo.profile.mail);
+    localStorage.setItem('userEmail', result.additionalUserInfo.profile.userPrincipalName);
     localStorage.setItem('userType', result.additionalUserInfo.profile.jobTitle);
     localStorage.setItem('userFirst', result.additionalUserInfo.profile.givenName);
     localStorage.setItem('userLast', result.additionalUserInfo.profile.surname);

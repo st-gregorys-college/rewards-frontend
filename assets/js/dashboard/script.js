@@ -20,9 +20,10 @@ var database = firebase.database();
 //  ------------------------------------
 
 firebase.auth().onAuthStateChanged(function(user) {
-    if (user == null) {
-        window.location.href = "/pages/login/";
-    }
+  if (user == null) {
+    // Redirect user to login page
+    window.location.href = "/pages/login/";
+  }
 });
 
 function logOut() {
@@ -43,8 +44,6 @@ function checkUserAccessLevel() {
 
     // On load functions
     loadAvatar();
-    getUrlQuery();
-
 }
 
 function isAdministrator() {
@@ -56,6 +55,7 @@ function loadPrivileged() {
     document.getElementById('privilegedInterface').style = "display: block";
 
     loadPrivilegedInterface();
+    getUrlQuery();
     showNavBar();
     getReasons();
     getCoins();
@@ -79,7 +79,7 @@ function addStaffToDatabase() {
     var staffQuery = firebase.database().ref('Users/').child('Staff/');
 }
 
-function loadAvatar() {  
+function loadAvatar() {
   document.getElementById('avatarInitials').innerText = localStorage.getItem('userFirst').charAt(0).toUpperCase() + localStorage.getItem('userLast').charAt(0).toUpperCase();
 }
 
@@ -104,10 +104,12 @@ function studentQuery(studentNumber) {
 
   studentNumQuery.once('value', function(snapshot) {
     var studentName = snapshot.child('FullName').val();
+    var studentYear = snapshot.child('YearGroup').val();
 
-    document.getElementById('exampleModalLongTitle').innerText =  studentName + ' - ' + studentNumber;
-    document.getElementById('studentNameModal').innerText =  studentName;
-    document.getElementById('displayModalButton').click();   
+    document.getElementById('studentYearModal').innerText =  'Year ' + studentYear;
+    document.getElementById('studentNameModal').innerText =  studentName + ' (' + currentQrNumber + ')';
+    
+    acceptQr();    
   })
 }
 
@@ -132,7 +134,7 @@ function acceptQr() {
 
 
   studentNumQuery.once('value', function(snapshot) {
-    var coins = parseInt(snapshot.child('Coins').val(), 10) + parseInt(document.getElementById('modalCoinInput').value, 10);
+    var coins = parseInt(snapshot.child('Coins').val(), 10) + 1;
     studentNumQuery.update(
       {
         'Coins': coins
@@ -142,11 +144,15 @@ function acceptQr() {
           alert(error.message)
         }else{
           // Successfully saved, refeshing page to remove page query
-          window.location.href = '/';
+          document.getElementById('displayModalButton').click();
         }
       }
     );
   })  
+}
+
+function refreshPage() {
+  window.location.href = '/';
 }
 
 //  ------------------------------------
