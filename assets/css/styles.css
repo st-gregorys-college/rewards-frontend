@@ -119,6 +119,10 @@ body {
     padding-bottom: 15px;
   }
   
+  .microsoftButton{
+   padding-bottom: 20px;
+  }
+
   .microsoftButton:hover {
     cursor: hand;
   }

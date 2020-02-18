@@ -14,9 +14,20 @@ firebase.auth().onAuthStateChanged(function(user) {
   }
 });
 
+function showAdministratorLogin(){
+
+  document.getElementById("userField").style = "display: block";
+  document.getElementById("passwordField").style = "display: block";
+  document.getElementById("login").style = "display: block";
+
+  sizeInterface(540)
+
+}
+
 function login() {
   // Hide the Microsoft login button
   // document.getElementById('microsoftLogin').style = 'display: none';
+  
 
   showError('green', 'Signing into account...');
   firebase.auth().setPersistence(firebase.auth.Auth.Persistence.SESSION);
@@ -54,7 +65,7 @@ function loginWithMicrosoft() {
     var localStorage = window.localStorage;
     
     localStorage.setItem('userId', result.user.uid);
-    localStorage.setItem('userEmail', result.additionalUserInfo.profile.mail);
+    localStorage.setItem('userEmail', result.additionalUserInfo.profile.userPrincipalName);
     localStorage.setItem('userType', result.additionalUserInfo.profile.jobTitle);
     localStorage.setItem('userFirst', result.additionalUserInfo.profile.givenName);
     localStorage.setItem('userLast', result.additionalUserInfo.profile.surname);

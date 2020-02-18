@@ -6,10 +6,10 @@
 //  Copyright (c) 2020 Cooper Beltrami All Rights Reserved.
 //
 
-function sizeInterface() {
+function sizeInterface(containterHeight) {
   var div0 = document.getElementById('loginContainer');
   var divWidth = 520;
-  var divHeight = 540;
+  var divHeight = containterHeight;
 
   var windowWidth = document.documentElement.clientWidth;
   var windowHeight = document.documentElement.clientHeight;

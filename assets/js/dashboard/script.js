@@ -111,24 +111,29 @@ function studentQuery(studentNumber) {
   })
 }
 
+function writeDatabaseLog(var1,var2,var3){
+
+  var1.set({
+    Reason: 'QR Search',
+    TimeDate: var2,
+    RecordedBy: var3
+  });
+}
+
 function acceptQr() {
   var studentNumQuery = firebase.database().ref('Students/').child(currentQrNumber);
   var logQuery = firebase.database().ref('Logs/').child(currentQrNumber);
     
   // TODO: Replace with a proper function which returns the part of the date requried for this function to operate
-  var time = new Date();
-  time = time.toString().replace(' GMT+1100 (Australian Eastern Daylight Time)', '')
+  var time = (new Date()).toString().replace(' GMT+1100 (Australian Eastern Daylight Time)', '');
+  //time = time.toString().replace(' GMT+1100 (Australian Eastern Daylight Time)', '')
 
   // TODO: Check to make sure storage contains name, if not, report default teacher id
   var loggedByTeacher = localStorage.getItem('userFirst') + ' ' + localStorage.getItem('userLast');
 
   var newPushRequest = logQuery.push();
 
-  newPushRequest.set({
-    Reason: 'QR Search',
-    TimeDate: time,
-    RecordedBy: loggedByTeacher
-  });
+  writeDatabaseLog(newPushRequest,time,loggedByTeacher);
 
 
   studentNumQuery.once('value', function(snapshot) {
