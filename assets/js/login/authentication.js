@@ -13,9 +13,20 @@ firebase.auth().onAuthStateChanged(function(user) {
   }
 });
 
+function showAdministratorLogin(){
+
+  document.getElementById("userField").style = "display: block";
+  document.getElementById("passwordField").style = "display: block";
+  document.getElementById("login").style = "display: block";
+
+  sizeInterface(540)
+
+}
+
 function login() {
   // Hide the Microsoft login button
   // document.getElementById('microsoftLogin').style = 'display: none';
+  
 
   showError('green', 'Signing into account...');
   firebase.auth().setPersistence(firebase.auth.Auth.Persistence.SESSION);
