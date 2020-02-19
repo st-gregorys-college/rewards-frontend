@@ -164,4 +164,10 @@ body {
     padding: 0px;
   }
 
+  .top10Students{
+    height: 30px;
+  }
 
+  .last10points{
+    height: 30px;
+  }
