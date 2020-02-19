@@ -131,6 +131,11 @@ body {
   DASHBOARD PAGE
   --------------------------------------------*/
 
+  .card {
+    box-shadow: 0px 2px 10px grey;
+    margin: 10px;
+  }
+
   .card-header {
     cursor: pointer;
   }
@@ -155,5 +160,8 @@ body {
     margin-top: 10px;
   }
   
+  .no-padding{
+    padding: 0px;
+  }
 
 
