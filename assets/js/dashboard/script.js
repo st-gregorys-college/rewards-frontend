@@ -44,6 +44,7 @@ function checkUserAccessLevel() {
 
     // On load functions
     loadAvatar();
+    updateUserPoints();
 }
 
 function isAdministrator() {
@@ -119,6 +120,16 @@ function writeDatabaseLog(var1,var2,var3){
     Reason: 'QR Search',
     TimeDate: var2,
     RecordedBy: var3
+  });
+}
+
+function updateUserPoints(){
+  var studentNumber = localStorage.getItem('userEmail').substring(0, 5);
+  var studentRef = firebase.database().ref('Students/').child(studentNumber);
+
+  studentRef.once('value', function(snapshot) {
+    console.log(snapshot.val())
+    document.getElementById('usersPoints').innerText = "Points: " + snapshot.child('Coins').val();
   });
 }
 
@@ -611,7 +622,7 @@ function searchStudentData() {
             if (index < 5) {
               studentData.push(childSnapshot.child('FullName').val(), childSnapshot.child('StudentNumber').val(), childSnapshot.child('YearGroup').val());
               studentCount[index] = 'Student';
-              document.getElementById('studentName' + index).innerText = childSnapshot.child('FullName').val() + ' (' + childSnapshot.child('StudentNumber').val() + '/' + childSnapshot.child('YearGroup').val() + ')' + ' - ' + childSnapshot.child('Coins').val() + ' coins';
+              document.getElementById('studentName' + index).innerText = childSnapshot.child('FullName').val() + ' (' + childSnapshot.child('StudentNumber').val() + ')' + ' Year ' + childSnapshot.child('YearGroup').val() + ' - ' + childSnapshot.child('Coins').val() + ' coins';
               document.getElementById('studentObject' + index).style = 'display: block';
 
               index++;
@@ -724,7 +735,7 @@ function writeIncident() {
 
   // TODO: Replace with a proper function which returns the part of the date requried for this function to operate
   var time = new Date();
-  time = time.toString().replace(' GMT+1100 (Australian Eastern Daylight Time)', '')
+  time = time.toString().replace('GMT+1100 (Australian Eastern Daylight Time)', '')
 
   // TODO: Check to make sure storage contains name, if not, report default teacher id
   var loggedByTeacher = localStorage.getItem('userFirst') + ' ' + localStorage.getItem('userLast');
