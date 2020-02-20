@@ -45,6 +45,7 @@ function checkUserAccessLevel() {
     // On load functions
     loadAvatar();
     updateUserPoints();
+    getTopTenInSchool();
 }
 
 function isAdministrator() {
@@ -85,6 +86,43 @@ function loadAvatar() {
 }
 
 //  ------------------------------------
+//  STUDENT INTERFACE
+//  ------------------------------------
+
+function getTopTenInSchool() {
+  var topTen = [];
+  var topTenStudents = [];
+
+  var studentQuery = firebase.database().ref('Students/');
+
+  // Get coin and student numbers for all students
+  studentQuery.once('value', function(snapshot) {
+    snapshot.forEach(function(childSnapshot) {
+      topTen.push([childSnapshot.child('Coins').val() + childSnapshot.child('StudentNumber').val()]);
+    });
+
+    // Sort array
+    topTen.sort((el1, el2) => el1 - el2);
+    topTen.reverse();
+
+    // Get required data to display names, coins, year group
+    for (i = 0; i < 10; i++) {
+      var appendedString = topTen[i][0];
+
+      studentQuery.child(appendedString.substring(appendedString.length - 5, appendedString.length)).once('value', function(snapshot) {
+        topTenStudents.push([snapshot.child('StudentNumber').val(), snapshot.child('Coins').val(), snapshot.child('FullName').val(), snapshot.child('YearGroup').val()]);
+        
+        if (topTenStudents.length == 10) {
+          for (i = 0; i < 10; i ++) {
+            console.log(topTenStudents[i][0], "Coins: " + topTenStudents[i][1], topTenStudents[i][2], "Year Group: " + topTenStudents[i][3]);
+          }
+        }
+      });
+    }
+  });
+}
+
+//  ------------------------------------
 //  URL QUERY
 //  ------------------------------------
 
@@ -114,8 +152,7 @@ function studentQuery(studentNumber) {
   })
 }
 
-function writeDatabaseLog(var1,var2,var3){
-
+function writeDatabaseLog(var1,var2,var3) {
   var1.set({
     Reason: 'QR Search',
     TimeDate: var2,
@@ -128,7 +165,6 @@ function updateUserPoints(){
   var studentRef = firebase.database().ref('Students/').child(studentNumber);
 
   studentRef.once('value', function(snapshot) {
-    console.log(snapshot.val())
     document.getElementById('usersPoints').innerText = "Points: " + snapshot.child('Coins').val();
   });
 }
@@ -146,7 +182,7 @@ function acceptQr() {
 
   var newPushRequest = logQuery.push();
 
-  writeDatabaseLog(newPushRequest,time,loggedByTeacher);
+  writeDatabaseLog(newPushRequest, time, loggedByTeacher);
 
 
   studentNumQuery.once('value', function(snapshot) {
@@ -620,7 +656,7 @@ function searchStudentData() {
         snapshot.forEach(function(childSnapshot) {
           if (childSnapshot.child('StudentNumber').val().toString().startsWith(inputField.value.toString())) {
             if (index < 5) {
-              studentData.push(childSnapshot.child('FullName').val(), childSnapshot.child('StudentNumber').val(), childSnapshot.child('YearGroup').val());
+              studentData.push([childSnapshot.child('FullName').val(), childSnapshot.child('StudentNumber').val(), childSnapshot.child('YearGroup').val()]);
               studentCount[index] = 'Student';
               document.getElementById('studentName' + index).innerText = childSnapshot.child('FullName').val() + ' (' + childSnapshot.child('StudentNumber').val() + ')' + ' Year ' + childSnapshot.child('YearGroup').val() + ' - ' + childSnapshot.child('Coins').val() + ' coins';
               document.getElementById('studentObject' + index).style = 'display: block';
