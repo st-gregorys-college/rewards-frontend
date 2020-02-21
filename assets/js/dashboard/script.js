@@ -105,7 +105,7 @@ function getTopTenInSchool() {
     topTen.sort((el1, el2) => el1 - el2);
     topTen.reverse();
 
-    // Get required data to display names, coins, year group
+    // Get required data to display names, points, year group
     for (i = 0; i < 10; i++) {
       var appendedString = topTen[i][0];
 
@@ -115,9 +115,14 @@ function getTopTenInSchool() {
         if (topTenStudents.length == 10) {
           for (j = 0; j < 10; j ++) {
             var num = parseInt(j+1)
-            var element = "top10Students-" + num;
-            console.log(topTenStudents[j][0], "Coins: " + topTenStudents[j][1], topTenStudents[j][2], "Year Group: " + topTenStudents[j][3]);
-            document.getElementById(element).innerText =  num + ". " +  topTenStudents[j][2] +  " - Year " + topTenStudents[j][3] + " - " + topTenStudents[j][1] + " coins";
+            var nameElement = "top10Students-" + num + "-Name";
+            var yearElement = "top10Students-" + num + "-Year";
+            var pointsElement = "top10Students-" + num + "-Points";
+            console.log(topTenStudents[j][0], "Points: " + topTenStudents[j][1], topTenStudents[j][2], "Year Group: " + topTenStudents[j][3]);
+            document.getElementById(nameElement).innerText =  num + ". " +  topTenStudents[j][2];
+            document.getElementById(yearElement).innerText = "Year " + topTenStudents[j][3];
+            document.getElementById(pointsElement).innerText =+  topTenStudents[j][1] + " points";
+
           }
         }
       });
