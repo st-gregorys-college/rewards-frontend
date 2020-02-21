@@ -113,8 +113,11 @@ function getTopTenInSchool() {
         topTenStudents.push([snapshot.child('StudentNumber').val(), snapshot.child('Coins').val(), snapshot.child('FullName').val(), snapshot.child('YearGroup').val()]);
         
         if (topTenStudents.length == 10) {
-          for (i = 0; i < 10; i ++) {
-            console.log(topTenStudents[i][0], "Coins: " + topTenStudents[i][1], topTenStudents[i][2], "Year Group: " + topTenStudents[i][3]);
+          for (j = 0; j < 10; j ++) {
+            var num = parseInt(j+1)
+            var element = "top10Students-" + num;
+            console.log(topTenStudents[j][0], "Coins: " + topTenStudents[j][1], topTenStudents[j][2], "Year Group: " + topTenStudents[j][3]);
+            document.getElementById(element).innerText =  num + ". " +  topTenStudents[j][2] +  " - Year " + topTenStudents[j][3] + " - " + topTenStudents[j][1] + " coins";
           }
         }
       });
