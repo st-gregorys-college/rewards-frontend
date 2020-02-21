@@ -718,6 +718,7 @@ function searchStudentData() {
   
 // }
 
+var coinsModification = 0;
 
 function updateStudentData(id) {
   var database = firebase.database();
@@ -738,9 +739,12 @@ function updateStudentData(id) {
       }else {
         // Coin update database
         coinReference.once('value', function(snapshot) {
-           coins = parseInt(snapshot.child('Coins').val(), 10) + parseInt(document.getElementById('coinInput' + index).value, 10);
+          coins = parseInt(snapshot.child('Coins').val(), 10) + parseInt(document.getElementById('coinInput' + index).value, 10);
           coinReference.update({'Coins': coins});
         });
+
+        coinsModification = parseInt(document.getElementById('coinInput' + index).value, 10);
+        
       }
     }else{
       // Coin update database
@@ -748,6 +752,8 @@ function updateStudentData(id) {
         coins = parseInt(snapshot.child('Coins').val(), 10) + parseInt(document.getElementById('coinDropDown' + index).innerText.replace('Coins: +', ''), 10);
         coinReference.update({'Coins': coins});
       });      
+
+      coinsModification = parseInt(document.getElementById('coinDropDown' + index).innerText.replace('Coins: +', ''), 10);
     }
 
     if (document.getElementById('reasonDropDown' + index).innerText == 'Other') {
@@ -781,7 +787,8 @@ function writeIncident() {
   newPushRequest.set({
     Reason: reason,
     TimeDate: time,
-    RecordedBy: loggedByTeacher
+    RecordedBy: loggedByTeacher,
+    CoinModification: coinsModification
   });
 
   document.getElementById('error-text-save').style = 'display: block; color: green; margin-bottom: 0px;';
