@@ -2,7 +2,7 @@
 //  script.js
 //  St Gregory's College Rewards Web Application
 //
-//  Created by Cooper Beltrami on 14/02/2020
+//  Developed by Cooper Beltrami and Robert Bisset
 //  Copyright (c) 2020 Cooper Beltrami All Rights Reserved.
 //
 //  This source code is licenced between Cooper Beltrami and St Gregory's College
@@ -32,53 +32,108 @@ function logOut() {
 
 // TODO: User Authentication and Access Level
 function checkUserAccessLevel() {
-    var flag = true;
-
-    if (localStorage.getItem('userEmail') == '63895@stgregs.nsw.edu.au' || localStorage.getItem('userEmail') == 'bvetrano@stgregs.nsw.edu.au' || localStorage.getItem('userEmail') == 'rbisset@stgregs.nsw.edu.au' || localStorage.getItem('userEmail') == 'pputland@stgregs.nsw.edu.au' || localStorage.getItem('userEmail') == 'hmcwilliams@stgregs.nsw.edu.au') {
+  var user = localStorage.getItem('userEmail').replace('@stgregs.nsw.edu.au', '');
+  var staffQuery = firebase.database().ref('Staff/').child(user);
+  
+  // Check if it is a staff member or not
+  if (user.startsWith(5) || user.startsWith(6)) {
+    // Student
+    console.log('Authenticated as Student');
+    isStudent();
+  }else{
+    // Check if staff member exists in database
+    staffQuery.once('value', function(snapshot) {
+      if (snapshot.val() == null) {
+        console.log('Staff member does not exist... Creating one now!');
+        addStaff(user, staffQuery);
+      }else if (snapshot.child('isAdministrator').val() == false) {
+        console.log('Authenticated as Staff');
+        isStaff();
+      }else if (snapshot.child('isAdministrator').val() == true) {
+        console.log('Authenticated as Administrator');
         isAdministrator();
-    }else if (localStorage.getItem('userType') == 'Day Student' || localStorage.getItem('userType') == 'Boarder' || localStorage.getItem('userEmail') == 'itsupport@stgregs.nsw.edu.au') {
-        isStudent();
-    }else if (flag == true) {
-        // ! Guest User
-    }
+      }else{
+        // ! GUEST USER - NO AUTHENTICATION RIGHTS
+      }
+    });
+  }
 
-    // On load functions
-    loadAvatar();
-    updateUserPoints();
-    getTopTenInSchool();
+  // All function which need to be called at runtime
+  onLoad();
+}
+
+function onLoad() {
+  loadAvatar();
+  getTopTenInSchool();
+}
+
+function getUser(displayEmailAddress) {
+  if (displayEmailAddress == true) {
+    return localStorage.getItem('userEmail');
+  }else{
+    return localStorage.getItem('userEmail').replace('@stgregs.nsw.edu.au', '');
+  }
+}
+
+function addStaff(user, query) {
+  var userId = localStorage.getItem('userId');
+  var userType = 'Micrososft OAuth';
+  var isAdministrativeUser = false;
+  console.log("Creating Staff Database Entry");
+
+  // Check if local user
+  if (user == 'itsupport') {
+    userType = "Local Administrator";
+  }
+
+  if (user == 'bvetrano' || user == 'pputland' || user == 'rbisset' || user == 'hmcwilliams' || user == 'itsupport') {
+    isAdministrativeUser = true;
+  }
+
+  query.update({
+    isAdministrator: isAdministrativeUser,
+    userAuthenticationType: userType,
+    firebaseUserId: userId
+  });
+
+  console.log('User successfully created!');
+
+  // Rerun checkUserAccessLevel() as the user was not previously authenticated properly as they were not in the database
+  checkUserAccessLevel();
+}
+
+function isStaff() {
+  console.log('Function isStaff Called');
+
+  loadPrivilegedInterface();
+  getUrlQuery();
+  getReasons();
+  getCoins();
 }
 
 function isAdministrator() {
-    loadPrivileged();
-    checkStaffExists();
-}
+  console.log('Function isAdministrator Called');
 
-function loadPrivileged() {
-    document.getElementById('privilegedInterface').style = "display: block";
+  document.getElementById('privilegedInterface').style = "display: block";
 
-    loadPrivilegedInterface();
-    getUrlQuery();
-    showNavBar();
-    getReasons();
-    getCoins();
-}
-
-function checkStaffExists() {
-    // TODO: Check to see if staff userId exists in database.
+  loadPrivilegedInterface();
+  getUrlQuery();
+  showNavBar();
+  getReasons();
+  getCoins();
 }
 
 function isStudent() {
-    document.getElementById('studentInterface').style = "display: block";
+  console.log('Function isStudent Called');
+
+  document.getElementById('studentInterface').style = "display: block";
+  updateUserPoints();
 }
 
 function showNavBar() {
     for (i = 0; i < 3; i++) {
         document.getElementById('adminLink' + i).style = "display: block"; 
     }
-}
-
-function addStaffToDatabase() {
-    var staffQuery = firebase.database().ref('Users/').child('Staff/');
 }
 
 function loadAvatar() {
@@ -118,7 +173,7 @@ function getTopTenInSchool() {
             var nameElement = "top10Students-" + num + "-Name";
             var yearElement = "top10Students-" + num + "-Year";
             var pointsElement = "top10Students-" + num + "-Points";
-            console.log(topTenStudents[j][0], "Points: " + topTenStudents[j][1], topTenStudents[j][2], "Year Group: " + topTenStudents[j][3]);
+            ////console.log(topTenStudents[j][0], "Points: " + topTenStudents[j][1], topTenStudents[j][2], "Year Group: " + topTenStudents[j][3]);
             document.getElementById(nameElement).innerText =  num + ". " +  topTenStudents[j][2];
             document.getElementById(yearElement).innerText = "Year " + topTenStudents[j][3];
             document.getElementById(pointsElement).innerText =+  topTenStudents[j][1] + " points";
