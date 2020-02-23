@@ -55,11 +55,13 @@ function writeToElement(elementId, elementText) {
     document.getElementById(elementId).innerHTML = elementText
 }
 
+// Return current date
 function getDate() {
     var currentDate = new Date().toString().replace(' GMT+1100 (Australian Eastern Daylight Time)', '')
     return currentDate
 }
 
+// Return first and last name of authenticated user
 function getCurrentUserName() {
     var firstName = getLocalStorageItem('userFirst')
     var lastName = getLocalStorageItem('userLast')
@@ -67,6 +69,7 @@ function getCurrentUserName() {
     return `${firstName} ${lastName}`
 }
 
+// Write new log to database
 function writeDatabaseLog(staff, student, points, time, reason, studentPushRequest, staffPushRequest) {
     studentPushRequest.set({
         Reason: reason,
@@ -83,6 +86,7 @@ function writeDatabaseLog(staff, student, points, time, reason, studentPushReque
     })
 }
 
+// Update student points
 function updatePoints(databaseReference, points) {
     databaseReference.once('value', function(snapshot) {
         var updatedPoints = parseInt(snapshot.child('Points').val(), 10) + parseInt(points)
@@ -97,10 +101,12 @@ function updatePoints(databaseReference, points) {
     })
 }
 
+// Show element from hidden state
 function showElement(elementId) {
     document.getElementById(elementId).style = 'display: block'
 }
 
+// Hide element from visible state
 function hideElement(elementId) {
     document.getElementById(elementId).style = 'display: none'
 }
@@ -266,6 +272,7 @@ function qrModal(studentNumber) {
     }
 }
 
+// Give points to student
 function qrWriteToDatabase(studentNumber) {
     var staff = getCurrentUserName()
     var time = getDate()
@@ -286,10 +293,47 @@ function qrWriteToDatabase(studentNumber) {
 //* STUDENT & GUEST INTERFACE
 //* -------------------------------------------------------------------------------------------
 
+// TODO: REFACTOR GETSCHOOLTOPTEN()
 // Get top ten students in school from database
 function getSchoolTopTen() {
-    var queryReference = database.ref('Students/')
+    var topTen = [];
+    var topTenStudents = [];
 
+    var studentQuery = firebase.database().ref('Students/');
+
+    // Get coin and student numbers for all students
+    studentQuery.once('value', function(snapshot) {
+        snapshot.forEach(function(childSnapshot) {
+        topTen.push([childSnapshot.child('Points').val() + childSnapshot.child('StudentNumber').val()]);
+        });
+
+        // Sort array
+        topTen.sort((el1, el2) => el1 - el2);
+        topTen.reverse();
+
+        // Get required data to display names, points, year group
+        for (i = 0; i < 10; i++) {
+        var appendedString = topTen[i][0];
+
+        studentQuery.child(appendedString.substring(appendedString.length - 5, appendedString.length)).once('value', function(snapshot) {
+            topTenStudents.push([snapshot.child('StudentNumber').val(), snapshot.child('Points').val(), snapshot.child('Name').val(), snapshot.child('YearGroup').val()]);
+            
+            if (topTenStudents.length == 10) {
+            for (j = 0; j < 10; j ++) {
+                var num = parseInt(j+1)
+                var nameElement = "top10Students-" + num + "-Name";
+                var yearElement = "top10Students-" + num + "-Year";
+                var pointsElement = "top10Students-" + num + "-Points";
+                console.log(topTenStudents[j][0], "Points: " + topTenStudents[j][1], topTenStudents[j][2], "Year Group: " + topTenStudents[j][3]);
+                document.getElementById(nameElement).innerText =  num + ". " +  topTenStudents[j][2];
+                document.getElementById(yearElement).innerText = "Year " + topTenStudents[j][3];
+                document.getElementById(pointsElement).innerText =+  topTenStudents[j][1] + " points";
+
+            }
+            }
+        });
+        }
+    });
 }
 
 // Load user interface for students
@@ -298,6 +342,7 @@ function loadStudentInterface() {
     hideElement('searchInterface')
 }
 
+// Load unterface for guests
 function loadGuestInterface() {
     hideElement('searchInterface')
 }
@@ -329,74 +374,103 @@ function loadDropdownItems() {
 // Get a snapshot of data for both points and reasons
 function getDropdownSnapshot(reference, isPoints) {
     var databaseReference = database.ref(`${reference}/`)
+    var pointIndex = 0
+    var reasonIndex = 0
 
     databaseReference.once('value', function(snapshot) {
         if (isPoints == true) {
-            populatePointDropdown(snapshot)
+            snapshot.forEach(function(childSnapshot) {
+                populatePoints(childSnapshot.val(), pointIndex)
+                pointIndex ++
+            })
+
+            populatePointOther()
         }else{
-            populateReasonDropdown(snapshot)
+            snapshot.forEach(function(childSnapshot) {
+                populateReasons(childSnapshot.val(), reasonIndex)
+                reasonIndex ++
+            })
+
+            populateReasonOther()
         }
     })
 }
 
-// Get all reason items from snapshot
-function populateReasonDropdown(snapshotData) {
-    snapshotData.forEach(function(childSnapshot) {
-        
-    })
-}
+// TODO: REFACTOR POPULATE REASONS
+// Load dropdown with reason items
+function populateReasons(item, index) {
+    for (count = 0; count < 5; count ++) {
+        var a = document.createElement('A')
+        a.className = 'dropdown-item'
+        a.innerText = item
+        a.id = 'reasonItem' + index
+        document.getElementById('reasonDropdownMenu' + count).appendChild(a)
 
-// Get all point items from snapshot
-function populatePointDropdown(snapshotData) {
-    snapshotData.forEach(function(childSnapshot) {
-        
-    })
-}
-
-// 
-function createReasonDropdownInterface() {
-
-}
-
-// 
-function createPointDropdownInterface() {
-
-}
-
-// Create reason interface for other dropdown item and input field
-function populateReasonOther() {
-    for (i = 0; i < 5; i++) {
-        var div0 = document.createElement('DIV');
-        div0.className = 'dropdown-divider';
-        document.getElementById('reasonDropdownMenu' + i).appendChild(div0);
-
-        var a1 = document.createElement('A');
-        a1.className = 'dropdown-item';
-        a1.innerText = 'Other';
-        document.getElementById('reasonDropdownMenu' + i).appendChild(a1);
-        a1.addEventListener('click', function() {
-            showReasonInput();
+        a.addEventListener('click', function() {
+            for (i = 0; i < 5; i++) {
+                document.getElementById('reasonField' + i).style = 'display: none'
+                document.getElementById('reasonDropDown' + i).innerText = "Reason: " + item
+            }
         })
     }
 }
 
-// Create point interface for other dropdown item and input field
-function populatePointOther() {
-    for (i = 0; i < 5; i++) {
-        var div = document.createElement('DIV');
-        div.className = 'dropdown-divider';
-        document.getElementById('coinDropdownMenu' + i).appendChild(div);
+// TODO: REFACTOR POPULATEPOINTS()
+// Load dropdown with point items
+function populatePoints(item, index) {
+    for (count = 0; count < 5; count ++) {
+        var a = document.createElement('A')
+        a.className = 'dropdown-item'
+        a.innerText = '+' + item
+        a.id = 'coinItem' + index
+        document.getElementById('coinDropdownMenu' + count).appendChild(a)
 
-        var a1 = document.createElement('A');
-        a1.className = 'dropdown-item';
-        a1.innerText = 'Other';
-        document.getElementById('coinDropdownMenu' + i).appendChild(a1);
-        a1.addEventListener('click', function() {
-            showCoinInput();
+        a.addEventListener('click', function() {
+            for (i = 0; i < 5; i++) {
+                document.getElementById('coinDisplayInput' + i).style = 'display: none'
+                document.getElementById('coinDropDown' + i).innerText = "Coins: +" + item
+            }
         });
     }
 }
 
+// TODO: REFACTOR POPULATEREASONOTHER()
+// Create reason interface for other dropdown item and input field
+function populateReasonOther() {
+    for (i = 0; i < 5; i ++) {
+        var div0 = document.createElement('DIV')
+        div0.className = 'dropdown-divider'
+        document.getElementById('reasonDropdownMenu' + i).appendChild(div0)
+
+        var a1 = document.createElement('A')
+        a1.className = 'dropdown-item'
+        a1.innerText = 'Other'
+        document.getElementById('reasonDropdownMenu' + i).appendChild(a1)
+        a1.addEventListener('click', function() {
+            showReasonInput()
+        })
+    }
+}
+
+// TODO: REFACTOR POPULATEPOINTOTHER()
+// Create point interface for other dropdown item and input field
+function populatePointOther() {
+    for (i = 0; i < 5; i ++) {
+        var div = document.createElement('DIV')
+        div.className = 'dropdown-divider'
+        document.getElementById('coinDropdownMenu' + i).appendChild(div)
+
+        var a1 = document.createElement('A')
+        a1.className = 'dropdown-item'
+        a1.innerText = 'Other'
+        document.getElementById('coinDropdownMenu' + i).appendChild(a1)
+        a1.addEventListener('click', function() {
+            showCoinInput()
+        })
+    }
+}
+
+// TODO: REFACTOR LOADSEARCHINTERFACE()
 // Load dropdown interface for searching students
 function loadSearchInterface() {
     for (i = 0; i < 5; i++) {
@@ -529,3 +603,258 @@ function loadSearchInterface() {
 //* INTERFACE EVENTS
 //* -------------------------------------------------------------------------------------------
 
+// TODO: REFACTOR INTERFACE EVENTS
+function showDropDown(elementId) {
+
+    clearStudents();
+  
+    if (elementId != 5) {
+    clearStudents();
+  
+    document.getElementById('studentInformation' + elementId).style = 'display: block';
+    document.getElementById('studentObject' + elementId).style = 'display: block';
+    }
+  }
+  
+  function clearStudentInformation() {
+    for (i = 0; i < 5; i++) {
+      document.getElementById('studentInformation' + i).style = 'display: none';
+    }
+  }
+  
+  function clearStudents() {
+    for (i = 0; i < 5; i++) {
+      document.getElementById('studentObject' + i).style = 'display: none';
+    }
+  }
+  
+  function clearCoinInputs() {
+    for (i = 0; i < 5; i++) {
+      document.getElementById('coinDisplayInput' + i).style = 'display: none';
+      document.getElementById('coinInput' + i).value = '';
+    }
+  }
+  
+  function clearReasonInputs() {
+    for (i = 0; i < 5; i++) {
+      document.getElementById('reasonField' + i).style = 'display: none';
+    }
+  }
+  
+  function clearCoinModifications() {
+    for (i = 0; i < 5; i++) {
+      document.getElementById('coinDropDown' + i).innerText = 'Coin Selection';
+    }
+  }
+  
+  function clearReasonModifications() {
+    for (i = 0; i < 5; i++) {
+    document.getElementById('reasonDropDown' + i).innerText = 'Reason Selection';
+    }
+  }
+  
+  function showAllStudents() {
+    for (i = 0; i < 5; i++) {
+      document.getElementById('studentObject' + i).style = 'display: block;';
+    }
+  }
+  
+  //make sure to hide the input when another student is selected.
+  function showCoinInput() {
+    clearCoinInputs();
+  
+    for (i = 0; i < 5; i++) {
+        document.getElementById('coinDropDown' + i).innerText = 'Other';
+        document.getElementById('coinDisplayInput' + i).style = 'display: block';
+    }
+  }
+  
+  //make sure to hide the input when another student is selected.
+  function showReasonInput() {
+    clearReasonInputs();
+  
+    for (i = 0; i < 5; i++) {
+        document.getElementById('reasonDropDown' + i).innerText = 'Other';
+        document.getElementById('reasonField' + i).style = 'display: block';
+    }
+  }
+  
+  function modifyCoins(index) {
+    clearCoinInputs();
+  
+    if (index == 0) {
+      for (i = 0; i < 5; i++) {
+        document.getElementById('coinDropDown' + i).innerText = 'Coins: +1';
+      }
+    }else if (index == 1) {
+      for (i = 0; i < 5; i++) {
+        document.getElementById('coinDropDown' + i).innerText = 'Coins: +5';
+      }
+    }else if (index == 2) {
+      for (i = 0; i < 5; i++) {
+        document.getElementById('coinDropDown' + i).innerText = 'Coins: +10';
+      }
+    }
+  }
+  
+  function clearAll() {
+    clearStudentInformation();
+    clearStudents();
+    clearCoinInputs();
+    clearReasonInputs();
+    clearCoinModifications();
+    clearReasonModifications()
+  }
+  
+  function clearDropDowns() {
+    clearStudents();
+    clearStudentInformation();
+    showAllStudents();
+  }
+
+//* -------------------------------------------------------------------------------------------
+//* STUDENT SEARCH
+//* -------------------------------------------------------------------------------------------
+
+// TODO: REFACTOR STUDENT SEARCH
+var studentData = [];
+var studentCount = [];
+
+function searchStudentData() {
+  var index = 0;
+  
+  studentData = [];
+  studentCount = [];
+
+  clearAll();
+  document.getElementById('error-text-search').style = "display: none";
+  document.getElementById('error-text-search').innerText = "";
+
+  document.getElementById('error-text-save').style = 'display: none';
+  document.getElementById('error-text-save').innerText = '';
+  
+  if (document.getElementById('inputField').value.length == 0) {
+    document.getElementById('error-text-search').style = "display:block; margin-bottom: 0px;";
+    document.getElementById('error-text-search').innerText = "Please enter a correct search query.";
+  }else{
+    var studentNumberQuery = firebase.database().ref('Students/').orderByChild('StudentNumber');
+    var studentNameQuery = firebase.database().ref('Students/').orderByChild('FullName');
+
+    // TODO: Check if input is an integer and search for student number (isInteger()))
+    // TODO: Change forEach to only retreive top five re`sults instead of getting all records and adding five to the array.
+    if (document.getElementById('inputField').value.startsWith('5') || document.getElementById('inputField').value.startsWith('6')) {
+      studentNumberQuery.once('value', function(snapshot) {
+        snapshot.forEach(function(childSnapshot) {
+          if (childSnapshot.child('StudentNumber').val().toString().startsWith(inputField.value.toString())) {
+            if (index < 5) {
+              studentData.push([childSnapshot.child('Name').val(), childSnapshot.child('StudentNumber').val(), childSnapshot.child('YearGroup').val()]);
+              studentCount[index] = 'Student';
+              document.getElementById('studentName' + index).innerText = childSnapshot.child('Name').val() + ' (' + childSnapshot.child('StudentNumber').val() + ')' + ' Year ' + childSnapshot.child('YearGroup').val() + ' - ' + childSnapshot.child('Points').val() + ' coins';
+              document.getElementById('studentObject' + index).style = 'display: block';
+
+              index++;
+            }
+          }
+        })
+      })
+    }else{
+      studentNameQuery.once('value', function(snapshot) {
+        snapshot.forEach(function(childSnapshot) {
+          if (childSnapshot.child('Name').val().toLowerCase().includes(inputField.value.toLowerCase())) {
+            if (index < 5) {
+              studentData.push([childSnapshot.child('Name').val(), childSnapshot.child('StudentNumber').val(), childSnapshot.child('YearGroup').val()]);
+              studentCount[index] = 'Student';
+              document.getElementById('studentName' + index).innerText = childSnapshot.child('Name').val() + ' (' + childSnapshot.child('StudentNumber').val() + '/' + childSnapshot.child('YearGroup').val() + ')' + ' - ' + childSnapshot.child('Points').val() + ' coins';
+              document.getElementById('studentObject' + index).style = 'display: block';
+
+              index++;
+            }
+          }
+        })
+      })
+    }
+  }
+}
+
+//* -------------------------------------------------------------------------------------------
+//* SUBMITTING  POINT ADDITION
+//* -------------------------------------------------------------------------------------------
+
+// TODO: REFACTOR POINT ADDITION
+
+var coinsModification = 0;
+
+function updateStudentData(id) {
+  var database = firebase.database();
+  index = id.replace('save', '');
+  
+  var coinReference = database.ref('Students/').child(studentData[index][1]);
+  
+  document.getElementById('error-text-save').style = 'display: none;';
+
+  if (document.getElementById('coinDropDown' + index).innerText == 'Coin Selection' || document.getElementById('reasonDropDown' + index).innerText == 'Reason Selection') {
+    document.getElementById('error-text-save').style = 'display: block; color: red; margin-bottom: 0px;';
+    document.getElementById('error-text-save').innerText = 'Please enter the required information before submitting';
+  }else {
+    if (document.getElementById('coinDropDown' + index).innerText == 'Other') {
+      if (document.getElementById('coinInput' + index).value.length == 0) {
+        document.getElementById('error-text-save').style = 'display: block; color: red; margin-bottom: 0px;';
+        document.getElementById('error-text-save').innerText = 'Please select a coin modification';
+      }else {
+        // Coin update database
+        coinReference.once('value', function(snapshot) {
+          coins = parseInt(snapshot.child('Points').val(), 10) + parseInt(document.getElementById('coinInput' + index).value, 10);
+          coinReference.update({'Points': coins});
+        });
+
+        coinsModification = parseInt(document.getElementById('coinInput' + index).value, 10);
+        
+      }
+    }else{
+      // Coin update database
+      coinReference.once('value', function(snapshot) {
+        coins = parseInt(snapshot.child('Points').val(), 10) + parseInt(document.getElementById('coinDropDown' + index).innerText.replace('Coins: +', ''), 10);
+        coinReference.update({'Points': coins});
+      });      
+
+      coinsModification = parseInt(document.getElementById('coinDropDown' + index).innerText.replace('Coins: +', ''), 10);
+    }
+
+    if (document.getElementById('reasonDropDown' + index).innerText == 'Other') {
+      if (document.getElementById('reasonField' + index).value.length == 0) {
+        document.getElementById('error-text-save').style = 'display: block; color: red margin-bottom: 0px';
+        document.getElementById('error-text-save').innerText = 'Please enter a reason modification';
+      }else {
+        reason = document.getElementById('reasonField' + index).value;
+        writeIncident();
+      }
+      
+    }else{
+      reason = document.getElementById('reasonDropDown' + index).innerText;
+      writeIncident();
+    }
+  }
+}
+
+function writeIncident() {
+  var reasonReference = database.ref('Logs/').child(studentData[index][1]);
+
+  // TODO: Replace with a proper function which returns the part of the date requried for this function to operate
+  var time = new Date();
+  time = time.toString().replace('GMT+1100 (Australian Eastern Daylight Time)', '')
+
+  // TODO: Check to make sure storage contains name, if not, report default teacher id
+  var loggedByTeacher = localStorage.getItem('userFirst') + ' ' + localStorage.getItem('userLast');
+
+  var newPushRequest = reasonReference.push();
+
+  newPushRequest.set({
+    Reason: reason,
+    TimeDate: time,
+    RecordedBy: loggedByTeacher,
+    CoinModification: coinsModification
+  });
+
+  document.getElementById('error-text-save').style = 'display: block; color: green; margin-bottom: 0px;';
+  document.getElementById('error-text-save').innerText = 'Changes made successfully!';
+}
