@@ -13,7 +13,6 @@
 //  ? Github Repository: https://github.com/veryDIMM/GregsCoin
 //  ? Github Project Board: https://github.com/veryDIMM/GregsCoin/projects/1
 //  ? Github Issues: https://github.com/veryDIMM/GregsCoin/issues
-//  ? Github Deployment Wiki: https://verydimm.github.io/GregsCoin/
 
 //* -------------------------------------------------------------------------------------------
 //* GLOBAL VARIABLES
