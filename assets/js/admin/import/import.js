@@ -54,17 +54,17 @@ function confirmParse() {
 function parseString(parsedString) {
   for (i = 1; i < parsedString.length; i++) {
     if (parsedString[i][0] != "") {
-      var coins = parsedString[i][0];
+      var points = parsedString[i][0];
       var yearGroup = parsedString[i][1];
       var name = parsedString[i][3] + ' '+ parsedString[i][2];
       var studentNumber = parsedString[i][4];
 
-      removeNode(coins, name, studentNumber, yearGroup)
+      removeNode(points, name, studentNumber, yearGroup)
     }
   }
 }
 
-function removeNode(coins, name, studentNumber, yearGroup) {
+function removeNode(points, name, studentNumber, yearGroup) {
   firebase.database().ref('Students/').set({
     // Set nothing to remove node
   }, function(error) {
@@ -74,17 +74,17 @@ function removeNode(coins, name, studentNumber, yearGroup) {
       document.getElementById('incorrect-input-error').innerText = 'Unexpected error while removing node from firebase: ' + error;
     } else {
       // Node successfully removed
-      writeUserData(coins, name, studentNumber, yearGroup);
+      writeUserData(points, name, studentNumber, yearGroup);
     }
   });
 }
 
-function writeUserData(coins, name, studentNumber, yearGroup) {
+function writeUserData(points, name, studentNumber, yearGroup) {
   // Write to firebase database
   firebase.database().ref('Students/').child(studentNumber).set({
-    Coins: coins,
+    Points: parseInt(points),
     YearGroup: yearGroup,
-    FullName: name,
+    Name: name,
     StudentNumber: studentNumber
   }, function(error) {
     if (error) {

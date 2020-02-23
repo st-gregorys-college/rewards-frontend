@@ -17,8 +17,6 @@
     <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700" rel="stylesheet">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
 
-    <script src="https://code.jquery.com/jquery-1.10.2.js"></script>
-
     <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
@@ -39,13 +37,13 @@
             <li class="nav-item active">
               <a href="/" class="nav-link">Home</a>
             </li>
-            <li class="nav-item" id="adminLink0" style="display: none;">
+            <li class="nav-item" id="adminLink0" style="display: block;">
               <a href="/pages/admin/import/" class="nav-link">Import</a>
             </li>
-            <li class="nav-item" id="adminLink1" style="display: none">
+            <li class="nav-item" id="adminLink1" style="display: block">
               <a href="/pages/admin/input/reasons/" class="nav-link">Reasons</a>
             </li>
-            <li class="nav-item" id="adminLink2" style="display: none">
+            <li class="nav-item" id="adminLink2" style="display: block">
               <a href="/pages/admin/input/coins/" class="nav-link">Coins</a>
             </li>
             <li class="nav-item">
@@ -56,7 +54,7 @@
           <!-- Logout Link -->
           <ul class="navbar-nav mr">
             <li class="nav-item"  style="padding-right: 20px;">
-              <a class="nav-link" id="usersPoints" style="color: white; cursor: default;"></a>
+              <a class="nav-link" id="userPoints" style="color: white; cursor: default;"></a>
             </li>
             <li class="nav-item">
               <span class="avatar" onclick="logOut()" style="cursor: hand;">
@@ -68,7 +66,7 @@
       </nav>
       <div style="background-color: #7CB6E1 ; height: 3px; width: auto;filter: drop-shadow(0 0 15px #333)"></div>
       <div class="container-fluid"> 
-      <div id="privilegedInterface" style="display: none;">
+      <div id="searchInterface" style="display: block;">
          
           <div class="row">
             <div class="col no-padding" id="searchGrid">
@@ -246,6 +244,6 @@
     </div>    
     <script src="https://www.gstatic.com/firebasejs/4.8.1/firebase.js"></script>
     <script src="/assets/js/config.js"></script>
-    <script src="/assets/js/dashboard/script.js"></script>
+    <script src="/assets/js/dashboard/dashboard.js"></script>
   </body>
 </html>

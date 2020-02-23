@@ -8,16 +8,16 @@
 //  This source code is licenced between Cooper Beltrami and St Gregory's College
 //
 
-// -------------------------------------
-// GLOBAL VARIABLES
-// -------------------------------------
+//* ------------------------------------
+//* GLOBAL VARIABLES
+//* ------------------------------------
 
 var localStorage = window.localStorage;
 var database = firebase.database();
 
-//  ------------------------------------
-//  AUTHENTICATION
-//  ------------------------------------
+//* ------------------------------------
+//* AUTHENTICATION
+//* ------------------------------------
 
 firebase.auth().onAuthStateChanged(function(user) {
   if (user == null) {
@@ -30,7 +30,7 @@ function logOut() {
     firebase.auth().signOut();
 }
 
-// TODO: User Authentication and Access Level
+// TODO: Move most of the code from this function to the login page to cut down on long page loading
 function checkUserAccessLevel() {
   var user = localStorage.getItem('userEmail').replace('@stgregs.nsw.edu.au', '');
   var staffQuery = firebase.database().ref('Staff/').child(user);
@@ -54,6 +54,7 @@ function checkUserAccessLevel() {
         isAdministrator();
       }else{
         // ! GUEST USER - NO AUTHENTICATION RIGHTS
+        // ? Maybe deauthenticate user and present login page or alert to see system administrator
       }
     });
   }
@@ -103,7 +104,7 @@ function addStaff(user, query) {
 }
 
 function isStaff() {
-  console.log('Function isStaff Called');
+  console.log('Function isStaff() Called');
 
   loadPrivilegedInterface();
   getUrlQuery();
@@ -112,7 +113,7 @@ function isStaff() {
 }
 
 function isAdministrator() {
-  console.log('Function isAdministrator Called');
+  console.log('Function isAdministrator() Called');
 
   document.getElementById('privilegedInterface').style = "display: block";
 
@@ -124,7 +125,7 @@ function isAdministrator() {
 }
 
 function isStudent() {
-  console.log('Function isStudent Called');
+  console.log('Function isStudent() Called');
 
   document.getElementById('studentInterface').style = "display: block";
   updateUserPoints();
@@ -555,19 +556,19 @@ function populateReasonDropdown(reasonData, index) {
 }
 
 function populateOtherReasons() {
-    for (i = 0; i < 5; i++) {
-        var div0 = document.createElement('DIV');
-        div0.className = 'dropdown-divider';
-        document.getElementById('reasonDropdownMenu' + i).appendChild(div0);
+  for (i = 0; i < 5; i++) {
+    var div0 = document.createElement('DIV');
+    div0.className = 'dropdown-divider';
+    document.getElementById('reasonDropdownMenu' + i).appendChild(div0);
 
-        var a1 = document.createElement('A');
-        a1.className = 'dropdown-item';
-        a1.innerText = 'Other';
-        document.getElementById('reasonDropdownMenu' + i).appendChild(a1);
-        a1.addEventListener('click', function() {
-            showReasonInput();
-        })
-    }
+    var a1 = document.createElement('A');
+    a1.className = 'dropdown-item';
+    a1.innerText = 'Other';
+    document.getElementById('reasonDropdownMenu' + i).appendChild(a1);
+    a1.addEventListener('click', function() {
+        showReasonInput();
+    })
+}
 }
 
 //  ------------------------------------
