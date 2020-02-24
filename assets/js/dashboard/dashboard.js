@@ -72,8 +72,10 @@ function getUserYearGroup() {
   var databaseReference = database.ref('Students/').child(getCurrentUser(false))
 
   databaseReference.once('value', function(snapshot) {
-    console.log(snapshot.child('YearGroup').val())
+    //console.log(snapshot.child('YearGroup').val())
   })
+
+  return 12;
 }
 
 // Write new log to database
@@ -192,6 +194,7 @@ function checkUserAccessLevel() {
     // Functions to be called at runtime
     getSchoolTopTen()
     getYearGroupTotals()
+    getCohortTop10()
     loadAvatar()
     getDate()
 
@@ -333,7 +336,6 @@ function getSchoolTopTen() {
                 var nameElement = "top10Students-" + num + "-Name";
                 var yearElement = "top10Students-" + num + "-Year";
                 var pointsElement = "top10Students-" + num + "-Points";
-                console.log(topTenStudents[j][0], "Points: " + topTenStudents[j][1], topTenStudents[j][2], "Year Group: " + topTenStudents[j][3]);
                 document.getElementById(nameElement).innerText =  num + ". " +  topTenStudents[j][2];
                 document.getElementById(yearElement).innerText = "Year " + topTenStudents[j][3];
                 document.getElementById(pointsElement).innerText =+  topTenStudents[j][1] + " points";
@@ -345,7 +347,7 @@ function getSchoolTopTen() {
     });
 }
 
-
+// TODO: Add Junior School
 // Year Group Totals
 function getYearGroupTotals(){
   var year7Totals = 0
@@ -357,12 +359,10 @@ function getYearGroupTotals(){
 
   var studentQuery = firebase.database().ref('Students/');
 
-  // Get coin and student numbers for all students
   studentQuery.once('value', function(snapshot) {
       snapshot.forEach(function(childSnapshot) {
 
           switch(childSnapshot.child("YearGroup").val()){
-            //Add Junior school
             case "7": 
               year7Totals += childSnapshot.child("Points").val();
               break;
@@ -382,32 +382,25 @@ function getYearGroupTotals(){
               year12Totals += childSnapshot.child("Points").val();
               break;
             default:
-              console.log(childSnapshot.child("YearGroup").val())
+              //console.log(childSnapshot.child("YearGroup").val())
           }
-      //topTen.push([childSnapshot.child('Points').val() + childSnapshot.child('StudentNumber').val()]);
       });
 
-
-      console.log(year12Totals)
-
       //Write to year groups
-    document.getElementById("year7Points").innerText = "Year 7: " + year7Totals.toString();
-    document.getElementById("year8Points").innerText = "Year 8: " + year8Totals.toString(); 
-    document.getElementById("year9Points").innerText = "Year 9: " + year9Totals.toString(); 
-    document.getElementById("year10Points").innerText = "Year 10: " + year10Totals.toString(); 
-    document.getElementById("year11Points").innerText = "Year 11: " + year11Totals.toString(); 
-    document.getElementById("year12Points").innerText = "Year 12: " + year12Totals.toString();   
+    document.getElementById("year7Points").innerText = "Year 7: " + year7Totals;
+    document.getElementById("year8Points").innerText = "Year 8: " + year8Totals; 
+    document.getElementById("year9Points").innerText = "Year 9: " + year9Totals; 
+    document.getElementById("year10Points").innerText = "Year 10: " + year10Totals; 
+    document.getElementById("year11Points").innerText = "Year 11: " + year11Totals; 
+    document.getElementById("year12Points").innerText = "Year 12: " + year12Totals;   
   })
 }
 
 // Cohort Top 10
 function getCohortTop10() {
 
-  
 
-
-
-  var topTen = [];
+  var allStudentsInCurrentYear = [];
   var topTenStudents = [];
 
   var studentQuery = firebase.database().ref('Students/');
@@ -415,37 +408,34 @@ function getCohortTop10() {
   // Get coin and student numbers for all students
   studentQuery.once('value', function(snapshot) {
       snapshot.forEach(function(childSnapshot) {
-      topTen.push([childSnapshot.child('Points').val() + childSnapshot.child('StudentNumber').val()]);
+          if (getUserYearGroup() == childSnapshot.child('YearGroup').val()) {
+            allStudentsInCurrentYear.push([childSnapshot.child('Points').val() + childSnapshot.child('StudentNumber').val()]);
+          }
       });
 
       // Sort array
-      topTen.sort((el1, el2) => el1 - el2);
-      topTen.reverse();
+      allStudentsInCurrentYear.sort((el1, el2) => el1 - el2);
+      allStudentsInCurrentYear.reverse();
 
       // Get required data to display names, points, year group
       for (i = 0; i < 10; i++) {
-      var appendedString = topTen[i][0];
+      var appendedString = allStudentsInCurrentYear[i][0];
 
       studentQuery.child(appendedString.substring(appendedString.length - 5, appendedString.length)).once('value', function(snapshot) {
-          topTenStudents.push([snapshot.child('StudentNumber').val(), snapshot.child('Points').val(), snapshot.child('Name').val(), snapshot.child('YearGroup').val()]);
+          topTenStudents.push([snapshot.child('StudentNumber').val(), snapshot.child('Points').val(), snapshot.child('Name').val()]);
           
-          if (topTenStudents.length == 10) {
           for (j = 0; j < 10; j ++) {
-              var num = parseInt(j+1)
-              var nameElement = "top10Students-" + num + "-Name";
-              var yearElement = "top10Students-" + num + "-Year";
-              var pointsElement = "top10Students-" + num + "-Points";
-              console.log(topTenStudents[j][0], "Points: " + topTenStudents[j][1], topTenStudents[j][2], "Year Group: " + topTenStudents[j][3]);
-              document.getElementById(nameElement).innerText =  num + ". " +  topTenStudents[j][2];
-              document.getElementById(yearElement).innerText = "Year " + topTenStudents[j][3];
-              document.getElementById(pointsElement).innerText =+  topTenStudents[j][1] + " points";
+            var num = parseInt(j+1)
+            var idElement = "top10StudentsInYear-" + num;
+            document.getElementById(idElement).innerText =  num + ". " +  topTenStudents[j][2] + " - Points: " + topTenStudents[j][1];
+          }
 
-          }
-          }
       });
       }
   });
-}
+
+
+} // End Cohort Top 10
 
 
 // Load user interface for students
