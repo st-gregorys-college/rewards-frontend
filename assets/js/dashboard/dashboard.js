@@ -183,8 +183,10 @@ function checkUserAccessLevel() {
 
     // Functions to be called at runtime
     getSchoolTopTen()
+    getYearGroupTotals()
     loadAvatar()
     getDate()
+
 }
 
 // Load student profile
@@ -333,6 +335,59 @@ function getSchoolTopTen() {
         });
         }
     });
+}
+
+function getYearGroupTotals(){
+  var year7Totals = 0
+  var year8Totals = 0
+  var year9Totals = 0
+  var year10Totals = 0
+  var year11Totals = 0
+  var year12Totals = 0
+
+  var studentQuery = firebase.database().ref('Students/');
+
+  // Get coin and student numbers for all students
+  studentQuery.once('value', function(snapshot) {
+      snapshot.forEach(function(childSnapshot) {
+
+          switch(childSnapshot.child("YearGroup").val()){
+            //Add Junior school
+            case "7": 
+              year7Totals += childSnapshot.child("Points").val();
+              break;
+            case "8": 
+              year8Totals += childSnapshot.child("Points").val();
+              break;
+            case "9":
+              year9Totals += childSnapshot.child("Points").val();
+              break;
+            case "10":
+              year10Totals += childSnapshot.child("Points").val();
+              break;
+            case "11":
+              year11Totals += childSnapshot.child("Points").val();
+              break;
+            case "12":
+              year12Totals += childSnapshot.child("Points").val();
+              break;
+            default:
+              console.log(childSnapshot.child("YearGroup").val())
+          }
+      //topTen.push([childSnapshot.child('Points').val() + childSnapshot.child('StudentNumber').val()]);
+      });
+
+
+      console.log(year12Totals)
+
+      //Write to year groups
+    document.getElementById("year7Points").innerText = "Year 7: " + year7Totals.toString();
+    document.getElementById("year8Points").innerText = "Year 8: " + year8Totals.toString(); 
+    document.getElementById("year9Points").innerText = "Year 9: " + year9Totals.toString(); 
+    document.getElementById("year10Points").innerText = "Year 10: " + year10Totals.toString(); 
+    document.getElementById("year11Points").innerText = "Year 11: " + year11Totals.toString(); 
+    document.getElementById("year12Points").innerText = "Year 12: " + year12Totals.toString();   
+  })
 }
 
 // Load user interface for students

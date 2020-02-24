@@ -171,3 +171,11 @@ body {
   .last10points{
     height: 30px;
   }
+
+  .footer {
+    background-color: #820024;
+    text-align: center;
+    height: 40px;
+    width: 100%;
+    overflow: hidden;
+  }
