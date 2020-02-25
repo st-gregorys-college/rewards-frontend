@@ -14,6 +14,16 @@
 //  ? Github Project Board: https://github.com/veryDIMM/GregsCoin/projects/1
 //  ? Github Issues: https://github.com/veryDIMM/GregsCoin/issues
 
+//! Just letting you know, i fixed the first issue. It was with your function. You had copied part of it inside the existing function and it messed it up. 
+//! Secondly, we are getting those stack errors now. All 334 of them. Not sure what to do from here. I think we need to work on getting the data using queries instead.
+//! This is the topten cohort. As soon as that isn't run there are no errors. I'm guessing it is pushing it over the limit, rather than there being a bug in the code, as it's the same as student top 10.
+//! Well, i think we just have to fix that then. That would make sense. I think we need to start implementing the queries. Doing it locally is really bad.
+
+//! Apparently it is because we are accessing data from firebase at the same time as writing to it. It shouldn't be happening anywys.
+
+//! Also can you please install the extension 'Live Share Chat.' means we won't have to use comments anymore.
+
+
 //* -------------------------------------------------------------------------------------------
 //* GLOBAL VARIABLES
 //* -------------------------------------------------------------------------------------------
@@ -65,17 +75,15 @@ function getCurrentUserName() {
     var firstName = getLocalStorageItem('userFirst')
     var lastName = getLocalStorageItem('userLast')
 
+    
     return `${firstName} ${lastName}`
-}
+} 
 
+// TODO: Get this to work correctly.
 function getUserYearGroup() {
-  var databaseReference = database.ref('Students/').child(getCurrentUser(false))
+  //var databaseReference = database.ref('Students/').child(getCurrentUser(false))
 
-  databaseReference.once('value', function(snapshot) {
-    //console.log(snapshot.child('YearGroup').val())
-  })
-
-  return 12;
+  return 12
 }
 
 // Write new log to database
@@ -189,36 +197,54 @@ function checkUserAccessLevel() {
                 loadGuestInterface()
             }
         })
-    }
-
+      }
+    
     // Functions to be called at runtime
     getSchoolTopTen()
-    getYearGroupTotals()
-    getCohortTop10()
+    getYearGroupTotals()    
     loadAvatar()
     getDate()
-
+    getCohortTop10()
 }
 
 // Load student profile
 function isStudent() {
-    loadStudentInterface()
-    displayUserPoints()
-    hideNavBar()
+  loadStudentInterface()
+  displayUserPoints()
+  hideNavBar()
 }
 
 // Load staff profile
 function isStaff() {
-    loadStaffInterface()
-    getStudentFromUrl()
-    loadDropdownItems()
+  loadStaffInterface()
+  getStudentFromUrl()
+  loadDropdownItems()
 }
 
 // Load administrator profile
 function isAdministrator() {
-    loadAdministratorInterface()
-    getStudentFromUrl()
-    loadDropdownItems()
+  loadAdministratorInterface()
+  getStudentFromUrl()
+  loadDropdownItems()
+}
+
+
+function testCohortTopTen() {
+  database.ref('Students/').orderByChild('Points').limitToLast(10).on('value', function(snapshot) {
+    snapshot.forEach(function(childSnapshot) {
+      //! Need to reference each student via their student number in their respective user group
+      // https://firebase.google.com/docs/database/web/lists-of-data
+      //Need to add one more dot point and make sure it only gets the current year group
+    })
+  })
+}
+
+function testCohortTop10() {
+  database.ref('Students/').orderByChild('YearGroup').equalTo(getUserYearGroup()).on('value', function(snapshot) {
+    snapshot.forEach(function(childSnapshot) {
+      loadDropdownItems()
+    })
+  })
 }
 
 //* -------------------------------------------------------------------------------------------
@@ -227,14 +253,21 @@ function isAdministrator() {
 
 // Display current user points total
 function displayUserPoints() {
-    var studentNumber = localStorage.getItem('userEmail').substring(0, 5);
-    var studentReference = firebase.database().ref('Students/').child(studentNumber);
+
+  //! Try this instead
+  //var myUserId = firebase.auth().currentUser.uid;
+  // var myUserId = getLocalStorageItem("userId")
+  // console.log(myUserId)
+  // var topUserPostsRef = firebase.database().ref('user-posts/' + myUserId).orderByChild('starCount');
+    
+    var studentNumber = localStorage.getItem('userEmail').substring(0, 5)
+    var studentReference = firebase.database().ref('Students/').child(studentNumber)
 
     studentReference.once('value', function(snapshot) {
         var points = snapshot.child('Points').val()
         
         writeToElement('userPoints', `Points: ${points}`)
-    });
+    })
 }
 
 // Load user initials into avatar
@@ -308,43 +341,17 @@ function qrWriteToDatabase(studentNumber) {
 // TODO: REFACTOR GETSCHOOLTOPTEN()
 // Get top ten students in school from database
 function getSchoolTopTen() {
-    var topTen = [];
-    var topTenStudents = [];
+  database.ref('Students/').orderByChild('Points').limitToLast(10).on('value', function(snapshot) {
+    var schoolTopTenIndex = 10
 
-    var studentQuery = firebase.database().ref('Students/');
+    snapshot.forEach(function(childSnapshot) {
+      document.getElementById(`top10Students-${schoolTopTenIndex}-Name`).innerText = childSnapshot.child('Name').val()
+      document.getElementById(`top10Students-${schoolTopTenIndex}-Year`).innerText = `Year: ${childSnapshot.child('YearGroup').val()}`
+      document.getElementById(`top10Students-${schoolTopTenIndex}-Points`).innerText = `Points: ${childSnapshot.child('Points').val()}`
 
-    // Get coin and student numbers for all students
-    studentQuery.once('value', function(snapshot) {
-        snapshot.forEach(function(childSnapshot) {
-        topTen.push([childSnapshot.child('Points').val() + childSnapshot.child('StudentNumber').val()]);
-        });
-
-        // Sort array
-        topTen.sort((el1, el2) => el1 - el2);
-        topTen.reverse();
-
-        // Get required data to display names, points, year group
-        for (i = 0; i < 10; i++) {
-        var appendedString = topTen[i][0];
-
-        studentQuery.child(appendedString.substring(appendedString.length - 5, appendedString.length)).once('value', function(snapshot) {
-            topTenStudents.push([snapshot.child('StudentNumber').val(), snapshot.child('Points').val(), snapshot.child('Name').val(), snapshot.child('YearGroup').val()]);
-            
-            if (topTenStudents.length == 10) {
-            for (j = 0; j < 10; j ++) {
-                var num = parseInt(j+1)
-                var nameElement = "top10Students-" + num + "-Name";
-                var yearElement = "top10Students-" + num + "-Year";
-                var pointsElement = "top10Students-" + num + "-Points";
-                document.getElementById(nameElement).innerText =  num + ". " +  topTenStudents[j][2];
-                document.getElementById(yearElement).innerText = "Year " + topTenStudents[j][3];
-                document.getElementById(pointsElement).innerText =+  topTenStudents[j][1] + " points";
-
-            }
-            }
-        });
-        }
-    });
+    schoolTopTenIndex --
+    })
+  })
 }
 
 // TODO: Add Junior School
@@ -357,7 +364,7 @@ function getYearGroupTotals(){
   var year11Totals = 0
   var year12Totals = 0
 
-  var studentQuery = firebase.database().ref('Students/');
+  var studentQuery = database.ref('Students/');
 
   studentQuery.once('value', function(snapshot) {
       snapshot.forEach(function(childSnapshot) {
@@ -398,45 +405,86 @@ function getYearGroupTotals(){
 
 // Cohort Top 10
 function getCohortTop10() {
+  database.ref('Students/').orderByChild('YearGroup').equalTo(getUserYearGroup().toString()).on('value', function(snapshot) {
+    snapshot.forEach(function(childSnapshot) {
+      var cohortTopTen = [{points=childSnapshot.child('Points').val()}, {name=childSnapshot.child('Name').val()}]
+    })
+    
+    //cohortTopTen.sort((element1, element2) => element1.points - element2.points)
+    //cohortTopTen.reverse()
+
+    console.log(cohortTopTen)
+
+    // var cohortTopTenIndex = 10
+
+    // snapshot.forEach(function(childSnapshot) {
+    //   document.getElementById(`top10InCohort-${cohortTopTenIndex}-Name`).innerText = childSnapshot.child('Name').val()
+    //   document.getElementById(`top10InCohort-${cohortTopTenIndex}-Points`).innerText = `Points: ${childSnapshot.child('Points').val()}`
+    //   cohortTopTenIndex--
+    // })
+  })
 
 
-  var allStudentsInCurrentYear = [];
-  var topTenStudents = [];
 
-  var studentQuery = firebase.database().ref('Students/');
 
-  // Get coin and student numbers for all students
-  studentQuery.once('value', function(snapshot) {
-      snapshot.forEach(function(childSnapshot) {
-          if (getUserYearGroup() == childSnapshot.child('YearGroup').val()) {
-            allStudentsInCurrentYear.push([childSnapshot.child('Points').val() + childSnapshot.child('StudentNumber').val()]);
-          }
-      });
+//! delete under this line
 
-      // Sort array
-      allStudentsInCurrentYear.sort((el1, el2) => el1 - el2);
-      allStudentsInCurrentYear.reverse();
 
-      // Get required data to display names, points, year group
-      for (i = 0; i < 10; i++) {
-      var appendedString = allStudentsInCurrentYear[i][0];
+  // var allStudentsInCurrentYear = [];
+  // var topTenStudents = [];
 
-      studentQuery.child(appendedString.substring(appendedString.length - 5, appendedString.length)).once('value', function(snapshot) {
-          topTenStudents.push([snapshot.child('StudentNumber').val(), snapshot.child('Points').val(), snapshot.child('Name').val()]);
+  // var studentQuery = database.ref('Students/')
+
+  // // Get points and student numbers for all students
+  // studentQuery.once('value', function(snapshot) {
+  //     snapshot.forEach(function(childSnapshot) {
+  //         if (getUserYearGroup() == childSnapshot.child('YearGroup').val()) {
+  //           allStudentsInCurrentYear.push([childSnapshot.child('Points').val().toString() + childSnapshot.child('StudentNumber').val()]);
+  //         }
+  //     });
+
+  //     // Sort array
+  //     allStudentsInCurrentYear.sort((el1, el2) => el1 - el2);
+  //     allStudentsInCurrentYear.reverse();
+
+  //     // Get required data to display names, points, year group
+  //     for (i = 0; i < 10; i++) {
+  //     var appendedString = allStudentsInCurrentYear[i][0];
+
+  //     studentQuery = database.ref('Students/' + appendedString.substring(appendedString.length - 5, appendedString.length))
+
+  //     studentQuery.once('value', function(snapshot) {
+  //         topTenStudents.push([snapshot.child('Points').val(), snapshot.child('Name').val()]);
           
-          for (j = 0; j < 10; j ++) {
-            var num = parseInt(j+1)
-            var idElement = "top10StudentsInYear-" + num;
-            document.getElementById(idElement).innerText =  num + ". " +  topTenStudents[j][2] + " - Points: " + topTenStudents[j][1];
-          }
+  //         for (j = 0; j < 10; j ++) {
+  //           var num = j+1
+  //           var idElement = "top10StudentsInYear-" + num;
+  //           //document.getElementById(idElement).innerText =  num + ". " +  topTenStudents[j][1] + " - Points: " + topTenStudents[j][0]; //! Need to fix
+  //         }
 
-      });
-      }
-  });
+  //     });
+  //     }
+  // });
 
 
 } // End Cohort Top 10
 
+//! Remove this when getCohortTop10 works
+function getCohortTop10Test() {
+  //var allStudentsInCurrentYear = [];
+  //var topTenStudents = [];
+
+  database.ref()
+  var databaseReference = database.ref('Students/')
+
+  databaseReference.once('value', function(snapshot) {
+    snapshot.forEach(function(childSnapshot) {
+      if (getUserYearGroup() == childSnapshot.child('YearGroup').val()) {
+        console.log(childSnapshot.child('Name').val()) 
+      }
+    })
+  })
+}
 
 // Load user interface for students
 function loadStudentInterface() {
@@ -939,7 +987,7 @@ function updateStudentData(id) {
 }
 
 function writeIncident() {
-  var reasonReference = database.ref('Logs/').child(studentData[index][1]);
+  var reasonReference = database.ref('Logs/').child(studentData[index][1]); 
 
   // TODO: Replace with a proper function which returns the part of the date requried for this function to operate
   var time = new Date();
@@ -957,6 +1005,7 @@ function writeIncident() {
     CoinModification: coinsModification
   });
 
+  // TODO: Fix the success message
   document.getElementById('error-text-save').style = 'display: block; color: green; margin-bottom: 0px;';
-  document.getElementById('error-text-save').innerText = 'Changes made successfully!';
+  document.getElementById('error-text-save').innerText = 'Changes made successfully!'; //! This doesnt always show up!
 }
