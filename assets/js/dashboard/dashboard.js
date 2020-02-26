@@ -218,7 +218,7 @@ function checkUserAccessLevel() {
     getYearGroupTotals()    
     loadAvatar()
     getDate()
-    //getCohortTop10()
+    getCohortTop10()
 }
 
 // Load student profile
@@ -277,6 +277,11 @@ function hideNavBar() {
 //* QR CODE
 //* -------------------------------------------------------------------------------------------
 
+// Refresh current page
+function refreshPage() {
+  window.location.href = "/"
+}
+
 // Return student number from url if query exists
 function getStudentFromUrl() {
     var url = window.location.href
@@ -284,12 +289,13 @@ function getStudentFromUrl() {
     if (url.includes('/?=')) {
         var studentNumber = url.substring(url.length - 5, url.length)
 
+        qrModal(studentNumber)
         qrWriteToDatabase(studentNumber)              
     }
 }
 
 // Write student data to modal
-function qrModal(studentNumber) {   
+function qrModal(studentNumber) {
   if (studentNumber != null) {    
     var databaseReference = database.ref('Students/').child(studentNumber)
 
@@ -300,8 +306,6 @@ function qrModal(studentNumber) {
         writeToElement('studentYearModal', `Year ${studentYear}`)
         writeToElement('studentNameModal', `${studentName} (${studentNumber})`)
 
-        qrModal(studentNumber)
-
         document.getElementById('displayModalButton').click()
     })    
   }
@@ -310,16 +314,15 @@ function qrModal(studentNumber) {
 function qrWriteToDatabase(studentNumber) {    
   var staff = getCurrentUser(false)
   var time = getDate()
+  var reason = 'QR Code'
   var points = 1
 
   var databaseReference = database.ref('Students/').child(studentNumber)
+
   var logStudentReference = database.ref('Logs/Students').child(studentNumber)
-  var logStaffReference = database.ref('Logs/Staff/' + staff + '/')
+  var logStaffReference = database.ref('Logs/Staff').child(staff)
 
-  var studentPushRequest = logStudentReference.push()
-  var staffPushRequest = logStaffReference.push()
-
-  //writeDatabaseLog(staff, studentNumber, points, time, studentPushRequest, staffPushRequest)
+  writeDatabaseLog(staff, studentNumber, points, time, reason, logStudentReference, logStaffReference)
   updatePoints(databaseReference, points)
 }
 
@@ -333,11 +336,15 @@ function getSchoolTopTen() {
     var schoolTopTenIndex = 10
 
     snapshot.forEach(function(childSnapshot) {
-      document.getElementById(`top10Students-${schoolTopTenIndex}-Name`).innerText = `${schoolTopTenIndex}.  ${childSnapshot.child('Name').val()}`
-      document.getElementById(`top10Students-${schoolTopTenIndex}-Year`).innerText = `Year: ${childSnapshot.child('YearGroup').val()}`
-      document.getElementById(`top10Students-${schoolTopTenIndex}-Points`).innerText = `Points: ${childSnapshot.child('Points').val()}`
+      if (childSnapshot.child('Name').val().includes('Year ')) {
+        // Text contains Year
+      }else{
+        document.getElementById(`top10Students-${schoolTopTenIndex}-Name`).innerText = `${schoolTopTenIndex}.  ${childSnapshot.child('Name').val()}`
+        document.getElementById(`top10Students-${schoolTopTenIndex}-Year`).innerText = `Year: ${childSnapshot.child('YearGroup').val()}`
+        document.getElementById(`top10Students-${schoolTopTenIndex}-Points`).innerText = `Points: ${childSnapshot.child('Points').val()}`
 
-      schoolTopTenIndex --
+        schoolTopTenIndex --              
+      }
     })
   })
 }
@@ -407,63 +414,7 @@ function getCohortTop10() {
       document.getElementById(`top10InCohort-${number}-Points`).innerText = `Points:  ${yearXStudents[i][0]}`
     }
   })
-
-  yearXStudents.sort((a, b) => a - b);    // Do the sorting here. - This doesn't seem to work.
-
-  //yearXStudents.length = 10     //cut it to top 10 - doesn't work. Just creates 10 empty objects at the front of the array
-  //yearXStudents.slice(0,10)                   // Also doesn't work.
-
-  
-
- 
-
-  
-  
-
-  //console.log(yearXStudents)
-
-
-//! delete under this line
-
-
-  // var allStudentsInCurrentYear = [];
-  // var topTenStudents = [];
-
-  // var studentQuery = database.ref('Students/')
-
-  // // Get points and student numbers for all students
-  // studentQuery.once('value', function(snapshot) {
-  //     snapshot.forEach(function(childSnapshot) {
-  //         if (getUserYearGroup() == childSnapshot.child('YearGroup').val()) {
-  //           allStudentsInCurrentYear.push([childSnapshot.child('Points').val().toString() + childSnapshot.child('StudentNumber').val()]);
-  //         }
-  //     });
-
-  //     // Sort array
-  //     allStudentsInCurrentYear.sort((el1, el2) => el1 - el2);
-  //     allStudentsInCurrentYear.reverse();
-
-  //     // Get required data to display names, points, year group
-  //     for (i = 0; i < 10; i++) {
-  //     var appendedString = allStudentsInCurrentYear[i][0];
-
-  //     studentQuery = database.ref('Students/' + appendedString.substring(appendedString.length - 5, appendedString.length))
-
-  //     studentQuery.once('value', function(snapshot) {
-  //         topTenStudents.push([snapshot.child('Points').val(), snapshot.child('Name').val()]);
-          
-  //         for (j = 0; j < 10; j ++) {
-  //           var num = j+1
-  //           var idElement = "top10StudentsInYear-" + num;
-  //           //document.getElementById(idElement).innerText =  num + ". " +  topTenStudents[j][1] + " - Points: " + topTenStudents[j][0]; //! Need to fix
-  //         }
-
-  //     });
-  //     }
-  // });
-
-
-} // End Cohort Top 10
+}
 
 //! Remove this when getCohortTop10 works
 function getCohortTop10Test() {
