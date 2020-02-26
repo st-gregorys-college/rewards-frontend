@@ -79,6 +79,31 @@ function getCurrentUserName() {
     return `${firstName} ${lastName}`
 } 
 
+// https://www.sitepoint.com/sort-an-array-of-objects-in-javascript/
+function sortArray(key, order = 'asc') {
+  return function innerSort(a, b) {
+    if (!a.hasOwnProperty(key) || !b.hasOwnProperty(key)) {
+      // property doesn't exist on either object
+      return 0;
+    }
+
+    const varA = (typeof a[key] === 'string')
+      ? a[key].toUpperCase() : a[key];
+    const varB = (typeof b[key] === 'string')
+      ? b[key].toUpperCase() : b[key];
+
+    let comparison = 0;
+    if (varA > varB) {
+      comparison = 1;
+    } else if (varA < varB) {
+      comparison = -1;
+    }
+    return (
+      (order === 'desc') ? (comparison * -1) : comparison
+    );
+  };
+}
+
 // TODO: Get this to work correctly.
 function getUserYearGroup() {
   //var databaseReference = database.ref('Students/').child(getCurrentUser(false))
@@ -228,25 +253,6 @@ function isAdministrator() {
   loadDropdownItems()
 }
 
-
-function testCohortTopTen() {
-  database.ref('Students/').orderByChild('Points').limitToLast(10).on('value', function(snapshot) {
-    snapshot.forEach(function(childSnapshot) {
-      //! Need to reference each student via their student number in their respective user group
-      // https://firebase.google.com/docs/database/web/lists-of-data
-      //Need to add one more dot point and make sure it only gets the current year group
-    })
-  })
-}
-
-function testCohortTop10() {
-  database.ref('Students/').orderByChild('YearGroup').equalTo(getUserYearGroup()).on('value', function(snapshot) {
-    snapshot.forEach(function(childSnapshot) {
-      loadDropdownItems()
-    })
-  })
-}
-
 //* -------------------------------------------------------------------------------------------
 //* GLOBAL UI ELEMENTS
 //* -------------------------------------------------------------------------------------------
@@ -345,7 +351,9 @@ function getSchoolTopTen() {
     var schoolTopTenIndex = 10
 
     snapshot.forEach(function(childSnapshot) {
-      document.getElementById(`top10Students-${schoolTopTenIndex}-Name`).innerText = childSnapshot.child('Name').val()
+
+
+      document.getElementById(`top10Students-${schoolTopTenIndex}-Name`).innerText = `${schoolTopTenIndex}.  ${childSnapshot.child('Name').val()}`
       document.getElementById(`top10Students-${schoolTopTenIndex}-Year`).innerText = `Year: ${childSnapshot.child('YearGroup').val()}`
       document.getElementById(`top10Students-${schoolTopTenIndex}-Points`).innerText = `Points: ${childSnapshot.child('Points').val()}`
 
@@ -405,26 +413,30 @@ function getYearGroupTotals(){
 
 // Cohort Top 10
 function getCohortTop10() {
+  var yearXStudents = []
   database.ref('Students/').orderByChild('YearGroup').equalTo(getUserYearGroup().toString()).on('value', function(snapshot) {
     snapshot.forEach(function(childSnapshot) {
-      var cohortTopTen = [{points=childSnapshot.child('Points').val()}, {name=childSnapshot.child('Name').val()}]
-    })
-    
-    //cohortTopTen.sort((element1, element2) => element1.points - element2.points)
-    //cohortTopTen.reverse()
-
-    console.log(cohortTopTen)
-
-    // var cohortTopTenIndex = 10
-
-    // snapshot.forEach(function(childSnapshot) {
-    //   document.getElementById(`top10InCohort-${cohortTopTenIndex}-Name`).innerText = childSnapshot.child('Name').val()
-    //   document.getElementById(`top10InCohort-${cohortTopTenIndex}-Points`).innerText = `Points: ${childSnapshot.child('Points').val()}`
-    //   cohortTopTenIndex--
-    // })
+      yearXStudents.push([childSnapshot.child('Points').val(), childSnapshot.child('Name').val()])
+    }) 
   })
 
+  yearXStudents.sort((a, b) => a - b);    // Do the sorting here. - This doesn't seem to work.
 
+  //yearXStudents.length = 10     //cut it to top 10 - doesn't work. Just creates 10 empty objects at the front of the array
+  //yearXStudents.slice(0,10)                   // Also doesn't work.
+
+  console.log(yearXStudents)
+
+  for(let i = 0; i < 10; i++){
+    number = i+1
+    document.getElementById(`top10InCohort-${number}-Name`).innerText = i + ". "
+    document.getElementById(`top10InCohort-${number}-Points`).innerText = `Points:  ${yearXStudents[0]}`
+  }
+
+  
+  
+
+  //console.log(yearXStudents)
 
 
 //! delete under this line
