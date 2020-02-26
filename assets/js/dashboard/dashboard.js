@@ -14,16 +14,6 @@
 //  ? Github Project Board: https://github.com/veryDIMM/GregsCoin/projects/1
 //  ? Github Issues: https://github.com/veryDIMM/GregsCoin/issues
 
-//! Just letting you know, i fixed the first issue. It was with your function. You had copied part of it inside the existing function and it messed it up. 
-//! Secondly, we are getting those stack errors now. All 334 of them. Not sure what to do from here. I think we need to work on getting the data using queries instead.
-//! This is the topten cohort. As soon as that isn't run there are no errors. I'm guessing it is pushing it over the limit, rather than there being a bug in the code, as it's the same as student top 10.
-//! Well, i think we just have to fix that then. That would make sense. I think we need to start implementing the queries. Doing it locally is really bad.
-
-//! Apparently it is because we are accessing data from firebase at the same time as writing to it. It shouldn't be happening anywys.
-
-//! Also can you please install the extension 'Live Share Chat.' means we won't have to use comments anymore.
-
-
 //* -------------------------------------------------------------------------------------------
 //* GLOBAL VARIABLES
 //* -------------------------------------------------------------------------------------------
@@ -74,7 +64,6 @@ function getDate() {
 function getCurrentUserName() {
     var firstName = getLocalStorageItem('userFirst')
     var lastName = getLocalStorageItem('userLast')
-
     
     return `${firstName} ${lastName}`
 } 
@@ -229,7 +218,7 @@ function checkUserAccessLevel() {
     getYearGroupTotals()    
     loadAvatar()
     getDate()
-    getCohortTop10()
+    //getCohortTop10()
 }
 
 // Load student profile
@@ -258,14 +247,7 @@ function isAdministrator() {
 //* -------------------------------------------------------------------------------------------
 
 // Display current user points total
-function displayUserPoints() {
-
-  //! Try this instead
-  //var myUserId = firebase.auth().currentUser.uid;
-  // var myUserId = getLocalStorageItem("userId")
-  // console.log(myUserId)
-  // var topUserPostsRef = firebase.database().ref('user-posts/' + myUserId).orderByChild('starCount');
-    
+function displayUserPoints() {    
     var studentNumber = localStorage.getItem('userEmail').substring(0, 5)
     var studentReference = firebase.database().ref('Students/').child(studentNumber)
 
@@ -302,62 +284,60 @@ function getStudentFromUrl() {
     if (url.includes('/?=')) {
         var studentNumber = url.substring(url.length - 5, url.length)
 
-        qrModal(studentNumber)
-        qrWriteToDatabase(studentNumber)
+        qrWriteToDatabase(studentNumber)              
     }
 }
 
 // Write student data to modal
-function qrModal(studentNumber) {
-    
-    if (studentNumber != null) {
-        var databaseReference = database.ref('Students/').child(studentNumber)
+function qrModal(studentNumber) {   
+  if (studentNumber != null) {    
+    var databaseReference = database.ref('Students/').child(studentNumber)
 
-        databaseReference.once('value', function(snapshot) {
-            var studentName = snapshot.child('FullName').val()
-            var studentYear = snapshot.child('YearGroup').val()
-    
-            writeToElement('studentYearModal', `Year ${studentYear}`)
-            writeToElement('studentNameModal', `${studentName} (${studentNumber})`)
-        })
-    }
+    databaseReference.once('value', function(snapshot) {
+        var studentName = snapshot.child('Name').val()
+        var studentYear = snapshot.child('YearGroup').val()
+
+        writeToElement('studentYearModal', `Year ${studentYear}`)
+        writeToElement('studentNameModal', `${studentName} (${studentNumber})`)
+
+        qrModal(studentNumber)
+
+        document.getElementById('displayModalButton').click()
+    })    
+  }
 }
 
-// Give points to student
-function qrWriteToDatabase(studentNumber) {
-    var staff = getCurrentUserName()
-    var time = getDate()
-    var points = 1
+function qrWriteToDatabase(studentNumber) {    
+  var staff = getCurrentUser(false)
+  var time = getDate()
+  var points = 1
 
-    var databaseReference = database.ref('Students/').child(studentNumber)
-    var logStudentReference = database.ref('Logs/Students').child(studentNumber)
-    var logStaffReference = database.ref('Logs/Staff/').child(staff)
+  var databaseReference = database.ref('Students/').child(studentNumber)
+  var logStudentReference = database.ref('Logs/Students').child(studentNumber)
+  var logStaffReference = database.ref('Logs/Staff/' + staff + '/')
 
-    var studentPushRequest = logStudentReference.push()
-    var staffPushRequest = logStaffReference.push()
+  var studentPushRequest = logStudentReference.push()
+  var staffPushRequest = logStaffReference.push()
 
-    writeDatabaseLog(staff, studentNumber, points, time, studentPushRequest, staffPushRequest)
-    updatePoints(databaseReference, points)
+  //writeDatabaseLog(staff, studentNumber, points, time, studentPushRequest, staffPushRequest)
+  updatePoints(databaseReference, points)
 }
 
 //* -------------------------------------------------------------------------------------------
 //* STUDENT & GUEST INTERFACE
 //* -------------------------------------------------------------------------------------------
 
-// TODO: REFACTOR GETSCHOOLTOPTEN()
 // Get top ten students in school from database
 function getSchoolTopTen() {
   database.ref('Students/').orderByChild('Points').limitToLast(10).on('value', function(snapshot) {
     var schoolTopTenIndex = 10
 
     snapshot.forEach(function(childSnapshot) {
-
-
       document.getElementById(`top10Students-${schoolTopTenIndex}-Name`).innerText = `${schoolTopTenIndex}.  ${childSnapshot.child('Name').val()}`
       document.getElementById(`top10Students-${schoolTopTenIndex}-Year`).innerText = `Year: ${childSnapshot.child('YearGroup').val()}`
       document.getElementById(`top10Students-${schoolTopTenIndex}-Points`).innerText = `Points: ${childSnapshot.child('Points').val()}`
 
-    schoolTopTenIndex --
+      schoolTopTenIndex --
     })
   })
 }
@@ -414,10 +394,18 @@ function getYearGroupTotals(){
 // Cohort Top 10
 function getCohortTop10() {
   var yearXStudents = []
+
   database.ref('Students/').orderByChild('YearGroup').equalTo(getUserYearGroup().toString()).on('value', function(snapshot) {
     snapshot.forEach(function(childSnapshot) {
       yearXStudents.push([childSnapshot.child('Points').val(), childSnapshot.child('Name').val()])
+      
     }) 
+    yearXStudents.sort((a, b) => a - b); 
+    for(let i = 0; i < 10; i++){
+      number = i+1
+      document.getElementById(`top10InCohort-${number}-Name`).innerText = `${number}. ${yearXStudents[i][1]}`
+      document.getElementById(`top10InCohort-${number}-Points`).innerText = `Points:  ${yearXStudents[i][0]}`
+    }
   })
 
   yearXStudents.sort((a, b) => a - b);    // Do the sorting here. - This doesn't seem to work.
@@ -425,13 +413,9 @@ function getCohortTop10() {
   //yearXStudents.length = 10     //cut it to top 10 - doesn't work. Just creates 10 empty objects at the front of the array
   //yearXStudents.slice(0,10)                   // Also doesn't work.
 
-  console.log(yearXStudents)
+  
 
-  for(let i = 0; i < 10; i++){
-    number = i+1
-    document.getElementById(`top10InCohort-${number}-Name`).innerText = i + ". "
-    document.getElementById(`top10InCohort-${number}-Points`).innerText = `Points:  ${yearXStudents[0]}`
-  }
+ 
 
   
   
