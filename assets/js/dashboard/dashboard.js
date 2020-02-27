@@ -406,15 +406,17 @@ function getCohortTop10() {
   //   var index = 0
 
   //   var yearXStudents = []
-  //   yearXStudents.length = 200
-  //   console.log(yearXStudents)
+    
 
   //   snapshot.forEach(function(childSnapshot) {
   //     // Add to array of records object
-
-  //      yearXStudents['points'].push(childSnapshot.child('Points').val())
-  //      yearXStudents['name'].push(childSnapshot.child('Name').val())
-  //      index ++
+  //     var 
+  //     var obj = {}
+  //     //obj[yearXStudents[index]]
+  //     obj[yearXStudents['points'[index]]] = childSnapshot.child('Points').val()
+  //     obj[yearXStudents['name'[index]]] = childSnapshot.child('Name').val()
+  //     yearXStudents.push(obj);
+  //     index ++
   //   })
 
   //   // Sort array of records
@@ -429,6 +431,26 @@ function getCohortTop10() {
   //     writeToElement(`top10InCohort-${number}-Points`, `Points: ${yearXStudents[i].points}`)
   //   }
   // })
+
+  database.ref('Students/').orderByChild('Points').on('value', function(snapshot) {
+    var index = 0 //? This needs to be set to the snapshot array length ??
+    var numOfResults = 0
+
+    // Data is ordered backwards. We need the last 10 results
+    // can we run through the for each backwards??
+    // for (var i = index; numofResults < 11; index --)
+
+    snapshot.forEach(function(childSnapshot) {
+        console.log(childSnapshot.child('Name').val() + childSnapshot.child('Points').val())
+        if ((childSnapshot.child('YearGroup').val() == getUserYearGroup()) && numOfResults < 11){
+
+        document.getElementById(`top10InCohort-${index}-Name`).innerText = `${index}.  ${childSnapshot.child('Name').val()}`
+        document.getElementById(`top10InCohort-${index}-Points`).innerText = `Points: ${childSnapshot.child('Points').val()}`
+        numOfResults ++
+      }
+
+    })
+  })
 }
 
 // Load user interface for students
