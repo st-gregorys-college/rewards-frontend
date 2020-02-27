@@ -64,7 +64,7 @@ function getDate() {
 function getCurrentUserName() {
     var firstName = getLocalStorageItem('userFirst')
     var lastName = getLocalStorageItem('userLast')
-    
+
     return `${firstName} ${lastName}`
 } 
 
@@ -247,7 +247,14 @@ function isAdministrator() {
 //* -------------------------------------------------------------------------------------------
 
 // Display current user points total
-function displayUserPoints() {    
+function displayUserPoints() {
+
+  //! Try this instead
+  //var myUserId = firebase.auth().currentUser.uid;
+  // var myUserId = getLocalStorageItem("userId")
+  // console.log(myUserId)
+  // var topUserPostsRef = firebase.database().ref('user-posts/' + myUserId).orderByChild('starCount');
+    
     var studentNumber = localStorage.getItem('userEmail').substring(0, 5)
     var studentReference = firebase.database().ref('Students/').child(studentNumber)
 
@@ -277,11 +284,6 @@ function hideNavBar() {
 //* QR CODE
 //* -------------------------------------------------------------------------------------------
 
-// Refresh current page
-function refreshPage() {
-  window.location.href = "/"
-}
-
 // Return student number from url if query exists
 function getStudentFromUrl() {
     var url = window.location.href
@@ -290,68 +292,68 @@ function getStudentFromUrl() {
         var studentNumber = url.substring(url.length - 5, url.length)
 
         qrModal(studentNumber)
-        qrWriteToDatabase(studentNumber)              
+        qrWriteToDatabase(studentNumber)
     }
 }
 
 // Write student data to modal
 function qrModal(studentNumber) {
-  if (studentNumber != null) {    
-    var databaseReference = database.ref('Students/').child(studentNumber)
+    
+    if (studentNumber != null) {
+        var databaseReference = database.ref('Students/').child(studentNumber)
 
-    databaseReference.once('value', function(snapshot) {
-        var studentName = snapshot.child('Name').val()
-        var studentYear = snapshot.child('YearGroup').val()
-
-        writeToElement('studentYearModal', `Year ${studentYear}`)
-        writeToElement('studentNameModal', `${studentName} (${studentNumber})`)
-
-        document.getElementById('displayModalButton').click()
-    })    
-  }
+        databaseReference.once('value', function(snapshot) {
+            var studentName = snapshot.child('FullName').val()
+            var studentYear = snapshot.child('YearGroup').val()
+    
+            writeToElement('studentYearModal', `Year ${studentYear}`)
+            writeToElement('studentNameModal', `${studentName} (${studentNumber})`)
+        })
+    }
 }
 
-function qrWriteToDatabase(studentNumber) {    
-  var staff = getCurrentUser(false)
-  var time = getDate()
-  var reason = 'QR Code'
-  var points = 1
+// Give points to student
+function qrWriteToDatabase(studentNumber) {
+    var staff = getCurrentUserName()
+    var time = getDate()
+    var points = 1
 
-  var databaseReference = database.ref('Students/').child(studentNumber)
+    var databaseReference = database.ref('Students/').child(studentNumber)
+    var logStudentReference = database.ref('Logs/Students').child(studentNumber)
+    var logStaffReference = database.ref('Logs/Staff/').child(staff)
 
-  var logStudentReference = database.ref('Logs/Students').child(studentNumber)
-  var logStaffReference = database.ref('Logs/Staff').child(staff)
+    var studentPushRequest = logStudentReference.push()
+    var staffPushRequest = logStaffReference.push()
 
-  writeDatabaseLog(staff, studentNumber, points, time, reason, logStudentReference, logStaffReference)
-  updatePoints(databaseReference, points)
+    writeDatabaseLog(staff, studentNumber, points, time, studentPushRequest, staffPushRequest)
+    updatePoints(databaseReference, points)
 }
 
 //* -------------------------------------------------------------------------------------------
 //* STUDENT & GUEST INTERFACE
 //* -------------------------------------------------------------------------------------------
 
+// TODO: REFACTOR GETSCHOOLTOPTEN()
 // Get top ten students in school from database
 function getSchoolTopTen() {
   database.ref('Students/').orderByChild('Points').limitToLast(10).on('value', function(snapshot) {
     var schoolTopTenIndex = 10
 
     snapshot.forEach(function(childSnapshot) {
-      if (childSnapshot.child('Name').val().includes('Year ')) {
-        // Text contains Year
-      }else{
-        document.getElementById(`top10Students-${schoolTopTenIndex}-Name`).innerText = `${schoolTopTenIndex}.  ${childSnapshot.child('Name').val()}`
-        document.getElementById(`top10Students-${schoolTopTenIndex}-Year`).innerText = `Year: ${childSnapshot.child('YearGroup').val()}`
-        document.getElementById(`top10Students-${schoolTopTenIndex}-Points`).innerText = `Points: ${childSnapshot.child('Points').val()}`
 
-        schoolTopTenIndex --              
-      }
+
+      document.getElementById(`top10Students-${schoolTopTenIndex}-Name`).innerText = `${schoolTopTenIndex}.  ${childSnapshot.child('Name').val()}`
+      document.getElementById(`top10Students-${schoolTopTenIndex}-Year`).innerText = `Year: ${childSnapshot.child('YearGroup').val()}`
+      document.getElementById(`top10Students-${schoolTopTenIndex}-Points`).innerText = `Points: ${childSnapshot.child('Points').val()}`
+
+    schoolTopTenIndex --
     })
   })
 }
 
 // TODO: Add Junior School
 // Year Group Totals
-function getYearGroupTotals(){
+function getYearGroupTotals() {
   var year7Totals = 0
   var year8Totals = 0
   var year9Totals = 0
@@ -394,43 +396,39 @@ function getYearGroupTotals(){
     document.getElementById("year9Points").innerText = "Year 9: " + year9Totals; 
     document.getElementById("year10Points").innerText = "Year 10: " + year10Totals; 
     document.getElementById("year11Points").innerText = "Year 11: " + year11Totals; 
-    document.getElementById("year12Points").innerText = "Year 12: " + year12Totals;   
+    document.getElementById("year12Points").innerText = "Year 12: " + year12Totals;
   })
 }
 
 // Cohort Top 10
 function getCohortTop10() {
-  var yearXStudents = []
+  // database.ref('Students/').orderByChild('YearGroup').equalTo(getUserYearGroup().toString()).on('value', function(snapshot) {
+  //   var index = 0
 
-  database.ref('Students/').orderByChild('YearGroup').equalTo(getUserYearGroup().toString()).on('value', function(snapshot) {
-    snapshot.forEach(function(childSnapshot) {
-      yearXStudents.push([childSnapshot.child('Points').val(), childSnapshot.child('Name').val()])
-      
-    }) 
-    yearXStudents.sort((a, b) => a - b); 
-    for(let i = 0; i < 10; i++){
-      number = i+1
-      document.getElementById(`top10InCohort-${number}-Name`).innerText = `${number}. ${yearXStudents[i][1]}`
-      document.getElementById(`top10InCohort-${number}-Points`).innerText = `Points:  ${yearXStudents[i][0]}`
-    }
-  })
-}
+  //   var yearXStudents = []
+  //   yearXStudents.length = 200
+  //   console.log(yearXStudents)
 
-//! Remove this when getCohortTop10 works
-function getCohortTop10Test() {
-  //var allStudentsInCurrentYear = [];
-  //var topTenStudents = [];
+  //   snapshot.forEach(function(childSnapshot) {
+  //     // Add to array of records object
 
-  database.ref()
-  var databaseReference = database.ref('Students/')
+  //      yearXStudents['points'].push(childSnapshot.child('Points').val())
+  //      yearXStudents['name'].push(childSnapshot.child('Name').val())
+  //      index ++
+  //   })
 
-  databaseReference.once('value', function(snapshot) {
-    snapshot.forEach(function(childSnapshot) {
-      if (getUserYearGroup() == childSnapshot.child('YearGroup').val()) {
-        console.log(childSnapshot.child('Name').val()) 
-      }
-    })
-  })
+  //   // Sort array of records
+  //   yearXStudents.sort(sortArray('points', 'desc'))
+
+  //   console.log(yearXStudents)
+
+  //   for (let i = 0; i < 10; i ++) {
+  //     number = i + 1
+
+  //     writeToElement(`top10InCohort-${number}-Name`, `${number}. ${yearXStudents[i].name} `)
+  //     writeToElement(`top10InCohort-${number}-Points`, `Points: ${yearXStudents[i].points}`)
+  //   }
+  // })
 }
 
 // Load user interface for students

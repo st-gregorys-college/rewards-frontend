@@ -64,6 +64,15 @@ function parseString(parsedString) {
   }
 }
 
+// TODO: Add function either remove old user information or just update new information from file
+function removeOldData() {
+
+}
+
+function keepExistingData() {
+
+}
+
 function removeNode(points, name, studentNumber, yearGroup) {
   firebase.database().ref('Students/').set({
     // Set nothing to remove node
