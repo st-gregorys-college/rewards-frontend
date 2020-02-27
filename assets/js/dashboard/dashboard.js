@@ -218,7 +218,7 @@ function checkUserAccessLevel() {
     getYearGroupTotals()    
     loadAvatar()
     getDate()
-    getCohortTop10()
+    //getCohortTop10() // Need to re enable this once we figure out how to get it working \
 }
 
 // Load student profile
@@ -303,7 +303,7 @@ function qrModal(studentNumber) {
         var databaseReference = database.ref('Students/').child(studentNumber)
 
         databaseReference.once('value', function(snapshot) {
-            var studentName = snapshot.child('FullName').val()
+            var studentName = snapshot.child('Name').val()
             var studentYear = snapshot.child('YearGroup').val()
     
             writeToElement('studentYearModal', `Year ${studentYear}`)
@@ -314,19 +314,21 @@ function qrModal(studentNumber) {
 
 // Give points to student
 function qrWriteToDatabase(studentNumber) {
-    var staff = getCurrentUserName()
+    var staff = getCurrentUser(false)
     var time = getDate()
     var points = 1
+    var reasons = "QR"
 
     var databaseReference = database.ref('Students/').child(studentNumber)
     var logStudentReference = database.ref('Logs/Students').child(studentNumber)
     var logStaffReference = database.ref('Logs/Staff/').child(staff)
 
-    var studentPushRequest = logStudentReference.push()
-    var staffPushRequest = logStaffReference.push()
-
-    writeDatabaseLog(staff, studentNumber, points, time, studentPushRequest, staffPushRequest)
+    writeDatabaseLog(staff, studentNumber, points, time, reasons, logStudentReference, logStaffReference)
     updatePoints(databaseReference, points)
+}
+
+function refreshPage() {
+  window.location.href = "/"
 }
 
 //* -------------------------------------------------------------------------------------------
@@ -545,7 +547,7 @@ function populatePoints(item, index) {
         a.addEventListener('click', function() {
             for (i = 0; i < 5; i++) {
                 document.getElementById('coinDisplayInput' + i).style = 'display: none'
-                document.getElementById('coinDropDown' + i).innerText = "Coins: +" + item
+                document.getElementById('coinDropDown' + i).innerText = "Points: +" + item
             }
         });
     }
@@ -615,7 +617,7 @@ function loadSearchInterface() {
         var p3 = document.createElement('P');
         p3.className = 'card-text';
         p3.style = 'margin-bottom: 8px';
-        p3.innerText = 'Coin Modifications:';
+        p3.innerText = 'Points:';
         div11.appendChild(p3);
 
         var div12 = document.createElement('DIV');
@@ -627,7 +629,7 @@ function loadSearchInterface() {
         button2.type = 'button';
         button2.id = 'coinDropDown' + i;
         button2.setAttribute('data-toggle', 'dropdown');
-        button2.innerText = 'Coin Selection';
+        button2.innerText = 'Point Selection';
         div11.appendChild(button2);
 
         // Menu items are appended below
@@ -670,7 +672,7 @@ function loadSearchInterface() {
         var p4 = document.createElement('P');
         p4.style = 'margin-bottom: 5px';
         p4.className = 'card-text';
-        p4.innerText = 'Reason Modification:';
+        p4.innerText = 'Reasons:';
         div19.appendChild(p4);
 
         var div20 = document.createElement('DIV');
@@ -760,7 +762,7 @@ function showDropDown(elementId) {
   
   function clearCoinModifications() {
     for (i = 0; i < 5; i++) {
-      document.getElementById('coinDropDown' + i).innerText = 'Coin Selection';
+      document.getElementById('coinDropDown' + i).innerText = 'Point Selection';
     }
   }
   
@@ -866,7 +868,7 @@ function searchStudentData() {
             if (index < 5) {
               studentData.push([childSnapshot.child('Name').val(), childSnapshot.child('StudentNumber').val(), childSnapshot.child('YearGroup').val()]);
               studentCount[index] = 'Student';
-              document.getElementById('studentName' + index).innerText = childSnapshot.child('Name').val() + ' (' + childSnapshot.child('StudentNumber').val() + ')' + ' Year ' + childSnapshot.child('YearGroup').val() + ' - ' + childSnapshot.child('Points').val() + ' coins';
+              document.getElementById('studentName' + index).innerText = childSnapshot.child('Name').val() + ' (' + childSnapshot.child('StudentNumber').val() + ')' + ' Year ' + childSnapshot.child('YearGroup').val() + ' - ' + childSnapshot.child('Points').val() + ' points';
               document.getElementById('studentObject' + index).style = 'display: block';
 
               index++;
@@ -881,7 +883,7 @@ function searchStudentData() {
             if (index < 5) {
               studentData.push([childSnapshot.child('Name').val(), childSnapshot.child('StudentNumber').val(), childSnapshot.child('YearGroup').val()]);
               studentCount[index] = 'Student';
-              document.getElementById('studentName' + index).innerText = childSnapshot.child('Name').val() + ' (' + childSnapshot.child('StudentNumber').val() + '/' + childSnapshot.child('YearGroup').val() + ')' + ' - ' + childSnapshot.child('Points').val() + ' coins';
+              document.getElementById('studentName' + index).innerText = childSnapshot.child('Name').val() + ' (' + childSnapshot.child('StudentNumber').val() + '/' + childSnapshot.child('YearGroup').val() + ')' + ' - ' + childSnapshot.child('Points').val() + ' points';
               document.getElementById('studentObject' + index).style = 'display: block';
 
               index++;
@@ -930,11 +932,11 @@ function updateStudentData(id) {
     }else{
       // Coin update database
       coinReference.once('value', function(snapshot) {
-        coins = parseInt(snapshot.child('Points').val(), 10) + parseInt(document.getElementById('coinDropDown' + index).innerText.replace('Coins: +', ''), 10);
+        coins = parseInt(snapshot.child('Points').val(), 10) + parseInt(document.getElementById('coinDropDown' + index).innerText.replace('Points: +', ''), 10);
         coinReference.update({'Points': coins});
       });      
 
-      coinsModification = parseInt(document.getElementById('coinDropDown' + index).innerText.replace('Coins: +', ''), 10);
+      coinsModification = parseInt(document.getElementById('coinDropDown' + index).innerText.replace('Points: +', ''), 10);
     }
 
     if (document.getElementById('reasonDropDown' + index).innerText == 'Other') {
