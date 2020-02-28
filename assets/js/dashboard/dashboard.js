@@ -153,7 +153,6 @@ function addStaff(user) {
 
     // Check user type
     if (user == 'bvetrano' || user == 'pputland' || user == 'rbisset' ||user == 'hmcwilliams' || user == 'itsupport') {
-
         // Create database node
         queryReference.update({
           isAdministrator: true,
@@ -193,7 +192,9 @@ function checkUserAccessLevel() {
 
     }else{
         // Check if staff member exists in database
-        queryReference.once('value', function(snapshot) {            
+        queryReference.once('value', function(snapshot) {  
+          console.log(snapshot.child('isAdministrator').val())
+          
             if (snapshot.val() == null) {
                 // Staff member doesn't exist yet
                 addStaff(getCurrentUser(false))
@@ -222,7 +223,7 @@ function checkUserAccessLevel() {
     getYearGroupTotals()    
     loadAvatar()
     getDate()
-    getCohortTop10() //! Need to re enable this once we figure out how to get it working
+    //getCohortTop10() //! Need to re enable this once we figure out how to get it working
 }
 
 // Load student profile
@@ -237,6 +238,7 @@ function isStaff() {
   loadStaffInterface()
   getStudentFromUrl()
   loadDropdownItems()
+  hideNavBar()
 }
 
 // Load administrator profile
