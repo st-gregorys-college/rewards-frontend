@@ -361,6 +361,7 @@ function getSchoolTopTen() {
 }
 
 // TODO: Add Junior School
+// TODO: Change case statement to something more elegant
 // Year Group Totals
 function getYearGroupTotals() {
   var year7Totals = 0
@@ -372,7 +373,7 @@ function getYearGroupTotals() {
 
   var studentQuery = database.ref('Students/');
 
-  studentQuery.once('value', function(snapshot) {
+  studentQuery.on('value', function(snapshot) {
       snapshot.forEach(function(childSnapshot) {
 
           switch(childSnapshot.child("YearGroup").val()){
