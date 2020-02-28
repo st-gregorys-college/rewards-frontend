@@ -24,7 +24,7 @@
         <link rel="stylesheet" href="../../../../assets/css/styles.css">
         <link rel="stylesheet" href="../../../../assets/css/dashboard/style.css">
      </head>
-    <body>        
+    <body onload="onLoadFunctions()">        
         <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #820024; filter: drop-shadow(0 0 15px #333);">
             <img src="/assets/img/logo.png" class="d-inline-block align-top" style="margin-right: 10px;" height="40" width="auto">
             <a class="navbar-brand" style="text-align: left; margin-left: 12px; font-size: 20px;">Dashboard</a>
@@ -33,19 +33,19 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarText">
               <ul class="navbar-nav mr-auto" style="font-size: 15px;">
-                <li class="nav-item active">
+                <li class="nav-item">
                   <a href="/" class="nav-link">Home</a>
                 </li>
-                <li class="nav-item" id="adminLink0" style="display: none;">
+                <li class="nav-item" id="adminLink0" style="display: block;">
                   <a href="/pages/admin/import/" class="nav-link">Import</a>
                 </li>
-                <li class="nav-item" id="adminLink1" style="display: none">
+                <li class="nav-item" id="adminLink1" style="display: block">
                   <a href="/pages/admin/input/reasons/" class="nav-link">Reasons</a>
                 </li>
-                <li class="nav-item" id="adminLink2" style="display: none">
+                <li class="nav-item" id="adminLink2" style="display: block">
                   <a href="/pages/admin/input/coins/" class="nav-link">Coins</a>
                 </li>
-                <li class="nav-item" style="display: none">
+                <li class="nav-item active" style="display: block">
                   <a href="/pages/admin/rewards/" class="nav-link">Rewards</a>
                 </li>
               </ul>
@@ -220,5 +220,8 @@
 
         <script src="https://www.gstatic.com/firebasejs/4.8.1/firebase.js"></script>
         <script src="../../../../assets/js/config.js"></script>
+        <script src="https://smtpjs.com/v3/smtp.js"></script>
+        <script src="/assets/js/dashboard/dashboard.js"></script>
+        <script src="/assets/js/rewards/rewards.js"></script>
     </body>
 </html>

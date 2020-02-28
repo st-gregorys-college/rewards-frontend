@@ -255,13 +255,6 @@ function isAdministrator() {
 
 // Display current user points total
 function displayUserPoints() {
-
-  //! Try this instead
-  //var myUserId = firebase.auth().currentUser.uid;
-  // var myUserId = getLocalStorageItem("userId")
-  // console.log(myUserId)
-  // var topUserPostsRef = firebase.database().ref('user-posts/' + myUserId).orderByChild('starCount');
-    
     var studentNumber = localStorage.getItem('userEmail').substring(0, 5)
     var studentReference = firebase.database().ref('Students/').child(studentNumber)
 
