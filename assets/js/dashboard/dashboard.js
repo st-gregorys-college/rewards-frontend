@@ -150,21 +150,25 @@ function hideElement(elementId) {
 function addStaff(user) {
     var queryReference = database.ref('Staff/' + getCurrentUser(false))
     var userId = getLocalStorageItem('userId')
-    var isAdministrativeUser = false
 
     // Check user type
     if (user == 'bvetrano' || user == 'pputland' || user == 'rbisset' ||user == 'hmcwilliams' || user == 'itsupport') {
-        isAdministrativeUser = true
+
+        // Create database node
+        queryReference.update({
+          isAdministrator: true,
+          userId: userId
+      })
+    }else{
+      // Create database node
+      queryReference.update({
+        isAdministrator: false,
+        userId: userId
+      })
     }
 
-    // Create database node
-    queryReference.update({
-        isAdministrator: isAdministrativeUser,
-        userId: userId
-    })
-    
-    // Rerun as the user was not previously authenticated properly
-    checkUserAccessLevel()
+     // Rerun as the user was not previously authenticated properly
+     checkUserAccessLevel()
 }
 
 // Check authentication state of user, redirect user accordingly
@@ -218,7 +222,7 @@ function checkUserAccessLevel() {
     getYearGroupTotals()    
     loadAvatar()
     getDate()
-    //getCohortTop10() // Need to re enable this once we figure out how to get it working \
+    getCohortTop10() //! Need to re enable this once we figure out how to get it working
 }
 
 // Load student profile
@@ -404,38 +408,8 @@ function getYearGroupTotals() {
 
 // Cohort Top 10
 function getCohortTop10() {
-  // database.ref('Students/').orderByChild('YearGroup').equalTo(getUserYearGroup().toString()).on('value', function(snapshot) {
-  //   var index = 0
-
-  //   var yearXStudents = []
-    
-
-  //   snapshot.forEach(function(childSnapshot) {
-  //     // Add to array of records object
-  //     var 
-  //     var obj = {}
-  //     //obj[yearXStudents[index]]
-  //     obj[yearXStudents['points'[index]]] = childSnapshot.child('Points').val()
-  //     obj[yearXStudents['name'[index]]] = childSnapshot.child('Name').val()
-  //     yearXStudents.push(obj);
-  //     index ++
-  //   })
-
-  //   // Sort array of records
-  //   yearXStudents.sort(sortArray('points', 'desc'))
-
-  //   console.log(yearXStudents)
-
-  //   for (let i = 0; i < 10; i ++) {
-  //     number = i + 1
-
-  //     writeToElement(`top10InCohort-${number}-Name`, `${number}. ${yearXStudents[i].name} `)
-  //     writeToElement(`top10InCohort-${number}-Points`, `Points: ${yearXStudents[i].points}`)
-  //   }
-  // })
-
   database.ref('Students/').orderByChild('Points').on('value', function(snapshot) {
-    var index = 0 //? This needs to be set to the snapshot array length ??
+    var index = 0
     var numOfResults = 0
 
     // Data is ordered backwards. We need the last 10 results
@@ -450,7 +424,6 @@ function getCohortTop10() {
         document.getElementById(`top10InCohort-${index}-Points`).innerText = `Points: ${childSnapshot.child('Points').val()}`
         numOfResults ++
       }
-
     })
   })
 }
