@@ -223,7 +223,8 @@ function checkUserAccessLevel() {
     getYearGroupTotals()    
     loadAvatar()
     getDate()
-    //getCohortTop10() //! Need to re enable this once we figure out how to get it working
+    getCohortTop10()
+    getRecentPoints()
 }
 
 // Load student profile
@@ -410,22 +411,37 @@ function getYearGroupTotals() {
 
 // Cohort Top 10
 function getCohortTop10() {
-  database.ref('Students/').orderByChild('Points').on('value', function(snapshot) {
+  database.ref('Students/').on('value', function(snapshot) {
+    var yearXStudents = []
     var index = 0
-    var numOfResults = 0
-
-    // Data is ordered backwards. We need the last 10 results
-    // can we run through the for each backwards??
-    // for (var i = index; numofResults < 11; index --)
-
+    
     snapshot.forEach(function(childSnapshot) {
-        console.log(childSnapshot.child('Name').val() + childSnapshot.child('Points').val())
-        if ((childSnapshot.child('YearGroup').val() == getUserYearGroup()) && numOfResults < 11){
-
-        document.getElementById(`top10InCohort-${index}-Name`).innerText = `${index}.  ${childSnapshot.child('Name').val()}`
-        document.getElementById(`top10InCohort-${index}-Points`).innerText = `Points: ${childSnapshot.child('Points').val()}`
-        numOfResults ++
+      if (childSnapshot.val().YearGroup == getUserYearGroup()) {
+        yearXStudents[index] = {Name: childSnapshot.val().Name, Points: childSnapshot.val().Points} // Add year X students to object
+        
+        index ++
       }
+
+      yearXStudents.sort(sortArray("Points", "desc")) // Sort array based on student points
+    })
+
+    for (i = 1; i < 11; i ++) {
+      document.getElementById(`top10InCohort-${i}-Name`).innerText = `${i}.  ${yearXStudents[i-1].Name}`
+      document.getElementById(`top10InCohort-${i}-Points`).innerText = `Points: ${yearXStudents[i-1].Points}`
+    }
+  })
+}
+
+function getRecentPoints() {
+  var index = 1
+
+  database.ref('Logs/').child(getCurrentUser(false)).limitToLast(10).on('value', function(snapshot) {
+    snapshot.forEach(function(childSnapshot) {
+      writeToElement(`last10Points-${index}-RecordedBy`, `Received By: ${childSnapshot.val().RecordedBy}`)
+      writeToElement(`last10Points-${index}-PointsModification`, `Points: ${childSnapshot.val().CoinModification}`)
+      writeToElement(`last10Points-${index}-Reason`, childSnapshot.val().Reason)
+
+      index ++
     })
   })
 }
@@ -436,7 +452,7 @@ function loadStudentInterface() {
     hideElement('searchInterface')
 }
 
-// Load unterface for guests
+// Load interface for guests
 function loadGuestInterface() {
     hideElement('searchInterface')
 }
