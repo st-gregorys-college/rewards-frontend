@@ -22,6 +22,8 @@
 var database = firebase.database()
 var localStorage = window.localStorage
 
+var allStudentsData = [];
+
 //* -------------------------------------------------------------------------------------------
 //* RETURN & SUB FUNCTIONS
 //* -------------------------------------------------------------------------------------------
@@ -93,10 +95,29 @@ function sortArray(key, order = 'asc') {
   };
 }
 
+function cacheStudentData() {
+  var index = 0
+
+  database.ref('Students/').once('value', function(snapshot) {
+    snapshot.forEach(function(childSnapshot) {
+      allStudentsData[index] = {Name: childSnapshot.val().Name, StudentNumber: childSnapshot.val().StudentNumber}
+
+      index ++
+    })
+
+    // Sort array in ascending order
+    allStudentsData.sort(sortArray("Name"))
+  })
+}
+
 // TODO: Get this to work correctly.
 function getUserYearGroup() {
-  //var databaseReference = database.ref('Students/').child(getCurrentUser(false))
-
+  if (isUserStudent(getCurrentUser(false))) {
+    database.ref('Students/').child(getCurrentUser(false)).once('value', function(snapshot) {
+      // return snapshot.val().YearGroup
+    })
+  }
+  
   return 12
 }
 
@@ -225,6 +246,7 @@ function checkUserAccessLevel() {
     getDate()
     getCohortTop10()
     getRecentPoints()
+    cacheStudentData()
 }
 
 // Load student profile
@@ -342,8 +364,6 @@ function getSchoolTopTen() {
     var schoolTopTenIndex = 10
 
     snapshot.forEach(function(childSnapshot) {
-
-
       document.getElementById(`top10Students-${schoolTopTenIndex}-Name`).innerText = `${schoolTopTenIndex}.  ${childSnapshot.child('Name').val()}`
       document.getElementById(`top10Students-${schoolTopTenIndex}-Year`).innerText = `Year: ${childSnapshot.child('YearGroup').val()}`
       document.getElementById(`top10Students-${schoolTopTenIndex}-Points`).innerText = `Points: ${childSnapshot.child('Points').val()}`
@@ -354,7 +374,7 @@ function getSchoolTopTen() {
 }
 
 // TODO: Add Junior School
-// TODO: Change case statement to something more elegant
+//? Change case statement to something more elegant
 // Year Group Totals
 function getYearGroupTotals() {
   var year7Totals = 0
@@ -429,7 +449,7 @@ function getCohortTop10() {
 function getRecentPoints() {
   var index = 1
 
-  database.ref('Logs/').child(getCurrentUser(false)).limitToLast(10).on('value', function(snapshot) {
+  database.ref('Logs/').child(63895).limitToLast(10).on('value', function(snapshot) {
     snapshot.forEach(function(childSnapshot) {
       writeToElement(`last10Points-${index}-RecordedBy`, `Received By: ${childSnapshot.val().RecordedBy}`)
       writeToElement(`last10Points-${index}-PointsModification`, `Points: ${childSnapshot.val().CoinModification}`)
@@ -824,7 +844,7 @@ function showDropDown(elementId) {
 var studentData = [];
 var studentCount = [];
 
-function searchStudentData() {
+function searchStudentDataTest() {
   var index = 0;
   
   studentData = [];
@@ -845,7 +865,7 @@ function searchStudentData() {
     var studentNameQuery = firebase.database().ref('Students/').orderByChild('FullName');
 
     // TODO: Check if input is an integer and search for student number (isInteger()))
-    // TODO: Change forEach to only retreive top five re`sults instead of getting all records and adding five to the array.
+    // TODO: Change forEach to only retreive top five results instead of getting all records and adding five to the array.
     if (document.getElementById('inputField').value.startsWith('5') || document.getElementById('inputField').value.startsWith('6')) {
       studentNumberQuery.once('value', function(snapshot) {
         snapshot.forEach(function(childSnapshot) {
@@ -878,6 +898,36 @@ function searchStudentData() {
       })
     }
   }
+}
+
+function studentNameSearch(searchValue) {
+  if (searchValue.toLowerCase().includes('5') || searchValue.toLowerCase().includes('6')) {
+    // Student Number
+    return false
+  }else{
+    // Student Name
+    return true
+  }
+}
+
+function searchStudentData() {
+  var inputField = document.getElementById('inputField').value.toLowerCase()
+
+  if (studentNameSearch(inputField)) {
+    // Student Name
+    searchName(inputField)
+  }else{
+    // Student Number
+    searchStudentNumber(inputField)
+  }
+}
+
+function searchName(searchValue) {
+  
+}
+
+function searchStudentNumber(searchValue) {
+
 }
 
 //* -------------------------------------------------------------------------------------------
