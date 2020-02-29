@@ -107,6 +107,7 @@ function cacheStudentData() {
 
     // Sort array in ascending order
     allStudentsData.sort(sortArray("Name"))
+    console.log(allStudentsData)
   })
 }
 
@@ -911,22 +912,31 @@ function studentNameSearch(searchValue) {
 }
 
 function searchStudentData() {
-  var inputField = document.getElementById('inputField').value.toLowerCase()
-
-  if (studentNameSearch(inputField)) {
+  if (studentNameSearch(document.getElementById('inputField').value) == true) {
     // Student Name
-    searchName(inputField)
+    searchName(document.getElementById('inputField').value)
   }else{
     // Student Number
-    searchStudentNumber(inputField)
+    searchStudentNumber(document.getElementById('inputField').value)
   }
 }
 
 function searchName(searchValue) {
-  
+  for (i = 0; i < allStudentsData.length; i++) {
+    if (allStudentsData[i].Name.toLowerCase().includes(searchValue.toLowerCase())) {    
+      if (i < 5) {
+        console.log(searchValue)
+        console.log(allStudentsData[i].Name)
+      }
+    }
+  }  
 }
 
 function searchStudentNumber(searchValue) {
+
+}
+
+function displayStudentDropdown() {
 
 }
 
