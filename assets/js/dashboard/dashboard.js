@@ -107,7 +107,6 @@ function cacheStudentData() {
 
     // Sort array in ascending order
     allStudentsData.sort(sortArray("Name"))
-    console.log(allStudentsData)
   })
 }
 

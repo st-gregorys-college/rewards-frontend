@@ -6,6 +6,7 @@
 //  Copyright (c) 2020 Cooper Beltrami All Rights Reserved.
 //
 
+// Define Firebase configuration
 var firebaseConfig = {
     apiKey: "AIzaSyA8d0asqOLpxgubqNx4lwZ6-uxJJNZX8eU",
     authDomain: "gregscoin-wellbeing.firebaseapp.com",
@@ -17,5 +18,25 @@ var firebaseConfig = {
     measurementId: "G-JQ263VN1W1"
 };
 
-// Initialise Firebase
+// Initialise Firebase Core
 firebase.initializeApp(firebaseConfig);
+
+// Initialise Firebase Analytics
+//firebase.analytics();
+
+// Initialise Firebase Cloud Messagaing
+const messaging = firebase.messaging();
+
+messaging.usePublicVapidKey("BKXh-wIqK0Oswls8iE3zw78WkUFciE41vYjMY7q3gt6dkJBYZwQAv1CcuDmlYM0FJY4OGh9QN6009UagLHGgoEE");
+
+messaging.requestPermission().then(function() {
+    return messaging.getToken()
+}).then(function(token) {
+    console.log(token)
+}).catch(function(err) {
+    console.log('Permission denied: '+ err)
+})
+
+// messaging.onMessage(function(payload) {
+//     console.log('onMessage: ', payload)
+// })
