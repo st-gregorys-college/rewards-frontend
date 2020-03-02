@@ -21,22 +21,18 @@ var firebaseConfig = {
 // Initialise Firebase Core
 firebase.initializeApp(firebaseConfig);
 
-// Initialise Firebase Analytics
-//firebase.analytics();
-
 // Initialise Firebase Cloud Messagaing
-const messaging = firebase.messaging();
-
-messaging.usePublicVapidKey("BKXh-wIqK0Oswls8iE3zw78WkUFciE41vYjMY7q3gt6dkJBYZwQAv1CcuDmlYM0FJY4OGh9QN6009UagLHGgoEE");
+const messaging = firebase.messaging()
 
 messaging.requestPermission().then(function() {
+    console.log('FCM Permission Granted!')
     return messaging.getToken()
-}).then(function(token) {
-    console.log(token)
+}).then(function(token) {   
+    console.log('FCM Token: ', token)
 }).catch(function(err) {
-    console.log('Permission denied: '+ err)
+    console.log('Error Occured: ', err)
 })
 
-// messaging.onMessage(function(payload) {
-//     console.log('onMessage: ', payload)
-// })
+messaging.onMessage(function(payload) {
+    console.log('Message: ', payload)
+})

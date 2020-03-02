@@ -121,16 +121,32 @@ function getUserYearGroup() {
   return 12
 }
 
+function getUserToken() {
+  messaging.requestPermission().then(function() {
+    return messaging.getToken()
+  }).then(function(token) {   
+      setUserToken(token)
+  }).catch(function(err) {
+      console.log('Error Occured: ', err)
+  })
+}
+
+function setUserToken(fcmToken) {
+  database.ref('Students/').child(getCurrentUser(false)).update({
+    fcmToken: fcmToken,
+  })
+}
+
 // Write new log to database
 function writeDatabaseLog(staff, student, points, time, reason, studentPushRequest, staffPushRequest) {
-    studentPushRequest.set({
+    studentPushRequest.push({
         Reason: reason,
         Time: time,
         Points: points,
         Staff: staff
     })
 
-    staffPushRequest.set({
+    staffPushRequest.push({
         Reason: reason,
         Time: time,
         Points: points,
@@ -147,10 +163,15 @@ function updatePoints(databaseReference, points) {
             Points: updatedPoints
         }, function(error) {
             if (error == null) {
-                document.getElementById('displayModalButton').click() 
-            }       
+                document.getElementById('displayModalButton').click()
+            }
         })
     })
+}
+
+// Show element from hidden state
+function showElement(elementId) {
+    document.getElementById(elementId).style = 'display: block'
 }
 
 // Show element from hidden state
@@ -213,21 +234,17 @@ function checkUserAccessLevel() {
 
     }else{
         // Check if staff member exists in database
-        queryReference.once('value', function(snapshot) {  
-          console.log(snapshot.child('isAdministrator').val())
-          
+        queryReference.once('value', function(snapshot) {          
             if (snapshot.val() == null) {
                 // Staff member doesn't exist yet
                 addStaff(getCurrentUser(false))
 
             }else if (snapshot.child('isAdministrator').val() == false) {
                 // Authenticated as staff
-                console.log('Authenticated as staff')
                 isStaff()
 
             }else if (snapshot.child('isAdministrator').val() == true) {
                 // Authenticated as administrator
-                console.log('Authenticated as administrator')
                 isAdministrator()
 
             }else{
@@ -247,6 +264,7 @@ function checkUserAccessLevel() {
     getCohortTop10()
     getRecentPoints()
     cacheStudentData()
+    getUserToken()
 }
 
 // Load student profile
