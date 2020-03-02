@@ -285,19 +285,17 @@ function isAdministrator() {
 
 function notificationPermission() {
   messaging.requestPermission().then(function() {
-      console.log('FCM Permission Granted!')
       return messaging.getToken()
   }).then(function(token) {
       setUserToken(token)
-      console.log('FCM Token: ', token)
   }).catch(function(err) {
       console.log('Error Occured: ', err)
   })
 
-  messaging.onMessage(function(payload) {
-    showNotificationAlert(payload)
-    console.log('Message: ', payload)
-  })
+  // messaging.onMessage(function(payload) {
+  //   showNotificationAlert(payload)
+  //   console.log('Message: ', payload)
+  // })
 }
 
 function showNotificationAlert(payload) {
@@ -486,18 +484,26 @@ function getCohortTop10() {
 }
 
 function getRecentPoints() {
-  var index = 1
+  var logPath = `Logs/`
+  var logArray = []
 
-  database.ref('Logs/').child(63895).limitToLast(10).on('value', function(snapshot) {
+  if (isUserStudent(getCurrentUser(false)) == true) {
+    logPath = logPath + `Students/${getCurrentUser(false)}`
+  }else{
+    logPath = logPath + `Staff/${getCurrentUser(false)}`
+  }
+
+  database.ref(logPath).on('value', function(snapshot) {
     snapshot.forEach(function(childSnapshot) {
-      writeToElement(`last10Points-${index}-RecordedBy`, `Received By: ${childSnapshot.val().RecordedBy}`)
-      writeToElement(`last10Points-${index}-PointsModification`, `Points: ${childSnapshot.val().CoinModification}`)
-      writeToElement(`last10Points-${index}-Reason`, childSnapshot.val().Reason)
-
-      index ++
+      console.log(childSnapshot)
     })
   })
 }
+
+// writeToElement(`last10Points-${index}-RecordedBy`, `Received By: ${childSnapshot.val().RecordedBy}`)
+// writeToElement(`last10Points-${index}-PointsModification`, `Points: ${childSnapshot.val().CoinModification}`)
+// writeToElement(`last10Points-${index}-Reason`, childSnapshot.val().Reason)
+
 
 // Load user interface for students
 function loadStudentInterface() {
