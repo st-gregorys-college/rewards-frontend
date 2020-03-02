@@ -494,9 +494,7 @@ function getRecentPoints() {
   }
 
   database.ref(logPath).on('value', function(snapshot) {
-    snapshot.forEach(function(childSnapshot) {
-      console.log(childSnapshot)
-    })
+    snapshot.forEach(function)
   })
 }
 
