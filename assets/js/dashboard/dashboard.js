@@ -190,7 +190,7 @@ function hideElement(elementId) {
 
 // Create new staff member database node
 function addStaff(user) {
-    var queryReference = database.ref('Staff/' + getCurrentUser(false))
+    var queryReference = database.ref('Staff/' + getCurrentUser(false).toLowerCase())
     var userId = getLocalStorageItem('userId')
 
     // Check user type
