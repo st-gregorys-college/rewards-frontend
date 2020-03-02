@@ -300,7 +300,7 @@ function displayUserPoints() {
     var studentNumber = localStorage.getItem('userEmail').substring(0, 5)
     var studentReference = firebase.database().ref('Students/').child(studentNumber)
 
-    studentReference.once('value', function(snapshot) {
+    studentReference.on('value', function(snapshot) {
         var points = snapshot.child('Points').val()
         
         writeToElement('userPoints', `Points: ${points}`)

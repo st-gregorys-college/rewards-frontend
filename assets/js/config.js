@@ -33,6 +33,6 @@ messaging.requestPermission().then(function() {
     console.log('Error Occured: ', err)
 })
 
-messaging.onMessage(function(payload) {
-    console.log('Message: ', payload)
-})
+// messaging.onMessage(function(payload) {
+//     console.log('Message: ', payload)
+// })
