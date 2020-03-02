@@ -155,7 +155,7 @@ function writeDatabaseLog(staff, student, points, time, reason, studentPushReque
 }
 
 // Update student points
-function updatePoints(databaseReference, points) {
+function updatePoints(databaseReference, points, isQrRequest) {
     databaseReference.once('value', function(snapshot) {
         var updatedPoints = parseInt(snapshot.child('Points').val(), 10) + parseInt(points)
 
@@ -163,7 +163,9 @@ function updatePoints(databaseReference, points) {
             Points: updatedPoints
         }, function(error) {
             if (error == null) {
-                document.getElementById('displayModalButton').click()
+                if (isQrRequest == true) {
+                  document.getElementById('displayModalButton').click()
+                }
             }
         })
     })
@@ -263,8 +265,7 @@ function checkUserAccessLevel() {
     getDate()
     getCohortTop10()
     getRecentPoints()
-    cacheStudentData()
-    getUserToken()
+    cacheStudentData()    
 }
 
 // Load student profile
@@ -272,6 +273,7 @@ function isStudent() {
   loadStudentInterface()
   displayUserPoints()
   hideNavBar()
+  getUserToken()
 }
 
 // Load staff profile
@@ -364,7 +366,7 @@ function qrWriteToDatabase(studentNumber) {
     var logStaffReference = database.ref('Logs/Staff/').child(staff)
 
     writeDatabaseLog(staff, studentNumber, points, time, reasons, logStudentReference, logStaffReference)
-    updatePoints(databaseReference, points)
+    updatePoints(databaseReference, points, true)
 }
 
 function refreshPage() {
@@ -879,8 +881,8 @@ function searchStudentDataTest() {
     document.getElementById('error-text-search').style = "display:block; margin-bottom: 0px;";
     document.getElementById('error-text-search').innerText = "Please enter a correct search query.";
   }else{
-    var studentNumberQuery = firebase.database().ref('Students/').orderByChild('StudentNumber');
-    var studentNameQuery = firebase.database().ref('Students/').orderByChild('FullName');
+    var studentNumberQuery = firebase.database().ref('Students/')
+    var studentNameQuery = firebase.database().ref('Students/')
 
     // TODO: Check if input is an integer and search for student number (isInteger()))
     // TODO: Change forEach to only retreive top five results instead of getting all records and adding five to the array.
@@ -902,7 +904,7 @@ function searchStudentDataTest() {
     }else{
       studentNameQuery.once('value', function(snapshot) {
         snapshot.forEach(function(childSnapshot) {
-          if (childSnapshot.child('Name').val().toLowerCase().includes(inputField.value.toLowerCase())) {
+          if (childSnapshot.val().Name.toLowerCase().includes(inputField.value.toLowerCase())) {
             if (index < 5) {
               studentData.push([childSnapshot.child('Name').val(), childSnapshot.child('StudentNumber').val(), childSnapshot.child('YearGroup').val()]);
               studentCount[index] = 'Student';
@@ -958,85 +960,38 @@ function displayStudentDropdown() {
 }
 
 //* -------------------------------------------------------------------------------------------
-//* SUBMITTING  POINT ADDITION
+//* SUBMITTING POINT ADDITION
 //* -------------------------------------------------------------------------------------------
 
 // TODO: REFACTOR POINT ADDITION
 
-var coinsModification = 0;
+function updateStudentData(elementId) {
+  var studentNumber = studentData[elementId][1]
+  var staff = getCurrentUser(false)  
+  var time = getDate()
+  var points = 0
+  var reason = ''
 
-function updateStudentData(id) {
-  var database = firebase.database();
-  index = id.replace('save', '');
-  
-  var coinReference = database.ref('Students/').child(studentData[index][1]);
-  
-  document.getElementById('error-text-save').style = 'display: none;';
+  var databaseReference = database.ref('Students/').child(studentNumber)
+  var logStudentReference = database.ref('Logs/Students').child(studentNumber)
+  var logStaffReference = database.ref('Logs/Staff/').child(staff)
 
-  if (document.getElementById('coinDropDown' + index).innerText == 'Coin Selection' || document.getElementById('reasonDropDown' + index).innerText == 'Reason Selection') {
-    document.getElementById('error-text-save').style = 'display: block; color: red; margin-bottom: 0px;';
-    document.getElementById('error-text-save').innerText = 'Please enter the required information before submitting';
+  // Determine where to get the coin input from
+  if (document.getElementById(`coinDropDown${elementId}`).innerText == 'Other') {
+    // Custom coin input
+    points = document.getElementById(`coinInput${elementId}`).value
   }else {
-    if (document.getElementById('coinDropDown' + index).innerText == 'Other') {
-      if (document.getElementById('coinInput' + index).value.length == 0) {
-        document.getElementById('error-text-save').style = 'display: block; color: red; margin-bottom: 0px;';
-        document.getElementById('error-text-save').innerText = 'Please select a coin modification';
-      }else {
-        // Coin update database
-        coinReference.once('value', function(snapshot) {
-          coins = parseInt(snapshot.child('Points').val(), 10) + parseInt(document.getElementById('coinInput' + index).value, 10);
-          coinReference.update({'Points': coins});
-        });
-
-        coinsModification = parseInt(document.getElementById('coinInput' + index).value, 10);
-        
-      }
-    }else{
-      // Coin update database
-      coinReference.once('value', function(snapshot) {
-        coins = parseInt(snapshot.child('Points').val(), 10) + parseInt(document.getElementById('coinDropDown' + index).innerText.replace('Points: +', ''), 10);
-        coinReference.update({'Points': coins});
-      });      
-
-      coinsModification = parseInt(document.getElementById('coinDropDown' + index).innerText.replace('Points: +', ''), 10);
-    }
-
-    if (document.getElementById('reasonDropDown' + index).innerText == 'Other') {
-      if (document.getElementById('reasonField' + index).value.length == 0) {
-        document.getElementById('error-text-save').style = 'display: block; color: red margin-bottom: 0px';
-        document.getElementById('error-text-save').innerText = 'Please enter a reason modification';
-      }else {
-        reason = document.getElementById('reasonField' + index).value;
-        writeIncident();
-      }
-      
-    }else{
-      reason = document.getElementById('reasonDropDown' + index).innerText;
-      writeIncident();
-    }
+    // Dropdown coin input
+    points = document.getElementById('coinDropDown' + elementId).innerText.replace('Points: +', '')
   }
-}
 
-function writeIncident() {
-  var reasonReference = database.ref('Logs/').child(studentData[index][1]); 
+  // Determine where to get the reason input from
+  if (document.getElementById(`reasonDropDown${elementId}`).innerText == 'Other') {
+    reason = document.getElementById(`reasonField${elementId}`).value
+  }else{
+    reason = document.getElementById(`reasonDropDown${elementId}`).innerText
+  }
 
-  // TODO: Replace with a proper function which returns the part of the date requried for this function to operate
-  var time = new Date();
-  time = time.toString().replace('GMT+1100 (Australian Eastern Daylight Time)', '')
-
-  // TODO: Check to make sure storage contains name, if not, report default teacher id
-  var loggedByTeacher = localStorage.getItem('userFirst') + ' ' + localStorage.getItem('userLast');
-
-  var newPushRequest = reasonReference.push();
-
-  newPushRequest.set({
-    Reason: reason,
-    TimeDate: time,
-    RecordedBy: loggedByTeacher,
-    CoinModification: coinsModification
-  });
-
-  // TODO: Fix the success message
-  document.getElementById('error-text-save').style = 'display: block; color: green; margin-bottom: 0px;';
-  document.getElementById('error-text-save').innerText = 'Changes made successfully!'; //! This doesnt always show up!
+  writeDatabaseLog(staff, studentNumber, points, time, reason, logStudentReference, logStaffReference)
+  updatePoints(databaseReference, points, false)
 }
