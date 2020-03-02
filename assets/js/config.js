@@ -23,16 +23,3 @@ firebase.initializeApp(firebaseConfig);
 
 // Initialise Firebase Cloud Messagaing
 const messaging = firebase.messaging()
-
-messaging.requestPermission().then(function() {
-    console.log('FCM Permission Granted!')
-    return messaging.getToken()
-}).then(function(token) {   
-    console.log('FCM Token: ', token)
-}).catch(function(err) {
-    console.log('Error Occured: ', err)
-})
-
-// messaging.onMessage(function(payload) {
-//     console.log('Message: ', payload)
-// })

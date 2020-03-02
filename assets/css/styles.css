@@ -184,3 +184,8 @@ body {
     width: 100%;
     overflow: hidden;
   }
+
+  .alertNotification {
+    margin-top: 10px; 
+    margin-bottom: 0px;
+  }

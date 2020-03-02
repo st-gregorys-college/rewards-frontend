@@ -112,28 +112,20 @@ function cacheStudentData() {
 
 // TODO: Get this to work correctly.
 function getUserYearGroup() {
+  var studentYearGroup
+
   if (isUserStudent(getCurrentUser(false))) {
     database.ref('Students/').child(getCurrentUser(false)).once('value', function(snapshot) {
-      // return snapshot.val().YearGroup
+      studentYearGroup = snapshot.val().YearGroup
     })
   }
-  
-  return 12
-}
 
-function getUserToken() {
-  messaging.requestPermission().then(function() {
-    return messaging.getToken()
-  }).then(function(token) {   
-      setUserToken(token)
-  }).catch(function(err) {
-      console.log('Error Occured: ', err)
-  })
+  return studentYearGroup
 }
 
 function setUserToken(fcmToken) {
   database.ref('Students/').child(getCurrentUser(false)).update({
-    fcmToken: fcmToken,
+    fcmToken: fcmToken
   })
 }
 
@@ -260,10 +252,9 @@ function checkUserAccessLevel() {
     
     // Functions to be called at runtime
     getSchoolTopTen()
-    getYearGroupTotals()    
+    getYearGroupTotals()
     loadAvatar()
     getDate()
-    getCohortTop10()
     getRecentPoints()
     cacheStudentData()    
 }
@@ -271,9 +262,10 @@ function checkUserAccessLevel() {
 // Load student profile
 function isStudent() {
   loadStudentInterface()
+  getCohortTop10()
   displayUserPoints()
   hideNavBar()
-  getUserToken()
+  notificationPermission()
 }
 
 // Load staff profile
@@ -291,6 +283,34 @@ function isAdministrator() {
   loadDropdownItems()
 }
 
+function notificationPermission() {
+  messaging.requestPermission().then(function() {
+      console.log('FCM Permission Granted!')
+      return messaging.getToken()
+  }).then(function(token) {
+      setUserToken(token)
+      console.log('FCM Token: ', token)
+  }).catch(function(err) {
+      console.log('Error Occured: ', err)
+  })
+
+  messaging.onMessage(function(payload) {
+    showNotificationAlert(payload)
+    console.log('Message: ', payload)
+  })
+}
+
+function showNotificationAlert(payload) {
+  document.getElementById(`alertNotification`).innerText = payload.notification.body
+  document.getElementById(`alertNotification`).style = "display: block"
+
+  setTimeout(hideNotificationAlert, 4500)
+}
+
+function hideNotificationAlert() {
+  $('.alertNotification').alert('close')
+}
+
 //* -------------------------------------------------------------------------------------------
 //* GLOBAL UI ELEMENTS
 //* -------------------------------------------------------------------------------------------
@@ -298,9 +318,8 @@ function isAdministrator() {
 // Display current user points total
 function displayUserPoints() {
     var studentNumber = localStorage.getItem('userEmail').substring(0, 5)
-    var studentReference = firebase.database().ref('Students/').child(studentNumber)
 
-    studentReference.on('value', function(snapshot) {
+    database.ref('Students/').child(studentNumber).on('value', function(snapshot) {
         var points = snapshot.child('Points').val()
         
         writeToElement('userPoints', `Points: ${points}`)
@@ -963,7 +982,7 @@ function displayStudentDropdown() {
 //* SUBMITTING POINT ADDITION
 //* -------------------------------------------------------------------------------------------
 
-// TODO: REFACTOR POINT ADDITION
+// TODO: Add data validation
 
 function updateStudentData(elementId) {
   var studentNumber = studentData[elementId][1]
@@ -989,7 +1008,7 @@ function updateStudentData(elementId) {
   if (document.getElementById(`reasonDropDown${elementId}`).innerText == 'Other') {
     reason = document.getElementById(`reasonField${elementId}`).value
   }else{
-    reason = document.getElementById(`reasonDropDown${elementId}`).innerText
+    reason = document.getElementById(`reasonDropDown${elementId}`).innerText.replace('Reason: ', '')
   }
 
   writeDatabaseLog(staff, studentNumber, points, time, reason, logStudentReference, logStaffReference)
