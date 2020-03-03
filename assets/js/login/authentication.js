@@ -25,7 +25,7 @@ function showAdministratorLogin(){
 
 function login() {
   showError('green', 'Signing into account...');
-  firebase.auth().setPersistence(firebase.auth.Auth.Persistence.SESSION);
+  firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL);
   firebase.auth().signInWithEmailAndPassword(userField.value + '@stgregs.nsw.edu.au', passwordField.value).catch(function(error) {
     showError('red', error.message);
   });
@@ -38,8 +38,8 @@ function login() {
 
       localStorage.setItem('userId', uid);
       localStorage.setItem('userEmail', email);
-      localStorage.setItem('userFirst', email.charAt(0).toUpperCase());
-      localStorage.setItem('userLast', email.charAt(1).toUpperCase());
+      localStorage.setItem('userFirst', email);
+      localStorage.setItem('userLast', email);
     }
   })
 }
