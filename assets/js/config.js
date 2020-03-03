@@ -20,7 +20,6 @@ var firebaseConfig = {
 
 // Initialise Firebase Core
 firebase.initializeApp(firebaseConfig);
-firebase.analytics()
 
 // Initialise Firebase Cloud Messagaing
 const messaging = firebase.messaging()
