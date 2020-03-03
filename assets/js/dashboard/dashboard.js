@@ -155,9 +155,12 @@ function updatePoints(databaseReference, points, isQrRequest) {
             Points: updatedPoints
         }, function(error) {
             if (error == null) {
-                //if (isQrRequest == false) {
-                  document.getElementById('displayModalButton').click()
-                //}
+              document.getElementById('displayModalButton').click()
+                if (isQrRequest == true) {
+                  document.getElementById('modalOkayButton').setAttribute('onclick','refreshPage()')
+                } else {
+                  document.getElementById('modalOkayButton').setAttribute('onclick','collapseStudentSearch()')
+                }
             }
         })
     })
@@ -364,7 +367,6 @@ function getStudentFromUrl() {
 // Write student data to modal
 function writeToModal(studentNumber, points) {
 
-
     var pointsWording = " point has"
 
     if (points > 1) {
@@ -405,7 +407,11 @@ function qrWriteToDatabase(studentNumber) {
 }
 
 function refreshPage() {
-  window.location.href = "/"
+    window.location.href = "/"
+}
+
+function collapseStudentSearch(){
+  
 }
 
 //* -------------------------------------------------------------------------------------------
@@ -1071,5 +1077,6 @@ function updateStudentData(elementId) {
   }
 
   writeDatabaseLog(staff, studentName, points, time, reason, logStudentReference, logStaffReference)
+  writeToModal(studentNumber, points)
   updatePoints(databaseReference, points, false)
 }
