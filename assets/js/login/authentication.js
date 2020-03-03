@@ -39,7 +39,7 @@ function login() {
       localStorage.setItem('userId', uid);
       localStorage.setItem('userEmail', email);
       localStorage.setItem('userFirst', email);
-      localStorage.setItem('userLast', email);
+      localStorage.setItem('userLast', email.charAt(1));
     }
   })
 }
@@ -63,10 +63,6 @@ function loginWithMicrosoft() {
     localStorage.setItem('userFirst', result.additionalUserInfo.profile.givenName);
     localStorage.setItem('userLast', result.additionalUserInfo.profile.surname);
 
-    // ! OAuth access token can also be retrieved:
-    // ! result.credential.accessToken
-    // ! OAuth ID token can also be retrieved:
-    // ! result.credential.idToken
   }).catch(function(error) {
     // Handle error
     if (error.message == 'The popup has been closed by the user before finalizing the operation.') {

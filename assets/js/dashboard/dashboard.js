@@ -188,7 +188,7 @@ function addStaff(user) {
     var userId = getLocalStorageItem('userId')
 
     // Check user type
-    if (user == 'bvetrano' || user == 'pputland' || user == 'rbisset' ||user == 'hmcwilliams' || user == 'itsupport') {
+    if (user == 'bvetrano' || user == 'pputland' || user == 'rbisset' ||user == 'hmcwilliams' || user == 'administrator') {
         // Create database node
         queryReference.update({
           isAdministrator: true,
@@ -257,7 +257,10 @@ function checkUserAccessLevel() {
     getDate()
     getRecentPoints()
     cacheStudentData()
-    console.log("Users Year Group is: " + getUserYearGroup())
+}
+
+function diagnosticMessages() {
+  console.log(`User's year group is ${getUserYearGroup()}`)
 }
 
 // Load student profile
@@ -265,8 +268,8 @@ function isStudent() {
   loadStudentInterface()
   getCohortTop10()
   displayUserPoints()
-  hideNavBar()
   notificationPermission()
+  diagnosticMessages()
 }
 
 // Load staff profile
@@ -274,7 +277,6 @@ function isStaff() {
   loadStaffInterface()
   getStudentFromUrl()
   loadDropdownItems()
-  hideNavBar()
 }
 
 // Load administrator profile
@@ -282,12 +284,15 @@ function isAdministrator() {
   loadAdministratorInterface()
   getStudentFromUrl()
   loadDropdownItems()
+  showNavBar()
 }
 
 function notificationPermission() {
   messaging.requestPermission().then(function() {
+    console.log('User notification persmission granted')
       return messaging.getToken()
   }).then(function(token) {
+    console.log(token)
       setUserToken(token)
   }).catch(function(err) {
       console.log('Error Occured: ', err)
@@ -334,9 +339,9 @@ function loadAvatar() {
 }
 
 // Show hidden administrative navbar items
-function hideNavBar() {
+function showNavBar() {
     for (i = 0; i < 3; i++) {
-        hideElement('adminLink' + i)
+        showElement('adminLink' + i)
     }
 }
 
@@ -467,7 +472,6 @@ function getYearGroupTotals() {
           }
       });
 
-      //Write to year groups
     document.getElementById("kindergartenPoints").innerText = `Kindergarten: ${kindergartenTotals}`;
     document.getElementById("year1Points").innerText = `Year 1: ${year1Totals}`;
     document.getElementById("year2Points").innerText = `Year 2: ${year2Totals}`; 
@@ -507,16 +511,35 @@ function getCohortTop10() {
   })
 }
 
+// TODO: Fix this function, currently doesn't work!
 function getRecentPoints() {
-  var index = 1
+  var databaseReference = database.ref(`Logs/Students/${getCurrentUser(false)}`)
+  var recentTransactionsArray = []
 
-  database.ref('Logs/').child(63895).limitToLast(10).on('value', function(snapshot) {
+  if (isUserStudent(getCurrentUser(false)) == false) {
+    // Is staff
+    databaseReference = database.ref(`Logs/Staff/${getCurrentUser(false)}`)
+  }
+
+  databaseReference.limitToLast(10).orderByKey().on('value', function(snapshot) {
+    var index = 1
+
     snapshot.forEach(function(childSnapshot) {
-      writeToElement(`last10Points-${index}-RecordedBy`, `Received By: ${childSnapshot.val().RecordedBy}`)
-      writeToElement(`last10Points-${index}-PointsModification`, `Points: ${childSnapshot.val().CoinModification}`)
-      writeToElement(`last10Points-${index}-Reason`, childSnapshot.val().Reason)
-
-      index ++
+      if (isUserStudent(getCurrentUser(false)) == false) {
+        // Staff
+        writeToElement(`last10Points-${index}-RecordedBy`, childSnapshot.val().Student)
+        writeToElement(`last10Points-${index}-PointsModification`, childSnapshot.val().Points)
+        writeToElement(`last10Points-${index}-Reason`, childSnapshot.val().Reason)
+  
+        index ++
+      }else{
+        // Student
+        writeToElement(`last10Points-${index}-RecordedBy`, childSnapshot.val().Staff)
+        writeToElement(`last10Points-${index}-PointsModification`, childSnapshot.val().Points)
+        writeToElement(`last10Points-${index}-Reason`, childSnapshot.val().Reason)
+  
+        index ++
+      }
     })
   })
 }
@@ -1009,6 +1032,7 @@ function displayStudentDropdown() {
 
 function updateStudentData(elementId) {
   var studentNumber = studentData[elementId][1]
+  var studentName = studentData[elementId][0]
   var staff = getCurrentUser(false)  
   var time = getDate()
   var points = 0
@@ -1034,6 +1058,6 @@ function updateStudentData(elementId) {
     reason = document.getElementById(`reasonDropDown${elementId}`).innerText.replace('Reason: ', '')
   }
 
-  writeDatabaseLog(staff, studentNumber, points, time, reason, logStudentReference, logStaffReference)
+  writeDatabaseLog(staff, studentName, points, time, reason, logStudentReference, logStaffReference)
   updatePoints(databaseReference, points, false)
 }
