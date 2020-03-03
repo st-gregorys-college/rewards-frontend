@@ -98,7 +98,7 @@ function sortArray(key, order = 'asc') {
 function cacheStudentData() {
   var index = 0
 
-  database.ref('Students/').once('value', function(snapshot) {
+  database.ref('Students/').on('value', function(snapshot) {
     snapshot.forEach(function(childSnapshot) {
       allStudentsData[index] = {Name: childSnapshot.val().Name, StudentNumber: childSnapshot.val().StudentNumber}
 
@@ -414,26 +414,13 @@ function getSchoolTopTen() {
 //? Change case statement to something more elegant
 // Year Group Totals
 function getYearGroupTotals() {
-
-
   var studentQuery = database.ref('Students/');
 
   studentQuery.on('value', function(snapshot) {
-    var kindergartenTotals = 0
-    var year1Totals = 0
-    var year2Totals = 0
-    var year3Totals = 0
-    var year4Totals = 0
-    var year5Totals = 0
-    var year6Totals = 0
-    var year7Totals = 0
-    var year8Totals = 0
-    var year9Totals = 0
-    var year10Totals = 0
-    var year11Totals = 0
-    var year12Totals = 0
-      snapshot.forEach(function(childSnapshot) {
+    var kindergartenTotals = 0, year1Totals = 0, year2Totals = 0, year3Totals = 0, year4Totals = 0, year5Totals = 0
+    ,year6Totals = 0, year7Totals = 0, year8Totals = 0, year9Totals = 0, year10Totals = 0, year11Totals = 0, year12Totals = 0
 
+      snapshot.forEach(function(childSnapshot) {
           switch(childSnapshot.child("YearGroup").val()){
             case "K": 
               kindergartenTotals += childSnapshot.child("Points").val();
@@ -520,24 +507,18 @@ function getCohortTop10() {
 }
 
 function getRecentPoints() {
-  var logPath = `Logs/`
-  var logArray = []
+  var index = 1
 
-  if (isUserStudent(getCurrentUser(false)) == true) {
-    logPath = logPath + `Students/${getCurrentUser(false)}`
-  }else{
-    logPath = logPath + `Staff/${getCurrentUser(false)}`
-  }
+  database.ref('Logs/').child(63895).limitToLast(10).on('value', function(snapshot) {
+    snapshot.forEach(function(childSnapshot) {
+      writeToElement(`last10Points-${index}-RecordedBy`, `Received By: ${childSnapshot.val().RecordedBy}`)
+      writeToElement(`last10Points-${index}-PointsModification`, `Points: ${childSnapshot.val().CoinModification}`)
+      writeToElement(`last10Points-${index}-Reason`, childSnapshot.val().Reason)
 
-  database.ref(logPath).on('value', function(snapshot) {
-    snapshot.forEach(function)
+      index ++
+    })
   })
 }
-
-// writeToElement(`last10Points-${index}-RecordedBy`, `Received By: ${childSnapshot.val().RecordedBy}`)
-// writeToElement(`last10Points-${index}-PointsModification`, `Points: ${childSnapshot.val().CoinModification}`)
-// writeToElement(`last10Points-${index}-Reason`, childSnapshot.val().Reason)
-
 
 // Load user interface for students
 function loadStudentInterface() {
@@ -979,16 +960,7 @@ function searchStudentDataTest() {
   }
 }
 
-function studentNameSearch(searchValue) {
-  if (searchValue.toLowerCase().includes('5') || searchValue.toLowerCase().includes('6')) {
-    // Student Number
-    return false
-  }else{
-    // Student Name
-    return true
-  }
-}
-
+// TODO: Work on this functionality
 function searchStudentData() {
   if (studentNameSearch(document.getElementById('inputField').value) == true) {
     // Student Name
@@ -996,6 +968,16 @@ function searchStudentData() {
   }else{
     // Student Number
     searchStudentNumber(document.getElementById('inputField').value)
+  }
+}
+
+function studentNameSearch(searchValue) {
+  if (searchValue.toLowerCase().includes('5') || searchValue.toLowerCase().includes('6')) {
+    // Student Number
+    return false
+  }else{
+    // Student Name
+    return true
   }
 }
 
