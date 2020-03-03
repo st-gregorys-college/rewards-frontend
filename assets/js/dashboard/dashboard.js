@@ -256,7 +256,8 @@ function checkUserAccessLevel() {
     loadAvatar()
     getDate()
     getRecentPoints()
-    cacheStudentData()    
+    cacheStudentData()
+    console.log("Users Year Group is: " + getUserYearGroup())
 }
 
 // Load student profile
