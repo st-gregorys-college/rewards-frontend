@@ -155,9 +155,9 @@ function updatePoints(databaseReference, points, isQrRequest) {
             Points: updatedPoints
         }, function(error) {
             if (error == null) {
-                if (isQrRequest == true) {
+                //if (isQrRequest == false) {
                   document.getElementById('displayModalButton').click()
-                }
+                //}
             }
         })
     })
@@ -351,13 +351,22 @@ function getStudentFromUrl() {
     if (url.includes('/?=')) {
         var studentNumber = url.substring(url.length - 5, url.length)
 
-        qrModal(studentNumber)
+        writeToModal(studentNumber, 1)
         qrWriteToDatabase(studentNumber)
     }
 }
 
 // Write student data to modal
-function qrModal(studentNumber) {
+function writeToModal(studentNumber, points) {
+
+
+    var pointsWording = " point has"
+
+    if (points > 1) {
+      pointsWording = " points have"
+    }
+
+    points = points.toString()
     
     if (studentNumber != null) {
         var databaseReference = database.ref('Students/').child(studentNumber)
@@ -366,8 +375,11 @@ function qrModal(studentNumber) {
             var studentName = snapshot.child('Name').val()
             var studentYear = snapshot.child('YearGroup').val()
     
-            writeToElement('studentYearModal', `Year ${studentYear}`)
-            writeToElement('studentNameModal', `${studentName} (${studentNumber})`)
+            writeToElement('modalText', `<b>${points}</b> ${pointsWording} been added to <b>${studentName} (${studentNumber})</b> in <b>Year ${studentYear}</b>.`)
+            // writeToElement('studentPointsModal', `${points}`)
+            // writeToElement('studentPointsWordingModal', `${pointsWording}`)
+            // writeToElement('studentYearModal', `Year ${studentYear}`)
+            // writeToElement('studentNameModal', `${studentName} (${studentNumber})`)
         })
     }
 }
@@ -1035,5 +1047,6 @@ function updateStudentData(elementId) {
   }
 
   writeDatabaseLog(staff, studentNumber, points, time, reason, logStudentReference, logStaffReference)
+  writeToModal(studentNumber, points)
   updatePoints(databaseReference, points, false)
 }
