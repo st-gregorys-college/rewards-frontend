@@ -416,19 +416,48 @@ function getSchoolTopTen() {
 //? Change case statement to something more elegant
 // Year Group Totals
 function getYearGroupTotals() {
-  var year7Totals = 0
-  var year8Totals = 0
-  var year9Totals = 0
-  var year10Totals = 0
-  var year11Totals = 0
-  var year12Totals = 0
+
 
   var studentQuery = database.ref('Students/');
 
   studentQuery.on('value', function(snapshot) {
+    var kindergartenTotals = 0
+    var year1Totals = 0
+    var year2Totals = 0
+    var year3Totals = 0
+    var year4Totals = 0
+    var year5Totals = 0
+    var year6Totals = 0
+    var year7Totals = 0
+    var year8Totals = 0
+    var year9Totals = 0
+    var year10Totals = 0
+    var year11Totals = 0
+    var year12Totals = 0
       snapshot.forEach(function(childSnapshot) {
 
           switch(childSnapshot.child("YearGroup").val()){
+            case "K": 
+              kindergartenTotals += childSnapshot.child("Points").val();
+              break;
+            case "1": 
+              year1Totals += childSnapshot.child("Points").val();
+              break;
+            case "2": 
+              year2Totals += childSnapshot.child("Points").val();
+              break;
+            case "3": 
+              year3Totals += childSnapshot.child("Points").val();
+              break;
+            case "4": 
+              year4Totals += childSnapshot.child("Points").val();
+              break;
+            case "5": 
+              year5Totals += childSnapshot.child("Points").val();
+              break;
+            case "6": 
+              year6Totals += childSnapshot.child("Points").val();
+              break;a
             case "7": 
               year7Totals += childSnapshot.child("Points").val();
               break;
@@ -448,17 +477,24 @@ function getYearGroupTotals() {
               year12Totals += childSnapshot.child("Points").val();
               break;
             default:
-              //console.log(childSnapshot.child("YearGroup").val())
+              console.log(`From Cohort Top Ten Function. Year group of current user is: ${childSnapshot.child("YearGroup").val()}`)
           }
       });
 
       //Write to year groups
-    document.getElementById("year7Points").innerText = "Year 7: " + year7Totals;
-    document.getElementById("year8Points").innerText = "Year 8: " + year8Totals; 
-    document.getElementById("year9Points").innerText = "Year 9: " + year9Totals; 
-    document.getElementById("year10Points").innerText = "Year 10: " + year10Totals; 
-    document.getElementById("year11Points").innerText = "Year 11: " + year11Totals; 
-    document.getElementById("year12Points").innerText = "Year 12: " + year12Totals;
+    document.getElementById("kindergartenPoints").innerText = `Kindergarten: ${kindergartenTotals}`;
+    document.getElementById("year1Points").innerText = `Year 1: ${year1Totals}`;
+    document.getElementById("year2Points").innerText = `Year 2: ${year2Totals}`; 
+    document.getElementById("year3Points").innerText = `Year 3: ${year3Totals}`; 
+    document.getElementById("year4Points").innerText = `Year 4: ${year4Totals}`; 
+    document.getElementById("year5Points").innerText = `Year 5: ${year5Totals}`; 
+    document.getElementById("year6Points").innerText = `Year 6: ${year6Totals}`;
+    document.getElementById("year7Points").innerText = `Year 7: ${year7Totals}`;
+    document.getElementById("year8Points").innerText = `Year 8: ${year8Totals}`; 
+    document.getElementById("year9Points").innerText = `Year 9: ${year9Totals}`; 
+    document.getElementById("year10Points").innerText = `Year 10: ${year10Totals}`; 
+    document.getElementById("year11Points").innerText = `Year 11: ${year11Totals}`; 
+    document.getElementById("year12Points").innerText = `Year 12: ${year12Totals}`;
   })
 }
 
