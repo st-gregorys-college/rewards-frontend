@@ -159,7 +159,7 @@ function updatePoints(databaseReference, points, isQrRequest) {
                 if (isQrRequest == true) {
                   document.getElementById('modalOkayButton').setAttribute('onclick','refreshPage()')
                 } else {
-                  document.getElementById('modalOkayButton').setAttribute('onclick','collapseStudentSearch()')
+                  document.getElementById('modalOkayButton').setAttribute('onclick','clearAll()')
                 }
             }
         })
@@ -408,10 +408,6 @@ function qrWriteToDatabase(studentNumber) {
 
 function refreshPage() {
     window.location.href = "/"
-}
-
-function collapseStudentSearch(){
-  
 }
 
 //* -------------------------------------------------------------------------------------------
@@ -831,8 +827,8 @@ function loadSearchInterface() {
 
 // TODO: REFACTOR INTERFACE EVENTS
 function showDropDown(elementId) {
-
-    clearStudents();
+  
+    clearStudents();//? Why is these here twice?
   
     if (elementId != 5) {
     clearStudents();
