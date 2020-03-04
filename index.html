@@ -111,61 +111,153 @@
                 <div class="card-body">
                   <h5 class="card-title">My Recent Points</h5>
                   <p class="card-text">This displays the 10 most recent points to your account, including what teacher awarded you points and for what reason.</p>
+                  <div id="last10Points-Headings" class="last10Points row"> 
+                    <div class="col"><strong>Name</strong></div>
+                    <div class="col"><strong>Points</strong></div>
+                    <div class="col"><strong>Reason</strong></div>
+                    <div class="col"><strong>Time</strong></div>
+                  </div>
                   <div id="last10Points-1" class="last10Points row"> 
                     <div id="last10Points-1-RecordedBy" class="col">Loading...</div>
                     <div id="last10Points-1-PointsModification" class="col"></div>
                     <div id="last10Points-1-Reason" class="col"></div>
+                    <div id="last10Points-1-Time" class="col"></div>
                   </div>
                   <div id="last10Points-2" class="last10Points row">
                     <div id="last10Points-2-RecordedBy" class="col"></div>
                     <div id="last10Points-2-PointsModification" class="col"></div>
                     <div id="last10Points-2-Reason" class="col"></div>
+                    <div id="last10Points-2-Time" class="col"></div>
                   </div>
                   <div id="last10Points-3" class="last10Points row">
                     <div id="last10Points-3-RecordedBy" class="col"></div>
                     <div id="last10Points-3-PointsModification" class="col"></div>
                     <div id="last10Points-3-Reason" class="col"></div>
+                    <div id="last10Points-3-Time" class="col"></div>
                   </div>
                   <div id="last10Points-4" class="last10Points row">
                     <div id="last10Points-4-RecordedBy" class="col"></div>
                     <div id="last10Points-4-PointsModification" class="col"></div>
                     <div id="last10Points-4-Reason" class="col"></div>
+                    <div id="last10Points-4-Time" class="col"></div>
                   </div>
                   <div id="last10Points-5" class="last10Points row">
                     <div id="last10Points-5-RecordedBy" class="col"></div>
                     <div id="last10Points-5-PointsModification" class="col"></div>
                     <div id="last10Points-5-Reason" class="col"></div>
+                    <div id="last10Points-5-Time" class="col"></div>
                   </div>
                   <div id="last10Points-6" class="last10Points row">
                     <div id="last10Points-6-RecordedBy" class="col"></div>
                     <div id="last10Points-6-PointsModification" class="col"></div>
                     <div id="last10Points-6-Reason" class="col"></div>
+                    <div id="last10Points-6-Time" class="col"></div>
                   </div>
                   <div id="last10Points-7" class="last10Points row">
                     <div id="last10Points-7-RecordedBy" class="col"></div>
                     <div id="last10Points-7-PointsModification" class="col"></div>
                     <div id="last10Points-7-Reason" class="col"></div>
+                    <div id="last10Points-7-Time" class="col"></div>
                   </div>
                   <div id="last10Points-8" class="last10Points row">
                     <div id="last10Points-8-RecordedBy" class="col"></div>
                     <div id="last10Points-8-PointsModification" class="col"></div>
                     <div id="last10Points-8-Reason" class="col"></div>
+                    <div id="last10Points-8-Time" class="col"></div>
                   </div>
                   <div id="last10Points-9" class="last10Points row">
                     <div id="last10Points-9-RecordedBy" class="col"></div>
                     <div id="last10Points-9-PointsModification" class="col"></div>
                     <div id="last10Points-9-Reason" class="col"></div>
+                    <div id="last10Points-9-Time" class="col"></div>
                   </div>
                   <div id="last10Points-10" class="last10Points row">
                     <div id="last10Points-10-RecordedBy" class="col"></div>
                     <div id="last10Points-10-PointsModification" class="col"></div>
                     <div id="last10Points-10-Reason" class="col"></div>
+                    <div id="last10Points-10-Time" class="col"></div>
                   </div>
                 </div>
               </div>
           </div>
 
-          <div class="col no-padding">
+          <div class="col no-padding" id="top10InCohortCard">
+            <div class="card card-properties text-dark">
+              <div class="card-body">
+                <h5 class="card-title">Cohort Top 10</h5>
+                <p class="card-text">The top 10 students with the most points in your year group.</p>
+                <label for="cohortSelection">Select Year Group: </label>
+                <select id="cohortSelection" onChange="populateTopTen()">
+                  <option value="All">All Students</option>
+                  <option value="K">Kindergarten</option>
+                  <option value="1">Year 1</option>
+                  <option value="2">Year 2</option>
+                  <option value="3">Year 3</option>
+                  <option value="4">Year 4</option>
+                  <option value="5">Year 5</option>
+                  <option value="6">Year 6</option>
+                  <option value="7">Year 7</option>
+                  <option value="8">Year 8</option>
+                  <option value="9">Year 9</option>
+                  <option value="10">Year 10</option>
+                  <option value="11">Year 11</option>
+                  <option value="12">Year 12</option>
+                </select>
+                <div id="top10InCohort-1" class="top10Students row"> 
+                  <div id="top10InCohort-1-Name" class="col">Loading...</div>
+                  <div id="top10InCohort-1-Points" class="col"></div>
+                  <div id="top10InCohort-1-Year" class="col"></div>
+                </div>
+                <div id="top10InCohort-2" class="top10Students row">
+                  <div id="top10InCohort-2-Name" class="col"></div>
+                  <div id="top10InCohort-2-Points" class="col"></div>
+                  <div id="top10InCohort-2-Year" class="col"></div>
+                </div>
+                <div id="top10InCohort-3" class="top10Students row">
+                  <div id="top10InCohort-3-Name" class="col"></div>
+                  <div id="top10InCohort-3-Points" class="col"></div>
+                  <div id="top10InCohort-3-Year" class="col"></div>
+                </div>
+                <div id="top10InCohort-4" class="top10Students row">
+                  <div id="top10InCohort-4-Name" class="col"></div>
+                  <div id="top10InCohort-4-Points" class="col"></div>
+                  <div id="top10InCohort-4-Year" class="col"></div>
+                </div>
+                <div id="top10InCohort-5" class="top10Students row">
+                  <div id="top10InCohort-5-Name" class="col"></div>
+                  <div id="top10InCohort-5-Points" class="col"></div>
+                  <div id="top10InCohort-5-Year" class="col"></div>
+                </div>
+                <div id="top10InCohort-6" class="top10Students row">
+                  <div id="top10InCohort-6-Name" class="col"></div>
+                  <div id="top10InCohort-6-Points" class="col"></div>
+                  <div id="top10InCohort-6-Year" class="col"></div>
+                </div>
+                <div id="top10InCohort-7" class="top10Students row">
+                  <div id="top10InCohort-7-Name" class="col"></div>
+                  <div id="top10InCohort-7-Points" class="col"></div>
+                  <div id="top10InCohort-7-Year" class="col"></div>
+                </div>
+                <div id="top10InCohort-8" class="top10Students row">
+                  <div id="top10InCohort-8-Name" class="col"></div>
+                  <div id="top10InCohort-8-Points" class="col"></div>
+                  <div id="top10InCohort-8-Year" class="col"></div>
+                </div>
+                <div id="top10InCohort-9" class="top10Students row">
+                  <div id="top10InCohort-9-Name" class="col"></div>
+                  <div id="top10InCohort-9-Points" class="col"></div>
+                  <div id="top10InCohort-9-Year" class="col"></div>
+                </div>
+                <div id="top10InCohort-10" class="top10Students row">
+                  <div id="top10InCohort-10-Name" class="col"></div>
+                  <div id="top10InCohort-10-Points" class="col"></div>
+                  <div id="top10InCohort-10-Year" class="col"></div>
+                </div>
+              </div>
+            </div>
+        </div>
+
+          <!-- <div class="col no-padding">
               <div class="card card-properties text-dark">
                 <div class="card-body">
                   <h5 class="card-title">St Greg's Top 10</h5>
@@ -222,82 +314,37 @@
                     </div>
                 </div>
             </div>
-          </div>
-        </div> <!-- row 2-->
+          </div> -->
+        </div> 
 
         <div class="row">
 
           <div class="col no-padding">
-              <div class="card card-properties text-dark">
-                <div class="card-body">
-                  <h5 class="card-title">Cohort Top 10</h5>
-                  <p class="card-text">The top 10 students with the most points in your year group.</p>
-                  <div id="top10InCohort-1" class="top10Students row"> 
-                    <div id="top10InCohort-1-Name" class="col">Loading...</div>
-                    <div id="top10InCohort-1-Points" class="col"></div>
-                  </div>
-                  <div id="top10InCohort-2" class="top10Students row">
-                    <div id="top10InCohort-2-Name" class="col"></div>
-                    <div id="top10InCohort-2-Points" class="col"></div>
-                  </div>
-                  <div id="top10InCohort-3" class="top10Students row">
-                    <div id="top10InCohort-3-Name" class="col"></div>
-                    <div id="top10InCohort-3-Points" class="col"></div>
-                  </div>
-                  <div id="top10InCohort-4" class="top10Students row">
-                    <div id="top10InCohort-4-Name" class="col"></div>
-                    <div id="top10InCohort-4-Points" class="col"></div>
-                  </div>
-                  <div id="top10InCohort-5" class="top10Students row">
-                    <div id="top10InCohort-5-Name" class="col"></div>
-                    <div id="top10InCohort-5-Points" class="col"></div>
-                  </div>
-                  <div id="top10InCohort-6" class="top10Students row">
-                    <div id="top10InCohort-6-Name" class="col"></div>
-                    <div id="top10InCohort-6-Points" class="col"></div>
-                  </div>
-                  <div id="top10InCohort-7" class="top10Students row">
-                    <div id="top10InCohort-7-Name" class="col"></div>
-                    <div id="top10InCohort-7-Points" class="col"></div>
-                  </div>
-                  <div id="top10InCohort-8" class="top10Students row">
-                    <div id="top10InCohort-8-Name" class="col"></div>
-                    <div id="top10InCohort-8-Points" class="col"></div>
-                  </div>
-                  <div id="top10InCohort-9" class="top10Students row">
-                    <div id="top10InCohort-9-Name" class="col"></div>
-                    <div id="top10InCohort-9-Points" class="col"></div>
-                  </div>
-                  <div id="top10InCohort-10" class="top10Students row">
-                    <div id="top10InCohort-10-Name" class="col"></div>
-                    <div id="top10InCohort-10-Points" class="col"></div>
-                  </div>
-                </div>
+            <div class="card card-properties text-dark">
+              <div class="card-body">
+                <h5 class="card-title">Year Competition</h5>
+                <p class="card-text">This displays the points for year group competitions.</p>
+                <div id="kindergartenPoints" class="last10Points">Loading...</div>
+                <div id="year1Points" class="last10Points"></div>
+                <div id="year2Points" class="last10Points"></div>
+                <div id="year3Points" class="last10Points"></div>
+                <div id="year4Points" class="last10Points"></div>
+                <div id="year5Points" class="last10Points"></div>
+                <div id="year6Points" class="last10Points"></div>
+                <div id="year7Points" class="last10Points"></div>
+                <div id="year8Points" class="last10Points"></div>
+                <div id="year9Points" class="last10Points"></div>
+                <div id="year10Points" class="last10Points"></div>
+                <div id="year11Points" class="last10Points"></div>
+                <div id="year12Points" class="last10Points"></div>
               </div>
-          </div>
+            </div>
+        </div>
+        
+          
 
 
-          <div class="col no-padding">
-              <div class="card card-properties text-dark">
-                <div class="card-body">
-                  <h5 class="card-title">Year Competition</h5>
-                  <p class="card-text">This displays the points for year group competitions.</p>
-                  <div id="kindergartenPoints" class="last10Points">Loading...</div>
-                  <div id="year1Points" class="last10Points"></div>
-                  <div id="year2Points" class="last10Points"></div>
-                  <div id="year3Points" class="last10Points"></div>
-                  <div id="year4Points" class="last10Points"></div>
-                  <div id="year5Points" class="last10Points"></div>
-                  <div id="year6Points" class="last10Points"></div>
-                  <div id="year7Points" class="last10Points"></div>
-                  <div id="year8Points" class="last10Points"></div>
-                  <div id="year9Points" class="last10Points"></div>
-                  <div id="year10Points" class="last10Points"></div>
-                  <div id="year11Points" class="last10Points"></div>
-                  <div id="year12Points" class="last10Points"></div>
-                </div>
-              </div>
-          </div>
+          
 
 
         </div> <!-- row 3-->
@@ -325,14 +372,14 @@
                     </div>
                     <div class="modal-footer">
                       <!--<button type="button" class="btn btn-secondary" data-dismiss="modal">Undo</button>-->
-                      <button type="button" class="btn btn-primary"  data-dismiss="modal" id="modalOkayButton">Okay</button>
+                      <button type="button" class="btn btn-primary" data-dismiss="modal" id="modalOkayButton">Okay</button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Impor Firebase SDK -->
+    <!-- Import Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/7.9.3/firebase.js"></script>
 
     <script src="/assets/js/config.js"></script>

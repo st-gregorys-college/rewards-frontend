@@ -13,7 +13,7 @@ firebase.auth().onAuthStateChanged(function(user) {
   }
 });
 
-function showAdministratorLogin(){
+function showAdministratorLogin() {
 
   document.getElementById("userField").style = "display: block";
   document.getElementById("passwordField").style = "display: block";
@@ -26,6 +26,7 @@ function showAdministratorLogin(){
 function login() {
   showError('green', 'Signing into account...');
   firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+
   firebase.auth().signInWithEmailAndPassword(userField.value + '@stgregs.nsw.edu.au', passwordField.value).catch(function(error) {
     showError('red', error.message);
   });
@@ -49,7 +50,7 @@ function loginWithMicrosoft() {
   var provider = new firebase.auth.OAuthProvider('microsoft.com');
 
   provider.setCustomParameters({
-    // Optional "tenant" parameter for Azure AD
+    // Parameter for Azure AD. This must be up to date and correct for Micrososft OAuth to correctly function
     tenant: 'de214aaf-7042-482c-a00c-fab6d7cae45f'
   });
 

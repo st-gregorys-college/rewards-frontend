@@ -156,11 +156,11 @@ function updatePoints(databaseReference, points, isQrRequest) {
         }, function(error) {
             if (error == null) {
               document.getElementById('displayModalButton').click()
-                if (isQrRequest == true) {
-                  document.getElementById('modalOkayButton').setAttribute('onclick','refreshPage()')
-                } else {
-                  document.getElementById('modalOkayButton').setAttribute('onclick','clearAll()')
-                }
+              if (isQrRequest == true) {
+                document.getElementById('modalOkayButton').setAttribute('onclick','refreshPage()')
+              } else {
+                document.getElementById('modalOkayButton').setAttribute('onclick','refreshAfterAddingPoints()')
+              }
             }
         })
     })
@@ -254,12 +254,12 @@ function checkUserAccessLevel() {
       }
     
     // Functions to be called at runtime
-    getSchoolTopTen()
     getYearGroupTotals()
     loadAvatar()
     getDate()
     getRecentPoints()
     cacheStudentData()
+    populateTopTen()
 }
 
 function diagnosticMessages() {
@@ -269,7 +269,6 @@ function diagnosticMessages() {
 // Load student profile
 function isStudent() {
   loadStudentInterface()
-  getCohortTop10()
   displayUserPoints()
   notificationPermission()
   diagnosticMessages()
@@ -407,7 +406,12 @@ function qrWriteToDatabase(studentNumber) {
 }
 
 function refreshPage() {
-    window.location.href = "/"
+  window.location.href = "/"
+}
+
+function refreshAfterAddingPoints() {
+  clearAll()
+  document.getElementById('inputField').value = ""
 }
 
 //* -------------------------------------------------------------------------------------------
@@ -421,9 +425,9 @@ function getSchoolTopTen() {
     var schoolTopTenIndex = 10
 
     snapshot.forEach(function(childSnapshot) {
-      document.getElementById(`top10Students-${schoolTopTenIndex}-Name`).innerText = `${schoolTopTenIndex}.  ${childSnapshot.child('Name').val()}`
-      document.getElementById(`top10Students-${schoolTopTenIndex}-Year`).innerText = `Year: ${childSnapshot.child('YearGroup').val()}`
-      document.getElementById(`top10Students-${schoolTopTenIndex}-Points`).innerText = `Points: ${childSnapshot.child('Points').val()}`
+      document.getElementById(`top10InCohort-${schoolTopTenIndex}-Name`).innerText = `${schoolTopTenIndex}.  ${childSnapshot.child('Name').val()}`
+      document.getElementById(`top10InCohort-${schoolTopTenIndex}-Year`).innerText = `Year: ${childSnapshot.child('YearGroup').val()}`
+      document.getElementById(`top10InCohort-${schoolTopTenIndex}-Points`).innerText = `Points: ${childSnapshot.child('Points').val()}`
 
     schoolTopTenIndex --
     })
@@ -507,56 +511,90 @@ function getCohortTop10() {
   database.ref('Students/').on('value', function(snapshot) {
     var yearXStudents = []
     var index = 0
+    var e = document.getElementById('cohortSelection')
+    var selectedYearGroup = e.options[e.selectedIndex].value
+    console.log("Value changed. Value is now: " + selectedYearGroup)
     
     snapshot.forEach(function(childSnapshot) {
-      if (childSnapshot.val().YearGroup == getUserYearGroup()) {
-        yearXStudents[index] = {Name: childSnapshot.val().Name, Points: childSnapshot.val().Points} // Add year X students to object
+      
+      if (childSnapshot.val().YearGroup == selectedYearGroup) {
+        yearXStudents[index] = {Name: childSnapshot.val().Name, Points: childSnapshot.val().Points, Year: childSnapshot.val().YearGroup} // Add year X students to object
         
         index ++
       }
-
       yearXStudents.sort(sortArray("Points", "desc")) // Sort array based on student points
     })
 
     for (i = 1; i < 11; i ++) {
       document.getElementById(`top10InCohort-${i}-Name`).innerText = `${i}.  ${yearXStudents[i-1].Name}`
       document.getElementById(`top10InCohort-${i}-Points`).innerText = `Points: ${yearXStudents[i-1].Points}`
+      document.getElementById(`top10InCohort-${i}-Year`).innerText = "" //`Year ${yearXStudents[i-1].Year}`
     }
   })
+}
+
+function populateTopTen() {
+  var e = document.getElementById('cohortSelection')
+  var selectedYearGroup = e.options[e.selectedIndex].value
+  if (selectedYearGroup == "All") {
+    getSchoolTopTen()
+  } else {
+    getCohortTop10()
+  }
 }
 
 // TODO: Fix this function, currently doesn't work!
 function getRecentPoints() {
   var databaseReference = database.ref(`Logs/Students/${getCurrentUser(false)}`)
-  var recentTransactionsArray = []
+  var recentStaffArray = []
+  var recentStudentArray = []
 
+  // Change the database reference to the staff one
   if (isUserStudent(getCurrentUser(false)) == false) {
-    // Is staff
     databaseReference = database.ref(`Logs/Staff/${getCurrentUser(false)}`)
   }
 
-  databaseReference.limitToLast(10).orderByKey().on('value', function(snapshot) {
+  // Get the data from firebase using the reference above
+  databaseReference.limitToLast(10).on('value', function(snapshot) {
+    recentStaffArray = []
+    recentStudentArray = []
     var index = 1
 
     snapshot.forEach(function(childSnapshot) {
       if (isUserStudent(getCurrentUser(false)) == false) {
-        // Staff
-        writeToElement(`last10Points-${index}-RecordedBy`, childSnapshot.val().Student)
-        writeToElement(`last10Points-${index}-PointsModification`, childSnapshot.val().Points)
-        writeToElement(`last10Points-${index}-Reason`, childSnapshot.val().Reason)
-  
-        index ++
+        recentStaffArray[index] = {Student: childSnapshot.val().Student, Points: childSnapshot.val().Points, Reason: childSnapshot.val().Reason, Time: `${childSnapshot.val().Time.substring(16,21)} - ${childSnapshot.val().Time.substring(4, 15)}`}
       }else{
-        // Student
-        writeToElement(`last10Points-${index}-RecordedBy`, childSnapshot.val().Staff)
-        writeToElement(`last10Points-${index}-PointsModification`, childSnapshot.val().Points)
-        writeToElement(`last10Points-${index}-Reason`, childSnapshot.val().Reason)
-  
-        index ++
+        recentStudentArray[index] = {Staff: childSnapshot.val().Staff, Points: childSnapshot.val().Points, Reason: childSnapshot.val().Reason, Time: `${childSnapshot.val().Time.substring(16, 21)} - ${childSnapshot.val().Time.substring(4, 15)}`}
       }
+      
+      index ++
     })
+
+    // Reverse order of array to make sure that the latest record is on top
+    recentStudentArray.reverse()
+    recentStaffArray.reverse()
+
+    if (isUserStudent(getCurrentUser(false)) == false) {
+      // Staff
+      for (i = 0; i < recentStaffArray.length -1; i++) {
+        writeToElement(`last10Points-${i + 1}-RecordedBy`, recentStaffArray[i].Student)
+        writeToElement(`last10Points-${i + 1}-PointsModification`, recentStaffArray[i].Points)
+        writeToElement(`last10Points-${i + 1}-Reason`, recentStaffArray[i].Reason)
+        writeToElement(`last10Points-${i + 1}-Time`, recentStaffArray[i].Time)
+      }
+    }else{
+      // Student
+      for (i = 1; i < recentStaffArray.length -1; i++) {
+        writeToElement(`last10Points-${i + 1}-RecordedBy`, recentStudentArray[i].Staff)
+        writeToElement(`last10Points-${i + 1}-PointsModification`, recentStudentArray[i].Points)
+        writeToElement(`last10Points-${i + 1}-Reason`, recentStudentArray[i].Reason)
+        writeToElement(`last10Points-${i + 1}-Time`, recentStudentArray[i].Time)
+      }
+    }
   })
 }
+
+// 
 
 // Load user interface for students
 function loadStudentInterface() {
@@ -831,10 +869,8 @@ function showDropDown(elementId) {
     clearStudents();//? Why is these here twice?
   
     if (elementId != 5) {
-    clearStudents();
-  
-    document.getElementById('studentInformation' + elementId).style = 'display: block';
-    document.getElementById('studentObject' + elementId).style = 'display: block';
+      document.getElementById('studentInformation' + elementId).style = 'display: block';
+      document.getElementById('studentObject' + elementId).style = 'display: block';
     }
   }
   
