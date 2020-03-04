@@ -257,13 +257,9 @@ function checkUserAccessLevel() {
     getYearGroupTotals()
     loadAvatar()
     getDate()
-    //getRecentPoints()
+    getRecentPoints()
     cacheStudentData()
     populateTopTen()
-}
-
-function diagnosticMessages() {
-  console.log(`User's year group is ${getUserYearGroup()}`)
 }
 
 // Load student profile
@@ -271,7 +267,6 @@ function isStudent() {
   loadStudentInterface()
   displayUserPoints()
   notificationPermission()
-  diagnosticMessages()
 }
 
 // Load staff profile
@@ -580,35 +575,43 @@ function getRecentPoints() {
       // Staff
       console.log('Loading Recent Transactions for Staff')
 
-      for (i = 0; i < recentStaffArray.length -1; i++) {
-        writeToElement(`last10Points-${i + 1}-RecordedBy`, recentStaffArray[i].Student)
-        writeToElement(`last10Points-${i + 1}-PointsModification`, recentStaffArray[i].Points)
-        writeToElement(`last10Points-${i + 1}-Reason`, recentStaffArray[i].Reason)
-        writeToElement(`last10Points-${i + 1}-Time`, recentStaffArray[i].Time)
-      }
+      // Display elements
+      dipslayRecentTransactions(recentStaffArray, false)
 
-      // Update UI elements
-      showElement('last10PointsHeadings')
-      hideElement('recentPoints-Loader')
     }else{
       // Student
       console.log('Loading Recent Transactions for Student')
       
-      for (i = 0; i < recentStudentArray.length -1; i++) {
-        writeToElement(`last10Points-${i + 1}-RecordedBy`, recentStudentArray[i].Staff)
-        writeToElement(`last10Points-${i + 1}-PointsModification`, recentStudentArray[i].Points)
-        writeToElement(`last10Points-${i + 1}-Reason`, recentStudentArray[i].Reason)
-        writeToElement(`last10Points-${i + 1}-Time`, recentStudentArray[i].Time)
-      }
-
-      // Update UI elements
-      showElement('last10PointsHeadings')
-      hideElement('recentPoints-Loader')
+      // Display elements
+      dipslayRecentTransactions(recentStudentArray, true)
     }
   })
 }
 
-// 
+function dipslayRecentTransactions(recentArray, isStudent) {
+  for (i = 0; i < recentArray.length -1; i++) {
+    if (isStudent == true) {
+      writeToElement(`last10Points-${i + 1}-RecordedBy`, recentArray[i].Staff)
+    }else{
+      writeToElement(`last10Points-${i + 1}-RecordedBy`, recentArray[i].Student)
+    }
+
+    writeToElement(`last10Points-${i + 1}-PointsModification`, recentArray[i].Points)
+    writeToElement(`last10Points-${i + 1}-Reason`, recentArray[i].Reason)
+    writeToElement(`last10Points-${i + 1}-Time`, recentArray[i].Time)
+  }
+
+  // Show sub headings
+  showElement('last10PointsHeadings')
+
+  // Hide loading circle
+  hideElement('recentPoints-Loader')
+  
+  // Show 10 elements
+  for (i = 1; i < 10; i++) {
+    document.getElementById(`last10Points-${i}`).style = 'visibility: visible'
+  }
+}
 
 // Load user interface for students
 function loadStudentInterface() {

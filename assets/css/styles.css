@@ -203,6 +203,9 @@ body {
     margin-left: auto;
     margin-right: auto;
 
+    margin-top: 143px;
+    margin-bottom: 143px;
+
     border: 5px solid #dbdbdb; /* Background Colour */
     border-top: 5px solid #820024; /* Spinning Colour */
     border-radius: 50%;
