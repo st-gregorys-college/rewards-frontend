@@ -257,7 +257,7 @@ function checkUserAccessLevel() {
     getYearGroupTotals()
     loadAvatar()
     getDate()
-    getRecentPoints()
+    //getRecentPoints()
     cacheStudentData()
     populateTopTen()
 }
@@ -431,6 +431,8 @@ function getSchoolTopTen() {
 
     schoolTopTenIndex --
     })
+
+    showElement('cohortSelectionDropdown')
   })
 }
 
@@ -576,20 +578,32 @@ function getRecentPoints() {
 
     if (isUserStudent(getCurrentUser(false)) == false) {
       // Staff
+      console.log('Loading Recent Transactions for Staff')
+
       for (i = 0; i < recentStaffArray.length -1; i++) {
         writeToElement(`last10Points-${i + 1}-RecordedBy`, recentStaffArray[i].Student)
         writeToElement(`last10Points-${i + 1}-PointsModification`, recentStaffArray[i].Points)
         writeToElement(`last10Points-${i + 1}-Reason`, recentStaffArray[i].Reason)
         writeToElement(`last10Points-${i + 1}-Time`, recentStaffArray[i].Time)
       }
+
+      // Update UI elements
+      showElement('last10PointsHeadings')
+      hideElement('recentPoints-Loader')
     }else{
       // Student
-      for (i = 1; i < recentStaffArray.length -1; i++) {
+      console.log('Loading Recent Transactions for Student')
+      
+      for (i = 0; i < recentStudentArray.length -1; i++) {
         writeToElement(`last10Points-${i + 1}-RecordedBy`, recentStudentArray[i].Staff)
         writeToElement(`last10Points-${i + 1}-PointsModification`, recentStudentArray[i].Points)
         writeToElement(`last10Points-${i + 1}-Reason`, recentStudentArray[i].Reason)
         writeToElement(`last10Points-${i + 1}-Time`, recentStudentArray[i].Time)
       }
+
+      // Update UI elements
+      showElement('last10PointsHeadings')
+      hideElement('recentPoints-Loader')
     }
   })
 }

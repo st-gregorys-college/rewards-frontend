@@ -109,16 +109,24 @@
           <div class="col no-padding">
               <div class="card card-properties text-dark">
                 <div class="card-body">
-                  <h5 class="card-title">My Recent Points</h5>
-                  <p class="card-text">This displays the 10 most recent points to your account, including what teacher awarded you points and for what reason.</p>
-                  <div id="last10Points-Headings" class="last10Points row"> 
-                    <div class="col"><strong>Name</strong></div>
-                    <div class="col"><strong>Points</strong></div>
-                    <div class="col"><strong>Reason</strong></div>
-                    <div class="col"><strong>Time</strong></div>
+                  <h5 class="card-title" style="font-weight: 600; padding-bottom: 6px;">My Recent Points</h5>
+
+                  <!-- Loading Spinner -->
+                    <div class="loader" id="recentPoints-Loader"></div>
+                  <!-- Loading Spinner -->
+
+                  <!-- Sub Headings -->
+                  <div id="last10PointsHeadings" style="display: none">
+                    <div id="last10Points-Headings" class="last10Points last10PointsHeadings row"> 
+                      <div class="col"><strong>Name</strong></div>
+                      <div class="col"><strong>Points</strong></div>
+                      <div class="col"><strong>Reason</strong></div>
+                      <div class="col"><strong>Time</strong></div>
+                    </div>
                   </div>
+
                   <div id="last10Points-1" class="last10Points row"> 
-                    <div id="last10Points-1-RecordedBy" class="col">Loading...</div>
+                    <div id="last10Points-1-RecordedBy" class="col"></div>
                     <div id="last10Points-1-PointsModification" class="col"></div>
                     <div id="last10Points-1-Reason" class="col"></div>
                     <div id="last10Points-1-Time" class="col"></div>
@@ -184,27 +192,32 @@
           <div class="col no-padding" id="top10InCohortCard">
             <div class="card card-properties text-dark">
               <div class="card-body">
-                <h5 class="card-title">Cohort Top 10</h5>
-                <p class="card-text">The top 10 students with the most points in your year group.</p>
-                <label for="cohortSelection">Select Year Group: </label>
-                <select id="cohortSelection" onChange="populateTopTen()">
-                  <option value="All">All Students</option>
-                  <option value="K">Kindergarten</option>
-                  <option value="1">Year 1</option>
-                  <option value="2">Year 2</option>
-                  <option value="3">Year 3</option>
-                  <option value="4">Year 4</option>
-                  <option value="5">Year 5</option>
-                  <option value="6">Year 6</option>
-                  <option value="7">Year 7</option>
-                  <option value="8">Year 8</option>
-                  <option value="9">Year 9</option>
-                  <option value="10">Year 10</option>
-                  <option value="11">Year 11</option>
-                  <option value="12">Year 12</option>
-                </select>
+                <h5 class="card-title" style="font-weight: 600; padding-bottom: 6px;">Top Ten</h5>
+
+                <div id="cohortSelectionDropdown" style="display: none;">
+                  <!-- Select Year Group Dropdown -->
+                  <label for="cohortSelection" style="margin-right: 10px">Select Year Group: </label>
+                  <select id="cohortSelection" onChange="populateTopTen()">
+                    <option value="All">All Students</option>
+                    <option value="K">Kindergarten</option>
+                    <option value="1">Year 1</option>
+                    <option value="2">Year 2</option>
+                    <option value="3">Year 3</option>
+                    <option value="4">Year 4</option>
+                    <option value="5">Year 5</option>
+                    <option value="6">Year 6</option>
+                    <option value="7">Year 7</option>
+                    <option value="8">Year 8</option>
+                    <option value="9">Year 9</option>
+                    <option value="10">Year 10</option>
+                    <option value="11">Year 11</option>
+                    <option value="12">Year 12</option>
+                  </select>
+                  <!-- Select Year Group Dropdown -->
+                </div>
+
                 <div id="top10InCohort-1" class="top10Students row"> 
-                  <div id="top10InCohort-1-Name" class="col">Loading...</div>
+                  <div id="top10InCohort-1-Name" class="col"></div>
                   <div id="top10InCohort-1-Points" class="col"></div>
                   <div id="top10InCohort-1-Year" class="col"></div>
                 </div>
@@ -223,6 +236,11 @@
                   <div id="top10InCohort-4-Points" class="col"></div>
                   <div id="top10InCohort-4-Year" class="col"></div>
                 </div>
+
+                <!-- Loading Spinner -->
+                <div class="loader" id="topTenPoints-Loader"></div>
+                <!-- Loading Spinner -->
+
                 <div id="top10InCohort-5" class="top10Students row">
                   <div id="top10InCohort-5-Name" class="col"></div>
                   <div id="top10InCohort-5-Points" class="col"></div>
@@ -263,7 +281,7 @@
                   <h5 class="card-title">St Greg's Top 10</h5>
                   <p class="card-text">The top 10 students with the most points.</p>
                     <div id="top10Students-1" class="top10Students row"> 
-                      <div id="top10Students-1-Name" class="col">Loading...</div>
+                      <div id="top10Students-1-Name" class="col"></div>
                       <div id="top10Students-1-Year" class="col"></div>
                       <div id="top10Students-1-Points" class="col"></div>
                     </div>
@@ -322,9 +340,13 @@
           <div class="col no-padding">
             <div class="card card-properties text-dark">
               <div class="card-body">
-                <h5 class="card-title">Year Competition</h5>
-                <p class="card-text">This displays the points for year group competitions.</p>
-                <div id="kindergartenPoints" class="last10Points">Loading...</div>
+                <h5 class="card-title" style="font-weight: 600;">Year Competition</h5>
+
+                <!-- Loading Spinner -->
+                <div class="loader" id="yearCompetition-Loader"></div>
+                <!-- Loading Spinner -->
+
+                <div id="kindergartenPoints" class="last10Points"></div>
                 <div id="year1Points" class="last10Points"></div>
                 <div id="year2Points" class="last10Points"></div>
                 <div id="year3Points" class="last10Points"></div>
