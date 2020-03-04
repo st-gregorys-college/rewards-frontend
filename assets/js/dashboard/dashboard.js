@@ -609,7 +609,7 @@ function dipslayRecentTransactions(recentArray, isStudent) {
   
   // Show 10 elements
   for (i = 1; i < 10; i++) {
-    document.getElementById(`last10Points-${i}`).style = 'visibility: visible'
+    document.getElementById(`last10PointsUI-${i}`).style = 'display: block'
   }
 }
 
