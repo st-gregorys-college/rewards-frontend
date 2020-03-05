@@ -111,6 +111,8 @@
                 <div class="card-body">
                   <h5 class="card-title" style="font-weight: 600; padding-bottom: 6px;">My Recent Points</h5>
 
+                  <p id="last10Points-subHeading"></p>
+
                   <!-- Loading Spinner -->
                     <div class="loader" id="recentPoints-Loader"></div>
                   <!-- Loading Spinner -->
@@ -224,6 +226,10 @@
               <div class="card-body">
                 <h5 class="card-title" style="font-weight: 600; padding-bottom: 6px;">Top Ten</h5>
 
+                  <!-- Loading Spinner -->
+                  <div class="loader" id="topTenPoints-Loader"></div>
+                  <!-- Loading Spinner -->
+
                 <div id="cohortSelectionDropdown" style="display: none;">
                   <!-- Select Year Group Dropdown -->
                   <label for="cohortSelection" style="margin-right: 10px">Select Year Group: </label>
@@ -246,56 +252,86 @@
                   <!-- Select Year Group Dropdown -->
                 </div>
 
-                <div id="top10InCohort-1" class="top10Students row"> 
-                  <div id="top10InCohort-1-Name" class="col"></div>
-                  <div id="top10InCohort-1-Points" class="col"></div>
-                  <div id="top10InCohort-1-Year" class="col"></div>
+                <div id="top10InCohortUI-1" style="display: none">
+                  <div id="top10InCohort-1" class="top10Students row"> 
+                    <div id="top10InCohort-1-Name" class="col"></div>
+                    <div id="top10InCohort-1-Points" class="col"></div>
+                    <div id="top10InCohort-1-Year" class="col"></div>
+                  </div>
                 </div>
-                <div id="top10InCohort-2" class="top10Students row">
-                  <div id="top10InCohort-2-Name" class="col"></div>
-                  <div id="top10InCohort-2-Points" class="col"></div>
-                  <div id="top10InCohort-2-Year" class="col"></div>
+
+                <div id="top10InCohortUI-2" style="display: none">
+                  <div id="top10InCohort-2" class="top10Students row">
+                    <div id="top10InCohort-2-Name" class="col"></div>
+                    <div id="top10InCohort-2-Points" class="col"></div>
+                    <div id="top10InCohort-2-Year" class="col"></div>
+                  </div>
                 </div>
-                <div id="top10InCohort-3" class="top10Students row">
-                  <div id="top10InCohort-3-Name" class="col"></div>
-                  <div id="top10InCohort-3-Points" class="col"></div>
-                  <div id="top10InCohort-3-Year" class="col"></div>
+                
+                <div id="top10InCohortUI-3" style="display: none">
+                  <div id="top10InCohort-3" class="top10Students row">
+                    <div id="top10InCohort-3-Name" class="col"></div>
+                    <div id="top10InCohort-3-Points" class="col"></div>
+                    <div id="top10InCohort-3-Year" class="col"></div>
+                  </div>
                 </div>
-                <div id="top10InCohort-4" class="top10Students row">
-                  <div id="top10InCohort-4-Name" class="col"></div>
-                  <div id="top10InCohort-4-Points" class="col"></div>
-                  <div id="top10InCohort-4-Year" class="col"></div>
+
+                <div id="top10InCohortUI-4" style="display: none">
+                  <div id="top10InCohort-4" class="top10Students row">
+                    <div id="top10InCohort-4-Name" class="col"></div>
+                    <div id="top10InCohort-4-Points" class="col"></div>
+                    <div id="top10InCohort-4-Year" class="col"></div>
+                  </div>
                 </div>
-                <div id="top10InCohort-5" class="top10Students row">
-                  <div id="top10InCohort-5-Name" class="col"></div>
-                  <div id="top10InCohort-5-Points" class="col"></div>
-                  <div id="top10InCohort-5-Year" class="col"></div>
+
+                <div id="top10InCohortUI-5" style="display: none">
+                  <div id="top10InCohort-5" class="top10Students row">
+                    <div id="top10InCohort-5-Name" class="col"></div>
+                    <div id="top10InCohort-5-Points" class="col"></div>
+                    <div id="top10InCohort-5-Year" class="col"></div>
+                  </div>
                 </div>
-                <div id="top10InCohort-6" class="top10Students row">
-                  <div id="top10InCohort-6-Name" class="col"></div>
-                  <div id="top10InCohort-6-Points" class="col"></div>
-                  <div id="top10InCohort-6-Year" class="col"></div>
+
+                <div id="top10InCohortUI-6" style="display: none">
+                  <div id="top10InCohort-6" class="top10Students row">
+                    <div id="top10InCohort-6-Name" class="col"></div>
+                    <div id="top10InCohort-6-Points" class="col"></div>
+                    <div id="top10InCohort-6-Year" class="col"></div>
+                  </div>
                 </div>
-                <div id="top10InCohort-7" class="top10Students row">
-                  <div id="top10InCohort-7-Name" class="col"></div>
-                  <div id="top10InCohort-7-Points" class="col"></div>
-                  <div id="top10InCohort-7-Year" class="col"></div>
+
+                <div id="top10InCohortUI-7" style="display: none">
+                  <div id="top10InCohort-7" class="top10Students row">
+                    <div id="top10InCohort-7-Name" class="col"></div>
+                    <div id="top10InCohort-7-Points" class="col"></div>
+                    <div id="top10InCohort-7-Year" class="col"></div>
+                  </div>
                 </div>
-                <div id="top10InCohort-8" class="top10Students row">
-                  <div id="top10InCohort-8-Name" class="col"></div>
-                  <div id="top10InCohort-8-Points" class="col"></div>
-                  <div id="top10InCohort-8-Year" class="col"></div>
+
+                <div id="top10InCohortUI-8" style="display: none">
+                  <div id="top10InCohort-8" class="top10Students row">
+                    <div id="top10InCohort-8-Name" class="col"></div>
+                    <div id="top10InCohort-8-Points" class="col"></div>
+                    <div id="top10InCohort-8-Year" class="col"></div>
+                  </div>
                 </div>
-                <div id="top10InCohort-9" class="top10Students row">
-                  <div id="top10InCohort-9-Name" class="col"></div>
-                  <div id="top10InCohort-9-Points" class="col"></div>
-                  <div id="top10InCohort-9-Year" class="col"></div>
+
+                <div id="top10InCohortUI-9" style="display: none">
+                  <div id="top10InCohort-9" class="top10Students row">
+                    <div id="top10InCohort-9-Name" class="col"></div>
+                    <div id="top10InCohort-9-Points" class="col"></div>
+                    <div id="top10InCohort-9-Year" class="col"></div>
+                  </div>
                 </div>
-                <div id="top10InCohort-10" class="top10Students row">
-                  <div id="top10InCohort-10-Name" class="col"></div>
-                  <div id="top10InCohort-10-Points" class="col"></div>
-                  <div id="top10InCohort-10-Year" class="col"></div>
-                </div>
+
+                <div id="top10InCohortUI-10" style="display: none">
+                  <div id="top10InCohort-10" class="top10Students row">
+                    <div id="top10InCohort-10-Name" class="col"></div>
+                    <div id="top10InCohort-10-Points" class="col"></div>
+                    <div id="top10InCohort-10-Year" class="col"></div>
+                  </div>
+                </div>        
+                
               </div>
             </div>
         </div>

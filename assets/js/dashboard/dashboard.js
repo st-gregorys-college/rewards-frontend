@@ -427,8 +427,18 @@ function getSchoolTopTen() {
     schoolTopTenIndex --
     })
 
-    showElement('cohortSelectionDropdown')
+    showTopTenUI()
   })
+}
+
+function showTopTenUI() {
+  showElement('cohortSelectionDropdown')
+
+  hideElement(`topTenPoints-Loader`)
+
+  for (i = 1; i < 10; i++) {
+    showElement(`top10InCohortUI-${i}`)
+  }
 }
 
 // TODO: Add Junior School
@@ -589,20 +599,27 @@ function getRecentPoints() {
 }
 
 function dipslayRecentTransactions(recentArray, isStudent) {
-  for (i = 0; i < recentArray.length -1; i++) {
-    if (isStudent == true) {
-      writeToElement(`last10Points-${i + 1}-RecordedBy`, recentArray[i].Staff)
-    }else{
-      writeToElement(`last10Points-${i + 1}-RecordedBy`, recentArray[i].Student)
+  if (recentArray.length < 1) {
+    showElement(`last10Points-subHeading`)
+    hideElement('last10PointsHeadings')
+
+    writeToElement(`last10Points-subHeading`, `You currently have no points awarded to you...`)
+  }else{
+    for (i = 0; i < recentArray.length -1; i++) {
+      if (isStudent == true) {
+        writeToElement(`last10Points-${i + 1}-RecordedBy`, recentArray[i].Staff)
+      }else{
+        writeToElement(`last10Points-${i + 1}-RecordedBy`, recentArray[i].Student)
+      }
+  
+      writeToElement(`last10Points-${i + 1}-PointsModification`, recentArray[i].Points)
+      writeToElement(`last10Points-${i + 1}-Reason`, recentArray[i].Reason)
+      writeToElement(`last10Points-${i + 1}-Time`, recentArray[i].Time)
     }
 
-    writeToElement(`last10Points-${i + 1}-PointsModification`, recentArray[i].Points)
-    writeToElement(`last10Points-${i + 1}-Reason`, recentArray[i].Reason)
-    writeToElement(`last10Points-${i + 1}-Time`, recentArray[i].Time)
+    showElement(`last10PointsHeadings`)
+    hideElement(`last10Points-subHeading`)
   }
-
-  // Show sub headings
-  showElement('last10PointsHeadings')
 
   // Hide loading circle
   hideElement('recentPoints-Loader')
