@@ -6,7 +6,7 @@
 //  Copyright (c) 2020 Cooper Beltrami All Rights Reserved.
 //
 
-var coinQuery = firebase.database().ref('Coins');
+var coinQuery = firebase.database().ref('Items/Points');
 
 function postCoin() {
     document.getElementById('incorrect-input-error').style = 'display: none';

@@ -70,13 +70,6 @@
       <div style="background-color: #7CB6E1 ; height: 3px; width: auto;filter: drop-shadow(0 0 15px #333)"></div>
       <div class="container-fluid">
 
-      <!--<div class="alert alert-primary alert-dismissible fade show alertNotification" id="alertNotification" style="display: none" role="alert">
-        Notfication Message
-        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>-->
-
       <div id="searchInterface" style="display: block;">
          
           <div class="row">
@@ -235,13 +228,13 @@
                   <label for="cohortSelection" style="margin-right: 10px">Select Year Group: </label>
                   <select id="cohortSelection" onChange="populateTopTen()">
                     <option value="All">All Students</option>
-                    <option value="K">Kindergarten</option>
+                    <!--<option value="K">Kindergarten</option>
                     <option value="1">Year 1</option>
                     <option value="2">Year 2</option>
                     <option value="3">Year 3</option>
                     <option value="4">Year 4</option>
                     <option value="5">Year 5</option>
-                    <option value="6">Year 6</option>
+                    <option value="6">Year 6</option>-->
                     <option value="7">Year 7</option>
                     <option value="8">Year 8</option>
                     <option value="9">Year 9</option>
@@ -251,6 +244,8 @@
                   </select>
                   <!-- Select Year Group Dropdown -->
                 </div>
+
+                <p id="top10InCohortSubheading" style="display: none">No one has received any points yet...</p>
 
                 <div id="top10InCohortUI-1" style="display: none">
                   <div id="top10InCohort-1" class="top10Students row"> 
@@ -379,11 +374,10 @@
                         </button>
                     </div>
                     <div class="modal-body">
-                        <!-- <h6><b id="studentPointsModal"></b><b id="studentPointsWordingModal"></b> been successfully added to <b id="studentNameModal">Student (00000)</b> in <b id="studentYearModal">Year 0</b>.</h6>     -->
                         <h6 id=modalText></h6>                        
                     </div>
                     <div class="modal-footer">
-                      <!--<button type="button" class="btn btn-secondary" data-dismiss="modal">Undo</button>-->
+                      <button type="button" class="btn btn-primary" data-dismiss="modal" style="display: none" id="modalCancelButton">Cancel</button>
                       <button type="button" class="btn btn-primary" data-dismiss="modal" id="modalOkayButton">Okay</button>
                     </div>
                 </div>
@@ -391,8 +385,8 @@
         </div>
     </div>
 
-    <div class="footer">
-      <p class="footer-text">Version: 1.2.0 Pre Release - Developed by Cooper Beltrami. Robert Bisset broke the scaling on the top two cards...</p>
+    <div class="footer" style="display: none">
+      <p class="footer-text">Version: 1.2.0 Pre Release - Developed by Cooper Beltrami and Robert Bisset</p>
     </div>
 
     <!-- Import Firebase SDK -->

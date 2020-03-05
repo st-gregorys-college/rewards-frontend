@@ -6,7 +6,7 @@
 //  Copyright (c) 2020 Cooper Beltrami All Rights Reserved.
 //
 
-var reasonQuery = firebase.database().ref('Reasons');
+var reasonQuery = firebase.database().ref('Items/Reasons');
 
 function postReason() {
     document.getElementById('incorrect-input-error').style = 'display: none';

@@ -98,7 +98,7 @@ function sortArray(key, order = 'asc') {
 function cacheStudentData() {
   var index = 0
 
-  database.ref('Students/').on('value', function(snapshot) {
+  database.ref('Users/Students/').on('value', function(snapshot) {
     snapshot.forEach(function(childSnapshot) {
       allStudentsData[index] = {Name: childSnapshot.val().Name, StudentNumber: childSnapshot.val().StudentNumber}
 
@@ -115,7 +115,7 @@ function getUserYearGroup() {
   var studentYearGroup
 
   if (isUserStudent(getCurrentUser(false))) {
-    database.ref('Students/').child(getCurrentUser(false)).once('value', function(snapshot) {
+    database.ref('Users/Students/').child(getCurrentUser(false)).once('value', function(snapshot) {
       studentYearGroup = snapshot.val().YearGroup
     })
   }
@@ -124,7 +124,7 @@ function getUserYearGroup() {
 }
 
 function setUserToken(fcmToken) {
-  database.ref('Students/').child(getCurrentUser(false)).update({
+  database.ref('Users/Students/').child(getCurrentUser(false)).update({
     fcmToken: fcmToken
   })
 }
@@ -187,7 +187,7 @@ function hideElement(elementId) {
 
 // Create new staff member database node
 function addStaff(user) {
-    var queryReference = database.ref('Staff/' + getCurrentUser(false).toLowerCase())
+    var queryReference = database.ref('Users/Staff/' + getCurrentUser(false).toLowerCase())
     var userId = getLocalStorageItem('userId')
 
     // Check user type
@@ -218,12 +218,22 @@ firebase.auth().onAuthStateChanged(function(user) {
 
 // Deauthenticate user and return to login page
 function logOut() {    
-    firebase.auth().signOut()
+  writeToElement(`exampleModalLongTitle`, `Sign Out`)
+  writeToElement(`modalText`, `Are you sure you would like to sign out of your current session?`)
+  document.getElementById(`modalOkayButton`).className = 'btn btn-danger'
+  showElement(`modalCancelButton`)
+  document.getElementById(`modalOkayButton`).setAttribute(`onClick`, `deauthenticate()`)
+  writeToElement(`modalOkayButton`, `Sign Out`)
+  document.getElementById(`displayModalButton`).click()
+}
+
+function deauthenticate() {
+  firebase.auth().signOut()
 }
 
 // Check authentication level of current user, call functions accordingly
 function checkUserAccessLevel() {
-    var queryReference = database.ref('Staff/').child(getCurrentUser(false))
+    var queryReference = database.ref('Users/Staff/').child(getCurrentUser(false))
     
     if (isUserStudent(getCurrentUser(false))) {
         // Authenticated as student
@@ -295,21 +305,17 @@ function notificationPermission() {
       console.log('Error Occured: ', err)
   })
 
-  // messaging.onMessage(function(payload) {
-  //   showNotificationAlert(payload)
-  //   console.log('Message: ', payload)
-  // })
+  messaging.onMessage(function(payload) {
+    showNotificationAlert(payload)
+  })
 }
 
 function showNotificationAlert(payload) {
-  document.getElementById(`alertNotification`).innerText = payload.notification.body
-  document.getElementById(`alertNotification`).style = "display: block"
+  writeToElement(`exampleModalLongTitle`, `You Received Points!`)
+  writeToElement(`modalText`, `${payload.notification.body}`)
+  showElement(`modalOkayButton`)
 
-  setTimeout(hideNotificationAlert, 4500)
-}
-
-function hideNotificationAlert() {
-  $('.alertNotification').alert('close')
+  document.getElementById(`displayModalButton`).click()
 }
 
 //* -------------------------------------------------------------------------------------------
@@ -320,7 +326,7 @@ function hideNotificationAlert() {
 function displayUserPoints() {
     var studentNumber = localStorage.getItem('userEmail').substring(0, 5)
 
-    database.ref('Students/').child(studentNumber).on('value', function(snapshot) {
+    database.ref('Users/Students/').child(studentNumber).on('value', function(snapshot) {
         var points = snapshot.child('Points').val()
         
         writeToElement('userPoints', `Points: ${points}`)
@@ -370,17 +376,13 @@ function writeToModal(studentNumber, points) {
     points = points.toString()
     
     if (studentNumber != null) {
-        var databaseReference = database.ref('Students/').child(studentNumber)
+        var databaseReference = database.ref('Users/Students/').child(studentNumber)
 
         databaseReference.once('value', function(snapshot) {
             var studentName = snapshot.child('Name').val()
             var studentYear = snapshot.child('YearGroup').val()
     
             writeToElement('modalText', `<b>${points}</b> ${pointsWording} been added to <b>${studentName} (${studentNumber})</b> in <b>Year ${studentYear}</b>.`)
-            // writeToElement('studentPointsModal', `${points}`)
-            // writeToElement('studentPointsWordingModal', `${pointsWording}`)
-            // writeToElement('studentYearModal', `Year ${studentYear}`)
-            // writeToElement('studentNameModal', `${studentName} (${studentNumber})`)
         })
     }
 }
@@ -392,7 +394,7 @@ function qrWriteToDatabase(studentNumber) {
     var points = 1
     var reasons = "QR"
 
-    var databaseReference = database.ref('Students/').child(studentNumber)
+    var databaseReference = database.ref('Users/Students/').child(studentNumber)
     var logStudentReference = database.ref('Logs/Students').child(studentNumber)
     var logStaffReference = database.ref('Logs/Staff/').child(staff)
 
@@ -416,36 +418,38 @@ function refreshAfterAddingPoints() {
 // TODO: REFACTOR GETSCHOOLTOPTEN()
 // Get top ten students in school from database
 function getSchoolTopTen() {
-  database.ref('Students/').orderByChild('Points').limitToLast(10).on('value', function(snapshot) {
-    var schoolTopTenIndex = 10
+  database.ref('Users/Students/').orderByChild('Points').limitToLast(10).on('value', function(snapshot) {
+    var index = 10
+
+    hideElement(`topTenPoints-Loader`)
+    showElement(`top10InCohortSubheading`)
+    showElement(`cohortSelectionDropdown`)
+    
+    for (i = 1; i < 10; i++) {
+      showElement(`top10InCohortUI-${i}`)
+    }
 
     snapshot.forEach(function(childSnapshot) {
-      document.getElementById(`top10InCohort-${schoolTopTenIndex}-Name`).innerText = `${schoolTopTenIndex}.  ${childSnapshot.child('Name').val()}`
-      document.getElementById(`top10InCohort-${schoolTopTenIndex}-Year`).innerText = `Year: ${childSnapshot.child('YearGroup').val()}`
-      document.getElementById(`top10InCohort-${schoolTopTenIndex}-Points`).innerText = `Points: ${childSnapshot.child('Points').val()}`
+      if (childSnapshot.val().Points != 0) {
+        document.getElementById(`top10InCohort-${index}-Name`).innerText = `${index}.  ${childSnapshot.child('Name').val()}`
+        document.getElementById(`top10InCohort-${index}-Year`).innerText = `Year: ${childSnapshot.child('YearGroup').val()}`
+        document.getElementById(`top10InCohort-${index}-Points`).innerText = `Points: ${childSnapshot.child('Points').val()}`
+        
+        showElement(`top10InCohortUI-${index}`)
+        hideElement(`top10InCohortSubheading`)
+        showElement(`cohortSelectionDropdown`)
+      }
 
-    schoolTopTenIndex --
+      index --
     })
-
-    showTopTenUI()
   })
-}
-
-function showTopTenUI() {
-  showElement('cohortSelectionDropdown')
-
-  hideElement(`topTenPoints-Loader`)
-
-  for (i = 1; i < 11; i++) {
-    showElement(`top10InCohortUI-${i}`)
-  } 
 }
 
 // TODO: Add Junior School
 //? Change case statement to something more elegant
 // Year Group Totals
 function getYearGroupTotals() {
-  var studentQuery = database.ref('Students/');
+  var studentQuery = database.ref('Users/Students/');
 
   studentQuery.on('value', function(snapshot) {
     var kindergartenTotals = 0, year1Totals = 0, year2Totals = 0, year3Totals = 0, year4Totals = 0, year5Totals = 0
@@ -515,13 +519,14 @@ function getYearGroupTotals() {
 
 // Cohort Top 10
 function getCohortTop10() {
-  database.ref('Students/').on('value', function(snapshot) {
+  database.ref('Users/Students/').on('value', function(snapshot) {
     var yearXStudents = []
     var index = 0
     var e = document.getElementById('cohortSelection')
     var selectedYearGroup = e.options[e.selectedIndex].value
-    console.log("Value changed. Value is now: " + selectedYearGroup)
     
+    hideElement(`top10InCohortSubheading`)
+
     snapshot.forEach(function(childSnapshot) {
       
       if (childSnapshot.val().YearGroup == selectedYearGroup) {
@@ -567,6 +572,8 @@ function getRecentPoints() {
     recentStudentArray = []
     var index = 1
 
+    hideElement('last10PointsHeadings')
+
     snapshot.forEach(function(childSnapshot) {
       if (isUserStudent(getCurrentUser(false)) == false) {
         recentStaffArray[index] = {Student: childSnapshot.val().Student, Points: childSnapshot.val().Points, Reason: childSnapshot.val().Reason, Time: `${childSnapshot.val().Time.substring(16,21)} - ${childSnapshot.val().Time.substring(4, 15)}`}
@@ -574,6 +581,7 @@ function getRecentPoints() {
         recentStudentArray[index] = {Staff: childSnapshot.val().Staff, Points: childSnapshot.val().Points, Reason: childSnapshot.val().Reason, Time: `${childSnapshot.val().Time.substring(16, 21)} - ${childSnapshot.val().Time.substring(4, 15)}`}
       }
       
+      showElement(`last10PointsUI-${index}`)
       index ++
     })
 
@@ -661,8 +669,8 @@ function loadAdministratorInterface() {
 
 // Get items from database in snapshot
 function loadDropdownItems() {
-    getDropdownSnapshot('Coins', true)
-    getDropdownSnapshot('Reasons', false)
+    getDropdownSnapshot('Items/Points', true)
+    getDropdownSnapshot('Items/Reasons', false)
 }
 
 // Get a snapshot of data for both points and reasons
@@ -1029,8 +1037,8 @@ function searchStudentDataTest() {
     document.getElementById('error-text-search').style = "display:block; margin-bottom: 0px;";
     document.getElementById('error-text-search').innerText = "Please enter a correct search query.";
   }else{
-    var studentNumberQuery = firebase.database().ref('Students/')
-    var studentNameQuery = firebase.database().ref('Students/')
+    var studentNumberQuery = firebase.database().ref('Users/Students/')
+    var studentNameQuery = firebase.database().ref('Users/Students/')
 
     // TODO: Check if input is an integer and search for student number (isInteger()))
     // TODO: Change forEach to only retreive top five results instead of getting all records and adding five to the array.
@@ -1122,7 +1130,7 @@ function updateStudentData(elementId) {
   var points = 0
   var reason = ''
 
-  var databaseReference = database.ref('Students/').child(studentNumber)
+  var databaseReference = database.ref('Users/Students/').child(studentNumber)
   var logStudentReference = database.ref('Logs/Students').child(studentNumber)
   var logStaffReference = database.ref('Logs/Staff/').child(staff)
 

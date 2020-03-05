@@ -74,7 +74,7 @@ function keepExistingData() {
 }
 
 function removeNode(points, name, studentNumber, yearGroup) {
-  firebase.database().ref('Students/').set({
+  firebase.database().ref('Users/Students/').set({
     // Set nothing to remove node
   }, function(error) {
     if (error) {
@@ -90,7 +90,7 @@ function removeNode(points, name, studentNumber, yearGroup) {
 
 function writeUserData(points, name, studentNumber, yearGroup) {
   // Write to firebase database
-  firebase.database().ref('Students/').child(studentNumber).set({
+  firebase.database().ref('Users/Students/').child(studentNumber).set({
     Points: parseInt(points),
     YearGroup: yearGroup,
     Name: name,
