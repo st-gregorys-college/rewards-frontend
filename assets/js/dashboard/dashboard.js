@@ -548,6 +548,14 @@ function getCohortTop10() {
 function populateTopTen() {
   var e = document.getElementById('cohortSelection')
   var selectedYearGroup = e.options[e.selectedIndex].value
+  
+  // Wipe out existing values
+  for (i = 1; i < 11; i ++) {
+    document.getElementById(`top10InCohort-${i}-Name`).innerText = ""
+    document.getElementById(`top10InCohort-${i}-Points`).innerText = ""
+    document.getElementById(`top10InCohort-${i}-Year`).innerText = ""
+  }
+
   if (selectedYearGroup == "All") {
     getSchoolTopTen()
   } else {
