@@ -217,7 +217,9 @@ firebase.auth().onAuthStateChanged(function(user) {
 })
 
 // Deauthenticate user and return to login page
-function logOut() {    
+function logOut() { 
+  console.log('FLAG')
+  
   writeToElement(`exampleModalLongTitle`, `Sign Out`)
   writeToElement(`modalText`, `Are you sure you would like to sign out of your current session?`)
   document.getElementById(`modalOkayButton`).className = 'btn btn-danger'

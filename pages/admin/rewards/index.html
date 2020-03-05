@@ -50,14 +50,17 @@
                 </li>
               </ul>
           
-              <!-- Logout Link -->
-              <ul class="navbar-nav mr">
-                <li class="nav-item">
-                  <span class="avatar" onclick="logOut()" style="cursor: hand;">
-                    <p class="avatar-text" id="avatarInitials">SG</p>
-                  </span>
-                </li>
-              </ul>
+               <!-- Logout Link -->
+                <ul class="navbar-nav mr">
+                    <li class="nav-item"  style="padding-right: 20px;">
+                    <a class="nav-link" id="userPoints" style="color: white; cursor: default;"></a>
+                    </li>
+                    <li class="nav-item">
+                    <span class="avatar" onclick="logOut()" style="cursor: hand;">
+                        <p class="avatar-text" id="avatarInitials">SG</p>
+                    </span>
+                    </li>
+                </ul>
             </div>
           </nav>
           <div style="background-color: #7CB6E1 ; height: 3px; width: auto;filter: drop-shadow(0 0 15px #333)"></div>
@@ -69,7 +72,7 @@
                     <p class="card-text">1000 points</p>
                 </div>
                 <div class="card-body" style="margin-bottom: 0px; padding-bottom: 0;">
-                    <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                    <button type="button" class="btn btn-primary" onclick="redeemReward()" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>            
             <div class="card rewards-cards">
@@ -78,7 +81,7 @@
                     <p class="card-text">500 points</p>
                 </div>
                 <div class="card-body">
-                    <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                    <button type="button" class="btn btn-primary" onclick="redeemReward()" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
             <div class="card rewards-cards">
@@ -87,7 +90,7 @@
                     <p class="card-text">100 points</p>
                 </div>
                 <div class="card-body">
-                    <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                    <button type="button" class="btn btn-primary" onclick="redeemReward()" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
             <div class="card rewards-cards">
@@ -96,7 +99,7 @@
                     <p class="card-text">50 points</p>
                 </div>
                 <div class="card-body">
-                    <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                    <button type="button" class="btn btn-primary" onclick="redeemReward()" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
             <div class="card rewards-cards">
@@ -105,7 +108,7 @@
                     <p class="card-text">200 points</p>
                 </div>
                 <div class="card-body">
-                    <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                    <button type="button" class="btn btn-primary" onclick="redeemReward()" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
             <div class="card rewards-cards">
@@ -114,7 +117,7 @@
                     <p class="card-text">200 points</p>
                 </div>
                 <div class="card-body">
-                    <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                    <button type="button" class="btn btn-primary" onclick="redeemReward()" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
             <div class="card rewards-cards">
@@ -123,7 +126,7 @@
                     <p class="card-text">200 points</p>
                 </div>
                 <div class="card-body">
-                    <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                    <button type="button" class="btn btn-primary" onclick="redeemReward()" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
             <div class="card rewards-cards">
@@ -132,7 +135,7 @@
                     <p class="card-text">100 points</p>
                 </div>
                 <div class="card-body">
-                    <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                    <button type="button" class="btn btn-primary" onclick="redeemReward()" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
             <div class="card rewards-cards">
@@ -141,7 +144,7 @@
                     <p class="card-text">500 points</p>
                 </div>
                 <div class="card-body">
-                    <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                    <button type="button" class="btn btn-primary" onclick="redeemReward()" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
             <div class="card rewards-cards">
@@ -150,7 +153,7 @@
                     <p class="card-text">700 points</p>
                 </div>
                 <div class="card-body">
-                    <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                    <button type="button" class="btn btn-primary" onclick="redeemReward()" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
             <div class="card rewards-cards">
@@ -159,7 +162,7 @@
                     <p class="card-text">700 points</p>
                 </div>
                 <div class="card-body">
-                    <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                    <button type="button" class="btn btn-primary" onclick="redeemReward()" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
             <div class="card rewards-cards">
@@ -168,7 +171,7 @@
                     <p class="card-text">700 points</p>
                 </div>
                 <div class="card-body">
-                    <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                    <button type="button" class="btn btn-primary" onclick="redeemReward()" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
             <div class="card rewards-cards">
@@ -177,7 +180,7 @@
                     <p class="card-text">1000 points</p>
                 </div>
                 <div class="card-body">
-                    <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                    <button type="button" class="btn btn-primary" onclick="redeemReward()" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
             <div class="card rewards-cards">
@@ -186,7 +189,7 @@
                     <p class="card-text">5000 points</p>
                 </div>
                 <div class="card-body">
-                    <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                    <button type="button" class="btn btn-primary" onclick="redeemReward()" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
             <div class="card rewards-cards">
@@ -195,7 +198,7 @@
                     <p class="card-text">7500 points</p>
                 </div>
                 <div class="card-body">
-                    <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                    <button type="button" class="btn btn-primary" onclick="redeemReward()" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
             <div class="card rewards-cards">
@@ -204,7 +207,7 @@
                     <p class="card-text">10000 points</p>
                 </div>
                 <div class="card-body">
-                    <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                    <button type="button" class="btn btn-primary" onclick="redeemReward()" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
             <div class="card rewards-cards">
@@ -213,41 +216,43 @@
                     <p class="card-text">10000 points</p>
                 </div>
                 <div class="card-body">
-                    <button type="button" class="btn btn-primary" onclick="" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                    <button type="button" class="btn btn-primary" onclick="redeemReward()" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
                 </div>
             </div>
         </div>
 
         <!-- Modal Trigger Button -->
-        <button style="display: block" id="displayModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">Launch Modal</button>
+        <button style="display: none" id="displayModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">Launch Modal</button>
   
         <!-- Modal -->
         <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="color: black;">
             <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalLongTitle">Reward Purchase</h5>
+                        <h5 class="modal-title" id="exampleModalLongTitle">Points Successfully Added</h5>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
                     </div>
                     <div class="modal-body">
-                        <!-- <h6><b id="studentPointsModal"></b><b id="studentPointsWordingModal"></b> been successfully added to <b id="studentNameModal">Student (00000)</b> in <b id="studentYearModal">Year 0</b>.</h6>     -->
                         <h6 id=modalText></h6>                        
                     </div>
                     <div class="modal-footer">
-                      <!--<button type="button" class="btn btn-secondary" data-dismiss="modal">Undo</button>-->
-                      <button type="button" class="btn btn-primary" data-dismiss="modal" id="modalOkayButton">Okay</button>
+                      <button type="button" class="btn btn-primary" data-dismiss="modal" id="modalCancelButton">Cancel</button>
+                      <button type="button" class="btn btn-danger" data-dismiss="modal" id="modalOkayButton" onclick="deauthenticate()">Sign Out</button>
                     </div>
                 </div>
             </div>
-        </div>
+        </div>        
+
         <div class="footer">
             <p class="footer-text">Version: 1.2.0 Pre Release - Developed by Cooper Beltrami and Robert Bisset</p>
         </div>
     </div>
-        <script src="httzps://www.gstatic.com/firebasejs/4.8.1/firebase.js"></script>
-        <script src="../../../../assets/js/config.js"></script>
-        <script src="/assets/js/rewards/rewards.js"></script>
+        <!-- Import Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/7.9.3/firebase.js"></script>
+
+    <script src="/assets/js/config.js"></script>
+    <script src="/assets/js/rewards/rewards.js"></script>
     </body>
 </html>
