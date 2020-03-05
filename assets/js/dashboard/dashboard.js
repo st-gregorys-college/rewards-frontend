@@ -324,10 +324,10 @@ function showNotificationAlert(payload) {
 
 // Display current user points total
 function displayUserPoints() {
-    var studentNumber = localStorage.getItem('userEmail').substring(0, 5)
+    var studentNumber = getCurrentUser(false)
 
     database.ref('Users/Students/').child(studentNumber).on('value', function(snapshot) {
-        var points = snapshot.child('Points').val()
+        var points = snapshot.val().Points
         
         writeToElement('userPoints', `Points: ${points}`)
     })
