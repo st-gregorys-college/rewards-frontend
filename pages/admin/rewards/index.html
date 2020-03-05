@@ -218,7 +218,35 @@
             </div>
         </div>
 
-        <script src="https://www.gstatic.com/firebasejs/4.8.1/firebase.js"></script>
+        <!-- Modal Trigger Button -->
+        <button style="display: block" id="displayModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">Launch Modal</button>
+  
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="color: black;">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLongTitle">Reward Purchase</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <!-- <h6><b id="studentPointsModal"></b><b id="studentPointsWordingModal"></b> been successfully added to <b id="studentNameModal">Student (00000)</b> in <b id="studentYearModal">Year 0</b>.</h6>     -->
+                        <h6 id=modalText></h6>                        
+                    </div>
+                    <div class="modal-footer">
+                      <!--<button type="button" class="btn btn-secondary" data-dismiss="modal">Undo</button>-->
+                      <button type="button" class="btn btn-primary" data-dismiss="modal" id="modalOkayButton">Okay</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <p class="footer-text">Version: 1.2.0 Pre Release - Developed by Cooper Beltrami and Robert Bisset</p>
+        </div>
+    </div>
+        <script src="httzps://www.gstatic.com/firebasejs/4.8.1/firebase.js"></script>
         <script src="../../../../assets/js/config.js"></script>
         <script src="/assets/js/rewards/rewards.js"></script>
     </body>

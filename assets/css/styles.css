@@ -182,10 +182,13 @@ body {
 
   .footer {
     background-color: #820024;
-    text-align: center;
-    height: 40px;
+    position: relative;
     width: 100%;
-    overflow: hidden;
+  }
+
+  .footer-text {
+    text-align: center;
+    padding: 10px;
   }
 
   .alertNotification {
@@ -217,4 +220,8 @@ body {
   @keyframes spin {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
+  }
+
+  .pointsCardDisplay {
+    min-height: 410px;
   }

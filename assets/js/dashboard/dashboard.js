@@ -436,9 +436,9 @@ function showTopTenUI() {
 
   hideElement(`topTenPoints-Loader`)
 
-  for (i = 1; i < 10; i++) {
+  for (i = 1; i < 11; i++) {
     showElement(`top10InCohortUI-${i}`)
-  }
+  } 
 }
 
 // TODO: Add Junior School
