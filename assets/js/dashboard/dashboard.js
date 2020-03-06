@@ -238,12 +238,11 @@ function checkUserAccessLevel() {
     var queryReference = database.ref('Users/Staff/').child(getCurrentUser(false))
     
     if (isUserStudent(getCurrentUser(false))) {
-        // Authenticated as student
-        isStudent()
-
+      // Authenticated as student
+      database.ref('Users/Students/')
     } else {
         // Check if staff member exists in database
-        queryReference.once('value', function(snapshot) {          
+        queryReference.once('value', function(snapshot) {
             if (snapshot.val() == null) {
                 // Staff member doesn't exist yet
                 addStaff(getCurrentUser(false))
