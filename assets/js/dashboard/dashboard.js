@@ -28,158 +28,7 @@ var allStudentsData = [];
 //* RETURN & SUB FUNCTIONS
 //* -------------------------------------------------------------------------------------------
 
-// Get data from localstorage item
-function getLocalStorageItem(key) {
-    return localStorage.getItem(key)
-}
 
-// Get the username or email address of the currently authenticated user
-function getCurrentUser(displayEmailAddress) {
-    if (displayEmailAddress == true) {
-        return getLocalStorageItem('userEmail')
-    }else{
-        return getLocalStorageItem('userEmail').replace('@stgregs.nsw.edu.au', '')
-    }
-}
-
-// Return if a user is a student
-function isUserStudent(user) {
-    if (user.startsWith(5) || user.startsWith(6)) {
-        return true
-    }else{
-        return false        
-    }
-}
-
-// Write text to element innerText
-function writeToElement(elementId, elementText) {
-    document.getElementById(elementId).innerHTML = elementText
-}
-
-// Return current date
-function getDate() {
-    var currentDate = new Date().toString().replace(' GMT+1100 (Australian Eastern Daylight Time)', '')
-    return currentDate
-}
-
-// Return first and last name of authenticated user
-function getCurrentUserName() {
-    var firstName = getLocalStorageItem('userFirst')
-    var lastName = getLocalStorageItem('userLast')
-
-    return `${firstName} ${lastName}`
-} 
-
-// https://www.sitepoint.com/sort-an-array-of-objects-in-javascript/
-function sortArray(key, order = 'asc') {
-  return function innerSort(a, b) {
-    if (!a.hasOwnProperty(key) || !b.hasOwnProperty(key)) {
-      // property doesn't exist on either object
-      return 0;
-    }
-
-    const varA = (typeof a[key] === 'string')
-      ? a[key].toUpperCase() : a[key];
-    const varB = (typeof b[key] === 'string')
-      ? b[key].toUpperCase() : b[key];
-
-    let comparison = 0;
-    if (varA > varB) {
-      comparison = 1;
-    } else if (varA < varB) {
-      comparison = -1;
-    }
-    return (
-      (order === 'desc') ? (comparison * -1) : comparison
-    );
-  };
-}
-
-function cacheStudentData() {
-  var index = 0
-
-  database.ref('Users/Students/').on('value', function(snapshot) {
-    snapshot.forEach(function(childSnapshot) {
-      allStudentsData[index] = {Name: childSnapshot.val().Name, StudentNumber: childSnapshot.val().StudentNumber}
-
-      index ++
-    })
-
-    // Sort array in ascending order
-    allStudentsData.sort(sortArray("Name"))
-  })
-}
-
-// TODO: Get this to work correctly.
-function getUserYearGroup() {
-  var studentYearGroup
-
-  if (isUserStudent(getCurrentUser(false))) {
-    database.ref('Users/Students/').child(getCurrentUser(false)).once('value', function(snapshot) {
-      studentYearGroup = snapshot.val().YearGroup
-    })
-  }
-
-  return studentYearGroup
-}
-
-function setUserToken(fcmToken) {
-  database.ref('Users/Students/').child(getCurrentUser(false)).update({
-    fcmToken: fcmToken
-  })
-}
-
-// Write new log to database
-function writeDatabaseLog(staff, student, points, time, reason, studentPushRequest, staffPushRequest) {
-    studentPushRequest.push({
-        Reason: reason,
-        Time: time,
-        Points: points,
-        Staff: staff
-    })
-
-    staffPushRequest.push({
-        Reason: reason,
-        Time: time,
-        Points: points,
-        Student: student
-    })
-}
-
-// Update student points
-function updatePoints(databaseReference, points, isQrRequest) {
-    databaseReference.once('value', function(snapshot) {
-        var updatedPoints = parseInt(snapshot.child('Points').val(), 10) + parseInt(points)
-
-        databaseReference.update({
-            Points: updatedPoints
-        }, function(error) {
-            if (error == null) {
-              document.getElementById('displayModalButton').click()
-              if (isQrRequest == true) {
-                document.getElementById('modalOkayButton').setAttribute('onclick','refreshPage()')
-              } else {
-                document.getElementById('modalOkayButton').setAttribute('onclick','refreshAfterAddingPoints()')
-              }
-            }
-        })
-    })
-}
-
-// Show element from hidden state
-function showElement(elementId) {
-    document.getElementById(elementId).style = 'display: block'
-}
-
-// Show element from hidden state
-function showElement(elementId) {
-    document.getElementById(elementId).style = 'display: block'
-}
-
-// Hide element from visible state
-function hideElement(elementId) {
-    document.getElementById(elementId).style = 'display: none'
-}
 
 //* -------------------------------------------------------------------------------------------
 //* USERS & AUTHENTICATION
@@ -216,22 +65,7 @@ firebase.auth().onAuthStateChanged(function(user) {
     }
 })
 
-// Deauthenticate user and return to login page
-function logOut() { 
-  console.log('FLAG')
-  
-  writeToElement(`exampleModalLongTitle`, `Sign Out`)
-  writeToElement(`modalText`, `Are you sure you would like to sign out of your current session?`)
-  document.getElementById(`modalOkayButton`).className = 'btn btn-danger'
-  showElement(`modalCancelButton`)
-  document.getElementById(`modalOkayButton`).setAttribute(`onClick`, `deauthenticate()`)
-  writeToElement(`modalOkayButton`, `Sign Out`)
-  document.getElementById(`displayModalButton`).click()
-}
 
-function deauthenticate() {
-  firebase.auth().signOut()
-}
 
 // Check authentication level of current user, call functions accordingly
 function checkUserAccessLevel() {
@@ -502,19 +336,19 @@ function getYearGroupTotals() {
           }
       });
 
-    document.getElementById("kindergartenPoints").innerText = `Kindergarten: ${kindergartenTotals}`;
-    document.getElementById("year1Points").innerText = `Year 1: ${year1Totals}`;
-    document.getElementById("year2Points").innerText = `Year 2: ${year2Totals}`; 
-    document.getElementById("year3Points").innerText = `Year 3: ${year3Totals}`; 
-    document.getElementById("year4Points").innerText = `Year 4: ${year4Totals}`; 
-    document.getElementById("year5Points").innerText = `Year 5: ${year5Totals}`; 
-    document.getElementById("year6Points").innerText = `Year 6: ${year6Totals}`;
-    document.getElementById("year7Points").innerText = `Year 7: ${year7Totals}`;
-    document.getElementById("year8Points").innerText = `Year 8: ${year8Totals}`; 
-    document.getElementById("year9Points").innerText = `Year 9: ${year9Totals}`; 
-    document.getElementById("year10Points").innerText = `Year 10: ${year10Totals}`; 
-    document.getElementById("year11Points").innerText = `Year 11: ${year11Totals}`; 
-    document.getElementById("year12Points").innerText = `Year 12: ${year12Totals}`;
+    writeToElement("kindergartenPoints", `<b>Kindergarten: </b> ${kindergartenTotals}`)
+    writeToElement("year1Points", `<b>Year 1: </b> ${year1Totals}`)
+    writeToElement("year2Points", `<b>Year 2: </b> ${year2Totals}`)
+    writeToElement("year3Points", `<b>Year 3: </b> ${year3Totals}`)
+    writeToElement("year4Points", `<b>Year 4: </b> ${year4Totals}`)
+    writeToElement("year5Points", `<b>Year 5: </b> ${year5Totals}`)
+    writeToElement("year6Points", `<b>Year 6: </b> ${year6Totals}`)
+    writeToElement("year7Points", `<b>Year 7: </b> ${year7Totals}`)
+    writeToElement("year8Points", `<b>Year 8: </b> ${year8Totals}`)
+    writeToElement("year9Points", `<b>Year 9: </b> ${year9Totals}`)
+    writeToElement("year10Points", `<b>Year 10: </b> ${year10Totals}`)
+    writeToElement("year11Points", `<b>Year 11: </b> ${year11Totals}`)
+    writeToElement("year12Points", `<b>Year 12: </b> ${year12Totals}`)
   })
 }
 
