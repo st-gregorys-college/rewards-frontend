@@ -34,7 +34,7 @@ function getCurrentUser(displayEmailAddress) {
 function isUserStudent(user) {
     if (user.startsWith(5) || user.startsWith(6)) {
         return true
-    }else{
+    } else {
         return false        
     }
 }
@@ -78,11 +78,6 @@ function logOut() {
 
 
   
-// Show element from hidden state
-function showElement(elementId) {
-    document.getElementById(elementId).style = 'display: block'
-}
-
 // Show element from hidden state
 function showElement(elementId) {
     document.getElementById(elementId).style = 'display: block'
