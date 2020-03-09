@@ -422,9 +422,9 @@ function getRecentPoints() {
 
     snapshot.forEach(function(childSnapshot) {
       if (isUserStudent(getCurrentUser(false)) == false) {
-        recentStaffArray[index] = {Student: childSnapshot.val().Student, Points: childSnapshot.val().Points, Reason: childSnapshot.val().Reason, Time: `${childSnapshot.val().Time.substring(16,21)} - ${childSnapshot.val().Time.substring(4, 15)}`}
+        recentStaffArray[index] = {Student: childSnapshot.val().Student, Points: childSnapshot.val().Points, Reason: childSnapshot.val().Reason, Time: `${childSnapshot.val().Time.substring(16,21)} - ${childSnapshot.val().Time.substring(8, 10)} ${childSnapshot.val().Time.substring(4, 7)}`}
       }else{
-        recentStudentArray[index] = {Staff: childSnapshot.val().Staff, Points: childSnapshot.val().Points, Reason: childSnapshot.val().Reason, Time: `${childSnapshot.val().Time.substring(16, 21)} - ${childSnapshot.val().Time.substring(4, 15)}`}
+        recentStudentArray[index] = {Staff: childSnapshot.val().Staff, Points: childSnapshot.val().Points, Reason: childSnapshot.val().Reason, Time: `${childSnapshot.val().Time.substring(16, 21)} - ${childSnapshot.val().Time.substring(9, 10)} ${childSnapshot.val().Time.substring(4, 7)}`}
       }
       
       showElement(`last10PointsUI-${index}`)
