@@ -220,3 +220,7 @@ body {
   .pointsCardDisplay {
     min-height: 420px;
   }
+
+  .topInCohortData {
+    /* min-width: 150px */
+  }

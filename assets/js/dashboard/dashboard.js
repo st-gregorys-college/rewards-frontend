@@ -255,13 +255,6 @@ function refreshAfterAddingPoints() {
 function getSchoolTopTen() {
   database.ref('Users/Students/').orderByChild('Points').limitToLast(10).on('value', function(snapshot) {
     var index = 10
-
-    writeToElement(`topTenInCohortHeaderYear`,`<strong>Year<strong>`)
-    hideElement(`topTenPoints-Loader`)
-    showElement(`topTenInCohortHeaders`)
-    showElement(`top10InCohortSubheading`)
-    showElement(`cohortSelectionDropdown`)
-    hideElement(`top10InCohortSubheading`)
     
     for (i = 1; i < 11; i++) {
       showElement(`top10InCohortUI-${i}`)
@@ -280,7 +273,64 @@ function getSchoolTopTen() {
       index --
     })
   })
+
+  writeToElement(`topTenInCohortHeaderYear`,`<strong>Year<strong>`)
+  showElement(`topTenInCohortHeaders`)
+  showElement(`top10InCohortSubheading`)
+  showElement(`cohortSelectionDropdown`)
+  hideElement(`top10InCohortSubheading`)
+  hideElement(`topTenPoints-Loader`)
 }
+
+
+// Cohort Top 10
+function getCohortTop10() {
+  database.ref('Users/Students/').on('value', function(snapshot) {
+    var yearXStudents = []
+    var index = 0
+    var e = document.getElementById('cohortSelection')
+    var selectedYearGroup = e.options[e.selectedIndex].value
+    
+    hideElement(`top10InCohortSubheading`)
+    writeToElement(`topTenInCohortHeaderYear`,"")
+
+    snapshot.forEach(function(childSnapshot) {
+      
+      if (childSnapshot.val().YearGroup == selectedYearGroup) {
+        yearXStudents[index] = {Name: childSnapshot.val().Name, Points: childSnapshot.val().Points, Year: childSnapshot.val().YearGroup} // Add year X students to object
+        
+        index ++
+      }
+      yearXStudents.sort(sortArray("Points", "desc")) // Sort array based on student points
+    })
+
+    for (i = 1; i < 11; i ++) {
+      document.getElementById(`top10InCohort-${i}-Name`).innerHTML = `<strong>${i}.</strong>  ${yearXStudents[i-1].Name}`
+      document.getElementById(`top10InCohort-${i}-Points`).innerText = `${yearXStudents[i-1].Points}`
+      document.getElementById(`top10InCohort-${i}-Year`).innerText = "" //`Year ${yearXStudents[i-1].Year}`
+    }
+  })
+}
+
+
+function populateTopTen() {
+  var e = document.getElementById('cohortSelection')
+  var selectedYearGroup = e.options[e.selectedIndex].value
+  
+  // Wipe out existing values
+  for (i = 1; i < 11; i ++) {
+    document.getElementById(`top10InCohort-${i}-Name`).innerText = ""
+    document.getElementById(`top10InCohort-${i}-Points`).innerText = ""
+    document.getElementById(`top10InCohort-${i}-Year`).innerText = ""
+  }
+
+  if (selectedYearGroup == "All") {
+    getSchoolTopTen()
+  } else {
+    getCohortTop10()
+  }
+}
+
 
 // TODO: Add Junior School
 //? Change case statement to something more elegant
@@ -351,55 +401,15 @@ function getYearGroupTotals() {
     writeToElement("year10Points", `<strong>Year 10: </strong> ${year10Totals}`)
     writeToElement("year11Points", `<strong>Year 11: </strong> ${year11Totals}`)
     writeToElement("year12Points", `<strong>Year 12: </strong> ${year12Totals}`)
+
+    hideElement(`yearGroupTotals-Loader`)
+    document.getElementById("YearGroupTotals").style.display = "flex"
+
   })
-}
-
-// Cohort Top 10
-function getCohortTop10() {
-  database.ref('Users/Students/').on('value', function(snapshot) {
-    var yearXStudents = []
-    var index = 0
-    var e = document.getElementById('cohortSelection')
-    var selectedYearGroup = e.options[e.selectedIndex].value
-    
-    hideElement(`top10InCohortSubheading`)
-    writeToElement(`topTenInCohortHeaderYear`,"")
-
-    snapshot.forEach(function(childSnapshot) {
-      
-      if (childSnapshot.val().YearGroup == selectedYearGroup) {
-        yearXStudents[index] = {Name: childSnapshot.val().Name, Points: childSnapshot.val().Points, Year: childSnapshot.val().YearGroup} // Add year X students to object
-        
-        index ++
-      }
-      yearXStudents.sort(sortArray("Points", "desc")) // Sort array based on student points
-    })
-
-    for (i = 1; i < 11; i ++) {
-      document.getElementById(`top10InCohort-${i}-Name`).innerText = `${i}.  ${yearXStudents[i-1].Name}`
-      document.getElementById(`top10InCohort-${i}-Points`).innerText = `Points: ${yearXStudents[i-1].Points}`
-      document.getElementById(`top10InCohort-${i}-Year`).innerText = "" //`Year ${yearXStudents[i-1].Year}`
-    }
-  })
-}
-
-function populateTopTen() {
-  var e = document.getElementById('cohortSelection')
-  var selectedYearGroup = e.options[e.selectedIndex].value
   
-  // Wipe out existing values
-  for (i = 1; i < 11; i ++) {
-    document.getElementById(`top10InCohort-${i}-Name`).innerText = ""
-    document.getElementById(`top10InCohort-${i}-Points`).innerText = ""
-    document.getElementById(`top10InCohort-${i}-Year`).innerText = ""
-  }
-
-  if (selectedYearGroup == "All") {
-    getSchoolTopTen()
-  } else {
-    getCohortTop10()
-  }
 }
+
+
 
 // TODO: Fix this function, currently doesn't work!
 function getRecentPoints() {
