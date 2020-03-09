@@ -268,10 +268,11 @@ function getSchoolTopTen() {
     }
 
     snapshot.forEach(function(childSnapshot) {
+
       if (childSnapshot.val().Points != 0) {
         document.getElementById(`top10InCohort-${index}-Name`).innerText = `${index}.  ${childSnapshot.child('Name').val()}`
-        document.getElementById(`top10InCohort-${index}-Year`).innerText = `Year: ${childSnapshot.child('YearGroup').val()}`
-        document.getElementById(`top10InCohort-${index}-Points`).innerText = `Points: ${childSnapshot.child('Points').val()}`
+        document.getElementById(`top10InCohort-${index}-Year`).innerText = `${childSnapshot.child('YearGroup').val()}`
+        document.getElementById(`top10InCohort-${index}-Points`).innerText = `${childSnapshot.child('Points').val()}`
         
         showElement(`top10InCohortUI-${index}`)
       }
