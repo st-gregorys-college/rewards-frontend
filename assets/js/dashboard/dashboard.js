@@ -261,7 +261,7 @@ function getSchoolTopTen() {
     showElement(`topTenInCohortHeaders`)
     showElement(`top10InCohortSubheading`)
     showElement(`cohortSelectionDropdown`)
-    hideElement('top10InCohortSubheading')
+    hideElement(`top10InCohortSubheading`)
     
     for (i = 1; i < 11; i++) {
       showElement(`top10InCohortUI-${i}`)
