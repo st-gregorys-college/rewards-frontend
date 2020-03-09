@@ -217,7 +217,7 @@ function writeToModal(studentNumber, points) {
             var studentName = snapshot.child('Name').val()
             var studentYear = snapshot.child('YearGroup').val()
     
-            writeToElement('modalText', `<b>${points}</b> ${pointsWording} been added to <b>${studentName} (${studentNumber})</b> in <b>Year ${studentYear}</b>.`)
+            writeToElement('modalText', `<strong>${points}</strong> ${pointsWording} been added to <strong>${studentName} (${studentNumber})</strong> in <strong>Year ${studentYear}</strong>.`)
         })
     }
 }
@@ -256,9 +256,12 @@ function getSchoolTopTen() {
   database.ref('Users/Students/').orderByChild('Points').limitToLast(10).on('value', function(snapshot) {
     var index = 10
 
+    writeToElement(`topTenInCohortHeaderYear`,`<strong>Year<strong>`)
     hideElement(`topTenPoints-Loader`)
+    showElement(`topTenInCohortHeaders`)
     showElement(`top10InCohortSubheading`)
     showElement(`cohortSelectionDropdown`)
+    hideElement('top10InCohortSubheading')
     
     for (i = 1; i < 11; i++) {
       showElement(`top10InCohortUI-${i}`)
@@ -271,8 +274,6 @@ function getSchoolTopTen() {
         document.getElementById(`top10InCohort-${index}-Points`).innerText = `Points: ${childSnapshot.child('Points').val()}`
         
         showElement(`top10InCohortUI-${index}`)
-        hideElement(`top10InCohortSubheading`)
-        showElement(`cohortSelectionDropdown`)
       }
 
       index --
@@ -336,19 +337,19 @@ function getYearGroupTotals() {
           }
       });
 
-    writeToElement("kindergartenPoints", `<b>Kindergarten: </b> ${kindergartenTotals}`)
-    writeToElement("year1Points", `<b>Year 1: </b> ${year1Totals}`)
-    writeToElement("year2Points", `<b>Year 2: </b> ${year2Totals}`)
-    writeToElement("year3Points", `<b>Year 3: </b> ${year3Totals}`)
-    writeToElement("year4Points", `<b>Year 4: </b> ${year4Totals}`)
-    writeToElement("year5Points", `<b>Year 5: </b> ${year5Totals}`)
-    writeToElement("year6Points", `<b>Year 6: </b> ${year6Totals}`)
-    writeToElement("year7Points", `<b>Year 7: </b> ${year7Totals}`)
-    writeToElement("year8Points", `<b>Year 8: </b> ${year8Totals}`)
-    writeToElement("year9Points", `<b>Year 9: </b> ${year9Totals}`)
-    writeToElement("year10Points", `<b>Year 10: </b> ${year10Totals}`)
-    writeToElement("year11Points", `<b>Year 11: </b> ${year11Totals}`)
-    writeToElement("year12Points", `<b>Year 12: </b> ${year12Totals}`)
+    writeToElement("kindergartenPoints", `<strong>Kindergarten: </strong> ${kindergartenTotals}`)
+    writeToElement("year1Points", `<strong>Year 1: </strong> ${year1Totals}`)
+    writeToElement("year2Points", `<strong>Year 2: </strong> ${year2Totals}`)
+    writeToElement("year3Points", `<strong>Year 3: </strong> ${year3Totals}`)
+    writeToElement("year4Points", `<strong>Year 4: </strong> ${year4Totals}`)
+    writeToElement("year5Points", `<strong>Year 5: </strong> ${year5Totals}`)
+    writeToElement("year6Points", `<strong>Year 6: </strong> ${year6Totals}`)
+    writeToElement("year7Points", `<strong>Year 7: </strong> ${year7Totals}`)
+    writeToElement("year8Points", `<strong>Year 8: </strong> ${year8Totals}`)
+    writeToElement("year9Points", `<strong>Year 9: </strong> ${year9Totals}`)
+    writeToElement("year10Points", `<strong>Year 10: </strong> ${year10Totals}`)
+    writeToElement("year11Points", `<strong>Year 11: </strong> ${year11Totals}`)
+    writeToElement("year12Points", `<strong>Year 12: </strong> ${year12Totals}`)
   })
 }
 
@@ -361,6 +362,7 @@ function getCohortTop10() {
     var selectedYearGroup = e.options[e.selectedIndex].value
     
     hideElement(`top10InCohortSubheading`)
+    writeToElement(`topTenInCohortHeaderYear`,"")
 
     snapshot.forEach(function(childSnapshot) {
       
