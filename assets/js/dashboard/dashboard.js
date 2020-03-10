@@ -269,17 +269,15 @@ function getSchoolTopTen() {
         
         showElement(`top10InCohortUI-${index}`)
       }
-
       index --
     })
+    hideElement(`topTenPoints-Loader`)
+    writeToElement(`topTenInCohortHeaderYear`,`<strong>Year<strong>`)
+    showElement(`topTenInCohortHeaders`)
+    showElement(`top10InCohortSubheading`)
+    showElement(`cohortSelectionDropdown`)
+    hideElement(`top10InCohortSubheading`)
   })
-
-  writeToElement(`topTenInCohortHeaderYear`,`<strong>Year<strong>`)
-  showElement(`topTenInCohortHeaders`)
-  showElement(`top10InCohortSubheading`)
-  showElement(`cohortSelectionDropdown`)
-  hideElement(`top10InCohortSubheading`)
-  hideElement(`topTenPoints-Loader`)
 }
 
 
@@ -700,6 +698,9 @@ function loadSearchInterface() {
         input1.type = 'text';
         input1.className = 'form-control';
         input1.id = 'coinInput' + i;
+        input1.type = "number";
+        input1.min = "1";
+        input1.max = "50";
         input1.style = 'boarder-width: 1px; boarder-color: lightgrey; text-align: left; cursor: text;';
         input1.placeholder = 'Other...';
         div16.appendChild(input1);
@@ -735,6 +736,7 @@ function loadSearchInterface() {
         input2.className = 'form-control input-reason input-properties';
         input2.type = 'text';
         input2.id = 'reasonField' + i;
+        input2.maxLength = 50;
         input2.placeholder = 'Other...';
         input2.style = 'display: none';
         div19.appendChild(input2);
@@ -985,6 +987,7 @@ function updateStudentData(elementId) {
   var time = getDate()
   var points = 0
   var reason = ''
+  var error = false
 
   var databaseReference = database.ref('Users/Students/').child(studentNumber)
   var logStudentReference = database.ref('Logs/Students').child(studentNumber)
@@ -994,7 +997,7 @@ function updateStudentData(elementId) {
   if (document.getElementById(`coinDropDown${elementId}`).innerText == 'Other') {
     // Custom point input
     points = document.getElementById(`coinInput${elementId}`).value
-  }else {
+  } else {
     // Dropdown point input
     points = document.getElementById('coinDropDown' + elementId).innerText.replace('Points: +', '')
   }
@@ -1002,11 +1005,34 @@ function updateStudentData(elementId) {
   // Determine where to get the reason input from
   if (document.getElementById(`reasonDropDown${elementId}`).innerText == 'Other') {
     reason = document.getElementById(`reasonField${elementId}`).value
-  }else{
+  } else {
     reason = document.getElementById(`reasonDropDown${elementId}`).innerText.replace('Reason: ', '')
   }
+    console.log(typeof points)
+  // Data Validation
+  if (typeof points == 'string') { // This always triggers
+    error = true
+    //set modal values
+    writeToElement('modalErrorText', `Please enter a valid number.`)
+  } else if (points < 1 || points > 50) {
+    error = true
+    writeToElement('modalErrorText', `Please enter a number between 1-50.`)
+  } else if (Number.isInteger(reason)){
+    error = true
+    //set modal values
+    writeToElement('modalErrorText', `Please do not enter numbers.`)
+  } else if (reason == "Reason Selection"|| reason == ""){
+    error = true
+    //set modal values
+    writeToElement('modalErrorText', `Please enter a valid reason.`)
+  }
 
-  writeDatabaseLog(staff, studentName, points, time, reason, logStudentReference, logStaffReference)
-  writeToModal(studentNumber, points)
-  updatePoints(databaseReference, points, false)
+  if (!error) {
+    writeDatabaseLog(staff, studentName, points, time, reason, logStudentReference, logStaffReference)
+    writeToModal(studentNumber, points)
+    updatePoints(databaseReference, points, false)
+  } else {
+    document.getElementById(`displayErrorModalButton`).click()
+  }
+
 }
