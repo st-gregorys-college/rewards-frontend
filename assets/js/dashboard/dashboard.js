@@ -141,6 +141,7 @@ function notificationPermission() {
   })
 
   messaging.onMessage(function(payload) {
+    console.log(payload)
     showNotificationAlert(payload)
   })
 }
