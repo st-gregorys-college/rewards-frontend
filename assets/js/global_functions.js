@@ -75,8 +75,6 @@ function logOut() {
   function deauthenticate() {
     firebase.auth().signOut()
   }
-
-
   
 // Show element from hidden state
 function showElement(elementId) {

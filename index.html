@@ -260,25 +260,25 @@
 
                 <div id="top10InCohortUI-1" style="display: none">
                   <div id="top10InCohort-1" class="topTen row"> 
-                    <div id="top10InCohort-1-Name" class="col"></div>
-                    <div id="top10InCohort-1-Points" class="col"></div>
-                    <div id="top10InCohort-1-Year" class="col"></div>
+                    <div id="top10InCohort-1-Name" class="col topInCohortData"></div>
+                    <div id="top10InCohort-1-Points" class="col topInCohortData"></div>
+                    <div id="top10InCohort-1-Year" class="col topInCohortData"></div>
                   </div>
                 </div>
 
                 <div id="top10InCohortUI-2" style="display: none">
                   <div id="top10InCohort-2" class="topTen row">
-                    <div id="top10InCohort-2-Name" class="col"></div>
-                    <div id="top10InCohort-2-Points" class="col"></div>
-                    <div id="top10InCohort-2-Year" class="col"></div>
+                    <div id="top10InCohort-2-Name" class="col topInCohortData"></div>
+                    <div id="top10InCohort-2-Points" class="col topInCohortData"></div>
+                    <div id="top10InCohort-2-Year" class="col topInCohortData"></div>
                   </div>
                 </div>
                 
                 <div id="top10InCohortUI-3" style="display: none">
                   <div id="top10InCohort-3" class="topTen row">
-                    <div id="top10InCohort-3-Name" class="col"></div>
-                    <div id="top10InCohort-3-Points" class="col"></div>
-                    <div id="top10InCohort-3-Year" class="col"></div>
+                    <div id="top10InCohort-3-Name" class="col topInCohortData"></div>
+                    <div id="top10InCohort-3-Points" class="col topInCohortData"></div>
+                    <div id="top10InCohort-3-Year" class="col topInCohortData"></div>
                   </div>
                 </div>
 
@@ -351,7 +351,12 @@
               <div class="card card-properties text-dark">
                 <div class="card-body">
                   <h5 class="card-title" style="font-weight: 600;">Year Group Totals</h5>
-                  <div class="row">
+
+                  <!-- Loading Spinner -->
+                  <div class="loader" id="yearGroupTotals-Loader"></div>
+                  <!-- Loading Spinner -->
+
+                  <div id="YearGroupTotals" class="row" style="display:none">
                     <div class="col">
                       <h6>Junior Campus</h6>
                       <div id="kindergartenPoints" class="topTen"></div>
@@ -399,6 +404,29 @@
                     <div class="modal-footer">
                       <button type="button" class="btn btn-primary" data-dismiss="modal" style="display: none" id="modalCancelButton">Cancel</button>
                       <button type="button" class="btn btn-primary" data-dismiss="modal" id="modalOkayButton">Okay</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Modal Trigger Button -->
+        <button style="display: none" id="displayErrorModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleErrorModalCenter">Launch Modal</button>
+  
+        <!-- Error Modal -->
+        <div class="modal fade" id="exampleErrorModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="color: black;">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleErrorModalLongTitle">Error</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <h6 id=modalErrorText></h6>                        
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-primary" data-dismiss="modal" id="modalErrorOkayButton">Okay</button>
                     </div>
                 </div>
             </div>
