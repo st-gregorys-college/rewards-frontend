@@ -105,12 +105,12 @@ function checkUserAccessLevel() {
     getRecentPoints()
     cacheStudentData()
     populateTopTen()
+    displayUserPoints()
 }
 
 // Load student profile
 function isStudent() {
   loadStudentInterface()
-  displayUserPoints()
   notificationPermission()
 }
 
@@ -162,11 +162,23 @@ function showNotificationAlert(payload) {
 function displayUserPoints() {
     var studentNumber = getCurrentUser(false)
 
-    database.ref('Users/Students/').child(studentNumber).on('value', function(snapshot) {
+    if (isUserStudent(studentNumber)) {
+      // Student points
+      database.ref('Users/Students/').child(studentNumber).on('value', function(snapshot) {
         var points = snapshot.val().Points
         
         writeToElement('userPoints', `Points: ${points}`)
-    })
+      })
+    } else {
+      // Check administrators and staff
+      database.ref('Users/Staff').child(studentNumber).on('value', function(snapshot) {
+        if (snapshot.val().isAdministrator == true) {
+          writeToElement('userPoints', 'Administrator')
+        } else if (snapshot.val().isAdministrator == false) {
+          writeToElement('userPoints', 'Staff')
+        }
+      })
+    }
 }
 
 // Load user initials into avatar
