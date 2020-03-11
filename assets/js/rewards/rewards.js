@@ -71,14 +71,31 @@ firebase.auth().onAuthStateChanged(function(user) {
     }
 })
 
-function redeemReward() {
+function redeemReward(rewardsPoints,reward) {
+
     writeToElement(`exampleModalLongTitle`, `Redeem Reward`)
-    writeToElement(`modalText`, `You currently don't have enough points to redeem this reward.`)
 
-    hideElement(`modalCancelButton`)
-    document.getElementById(`modalOkayButton`).className = 'btn btn-primary'
-    document.getElementById(`modalOkayButton`).innerText = 'Okay'
-    document.getElementById(`modalOkayButton`).setAttribute(`onClick`, ``)
+    currentPoints = 0
+    //database.ref('Users/Students/').child(getCurrentUser(false)).on('value', function(snapshot) {
+    //     currentPoints = snapshot.val().Points
+    // })
 
-    document.getElementById(`displayModalButton`).click()
+    if (currentPoints >= rewardsPoints){
+        //Set something here so that when they click ok and redeemRewardConfirmed is clicked we can grab it to know which reward was selected.
+        document.getElementById(`displayRedeemPointsModalButton`).click()
+    } else {
+        document.getElementById(`displayInsufficientPointsModalButton`).click()
+    }
+}
+
+function redeemRewardConfirmed(){
+
+    //! need to pass through the reward to this function.
+
+    // Send email to Vetrano.
+
+    // Take away the points from the user
+        // database.ref('Users/Students/').child(getCurrentUser(false)).on('value', function(snapshot) {
+        //     snapshot.val().Points =- rewardsPoints
+        // })
 }

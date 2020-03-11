@@ -40,7 +40,7 @@ function addStaff(user) {
     var userId = getLocalStorageItem('userId')
 
     // Check user type
-    if (user == 'bvetrano' || user == 'pputland' || user == 'rbisset' ||user == 'hmcwilliams' || user == 'administrator') {
+    if (user == 'bvetrano' || user == 'pputland' || user == 'rbisset' || user == 'hmcwilliams' || user == 'administrator') {
         // Create database node
         queryReference.update({
           isAdministrator: true,
