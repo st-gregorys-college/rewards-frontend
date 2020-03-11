@@ -276,7 +276,7 @@ function getSchoolTopTen() {
     snapshot.forEach(function(childSnapshot) {
 
       if (childSnapshot.val().Points != 0) {
-        document.getElementById(`top10InCohort-${index}-Name`).innerText = `${index}.  ${childSnapshot.child('Name').val()}`
+        document.getElementById(`top10InCohort-${index}-Name`).innerHTML = `<strong>${index}.</strong>  ${childSnapshot.child('Name').val()}`
         document.getElementById(`top10InCohort-${index}-Year`).innerText = `${childSnapshot.child('YearGroup').val()}`
         document.getElementById(`top10InCohort-${index}-Points`).innerText = `${childSnapshot.child('Points').val()}`
         
@@ -714,7 +714,7 @@ function loadSearchInterface() {
         input1.type = "number";
         input1.min = "1";
         input1.max = "50";
-        input1.style = 'boarder-width: 1px; boarder-color: lightgrey; text-align: left; cursor: text;';
+        input1.style = 'text-align: left; cursor: text;';
         input1.placeholder = 'Other...';
         div16.appendChild(input1);
 
@@ -991,7 +991,7 @@ function displayStudentDropdown() {
 //* SUBMITTING POINT ADDITION
 //* -------------------------------------------------------------------------------------------
 
-// TODO: Add data validation
+// TODO: Check whether an 'e' is entered as a point
 
 function updateStudentData(elementId) {
   var studentNumber = studentData[elementId][1]
@@ -1008,11 +1008,11 @@ function updateStudentData(elementId) {
 
   // Determine where to get the point input from
   if (document.getElementById(`coinDropDown${elementId}`).innerText == 'Other') {
-    // Custom point input
-    points = document.getElementById(`coinInput${elementId}`).value
+    //Custom point input
+    points = parseInt(document.getElementById(`coinInput${elementId}`).value)
   } else {
     // Dropdown point input
-    points = document.getElementById('coinDropDown' + elementId).innerText.replace('Points: +', '')
+    points = parseInt(document.getElementById('coinDropDown' + elementId).innerText.replace('Points: +', ''))
   }
 
   // Determine where to get the reason input from
@@ -1021,24 +1021,34 @@ function updateStudentData(elementId) {
   } else {
     reason = document.getElementById(`reasonDropDown${elementId}`).innerText.replace('Reason: ', '')
   }
-    console.log(typeof points)
+
   // Data Validation
-  if (typeof points == 'string') { // This always triggers
+  if (typeof points == 'string') {
     error = true
     //set modal values
     writeToElement('modalErrorText', `Please enter a valid number.`)
+    document.getElementById(`coinInput${elementId}`).style.borderColor = "red"
   } else if (points < 1 || points > 50) {
     error = true
-    writeToElement('modalErrorText', `Please enter a number between 1-50.`)
-  } else if (Number.isInteger(reason)){
+    writeToElement('modalErrorText', `Please enter a number between 1 and 50.`)
+    document.getElementById(`coinInput${elementId}`).style.borderColor = "red"
+  } else if (Number.isInteger(reason)) {
     error = true
     //set modal values
     writeToElement('modalErrorText', `Please do not enter numbers.`)
-  } else if (reason == "Reason Selection"|| reason == ""){
+    document.getElementById(`reasonField${elementId}`).style.borderColor = "red"
+  } else if (reason == "Reason Selection") {
     error = true
     //set modal values
     writeToElement('modalErrorText', `Please enter a valid reason.`)
+    document.getElementById(`reasonDropDown${elementId}`).style.borderColor = "red"
+  } else if (reason == "") {
+    error = true
+    document.getElementById(`reasonDropDown${elementId}`).style.borderColor = "#007bff"
+    document.getElementById(`reasonField${elementId}`).style.borderColor = "red"
   }
+
+
 
   if (!error) {
     writeDatabaseLog(staff, studentName, points, time, reason, logStudentReference, logStaffReference)
