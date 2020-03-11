@@ -1025,21 +1025,18 @@ function updateStudentData(elementId) {
   // Data Validation
   if (typeof points == 'string') {
     error = true
-    //set modal values
     writeToElement('modalErrorText', `Please enter a valid number.`)
     document.getElementById(`coinInput${elementId}`).style.borderColor = "red"
   } else if (points < 1 || points > 50) {
     error = true
     writeToElement('modalErrorText', `Please enter a number between 1 and 50.`)
     document.getElementById(`coinInput${elementId}`).style.borderColor = "red"
-  } else if (Number.isInteger(reason)) {
+  } else if (Number.isInteger(reason)) { // This does not work - Probably need to use RegEx if we want this to work.
     error = true
-    //set modal values
     writeToElement('modalErrorText', `Please do not enter numbers.`)
     document.getElementById(`reasonField${elementId}`).style.borderColor = "red"
-  } else if (reason == "Reason Selection") {
+  } else if (reason == "Reason Selection") { 
     error = true
-    //set modal values
     writeToElement('modalErrorText', `Please enter a valid reason.`)
     document.getElementById(`reasonDropDown${elementId}`).style.borderColor = "red"
   } else if (reason == "") {
