@@ -1006,6 +1006,12 @@ function updateStudentData(elementId) {
   var logStudentReference = database.ref('Logs/Students').child(studentNumber)
   var logStaffReference = database.ref('Logs/Staff/').child(staff)
 
+  points => document.getElementById(`coinDropDown${elementId}`).innerText == 'Other' 
+    ? parseInt(document.getElementById(`coinInput${elementId}`).value) 
+    : points = parseInt(document.getElementById('coinDropDown' + elementId).innerText.replace('Points: +', ''))
+
+
+    
   // Determine where to get the point input from
   if (document.getElementById(`coinDropDown${elementId}`).innerText == 'Other') {
     //Custom point input
@@ -1031,9 +1037,9 @@ function updateStudentData(elementId) {
     error = true
     writeToElement('modalErrorText', `Please enter a number between 1 and 50.`)
     document.getElementById(`coinInput${elementId}`).style.borderColor = "red"
-  } else if (Number.isInteger(reason)) { // This does not work - Probably need to use RegEx if we want this to work.
+  } else if (reason.length < 5) {
     error = true
-    writeToElement('modalErrorText', `Please do not enter numbers.`)
+    writeToElement('modalErrorText', `Please enter a reason longer than 5 characters.`)
     document.getElementById(`reasonField${elementId}`).style.borderColor = "red"
   } else if (reason == "Reason Selection") { 
     error = true
