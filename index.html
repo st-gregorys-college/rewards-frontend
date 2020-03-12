@@ -1,394 +1,261 @@
 <!--
   index.html
-  St Gregory's College Wellbeing Application
+  St Gregory's College Rewards Web Application
 
-  Created by Cooper Beltrami on 01/01/2020
-  Copyright (c) 2020 Cooper Beltrami All Rights Reserved.
+  Developed by Cooper Beltrami and Robert Bisset
+  Copyright (c) 2020 Cooper Beltrami & Robert Bisset All Rights Reserved
+
+  This code is licenced between Cooper Beltrami, Robert Bisset and St Gregory's College
  -->
 
-<html>
-  <head lang="en">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <html>
+    <head lang="en">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+        <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 
-    <link type="image/x-icon" rel="icon" href="/assets/images/favicon.png">
+        <link type="image/x-icon" rel="icon" href="/assets/images/favicon.png">
 
-    <title>St Greg's Rewards</title>
+        <title>St Greg's Rewards - Dashboard</title>
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link href="https://fonts.googleapis.com/css?family=Roboto:300&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <link href="https://fonts.googleapis.com/css?family=Roboto:300&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
 
-    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+        <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
 
-    <link rel="stylesheet" href="/assets/css/styles.css">
-</head>
-  
-  <body onload="checkUserAccessLevel()">
-    <div id="content">
-              <!-- Navbar -->
-              <nav class="navbar navbar-expand-lg navbar-dark"> 
-                <img class="d-inline-block align-top navbar-logo" src="/assets/images/logo.png">
-                <a class="navbar-brand">Dashboard</a>
-    
-                <!-- Collapsed navbar -->
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarText">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-    
-                <!-- Navbar items -->
-                <div class="collapse navbar-collapse" id="navbarText">
-                    <ul class="navbar-nav mr-auto">
-                        <li class="nav-item active">
-                            <a class="nav-link" href="/">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/assets/pages/rewards/">Rewards</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/assets/pages/administration/">Administration</a>
-                        </li>
-                    </ul>
-    
-                    <!-- Right side navbar items -->
-                    <ul class="navbar-nav mr">
-                        <li class="nav-item nav-item-logout">
-                            <a class="nav-link" id="userPoints" style="color: white; cursor: default; padding-right: 15px">Points: 0</a>
-                        </li>
-                        <li class="nav-item">
-                            <span class="avatar" onclick="logOut()">
-                                <p class="avatar-text" id="avatarInitials">SG</p>
-                            </span>
-                        </li>
-                    </ul>
-                </div>
-            </nav>
+        <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
 
-      <div style="background-color: #7CB6E1 ; height: 3px; width: auto;filter: drop-shadow(0 0 15px #333)"></div>
-      <div class="container-fluid">
+        <link rel="stylesheet" href="/assets/stylesheets/global.css">
+        <link rel="stylesheet" href="/assets/stylesheets/dashboard.css">
+    </head>
+     
+    <body onload="onLoad()">
 
-      <div id="searchInterface" style="display: block;">
-         
-          <div class="row">
-            <div class="col no-padding" id="searchGrid">
-              <div class="text-dark">
-                <div class="card card-properties">
-                  <div class="card-body" id="cardPanel">
-                    <h5 class="card-title">Student Search</h5>
-                    <p class="card-text">Search for a student using their first name, last name or their student number.</p>
-                    <div class="form-row align-items-center">
-                      <div class="col">
-                        <div class="input-group">
-                          <input type="text" class="form-control" style="font-weight: bold;" id="inputField" oninput="searchStudentDataTest();" placeholder="Student"/>
-                        </div>
-                      </div>
-                    </div>
-                    <p class="error" id="error-text-search">Undefined Search</p>
-                  </div>
-                </div>
-              </div>
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark"> 
+            <img class="d-inline-block align-top navbar-logo" src="/assets/images/logo.png">
+            <a class="navbar-brand">Dashboard</a>
+
+            <!-- Collapsed navbar -->
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarText">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navbar items -->
+            <div class="collapse navbar-collapse" id="navbarText">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/assets/pages/rewards/">Rewards</a>
+                    </li>
+                    <li class="nav-item admin-link" id="admin-link">
+                        <a class="nav-link" href="/assets/pages/administration/">Administration</a>
+                    </li>
+                </ul>
+
+                <!-- Right side navbar items -->
+                <ul class="navbar-nav mr">
+                    <li class="nav-item nav-item-logout">
+                        <a class="nav-link user-points" id="userPoints" style="color: white; cursor: default;">Loading...</a>
+                    </li>
+                    <li class="nav-item">
+                        <span class="avatar" onclick="logOut()">
+                            <p class="avatar-text" id="avatarInitials">SG</p>
+                        </span>
+                    </li>
+                </ul>
             </div>
-          </div>          
+        </nav>
+
+        <!-- Lighblue separation bar -->
+        <div class="navbar-underline" id="navbar-underline"></div>
+       
+        <!-- Linear progress bar -->
+        <div class="linear-progress-material" id="navbar-loader">
+            <div class="bar bar1"></div>
+            <div class="bar bar2"></div>
         </div>
- 
-      
-      <div id="studentInterface" style="display: block;">
 
-        <div class="row">
-
-          <div class="col no-padding">
-              <div class="card card-properties text-dark pointsCardDisplay">
-                <div class="card-body">
-                  <h5 class="card-title" style="font-weight: 600; padding-bottom: 0px;">My Recent Points</h5>
-
-                  <p id="last10Points-subHeading"></p>
-
-                  <!-- Loading Spinner -->
-                    <div class="loader" id="recentPoints-Loader"></div>
-                  <!-- Loading Spinner -->
-
-                  <!-- Sub Headings -->
-                  <div id="last10PointsHeadings" style="display: none">
-                    <div id="last10Points-Headings" class="last10PointsHeadings row"> 
-                      <div class="col"><strong>Name</strong></div>
-                      <div class="col"><strong>Points</strong></div>
-                      <div class="col"><strong>Reason</strong></div>
-                      <div class="col"><strong>Time</strong></div>
-                    </div>
-                  </div>
-
-                  <div id="last10PointsUI-1" style="display: none;">
-                    <div id="last10Points-1" class="topTen row">
-                      <div id="last10Points-1-RecordedBy" class="col"></div>
-                      <div id="last10Points-1-PointsModification" class="col"></div>
-                      <div id="last10Points-1-Reason" class="col"></div>
-                      <div id="last10Points-1-Time" class="col"></div>
-                    </div>
-                  </div>
-                    
-                  <div id="last10PointsUI-2" style="display: none;">
-                    <div id="last10Points-2" class="topTen row">
-                      <div id="last10Points-2-RecordedBy" class="col"></div>
-                      <div id="last10Points-2-PointsModification" class="col"></div>
-                      <div id="last10Points-2-Reason" class="col"></div>
-                      <div id="last10Points-2-Time" class="col"></div>
-                    </div>
-                  </div>
-                    
-
-                  <div id="last10PointsUI-3" style="display: none">
-                    <div id="last10Points-3" class="topTen row">
-                      <div id="last10Points-3-RecordedBy" class="col"></div>
-                      <div id="last10Points-3-PointsModification" class="col"></div>
-                      <div id="last10Points-3-Reason" class="col"></div>
-                      <div id="last10Points-3-Time" class="col"></div>
-                    </div>
-                  </div>
-
-                  <div id="last10PointsUI-4" style="display: none">
-                    <div id="last10Points-4" class="topTen row">
-                      <div id="last10Points-4-RecordedBy" class="col"></div>
-                      <div id="last10Points-4-PointsModification" class="col"></div>
-                      <div id="last10Points-4-Reason" class="col"></div>
-                      <div id="last10Points-4-Time" class="col"></div>
-                    </div>
-                  </div>
-
-                  <div id="last10PointsUI-5" style="display: none;">
-                    <div id="last10Points-5" class="topTen row">
-                      <div id="last10Points-5-RecordedBy" class="col"></div>
-                      <div id="last10Points-5-PointsModification" class="col"></div>
-                      <div id="last10Points-5-Reason" class="col"></div>
-                      <div id="last10Points-5-Time" class="col"></div>
-                    </div>
-                  </div>
-
-                    <div id="last10PointsUI-6" style="display: none">
-                      <div id="last10Points-6" class="topTen row">
-                        <div id="last10Points-6-RecordedBy" class="col"></div>
-                        <div id="last10Points-6-PointsModification" class="col"></div>
-                        <div id="last10Points-6-Reason" class="col"></div>
-                        <div id="last10Points-6-Time" class="col"></div>
-                      </div>
-                    </div>
-
-                    <div id="last10PointsUI-7" style="display: none">
-                      <div id="last10Points-7" class="topTen row">
-                        <div id="last10Points-7-RecordedBy" class="col"></div>
-                        <div id="last10Points-7-PointsModification" class="col"></div>
-                        <div id="last10Points-7-Reason" class="col"></div>
-                        <div id="last10Points-7-Time" class="col"></div>
-                      </div>
-                    </div>
-
-                    <div id="last10PointsUI-8" style="display: none">
-                      <div id="last10Points-8" class="topTen row">
-                        <div id="last10Points-8-RecordedBy" class="col"></div>
-                        <div id="last10Points-8-PointsModification" class="col"></div>
-                        <div id="last10Points-8-Reason" class="col"></div>
-                        <div id="last10Points-8-Time" class="col"></div>
-                      </div>
-                    </div>
-
-                    <div id="last10PointsUI-9" style="display: none">
-                      <div id="last10Points-9" class="topTen row">
-                        <div id="last10Points-9-RecordedBy" class="col"></div>
-                        <div id="last10Points-9-PointsModification" class="col"></div>
-                        <div id="last10Points-9-Reason" class="col"></div>
-                        <div id="last10Points-9-Time" class="col"></div>
-                        </div>
-                    </div>
-                    
-                    <div id="last10PointsUI-10" style="display: none">
-                      <div id="last10Points-10" class="topTen row">
-                        <div id="last10Points-10-RecordedBy" class="col"></div>
-                        <div id="last10Points-10-PointsModification" class="col"></div>
-                        <div id="last10Points-10-Reason" class="col"></div>
-                        <div id="last10Points-10-Time" class="col"></div>
-                    </div>
-                    </div>
-                </div>
-              </div>
-          </div>
-
-          <div class="col no-padding" id="top10InCohortCard">
-            <div class="card card-properties text-dark pointsCardDisplay">
-              <div class="card-body">
+        <!-- Student search interface -->
+        <div class="container-fluid search-interface">
+            <div id="searchInterface">
                 <div class="row">
-                <h5 class="card-title" style="font-weight: 600; padding: 0px 15px 0px 15px">Top Ten</h5>
-                <div id="cohortSelectionDropdown" style="display:none">
-                  <!-- Select Year Group Dropdown -->
-                  <!--<label for="cohortSelection" style="margin-right: 10px">Select Year Group: </label> -->
-                  <select id="cohortSelection" onChange="populateTopTen()">
-                    <option value="All">All Students</option>
-                    <option value="K">Kindergarten</option>
-                    <option value="1">Year 1</option>
-                    <option value="2">Year 2</option>
-                    <option value="3">Year 3</option>
-                    <option value="4">Year 4</option>
-                    <option value="5">Year 5</option>
-                    <option value="6">Year 6</option>
-                    <option value="7">Year 7</option>
-                    <option value="8">Year 8</option>
-                    <option value="9">Year 9</option>
-                    <option value="10">Year 10</option>
-                    <option value="11">Year 11</option>
-                    <option value="12">Year 12</option>
-                  </select>
-                  <!-- Select Year Group Dropdown -->
+                    <div class="col no-padding margin-left margin-right">
+                        <div class="card card-panel">
+                            <div class="card-body" id="cardPanel">
+                                <h5 class="card-title student-search-title">Student Search</h5>
+                                <p class="card-text">Search for a student using their first name, last name or student number</p>
+                                <div class="form-row align-items-center">
+                                    <div class="col">
+                                        <div class="input-group">
+                                            <input type="text" class="form-control student-search-input" id="inputField" oninput="searchStudentData()" placeholder="Student">
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="error" id="error-text-search"></p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-              </div>
-
-                  <!-- Loading Spinner -->
-                  <div class="loader" id="topTenPoints-Loader"></div>
-                  <!-- Loading Spinner -->
-
-                
-
-                <div id="topTenInCohortHeaders" style="display: none">
-                  <div class="row last10PointsHeadings"> 
-                    <div class="col"><strong>Name</strong></div>
-                    <div class="col"><strong>Points</strong></div>
-                    <div class="col" id="topTenInCohortHeaderYear"></div>
-                  </div>
-                </div>
-                
-                <p id="top10InCohortSubheading" style="display: none">No one has received any points yet...</p>
-
-                <div id="top10InCohortUI-1" style="display: none">
-                  <div id="top10InCohort-1" class="topTen row"> 
-                    <div id="top10InCohort-1-Name" class="col topInCohortData"></div>
-                    <div id="top10InCohort-1-Points" class="col topInCohortData"></div>
-                    <div id="top10InCohort-1-Year" class="col topInCohortData"></div>
-                  </div>
-                </div>
-
-                <div id="top10InCohortUI-2" style="display: none">
-                  <div id="top10InCohort-2" class="topTen row">
-                    <div id="top10InCohort-2-Name" class="col topInCohortData"></div>
-                    <div id="top10InCohort-2-Points" class="col topInCohortData"></div>
-                    <div id="top10InCohort-2-Year" class="col topInCohortData"></div>
-                  </div>
-                </div>
-                
-                <div id="top10InCohortUI-3" style="display: none">
-                  <div id="top10InCohort-3" class="topTen row">
-                    <div id="top10InCohort-3-Name" class="col topInCohortData"></div>
-                    <div id="top10InCohort-3-Points" class="col topInCohortData"></div>
-                    <div id="top10InCohort-3-Year" class="col topInCohortData"></div>
-                  </div>
-                </div>
-
-                <div id="top10InCohortUI-4" style="display: none">
-                  <div id="top10InCohort-4" class="topTen row">
-                    <div id="top10InCohort-4-Name" class="col"></div>
-                    <div id="top10InCohort-4-Points" class="col"></div>
-                    <div id="top10InCohort-4-Year" class="col"></div>
-                  </div>
-                </div>
-
-                <div id="top10InCohortUI-5" style="display: none">
-                  <div id="top10InCohort-5" class="topTen row">
-                    <div id="top10InCohort-5-Name" class="col"></div>
-                    <div id="top10InCohort-5-Points" class="col"></div>
-                    <div id="top10InCohort-5-Year" class="col"></div>
-                  </div>
-                </div>
-
-                <div id="top10InCohortUI-6" style="display: none">
-                  <div id="top10InCohort-6" class="topTen row">
-                    <div id="top10InCohort-6-Name" class="col"></div>
-                    <div id="top10InCohort-6-Points" class="col"></div>
-                    <div id="top10InCohort-6-Year" class="col"></div>
-                  </div>
-                </div>
-
-                <div id="top10InCohortUI-7" style="display: none">
-                  <div id="top10InCohort-7" class="topTen row">
-                    <div id="top10InCohort-7-Name" class="col"></div>
-                    <div id="top10InCohort-7-Points" class="col"></div>
-                    <div id="top10InCohort-7-Year" class="col"></div>
-                  </div>
-                </div>
-
-                <div id="top10InCohortUI-8" style="display: none">
-                  <div id="top10InCohort-8" class="topTen row">
-                    <div id="top10InCohort-8-Name" class="col"></div>
-                    <div id="top10InCohort-8-Points" class="col"></div>
-                    <div id="top10InCohort-8-Year" class="col"></div>
-                  </div>
-                </div>
-
-                <div id="top10InCohortUI-9" style="display: none">
-                  <div id="top10InCohort-9" class="topTen row">
-                    <div id="top10InCohort-9-Name" class="col"></div>
-                    <div id="top10InCohort-9-Points" class="col"></div>
-                    <div id="top10InCohort-9-Year" class="col"></div>
-                  </div>
-                </div>
-
-                <div id="top10InCohortUI-10" style="display: none">
-                  <div id="top10InCohort-10" class="topTen row">
-                    <div id="top10InCohort-10-Name" class="col"></div>
-                    <div id="top10InCohort-10-Points" class="col"></div>
-                    <div id="top10InCohort-10-Year" class="col"></div>
-                  </div>
-                </div>        
-                
-              </div>
             </div>
         </div>
 
-          
-        </div> 
+        <!-- Student interface -->
+        <div class="container-fluid student-interface">
+            <div id="studentInterface">
+                <div class="row">
 
-          <div class="row" style="display: block">
+                    <!-- Recent points -->
+                    <div class="col no-padding">
+                        <div class="card text-dark card-points card-panel margin-left margin-right">
+                            <div class="card-header card-title-text">
+                                Recent Points
+                            </div>
+                            <div class="card-body">
+                                <p class="card-text" id="last10Points-subHeading" style="display: none"></p>
 
-            <div class="col-6 no-padding">
-              <div class="card card-properties text-dark">
-                <div class="card-body">
-                  <h5 class="card-title" style="font-weight: 600;">Year Group Totals</h5>
+                                <!-- Loading spinner -->
+                                <div class="loader" id="recentPoints-Loader"></div>
 
-                  <!-- Loading Spinner -->
-                  <div class="loader" id="yearGroupTotals-Loader"></div>
-                  <!-- Loading Spinner -->
+                                <!-- Sub headings -->
+                                <div class="recent-points-subheadings" id="recentPoints-Headings" style="display: none;">
+                                    <div class="row last-ten-points-headings">
+                                        <div class="col-3 sub-title">Name</div>
+                                        <div class="col-2 sub-title">Points</div>
+                                        <div class="col-4 sub-title">Reason</div>
+                                        <div class="col-3 sub-title">Time</div>
+                                    </div>
+                                </div>
 
-                  <div id="YearGroupTotals" class="row" style="display:none">
-                    <div class="col">
-                      <h6>Junior Campus</h6>
-                      <div id="kindergartenPoints" class="topTen"></div>
-                      <div id="year1Points" class="topTen"></div>
-                      <div id="year2Points" class="topTen"></div>
-                      <div id="year3Points" class="topTen"></div>
-                      <div id="year4Points" class="topTen"></div>
-                      <div id="year5Points" class="topTen"></div>
-                      <div id="year6Points" class="topTen"></div>
+                                <!-- Recent points list -->
+                                <div class="recent-points-list">
+                                    <div id="loadRecentPoints-1" class="list-padding"></div>
+                                    <div id="loadRecentPoints-2" class="list-padding"></div>
+                                    <div id="loadRecentPoints-3" class="list-padding"></div>
+                                    <div id="loadRecentPoints-4" class="list-padding"></div>
+                                    <div id="loadRecentPoints-5" class="list-padding"></div>
+                                    <div id="loadRecentPoints-6" class="list-padding"></div>
+                                    <div id="loadRecentPoints-7" class="list-padding"></div>
+                                    <div id="loadRecentPoints-8" class="list-padding"></div>
+                                    <div id="loadRecentPoints-9" class="list-padding"></div>
+                                    <div id="loadRecentPoints-10" class="list-padding"></div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="col">
-                      <h6>Senior Campus</h6>
-                      <div id="year7Points" class="topTen"></div>
-                      <div id="year8Points" class="topTen"></div>
-                      <div id="year9Points" class="topTen"></div>
-                      <div id="year10Points" class="topTen"></div>
-                      <div id="year11Points" class="topTen"></div>
-                      <div id="year12Points" class="topTen"></div>
+
+                    <!-- School top ten -->
+                    <div class="col no-padding margin-right"> 
+                        <div class="card text-dark card-points card-panel">
+                            <div class="card-header">
+                                <div class="row">
+                                    <div class="col-8 card-title-text">
+                                        School Top Ten
+                                    </div>
+                                    <div class="col-4 no-padding">
+
+                                        <!-- Dropdown selection -->
+                                        <div class="cohort-selection-dropdown" id="cohortSelectionDropdown" style="display: none;">
+                                            <select id="cohortSelection" onchange="populateTopTen()">
+                                                <option value="All">All Students</option>
+                                                <option value="7">Year 7</option>
+                                                <option value="8">Year 8</option>
+                                                <option value="9">Year 9</option>
+                                                <option value="10">Year 10</option>
+                                                <option value="11">Year 11</option>
+                                                <option value="12">Year 12</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-text" id="schoolTopTen-subHeading" style="display: none;">No one has received any points yet...</p>
+
+                                <!-- Loader spinner -->
+                                <div class="loader" id="schoolTopTen-Loader"></div>
+
+                                <!-- Sub headings -->
+                                <div class="recent-points-subheadings" id="last10PointsHeadings" style="display: none;">
+                                    <div class="row last-ten-points-headings">
+                                        <div class="col-4 sub-title" id="top-ten-name">Name</div>
+                                        <div class="col-2 sub-title" id="top-ten-points">Points</div>
+                                        <div class="col-6 sub-title" id="top-ten-year">Year</div>
+                                    </div>
+                                </div>
+
+                                <!-- Recent points list -->
+                                <div class="top-ten-list">
+                                    <div id="loadTopTen-1" class="list-padding student-first"></div>
+                                    <div id="loadTopTen-2" class="list-padding student-second"></div>
+                                    <div id="loadTopTen-3" class="list-padding student-third    "></div>
+                                    <div id="loadTopTen-4" class="list-padding"></div>
+                                    <div id="loadTopTen-5" class="list-padding"></div>
+                                    <div id="loadTopTen-6" class="list-padding"></div>
+                                    <div id="loadTopTen-7" class="list-padding"></div>
+                                    <div id="loadTopTen-8" class="list-padding"></div>
+                                    <div id="loadTopTen-9" class="list-padding"></div>
+                                    <div id="loadTopTen-10" class="list-padding"></div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                  </div>
                 </div>
-              </div>
-          </div>
+                <div class="row">
+                    <div class="col no-padding">
+                        <div class="card card-points card-panel text-dark margin-top margin-left">
+                            <div class="card-header card-title-text">
+                                Year Group Totals
+                            </div>
+                            <div class="card-body">
 
-        </div> <!-- row 3-->
-      </div>
-      </div>
+                                <!-- Loading spinner -->
+                                <div class="loader" id="yearGroupTotals-Loader"></div>
 
-        <!-- Modal Trigger Button -->
-        <button style="display: none" id="displayModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">Launch Modal</button>
+                                <div class="row" id="YearGroupTotals">
+
+                                    <!-- Junior campus -->
+                                    <div class="col">
+                                        <h6 class="group-totals-title" id="group-totals-title-junior">Junior Campus</h6>
+                                        <div class="list-padding" id="year0Points"></div>
+                                        <div class="list-padding" id="year1Points"></div>
+                                        <div class="list-padding" id="year2Points"></div>
+                                        <div class="list-padding" id="year3Points"></div>
+                                        <div class="list-padding" id="year4Points"></div>
+                                        <div class="list-padding" id="year5Points"></div>
+                                        <div class="list-padding" id="year6Points"></div>
+                                    </div>
+
+                                    <!-- Senior campus -->
+                                    <div class="col">
+                                        <h6 class="group-totals-title" id="group-totals-title-senior">Senior Campus</h6>
+                                        <div class="list-padding" id="year7Points"></div>
+                                        <div class="list-padding" id="year8Points"></div>
+                                        <div class="list-padding" id="year9Points"></div>
+                                        <div class="list-padding" id="year10Points"></div>
+                                        <div class="list-padding" id="year11Points"></div>
+                                        <div class="list-padding" id="year12Points"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <!-- New card, bottom right corner -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Standard modal trigger button -->
+        <button style="display: none" id="displayModalButton" type="button" data-toggle="modal" data-target="#exampleModalCenter">Launch Modal</button>
   
-        <!-- Modal -->
+        <!-- Standard modal -->
         <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="color: black;">
             <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content">
@@ -409,10 +276,10 @@
             </div>
         </div>
 
-        <!-- Error Modal Trigger Button -->
+        <!-- Error modal trigger button -->
         <button style="display: none" id="displayErrorModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleErrorModalCenter">Launch Modal</button>
   
-        <!-- Error Modal -->
+        <!-- Error modal -->
         <div class="modal fade" id="exampleErrorModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="color: black;">
             <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content">
@@ -423,7 +290,7 @@
                         </button>
                     </div>
                     <div class="modal-body">
-                        <h6 id=modalErrorText></h6>                        
+                        <h6 id=modalErrorText></h6>
                     </div>
                     <div class="modal-footer">
                       <button type="button" class="btn btn-primary" data-dismiss="modal" id="modalErrorOkayButton">Okay</button>
@@ -433,15 +300,65 @@
         </div>
     </div>
 
-    <div class="footer" style="display: none">
-      <p class="footer-text">Version: 1.2.0 Pre Release - Developed by Cooper Beltrami and Robert Bisset</p>
-    </div>
+        <!-- Firebase SDK -->
+        <script src="https://www.gstatic.com/firebasejs/7.9.3/firebase.js"></script>
 
-    <!-- Import Firebase SDK -->
-    <script src="https://www.gstatic.com/firebasejs/7.9.3/firebase.js"></script>
+        <!-- Local scripts -->
+        <script src="/assets/javascript/firebase-configuration.js"></script>
+        <script src="/assets/javascript/auth-redirection.js"></script>
+        <script src="/assets/javascript/dashboard-auth.js"></script>
+        <script src="/assets/javascript/dynamic-points.js"></script>
+        <script src="/assets/javascript/dynamic-points.js"></script>
+        <script src="/assets/javascript/global-interface.js"></script>
+        <script src="/assets/javascript/global-methods.js"></script>
+        <script src="/assets/javascript/globals.js"></script>
+        <script src="/assets/javascript/interface-events.js"></script>
+        <script src="/assets/javascript/points-transactions.js"></script>
+        <script src="/assets/javascript/qr-code.js"></script>
+        <script src="/assets/javascript/search-interface.js"></script>
+        <script src="/assets/javascript/staff-interface.js"></script>
+        <script src="/assets/javascript/student-interface.js"></script>
+        <script src="/assets/javascript/student-search.js"></script>
+        <script src="/assets/javascript/firebase-notifications.js"></script>
 
-    <script src="/assets/js/config.js"></script>
-    <script src="/assets/js/dashboard/dashboard.js"></script>
-    <script src="/assets/js/global_functions.js"></script>
-  </body>
-</html>
+        <!-- Embedded javascript code -->
+        <script>
+            function onLoad() {
+                // Focus on the search input field
+                document.getElementById('inputField').focus()
+
+                for (i = 1; i < 11; i++) {
+                    document.getElementById(`loadRecentPoints-${i}`).innerHTML =
+
+                    // HTML Code
+                    `
+                    <div id="last10PointsUI-${i}">
+                        <div id="last10Points-${i}" class="topTen row">
+                            <div id="last10Points-${i}-RecordedBy" class="col-3"></div>
+                            <div id="last10Points-${i}-PointsModification" class="col-2"></div>
+                            <div id="last10Points-${i}-Reason" class="col-4"></div>
+                            <div id="last10Points-${i}-Time" class="col-3"></div>
+                        </div>
+                    </div>
+                    `
+
+                    document.getElementById(`loadTopTen-${i}`).innerHTML =
+
+                    // HTML Code
+                    `
+                    <div id="top10InCohortUI-${i}">
+                        <div id="top10InCohort-${i}" class="topTen row"> 
+                            <div id="top10InCohort-${i}-Name" class="col-4"></div>
+                            <div id="top10InCohort-${i}-Points" class="col-2"></div>
+                            <div id="top10InCohort-${i}-Year" class="col-6"></div>
+                        </div>
+                    </div>
+                    `
+                }
+
+                getUser()
+                checkUserAccessLevel()
+            }
+        </script>
+    </body>
+ </html>

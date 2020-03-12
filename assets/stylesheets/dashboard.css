@@ -1,0 +1,165 @@
+/* 
+
+    dashboard.css
+
+    St Gregory's College Rewards System Web Application
+
+    Developed by Cooper Beltrami and Robert Bisset
+    Copyright (c) 2020 Cooper Beltrami and Robert Bisset. All Rights Reserved.
+
+    This code is licenced between Cooper Beltrami, Robert Bisset and St Gregory's College
+
+    Github Respository: https://github.com/veryDIMM/GregsCoin
+    Github Project Board: https://github.com/veryDIMM/GregsCoin/projects/1
+    Github Issues: https://github.com/veryDIMM/GregsCoin/issues
+
+*/
+
+.search-interface {
+    margin-top: 10px;
+    color: black;
+}
+
+.card-panel {
+    box-shadow: 0px 2px 10px grey;
+    background-color: rgba(255, 255, 255, 0.75);
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.card-text {
+    font-size: 14px;
+    color: #2e2e2e
+}
+
+.card-title-text {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.student-search-input {
+    font-weight: bold;
+}
+
+.student-search-input:hover {
+    border-color: #7cb6e1;
+}
+
+.error {
+    color: red;
+    font-size: 12;
+    margin-top: 10px;
+    display: none;
+}
+
+.student-interface {
+    margin-top: 10px;
+}
+
+.recent-points-subheadings {
+    display: block;
+}
+
+.sub-title {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.recent-points-list {
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.top-ten-list {
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.student-first {
+    
+}
+
+.student-second {
+    
+}
+
+.student-third {
+    
+}
+
+.list-padding {
+    padding-top: 10px;
+    font-size: 14px;
+}
+
+.card-points {
+    height: 430px;
+}
+
+.loader {
+    /* Center Loading Div */
+    margin-left: auto;
+    margin-right: auto;
+
+    margin-top: 143px;
+
+    border: 5px solid #dbdbdb; /* Background Colour */
+    border-top: 5px solid #820024; /* Spinning Colour */
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.cohort-selection-dropdown {
+    display: block;
+    margin-top: 2px;
+    float: right;
+    margin-right: 10px;
+}
+
+.dropdown-label {
+    margin-right: 10px;
+    font-size: 14px;
+}
+
+.year-group-title {
+    font-weight: 600;
+}
+
+.group-totals-title {
+    font-weight: 600;
+    font-size: 18px;
+    display: none;
+    margin-top: 0px;
+}
+
+.no-padding {
+    padding: 0px;
+}
+
+.margin-left {
+    margin-left: 10px;
+}
+
+.margin-right {
+    margin-right: 10px;
+}
+
+.margin-top {
+    margin-top: 10px;
+}
+
+.student-search-title {
+    margin-top: 0px;
+    font-size: 20px;
+    font-weight: 400;
+}

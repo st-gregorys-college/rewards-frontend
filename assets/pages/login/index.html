@@ -1,0 +1,60 @@
+<!--
+  index.html
+  St Gregory's College Rewards Web Application
+
+  Developed by Cooper Beltrami and Robert Bisset
+  Copyright (c) 2020 Cooper Beltrami & Robert Bisset All Rights Reserved
+
+  This code is licenced between Cooper Beltrami, Robert Bisset and St Gregory's College
+ -->
+
+ <html>
+     <head lang="en">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+
+        <link type="image/x-icon" rel="icon" href="/assets/images/favicon.png">
+
+        <title>St Greg's Rewards - Login</title>
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <link href="https://fonts.googleapis.com/css?family=Roboto:300&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+        <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+
+        <link rel="stylesheet" href="/assets/stylesheets/global.css">
+        <link rel="stylesheet" href="/assets/stylesheets/login.css">
+     </head>
+     
+     <body onload="sizeInterface(340)" onresize="sizeInterface(340)">
+         <div class="container-fluid" id="loginContainer">
+             <div class="login-container">
+                <img class="login-logo" src="/assets/images/logo.png" onclick="showAdministratorLogin()" id="showLogin">
+                <h3 class="login-title">St Greg's Rewards</h3>
+                <img class="microsoft-button" src="/assets/images/microsoft_signin.png" onclick="loginWithMicrosoft()">
+
+                <input class="loginInput user-field" type="user" placeholder="User name..." id="userField">
+                <input class="loginInput password-field" type="password" placeholder="Password..." id="passwordField">
+                
+                <button class="loginButton login-field" id="login" onclick="login()">Administrator Login</button>
+                
+                <p class="error" id="login-error"></p>
+            </div>
+         </div>
+
+         <!-- Firebase SDK -->
+         <script src="https://www.gstatic.com/firebasejs/7.9.3/firebase.js"></script>
+
+         <!-- Local scripts -->
+         <script src="/assets/javascript/firebase-configuration.js"></script>
+         <script src="/assets/javascript/login-auth.js"></script>
+         <script src="/assets/javascript/login-interface.js"></script>
+         <script src="/assets/javascript/login-auth-redirection.js"></script>
+         <script src="/assets/javascript/global-methods.js"></script>
+         <script src="/assets/javascript/globals.js"></script>
+     </body>
+ </html>
