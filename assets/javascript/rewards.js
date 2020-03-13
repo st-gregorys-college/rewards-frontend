@@ -1,15 +1,5 @@
 function onLoadFunctions() {
     loadAvatar()
-    displayUserPoints()
-}
-
-var database = firebase.database()
-
-function loadAvatar() {
-    var firstInitial = localStorage.getItem('userFirst').charAt(0).toUpperCase()
-    var lastInitial = localStorage.getItem('userLast').charAt(0).toUpperCase()
-
-    document.getElementById('avatarInitials').innerText = firstInitial + lastInitial
 }
 
 // Write text to element innerText
@@ -64,14 +54,7 @@ function logOut() {
     })
 }
 
-  // Check authentication state of user, redirect user accordingly
-firebase.auth().onAuthStateChanged(function(user) {
-    if (user == null) {       
-        window.location.href = "/pages/login/"
-    }
-})
-
-function redeemReward(rewardsPoints,reward) {
+function redeemReward(rewardsPoints, reward) {
 
     writeToElement(`exampleModalLongTitle`, `Redeem Reward`)
 
@@ -88,14 +71,14 @@ function redeemReward(rewardsPoints,reward) {
     }
 }
 
-function redeemRewardConfirmed(){
+function redeemRewardConfirmed() {
 
     //! need to pass through the reward to this function.
 
     // Send email to Vetrano.
 
     // Take away the points from the user
-        // database.ref('Users/Students/').child(getCurrentUser(false)).on('value', function(snapshot) {
-        //     snapshot.val().Points =- rewardsPoints
-        // })
+    // database.ref('Users/Students/').child(getCurrentUser(false)).on('value', function(snapshot) {
+    //     snapshot.val().Points =- rewardsPoints
+    // })
 }
