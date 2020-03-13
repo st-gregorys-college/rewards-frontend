@@ -11,19 +11,31 @@
 //!  ------------------------------------------------------------------------------------------
 
 function getStudentFromUrl() {
-    var url = window.location.href
+
+    
+    let url = window.location.href
 
     if (url.includes('/?=')) {
-        var studentNumber = url.substring(url.length - 5, url.length)
+        let studentNumber = url.substring(url.length - 5, url.length)
+        let studentName
+        let studentYear
 
-        writeToModal(studentNumber, 1)
-        qrWriteToDatabase(studentNumber)
+        var databaseReference = database.ref('Users/Students/').child(studentNumber)
+
+        databaseReference.once('value', function(snapshot) {
+            studentName = snapshot.child('Name').val()
+            studentYear = snapshot.child('YearGroup').val()
+        })
+
+        console.log("from getStudentFromURL + ", studentNumber + studentName + studentYear)
+        writeToModal(studentNumber, 1, studentYear, studentName)
+        qrWriteToDatabase(studentNumber, studentName)
     }
 }
 
-function writeToModal(studentNumber, points) {
+function writeToModal(studentNumber, points, studentYear, studentName) {
 
-    var pointsWording = " point has"
+    let pointsWording = " point has"
 
     if (points > 1) {
       pointsWording = " points have"
@@ -31,28 +43,20 @@ function writeToModal(studentNumber, points) {
 
     points = points.toString()
     
-    if (studentNumber != null) {
-        var databaseReference = database.ref('Users/Students/').child(studentNumber)
-
-        databaseReference.once('value', function(snapshot) {
-            var studentName = snapshot.child('Name').val()
-            var studentYear = snapshot.child('YearGroup').val()
-    
-            writeToElement('modalText', `<b>${points}</b> ${pointsWording} been added to <b>${studentName} (${studentNumber})</b> in <b>Year ${studentYear}</b>.`)
-        })
-    }
+    writeToElement('modalText', `<b>${points}</b> ${pointsWording} been added to <b>${studentName} (${studentNumber})</b> in <b>Year ${studentYear}</b>.`)
 }
 
-function qrWriteToDatabase(studentNumber) {
-    var staff = getUser()
-    var time = getDate()
-    var points = 1
-    var reasons = "QR"
+function qrWriteToDatabase(studentNumber, studentName) {
+
+    const staff = getUser()
+    const time = getDate()
+    const points = 1
+    const reasons = "QR"
 
     var databaseReference = database.ref('Users/Students/').child(studentNumber)
     var logStudentReference = database.ref('Logs/Students').child(studentNumber)
     var logStaffReference = database.ref('Logs/Staff/').child(staff)
 
-    writeDatabaseLog(staff, studentNumber, points, time, reasons, logStudentReference, logStaffReference)
+    writeDatabaseLog(staff, studentName, points, time, reasons, logStudentReference, logStaffReference)
     updatePoints(databaseReference, points, true)
 }
