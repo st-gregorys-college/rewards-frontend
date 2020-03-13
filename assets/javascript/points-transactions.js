@@ -1,6 +1,7 @@
 function updateStudentData(elementId) {
   var studentNumber = studentData[elementId][1]
   var studentName = studentData[elementId][0]
+  var studentYear = studentData[elementId][2]
   var staff = getUser()
   var time = getDate()
   var points = 0
@@ -62,7 +63,7 @@ function updateStudentData(elementId) {
 
   if (!error) {
     writeDatabaseLog(staff, studentName, points, time, reason, logStudentReference, logStaffReference)
-    writeToModal(studentNumber, points)
+    writeToModal(studentNumber, points, studentName, studentYear)
     updatePoints(databaseReference, points, false)
   } else {
     document.getElementById(`displayErrorModalButton`).click()
