@@ -10,7 +10,5 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
-var database = firebase.database()
 var localStorage = window.localStorage
 var allStudentsData = []
-const messaging = firebase.messaging()
