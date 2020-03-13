@@ -12,24 +12,20 @@
 
 function getStudentFromUrl() {
 
-    
     let url = window.location.href
 
     if (url.includes('/?=')) {
         let studentNumber = url.substring(url.length - 5, url.length)
-        let studentName
-        let studentYear
 
         var databaseReference = database.ref('Users/Students/').child(studentNumber)
 
         databaseReference.once('value', function(snapshot) {
-            studentName = snapshot.child('Name').val()
-            studentYear = snapshot.child('YearGroup').val()
-        })
 
-        console.log("from getStudentFromURL + ", studentNumber + studentName + studentYear)
-        writeToModal(studentNumber, 1, studentYear, studentName)
-        qrWriteToDatabase(studentNumber, studentName)
+            var studentName = snapshot.child('Name').val()
+            var studentYear = snapshot.child('YearGroup').val()
+            writeToModal(studentNumber, 1, studentYear, studentName)
+            qrWriteToDatabase(studentNumber, studentName)
+        })
     }
 }
 

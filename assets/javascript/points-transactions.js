@@ -63,7 +63,7 @@ function updateStudentData(elementId) {
 
   if (!error) {
     writeDatabaseLog(staff, studentName, points, time, reason, logStudentReference, logStaffReference)
-    writeToModal(studentNumber, points, studentName, studentYear)
+    writeToModal(studentNumber, points, studentYear, studentName)
     updatePoints(databaseReference, points, false)
   } else {
     document.getElementById(`displayErrorModalButton`).click()
