@@ -48,13 +48,6 @@
     border-color: #7cb6e1;
 }
 
-.error {
-    color: red;
-    font-size: 12;
-    margin-top: 10px;
-    display: none;
-}
-
 .student-interface {
     margin-top: 10px;
 }

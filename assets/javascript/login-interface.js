@@ -15,6 +15,9 @@ function sizeInterface(containterHeight) {
     var divWidth = 520;
     var divHeight = containterHeight;
 
+    // show the login page upon load
+    document.getElementById('pageContent').style = "display: block"
+
     var windowWidth = document.documentElement.clientWidth;
     var windowHeight = document.documentElement.clientHeight;
     div0.style = 'background-color: white; width: ' + divWidth + 'px; height: ' + divHeight + 'px; margin-left: ' + ((windowWidth / 2) - (divWidth / 2)) + 'px; margin-top: ' + ((windowHeight / 2) - (divHeight / 2)) + 'px;';
