@@ -1,0 +1,1 @@
+//TODO: Add service worker for notifications. This needs to include the code for firebase cloud messaging permissions. 

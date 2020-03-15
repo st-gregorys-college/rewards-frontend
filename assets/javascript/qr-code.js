@@ -11,11 +11,10 @@
 //!  ------------------------------------------------------------------------------------------
 
 function getStudentFromUrl() {
-
-    let url = window.location.href
+    let url = window.location.href // get url
 
     if (url.includes('/?=')) {
-        let studentNumber = url.substring(url.length - 5, url.length)
+        let studentNumber = url.substring(url.length - 5, url.length) // get student number from url
 
         database.ref('Users/Students/').child(studentNumber).once('value', function(snapshot) {
             if (snapshot.val() != null){
@@ -32,16 +31,17 @@ function getStudentFromUrl() {
 }
 
 function writeToModal(studentNumber, points, studentYear, studentName) {
+    let modalTextContent = `<b>${points}</b> ${pointsWording} been added to <b>${studentName} (${studentNumber})</b> in <b>Year ${studentYear}</b>.`
+    var pointsWording = " point has"
 
-    let pointsWording = " point has"
-
+    // change wording depending on
     if (points > 1) {
       pointsWording = " points have"
     }
 
     points = points.toString()
     
-    writeToElement('modalText', `<b>${points}</b> ${pointsWording} been added to <b>${studentName} (${studentNumber})</b> in <b>Year ${studentYear}</b>.`)
+    writeToElement('modalText', modalTextContent)
 }
 
 function qrWriteToDatabase(studentNumber, studentName) {
