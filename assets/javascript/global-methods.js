@@ -155,6 +155,15 @@ function updatePoints(databaseReference, points, isQrRequest) {
     })
 }
 
+function refreshPage() {
+  window.location.href = "/"
+}
+
+function refreshAfterAddingPoints() {
+  clearAll()
+  document.getElementById('inputField').value = ""
+}
+
 function addStaff(user) {
     var queryReference = database.ref('Users/Staff/' + getUser().toLowerCase())
     var userId = getLocalStorageItem('userId')

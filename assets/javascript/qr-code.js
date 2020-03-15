@@ -17,14 +17,16 @@ function getStudentFromUrl() {
     if (url.includes('/?=')) {
         let studentNumber = url.substring(url.length - 5, url.length)
 
-        var databaseReference = database.ref('Users/Students/').child(studentNumber)
+        database.ref('Users/Students/').child(studentNumber).once('value', function(snapshot) {
+            if (snapshot.val() != null){
+                var studentName = snapshot.child('Name').val()
+                var studentYear = snapshot.child('YearGroup').val()
 
-        databaseReference.once('value', function(snapshot) {
-
-            var studentName = snapshot.child('Name').val()
-            var studentYear = snapshot.child('YearGroup').val()
-            writeToModal(studentNumber, 1, studentYear, studentName)
-            qrWriteToDatabase(studentNumber, studentName)
+                writeToModal(studentNumber, 1, studentYear, studentName)
+                qrWriteToDatabase(studentNumber, studentName)
+            } else {
+                throw("Student not found in database. Snapshot = null")
+            }
         })
     }
 }
@@ -43,7 +45,6 @@ function writeToModal(studentNumber, points, studentYear, studentName) {
 }
 
 function qrWriteToDatabase(studentNumber, studentName) {
-
     const staff = getUser()
     const time = getDate()
     const points = 1
