@@ -55,9 +55,6 @@ function logOut() {
 }
 
 function redeemReward(rewardsPoints, reward) {
-
-    writeToElement(`exampleModalLongTitle`, `Redeem Reward`)
-
     currentPoints = 0
     //database.ref('Users/Students/').child(getCurrentUser(false)).on('value', function(snapshot) {
     //     currentPoints = snapshot.val().Points

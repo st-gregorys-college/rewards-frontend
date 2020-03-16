@@ -196,13 +196,7 @@ function hideElement(elementId) {
 }
 
 function logOut() { 
-    writeToElement(`exampleModalLongTitle`, `Sign Out`)
-    writeToElement(`modalText`, `Are you sure you would like to sign out of your current session?`)
-    document.getElementById(`modalOkayButton`).className = 'btn btn-danger'
-    showElement(`modalCancelButton`)
-    document.getElementById(`modalOkayButton`).setAttribute(`onClick`, `deauthenticate()`)
-    writeToElement(`modalOkayButton`, `Sign Out`)
-    document.getElementById(`displayModalButton`).click()
+    document.getElementById(`logoutModalButton`).click()
   }
   
 function deauthenticate() {
