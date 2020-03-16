@@ -31,16 +31,16 @@ function getStudentFromUrl() {
 }
 
 function writeToModal(studentNumber, points, studentYear, studentName) {
-    let modalTextContent = `<b>${points}</b> ${pointsWording} been added to <b>${studentName} (${studentNumber})</b> in <b>Year ${studentYear}</b>.`
+    
     var pointsWording = " point has"
 
-    // change wording depending on
+    // change wording depending on number of points
     if (points > 1) {
       pointsWording = " points have"
     }
-
     points = points.toString()
-    
+
+    let modalTextContent = `<b>${points}</b> ${pointsWording} been added to <b>${studentName} (${studentNumber})</b> in <b>Year ${studentYear}</b>.`
     writeToElement('modalText', modalTextContent)
 }
 

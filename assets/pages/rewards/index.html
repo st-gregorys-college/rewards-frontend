@@ -30,7 +30,7 @@
         <link rel="stylesheet" href="/assets/stylesheets/rewards.css">
     </head>
      
-    <body id="pageContent">
+    <body id="pageContent" onload="checkUserAccessLevel()">
         
         <!-- Navbar -->
         <nav class="navbar navbar-expand-lg navbar-dark"> 
@@ -51,7 +51,7 @@
                     <li class="nav-item active">
                         <a class="nav-link" href="/assets/pages/rewards/">Rewards</a>
                     </li>
-                    <li class="nav-item">
+                    <li class="nav-item admin-link" id="admin-link">
                         <a class="nav-link" href="/assets/pages/administration/">Administration</a>
                     </li>
                 </ul>
@@ -71,10 +71,10 @@
         </nav>
 
         <!-- Lighblue separation bar -->
-        <div class="navbar-underline"></div>
+        <div class="navbar-underline" id="navbar-underline"></div>
 
         <!-- Linear progress bar -->
-        <div class="linear-progress-material">
+        <div class="linear-progress-material" id="navbar-loader">
             <div class="bar bar1"></div>
             <div class="bar bar2"></div>
         </div>
@@ -320,5 +320,6 @@
         <script src="/assets/javascript/globals.js"></script>
         <script src="/assets/javascript/global-methods.js"></script>
         <script src="/assets/javascript/auth-redirection.js"></script>
+        <script src="/assets/javascript/rewards-auth.js"></script>
     </body>
  </html>

@@ -20,7 +20,7 @@ function updateStudentData(elementId) {
     
   // Determine where to get the point input from
   if (document.getElementById(`coinDropDown${elementId}`).innerText == 'Other') {
-    //Custom point input
+    // Custom point input
     points = parseInt(document.getElementById(`coinInput${elementId}`).value)
   } else {
     // Dropdown point input
@@ -41,7 +41,7 @@ function updateStudentData(elementId) {
     error = true
     writeToElement('modalErrorText', `Please enter a valid number.`)
     document.getElementById(`coinInput${elementId}`).style.borderColor = "red"
-  } else if (points < 1 || points > 50) {
+  } else if (points < 1 || points > 50 || points.toString().includes("e") || points.toString().length > 2) {
     error = true
     writeToElement('modalErrorText', `Please enter a number between 1 and 50.`)
     document.getElementById(`coinInput${elementId}`).style.borderColor = "red"

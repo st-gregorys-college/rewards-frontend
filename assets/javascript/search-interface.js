@@ -69,6 +69,9 @@ function loadSearchInterface() {
         input1.type = 'text';
         input1.className = 'form-control';
         input1.id = 'coinInput' + i;
+        input1.type = "number";
+        input1.maxlength = "2";
+        input1.max = "50";
         input1.style = 'boarder-width: 1px; boarder-color: lightgrey; text-align: left; cursor: text;';
         input1.placeholder = 'Other...';
         div16.appendChild(input1);
