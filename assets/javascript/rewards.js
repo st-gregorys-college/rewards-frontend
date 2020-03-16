@@ -38,7 +38,7 @@ function redeemRewardConfirmed() {
 
     //? This should work. Just uncomment when ready to go ahead.
     // Take away the points from the user
-    // database.ref('Users/Students/').child(getCurrentUser(false)).on('value', function(snapshot) {
-    //     snapshot.val().Points =- rewardsPoints
-    // })
+    database.ref('Users/Students/').child(getCurrentUser(false)).on('value', function(snapshot) {
+        snapshot.val().Points =- rewardsPoints
+    })
 }
