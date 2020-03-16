@@ -7,3 +7,7 @@
     height: 200px;
     box-shadow: 0 0 7px #555;
   }
+
+  .rewards-card-title {
+    height: 48px
+  }
