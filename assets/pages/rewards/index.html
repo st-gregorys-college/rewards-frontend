@@ -28,6 +28,13 @@
 
         <link rel="stylesheet" href="/assets/stylesheets/global.css">
         <link rel="stylesheet" href="/assets/stylesheets/rewards.css">
+
+        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/emailjs-com@2.3.2/dist/email.min.js"></script>
+        <script type="text/javascript">
+        (function(){
+            emailjs.init("user_1JzAnECVhUiYt2jxnIEun");
+        })();
+        </script>
     </head>
      
     <body id="pageContent" onload="checkUserAccessLevel()">
@@ -314,6 +321,8 @@
         <!-- Firebase SDK -->
         <script src="https://www.gstatic.com/firebasejs/7.9.3/firebase.js"></script>
 
+        <script src="https://smtpjs.com/v3/smtp.js"></script>
+
         <!-- Local scripts -->
         <script src="/assets//javascript/firebase-configuration.js"></script>
 
@@ -323,5 +332,6 @@
         <script src="/assets/javascript/auth-redirection.js"></script>
         <script src="/assets/javascript/rewards-auth.js"></script>
         <script src="/assets/javascript/rewards.js"></script>
+        
     </body>
  </html>

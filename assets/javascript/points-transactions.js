@@ -12,12 +12,6 @@ function updateStudentData(elementId) {
   var logStudentReference = database.ref('Logs/Students').child(studentNumber)
   var logStaffReference = database.ref('Logs/Staff/').child(staff)
 
-  points => document.getElementById(`coinDropDown${elementId}`).innerText == 'Other' 
-    ? parseInt(document.getElementById(`coinInput${elementId}`).value) 
-    : points = parseInt(document.getElementById('coinDropDown' + elementId).innerText.replace('Points: +', ''))
-
-
-    
   // Determine where to get the point input from
   if (document.getElementById(`coinDropDown${elementId}`).innerText == 'Other') {
     // Custom point input
@@ -33,8 +27,6 @@ function updateStudentData(elementId) {
   } else {
     reason = document.getElementById(`reasonDropDown${elementId}`).innerText.replace('Reason: ', '')
   }
-
-  console.log(points)
 
   // Data Validation
   if (points == 'Points Selection' || points == 'Other') {
