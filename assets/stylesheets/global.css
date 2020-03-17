@@ -419,4 +419,8 @@ body {
   .admin-link {
     display: none;
   }
+
+  .text-strong {
+    font-weight: 700;
+  }
   
