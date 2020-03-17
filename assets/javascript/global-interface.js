@@ -91,7 +91,6 @@ function getSchoolTopTen() {
 }
 
 function getYearGroupTotals() {
-    console.log('getYearGroupTotals()')
 
     database.ref('Users/Students/').on('value', function(snapshot) {
       var year0Totals = 0, year1Totals = 0, year2Totals = 0, year3Totals = 0, year4Totals = 0, year5Totals = 0
