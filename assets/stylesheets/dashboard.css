@@ -156,3 +156,17 @@
     font-size: 20px;
     font-weight: 400;
 }
+
+@media only screen and (max-width: 930px) {
+    .recent-points-scaling {
+        margin-bottom: 10px;
+    }
+
+    .top-ten-scaling {
+        margin-left: 10px;
+    }
+
+    .year-groups-scaling {
+        max-width: 100%;
+    }
+}

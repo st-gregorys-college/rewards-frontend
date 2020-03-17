@@ -1,7 +1,7 @@
 var selectedReward = "reward test"
 
 if (!(isUserStudent(getUser()))){
-    var x = document.getElementsByClassName("btn");
+    var x = document.getElementsByClassName("btn-redeem");
     var i;
     for (i = 0; i < x.length; i++) {
         x[i].style.display = 'none';

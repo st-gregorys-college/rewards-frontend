@@ -40,7 +40,7 @@ function checkUserAccessLevel() {
     cacheStudentData()
     displayUserPoints()
 
-    dynamicallyLoadingReasons() //! remove this later after testing
+    //dynamicallyLoadingReasons() //! remove this later after testing
 }
 
 function isStudent() {
@@ -52,3 +52,4 @@ function isStaff() {
 function isAdministrator() {
     showAdminLink()
 }
+

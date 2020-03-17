@@ -32,10 +32,10 @@
         <link rel="stylesheet" href="/assets/stylesheets/dashboard.css">
     </head>
      
-    <body onload="onLoad()" id="pageContent">
+    <body onload="onLoad()" >
 
         <!-- Navbar -->
-        <nav class="navbar navbar-expand-lg navbar-dark"> 
+        <nav class="navbar navbar-expand-lg navbar-dark" style="height: 55px;"> 
             <img class="d-inline-block align-top navbar-logo" src="/assets/images/logo.png">
             <a class="navbar-brand">Dashboard</a>
 
@@ -93,7 +93,7 @@
                                 <div class="form-row align-items-center">
                                     <div class="col">
                                         <div class="input-group">
-                                            <input type="text" class="form-control student-search-input" id="inputField" oninput="searchStudentData()" placeholder="Student">
+                                            <input type="text" class="form-control student-search-input" id="inputField" maxlength="30" oninput="searchStudentData()" placeholder="Student">
                                         </div>
                                     </div>
                                 </div>
@@ -111,8 +111,8 @@
                 <div class="row">
 
                     <!-- Recent points -->
-                    <div class="col no-padding">
-                        <div class="card text-dark card-points card-panel margin-left margin-right" style="min-width: 500px">
+                    <div class="col no-padding recent-points-scaling">
+                        <div class="card text-dark card-points card-panel margin-left margin-right" style="min-width: 400px">
                             <div class="card-header card-title-text">
                                 Recent Points
                             </div>
@@ -150,8 +150,8 @@
                     </div>
 
                     <!-- School top ten -->
-                    <div class="col no-padding margin-right"> 
-                        <div class="card text-dark card-points card-panel" style="min-width: 500px">
+                    <div class="col no-padding margin-right top-ten-scaling"> 
+                        <div class="card text-dark card-points card-panel" style="min-width: 500px;">
                             <div class="card-header">
                                 <div class="row">
                                     <div class="col-8 card-title-text">
@@ -183,9 +183,9 @@
                                 <!-- Sub headings -->
                                 <div class="recent-points-subheadings" id="last10PointsHeadings" style="display: none;">
                                     <div class="row last-ten-points-headings">
-                                        <div class="col-4 sub-title" id="top-ten-name">Name</div>
+                                        <div class="col-5 sub-title" id="top-ten-name">Name</div>
                                         <div class="col-2 sub-title" id="top-ten-points">Points</div>
-                                        <div class="col-6 sub-title" id="top-ten-year">Year</div>
+                                        <div class="col-4 sub-title" id="top-ten-year">Year</div>
                                     </div>
                                 </div>
 
@@ -193,7 +193,7 @@
                                 <div class="top-ten-list">
                                     <div id="loadTopTen-1" class="list-padding student-first"></div>
                                     <div id="loadTopTen-2" class="list-padding student-second"></div>
-                                    <div id="loadTopTen-3" class="list-padding student-third    "></div>
+                                    <div id="loadTopTen-3" class="list-padding student-third"></div>
                                     <div id="loadTopTen-4" class="list-padding"></div>
                                     <div id="loadTopTen-5" class="list-padding"></div>
                                     <div id="loadTopTen-6" class="list-padding"></div>
@@ -206,9 +206,10 @@
                         </div>
                     </div>
                 </div>
+
                 <div class="row">
-                    <div class="col no-padding">
-                        <div class="card card-points card-panel text-dark margin-top margin-left" style="min-width: 500px">
+                    <div class="col no-padding year-groups-scaling">
+                        <div class="card card-points card-panel text-dark margin-top margin-left margin-right" style="min-width: 400px">
                             <div class="card-header card-title-text">
                                 Year Group Totals
                             </div>
@@ -220,7 +221,7 @@
                                 <div class="row" id="YearGroupTotals">
 
                                     <!-- Junior campus -->
-                                    <div class="col">
+                                    <div class="col-6">
                                         <h6 class="group-totals-title" id="group-totals-title-junior">Junior Campus</h6>
                                         <div class="list-padding" id="year0Points"></div>
                                         <div class="list-padding" id="year1Points"></div>
@@ -232,7 +233,7 @@
                                     </div>
 
                                     <!-- Senior campus -->
-                                    <div class="col">
+                                    <div class="col-6">
                                         <h6 class="group-totals-title" id="group-totals-title-senior">Senior Campus</h6>
                                         <div class="list-padding" id="year7Points"></div>
                                         <div class="list-padding" id="year8Points"></div>
@@ -244,9 +245,6 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="col">
-                        <!-- New card, bottom right corner -->
                     </div>
                 </div>
             </div>
@@ -330,7 +328,7 @@
 
         <!-- Local scripts -->
         <script src="/assets/javascript/firebase-configuration.js"></script>
-        <script src="/assets/javascript/auth-redirection.js"></script>
+        <script src="/assets/javascript/dashboard-auth-redirection.js"></script>
         <script src="/assets/javascript/dashboard-auth.js"></script>
         <script src="/assets/javascript/dynamic-points.js"></script>
         <script src="/assets/javascript/dynamic-points.js"></script>
@@ -373,9 +371,9 @@
                     `
                     <div id="top10InCohortUI-${i}">
                         <div id="top10InCohort-${i}" class="topTen row"> 
-                            <div id="top10InCohort-${i}-Name" class="col-4"></div>
+                            <div id="top10InCohort-${i}-Name" class="col-5"></div>
                             <div id="top10InCohort-${i}-Points" class="col-2"></div>
-                            <div id="top10InCohort-${i}-Year" class="col-6"></div>
+                            <div id="top10InCohort-${i}-Year" class="col-4"></div>
                         </div>
                     </div>
                     `
