@@ -32,10 +32,10 @@
         <link rel="stylesheet" href="/assets/stylesheets/dashboard.css">
     </head>
      
-    <body onload="onLoad()" >
+    <body onload="onLoad()" onresize="resizeRecentPointsPanel()">
 
         <!-- Navbar -->
-        <nav class="navbar navbar-expand-lg navbar-dark" style="height: 55px;"> 
+        <nav class="navbar navbar-expand-lg navbar-dark" style="min-height: 55px;"> 
             <img class="d-inline-block align-top navbar-logo" src="/assets/images/logo.png">
             <a class="navbar-brand">Dashboard</a>
 
@@ -112,7 +112,7 @@
 
                     <!-- Recent points -->
                     <div class="col no-padding recent-points-scaling">
-                        <div class="card text-dark card-points card-panel margin-left margin-right" style="min-width: 400px">
+                        <div class="card text-dark card-points card-panel margin-left margin-right" id="recent-points-panel" style="min-width: 500px">
                             <div class="card-header card-title-text">
                                 Recent Points
                             </div>
@@ -151,7 +151,7 @@
 
                     <!-- School top ten -->
                     <div class="col no-padding margin-right top-ten-scaling"> 
-                        <div class="card text-dark card-points card-panel" style="min-width: 500px;">
+                        <div class="card text-dark card-points card-panel" id="school-topten-panel" style="min-width: 500px;">
                             <div class="card-header">
                                 <div class="row">
                                     <div class="col-8 card-title-text">
@@ -381,6 +381,18 @@
 
                 getUser()
                 checkUserAccessLevel()
+            }
+
+            function resizeRecentPointsPanel() {
+                var windowWidth = document.documentElement.clientWidth
+
+                if (windowWidth <= 500) {
+                    document.getElementById('recent-points-panel').style = `min-width:${document.documentElement.clientWidth}`
+                    document.getElementById('school-topten-panel').style = `min-width:${document.documentElement.clientWidth}`
+                } else {
+                    document.getElementById('recent-points-panel').style = `min-width: 400px`
+                    document.getElementById('school-topten-panel').style = `min-width: 400px`
+                }
             }
         </script>
     </body>
