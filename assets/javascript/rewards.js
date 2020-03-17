@@ -1,10 +1,18 @@
 var selectedReward
 
+if (!(isUserStudent(getUser()))){
+    var x = document.getElementsByClassName("btn");
+    var i;
+    for (i = 0; i < x.length; i++) {
+        x[i].style.display = 'none';
+    }
+}
+
 function redeemReward(rewardsPoints, reward) {
     selectedReward = reward
     var currentPoints = 0
 
-    database.ref('Users/Students/').child(getUser(false)).on('value', function(snapshot) {
+    database.ref('Users/Students/').child(getUser(false)).once('value', function(snapshot) {
           currentPoints = snapshot.val().Points
     })
 
@@ -19,10 +27,11 @@ function redeemReward(rewardsPoints, reward) {
         `
         You will be claiming <strong>${reward}</strong> for <strong>${rewardsPoints}</strong> points. </br></br>
 
-        <strong>Current Points:</strong> ${currentPoints} </br>
-        <strong>Reward Points:</strong> ${rewardsPoints} </br>
-        <strong>Points Balance:</strong> ${balance} </br> </br>
+        <strong>Current Points:</strong> ${currentPoints}</br>
+        <strong>Reward Points:</strong> ${rewardsPoints}</br>
+        <strong>Points Balance:</strong> ${balance}</br></br>
         `
+
         document.getElementById(`displayRedeemPointsModalButton`).click()
     } else {
         document.getElementById(`displayInsufficientPointsModalButton`).click()
@@ -32,13 +41,11 @@ function redeemReward(rewardsPoints, reward) {
 function redeemRewardConfirmed() {
     
     // Send email to Vetrano.
-    // Send email - selectedReward, costs 
+    // Send email - selectedReward
+    // ${getUserName()} (${getUser()}) has redeemed selectedReward.
 
-
-
-    //? This should work. Just uncomment when ready to go ahead.
     // Take away the points from the user
-    database.ref('Users/Students/').child(getCurrentUser(false)).on('value', function(snapshot) {
+    database.ref('Users/Students/').child(getCurrentUser(false)).once('value', function(snapshot) {
         snapshot.val().Points =- rewardsPoints
     })
 }
