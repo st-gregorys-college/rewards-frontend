@@ -86,7 +86,25 @@
             <div class="bar bar2"></div>
         </div>
 
-        <div class="row" style="margin: 18px;">
+        <!-- Dynamically added items today -->
+        <div class="row dynamic-reasons">
+            <div id="dynamicallyLoadedReasons-0"></div>
+            <div id="dynamicallyLoadedReasons-1"></div>
+            <div id="dynamicallyLoadedReasons-2"></div>
+            <div id="dynamicallyLoadedReasons-3"></div>
+            <div id="dynamicallyLoadedReasons-4"></div>
+            <div id="dynamicallyLoadedReasons-5"></div>
+            <div id="dynamicallyLoadedReasons-6"></div>
+            <div id="dynamicallyLoadedReasons-7"></div>
+            <div id="dynamicallyLoadedReasons-8"></div>
+            <div id="dynamicallyLoadedReasons-9"></div>
+            <div id="dynamicallyLoadedReasons-10"></div>
+        </div>
+        
+
+        
+
+        <div class="row" style="margin: 18px; display: none;">
             <div class="card rewards-cards" style="color: white; background-color: #edae12; width: 415px; text-shadow: 1px 1px 5px #333">
                 <div class="card-body">
                     <h5 class="card-title">VIP Gold Card</h5>
@@ -333,5 +351,26 @@
         <script src="/assets/javascript/rewards-auth.js"></script>
         <script src="/assets/javascript/rewards.js"></script>
         
+        <!-- Local javascript code -->
+        <script>
+            function dynamicallyLoadingReasons() {
+                for (i = 0; i < 14; i++) {
+                    document.getElementById(`dynamicallyLoadedReasons-${i}`).innerHTML =
+
+                    // HTML Code
+                    `
+                    <div class="card rewards-cards">
+                        <div class="card-body">
+                            <h5 class="card-title">VIP Gold Card</h5>
+                            <p class="card-text text-strong">1000 points</p>
+                        </div>
+                        <div class="card-body" style="margin-bottom: 0px; padding-bottom: 0;">
+                            <button type="button" class="btn btn-primary" onclick="redeemReward(1000, 'VIP Gold Card')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                        </div>
+                    </div>  
+                    `
+                }
+            }
+        </script>
     </body>
  </html>

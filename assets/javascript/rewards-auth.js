@@ -39,6 +39,8 @@ function checkUserAccessLevel() {
     loadAvatar()
     cacheStudentData()
     displayUserPoints()
+
+    dynamicallyLoadingReasons() //! remove this later after testing
 }
 
 function isStudent() {
