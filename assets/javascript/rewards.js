@@ -1,4 +1,4 @@
-var selectedReward = "reward test"
+var selectedReward
 var selectedRewardPoints
 
 if (isUserStudent(getUser())){
@@ -12,7 +12,7 @@ if (isUserStudent(getUser())){
 function redeemReward(rewardsPoints, reward) {
     selectedReward = reward
     selectedRewardPoints = rewardsPoints
-    var currentPoints = 100
+    var currentPoints
 
     database.ref('Users/Students/').child(getUser(false)).once('value', function(snapshot) {
           currentPoints = snapshot.val().Points
