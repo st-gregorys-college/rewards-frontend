@@ -1,4 +1,4 @@
-var selectedReward = "reward test"
+var selectedReward
 var selectedRewardPoints
 
 if (isUserStudent(getUser())){
@@ -12,7 +12,7 @@ if (isUserStudent(getUser())){
 function redeemReward(rewardsPoints, reward) {
     selectedReward = reward
     selectedRewardPoints = rewardsPoints
-    var currentPoints = 0
+    var currentPoints
 
     database.ref('Users/Students/').child(getUser(false)).once('value', function(snapshot) {
           currentPoints = snapshot.val().Points
@@ -41,32 +41,39 @@ function redeemReward(rewardsPoints, reward) {
 }
 
 function redeemRewardConfirmed() {
-
-    Email.send({
-        SecureToken : "1de1347d-5eef-4a20-a462-d02f14d25f51",
-        To : 'rbisset@stgregs.nsw.edu.au',
-        From : "rewards@stgregs.nsw.edu.au ",
-        Subject : `${getUserName()} has redeemed a reward!`,
-        Body : `Hi Mr Vetrano,</br>
-        </br>
-        <strong>${getUserName()} (${getUser()})</strong> has redeemed the reward <strong>${selectedReward}</strong>.</br>
-        Let them know when you have actioned their request. </br>
-        <a href="mailto:${getUser()}@stgregs.nsw.edu.au">${getUser()}@stgregs.nsw.edu.au</a></br>
-        </br>
-        St Greg's Rewards</br>
-        <a href="rewards.stgregs.nsw.edu.au">Rewards</a>`
-    }).then(
-      console.log('Email sent!')
-    );
-
-    // Take away the points from the user
-    var databaseRef = database.ref('Users/Students/').child(getUser(false))
-    databaseRef.once('value', function(snapshot) {
-        newPointsValue = snapshot.val().Points - selectedRewardPoints
-        databaseRef.update({
-            Points: newPointsValue
+    try {
+        Email.send({
+            SecureToken : "1de1347d-5eef-4a20-a462-d02f14d25f51",
+            To : 'bvetrano@stgregs.nsw.edu.au',
+            From : "rewards@stgregs.nsw.edu.au ",
+            Subject : `${getUserName()} has redeemed a reward!`,
+            Body : `Hi Mr Vetrano,</br>
+            </br>
+            <strong>${getUserName()} (${getUser()})</strong> has redeemed the reward <strong>${selectedReward}</strong>.</br>
+            Let them know when you have actioned their request. </br>
+            <a href="mailto:${getUser()}@stgregs.nsw.edu.au">${getUser()}@stgregs.nsw.edu.au</a></br>
+            </br>
+            St Greg's Rewards</br>
+            <a href="rewards.stgregs.nsw.edu.au">Rewards</a>`
+        }).then(
+          console.log('Email sent!')
+        );
+    
+        // Take away the points from the user
+        var databaseRef = database.ref('Users/Students/').child(getUser(false))
+        databaseRef.once('value', function(snapshot) {
+            newPointsValue = snapshot.val().Points - selectedRewardPoints
+            databaseRef.update({
+                Points: newPointsValue
+            })
         })
 
-    })
+        document.getElementById('successAlert').style.display = "block"
+
+    } catch (error) {
+        document.getElementById('failureAlert').style.display = "block"
+        console.log(error)
+    }
+
 }
 
