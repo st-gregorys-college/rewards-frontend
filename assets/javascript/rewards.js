@@ -62,7 +62,7 @@ function redeemRewardConfirmed() {
     // Take away the points from the user
     var databaseRef = database.ref('Users/Students/').child(getUser(false))
     databaseRef.once('value', function(snapshot) {
-        newPointsValue = snapshot.val().Points - rewardsPoints
+        newPointsValue = snapshot.val().Points - selectedRewardPoints
         databaseRef.update({
             Points: newPointsValue
         })
