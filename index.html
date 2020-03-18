@@ -112,7 +112,7 @@
 
                     <!-- Recent points -->
                     <div class="col no-padding recent-points-scaling">
-                        <div class="card text-dark card-points card-panel margin-left margin-right" id="recent-points-panel" style="min-width: 500px">
+                        <div class="card text-dark card-points card-panel margin-left margin-right" id="recent-points-panel" style="min-width: 400px">
                             <div class="card-header card-title-text">
                                 Recent Points
                             </div>
@@ -151,7 +151,7 @@
 
                     <!-- School top ten -->
                     <div class="col no-padding margin-right top-ten-scaling"> 
-                        <div class="card text-dark card-points card-panel" id="school-topten-panel" style="min-width: 500px;">
+                        <div class="card text-dark card-points card-panel" id="school-topten-panel" style="min-width: 400px;">
                             <div class="card-header">
                                 <div class="row">
                                     <div class="col-8 card-title-text">
@@ -208,8 +208,8 @@
                 </div>
 
                 <div class="row">
-                    <div class="col no-padding year-groups-scaling">
-                        <div class="card card-points card-panel text-dark margin-top margin-left margin-right" style="min-width: 400px">
+                    <div class="col no-padding year-groups-scaling" id="year-groups-panel" style="min-width: 400px">
+                        <div class="card card-points card-panel text-dark margin-top margin-left margin-right">
                             <div class="card-header card-title-text">
                                 Year Group Totals
                             </div>
@@ -387,11 +387,13 @@
                 var windowWidth = document.documentElement.clientWidth
 
                 if (windowWidth <= 500) {
-                    document.getElementById('recent-points-panel').style = `min-width:${document.documentElement.clientWidth}`
-                    document.getElementById('school-topten-panel').style = `min-width:${document.documentElement.clientWidth}`
+                    document.getElementById('recent-points-panel').style = `min-width:${document.documentElement.clientWidth - 20}px`
+                    document.getElementById('school-topten-panel').style = `min-width:${document.documentElement.clientWidth - 20}px`
+                    document.getElementById('year-groups-panel').style = `min-width:${document.documentElement.clientWidth - 20}px`
                 } else {
                     document.getElementById('recent-points-panel').style = `min-width: 400px`
                     document.getElementById('school-topten-panel').style = `min-width: 400px`
+                    document.getElementById('year-groups-panel').style = `min-width: 400px`
                 }
             }
         </script>
