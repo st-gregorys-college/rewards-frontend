@@ -32,7 +32,7 @@
         <link rel="stylesheet" href="/assets/stylesheets/dashboard.css">
     </head>
      
-    <body onload="onLoad()" onresize="resizeRecentPointsPanel()">
+    <body onload="onLoad()" onresize="resizePanels()">
 
         <!-- Navbar -->
         <nav class="navbar navbar-expand-lg navbar-dark" style="min-height: 55px;"> 
@@ -386,9 +386,10 @@
 
                 getUser()
                 checkUserAccessLevel()
+                resizePanels()
             }
 
-            function resizeRecentPointsPanel() {
+            function resizePanels() {
                 var windowWidth = document.documentElement.clientWidth
 
                 if (windowWidth <= 500) {
