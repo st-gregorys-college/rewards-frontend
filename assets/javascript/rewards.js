@@ -42,12 +42,12 @@ function redeemRewardConfirmed() {
     try {
         Email.send({
             SecureToken : "1de1347d-5eef-4a20-a462-d02f14d25f51",
-            To : 'rbisset@stgregs.nsw.edu.au',
+            To : 'bvetrano@stgregs.nsw.edu.au',
             From : "rewards@stgregs.nsw.edu.au ",
             Subject : `${getUserName()} has redeemed a reward!`,
             Body : `Hi Mr Vetrano,</br>
             </br>
-            <strong>${getUserName()} (${getUser()})</strong> has redeemed the reward <strong>${selectedReward}</strong>.</br>
+            <strong>${getUserName()} (${getUser()})</strong> has redeemed the reward <strong>${selectedReward}</strong>.</br></br>
             Let them know when you have actioned their request. </br>
             <a href="mailto:${getUser()}@stgregs.nsw.edu.au">${getUser()}@stgregs.nsw.edu.au</a></br>
             </br>
