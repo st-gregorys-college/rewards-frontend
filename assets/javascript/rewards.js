@@ -1,10 +1,10 @@
 var selectedReward = "reward test"
 
-if (!(isUserStudent(getUser()))){
+if (isUserStudent(getUser())){
     var x = document.getElementsByClassName("btn-redeem");
     var i;
     for (i = 0; i < x.length; i++) {
-        x[i].style.display = 'none';
+        x[i].style.display = 'block';
     }
 }
 
@@ -58,7 +58,7 @@ function redeemRewardConfirmed() {
     );
 
     // Take away the points from the user
-    var databaseRef = database.ref('Users/Students/').child(getCurrentUser(false))
+    var databaseRef = database.ref('Users/Students/').child(getUser(false))
     databaseRef.once('value', function(snapshot) {
         newPointsValue = snapshot.val().Points - rewardsPoints
         databaseRef.update({

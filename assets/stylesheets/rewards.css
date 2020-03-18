@@ -15,3 +15,7 @@
   .dynamic-reasons {
     margin: 18px;
   }
+
+  .btn-redeem{
+    display: none;
+  }
