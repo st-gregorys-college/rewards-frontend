@@ -1,4 +1,5 @@
 var selectedReward = "reward test"
+var selectedRewardPoints
 
 if (isUserStudent(getUser())){
     var x = document.getElementsByClassName("btn-redeem");
@@ -10,6 +11,7 @@ if (isUserStudent(getUser())){
 
 function redeemReward(rewardsPoints, reward) {
     selectedReward = reward
+    selectedRewardPoints = rewardsPoints
     var currentPoints = 0
 
     database.ref('Users/Students/').child(getUser(false)).once('value', function(snapshot) {
