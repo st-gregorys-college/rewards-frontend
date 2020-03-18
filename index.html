@@ -87,9 +87,11 @@
                 <div class="row">
                     <div class="col no-padding margin-left margin-right">
                         <div class="card card-panel">
-                            <div class="card-body" id="cardPanel">
-                                <h5 class="card-title student-search-title">Student Search</h5>
-                                <p class="card-text">Search for a student using their first name, last name or student number</p>
+                            <div class="card-header">
+                                <span class="card-title-text">Search</span>
+                                <p class="card-text" style="margin-top: 6px;">Search for a student using their first name, last name or student number</p>
+                            </div>
+                            <div class="card-body" id="cardPanel">                                
                                 <div class="form-row align-items-center">
                                     <div class="col">
                                         <div class="input-group">
@@ -121,9 +123,9 @@
 
                     <!-- Recent points -->
                     <div class="col no-padding recent-points-scaling">
-                        <div class="card text-dark card-points card-panel margin-left margin-right" id="recent-points-panel" style="min-width: 400px">
+                        <div class="card text-dark card-points card-panel margin-left margin-right" id="recent-points-panel" style="min-width: 440px">
                             <div class="card-header card-title-text">
-                                Recent Points
+                                Recent
                             </div>
                             <div class="card-body">
                                 <p class="card-text" id="last10Points-subHeading" style="display: none"></p>
@@ -159,12 +161,12 @@
                     </div>
 
                     <!-- School top ten -->
-                    <div class="col no-padding margin-right top-ten-scaling"> 
+                    <div class="col no-padding margin-right top-ten-scaling">
                         <div class="card text-dark card-points card-panel" id="school-topten-panel" style="min-width: 400px;">
                             <div class="card-header">
                                 <div class="row">
                                     <div class="col-8 card-title-text">
-                                        School Top Ten
+                                        Top Ten
                                     </div>
                                     <div class="col-4 no-padding">
 
@@ -217,10 +219,10 @@
                 </div>
 
                 <div class="row">
-                    <div class="col no-padding year-groups-scaling" id="year-groups-panel" style="min-width: 400px">
+                    <div class="col no-padding" id="year-groups-panel" style="min-width: 440px">
                         <div class="card card-points card-panel text-dark margin-top margin-left margin-right">
                             <div class="card-header card-title-text">
-                                Year Group Totals
+                                Year Totals
                             </div>
                             <div class="card-body">
 
@@ -255,6 +257,28 @@
                             </div>
                         </div>
                     </div>
+                    <div class="col no-padding" id="year-challenge-panel" style="min-width: 440px;">
+                        <div class="card card-points card-panel text-dark margin-top">
+                            <div class="card-header card-title-text">
+                                Year Competition
+                            </div>
+                            <div class="card-body">
+                                <p style="font-size: 14px;">This feature is currently being developed. Come back later to check it out!</p>
+
+                                <!-- Loading spinner -->
+                                <div class="loader" id="yearGroupTotals-Loader" style="display: none;"></div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <div class="footer">
+                    <span>Version 1.8.7 Pre-Release. Developed by Cooper Beltrami and Robert Bisset.</span>
                 </div>
             </div>
         </div>
@@ -393,14 +417,20 @@
                 var windowWidth = document.documentElement.clientWidth
 
                 if (windowWidth <= 500) {
-                    document.getElementById('recent-points-panel').style = `min-width:${document.documentElement.clientWidth - 20}px`
-                    document.getElementById('school-topten-panel').style = `min-width:${document.documentElement.clientWidth - 20}px`
-                    document.getElementById('year-groups-panel').style = `min-width:${document.documentElement.clientWidth - 20}px`
+                    document.getElementById('recent-points-panel').style = `min-width:${windowWidth - 20}px`
+                    document.getElementById('school-topten-panel').style = `min-width:${windowWidth - 20}px`
+                    document.getElementById('year-groups-panel').style = `min-width:${windowWidth - 20}px`
                 } else {
                     document.getElementById('recent-points-panel').style = `min-width: 400px`
                     document.getElementById('school-topten-panel').style = `min-width: 400px`
                     document.getElementById('year-groups-panel').style = `min-width: 400px`
                 }
+
+                var recentPointsWidth = document.getElementById('recent-points-panel').clientWidth
+                document.getElementById('year-groups-panel').style = `max-width:${recentPointsWidth + 22}px`
+
+                var topTenWidth = document.getElementById('school-topten-panel').clientWidth
+                document.getElementById('year-challenge-panel').style = `max-width:${recentPointsWidth + 22}px`
             }
         </script>
     </body>
