@@ -82,37 +82,94 @@
         <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px;">
             <div class="card">
                 <div class="card-header card-title">
-                    Rewards
+                    Import Data
                 </div>
                 <div class="card-body">
-                    
+                    <p class="card-text">Upload a Microsoft Excel Comma Separated Values file (CSV). </br>Make sure the file is formatted in the following manner: <strong>Points, YearGroup, FirstName, LastName, StudentNumber.</strong></p>
+
+                    <div class="input-group">
+                        <div class="custom-file">
+                            <input type="file" class="custom-file-input" id="importFile" onchange="readFile()" accept=".csv">
+                            <label for="importFile" class="custom-file-label" style="font-weight: bold; font-size: medium;" id="fileLabel">Import Student Data CSV File</label>
+                        </div>
+                    </div>
+    
+                    <p class="error" id="incorrect-input-error">Undefined Error</p>
                 </div>
             </div>
+        </div>
 
+        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px;">
             <div class="card">
                 <div class="card-header card-title">
-                    Points
+                    Export Data
                 </div>
                 <div class="card-body">
+                    <p class="card-text">Export data to a Microsoft Excel Comma Separated Values file (CSV). </br>The file will be formatted in the following manner: <strong>Points, YearGroup, FirstName, LastName, StudentNumber.</strong></p>
+
+                    <button class="btn btn-primary">Export Entire Database</button>
+                    <button class="btn btn-primary" style="margin-left: 10px;">Export Specific Node</button>
                     
+                    <p class="error" id="incorrect-input-error">Undefined Error</p>
                 </div>
             </div>
+        </div>
 
+        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px;">
             <div class="card">
                 <div class="card-header card-title">
-                    
+                    Points Fields
                 </div>
                 <div class="card-body">
+                    <p class="card-text">Add or remove points selection dropdown fields.</p>
+
+                    <div class="input-group mb-3">                        
+                        <div class="alert alert-primary points-fields" style="width: 70%;"><strong>1.</strong> Picking up rubbish</div>                      
+                        <div class="input-group-prepend">
+                            <button class="btn btn-primary" style="border-radius: 4px;">&times;</button>
+                        </div>
+                    </div>
+
                     
+
+                    <div class="alert alert-primary points-fields"><strong>2.</strong> Student services</div>
+                    <div class="alert alert-primary points-fields"><strong>3.</strong> Helping another student</div>
+                    <div class="alert alert-primary points-fields"><strong>4.</strong> Picking up rubbish</div>
+                    <div class="alert alert-primary points-fields"><strong>5.</strong> Picking up rubbish</div>
+
+                    <p class="error" id="incorrect-input-error">Undefined Error</p>
                 </div>
             </div>
+        </div>
 
+        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px;">
             <div class="card">
                 <div class="card-header card-title">
-                    Rewards
+                    Rewards Fields
                 </div>
                 <div class="card-body">
+                    <p class="card-text">Add or remove rewards selection dropdown fields.</p>
+
+                    <button class="btn btn-primary">Export Entire Database</button>
+                    <button class="btn btn-primary" style="margin-left: 10px;">Export Specific Node</button>
                     
+                    <p class="error" id="incorrect-input-error">Undefined Error</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px;">
+            <div class="card">
+                <div class="card-header card-title">
+                    Caught Errors
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Export data to a Microsoft Excel Comma Separated Values file (CSV). </br>The file will be formatted in the following manner: <strong>Points, YearGroup, FirstName, LastName, StudentNumber.</strong></p>
+
+                    <button class="btn btn-primary">Export Entire Database</button>
+                    <button class="btn btn-primary" style="margin-left: 10px;">Export Specific Node</button>
+                    
+                    <p class="error" id="incorrect-input-error">Undefined Error</p>
                 </div>
             </div>
         </div>
