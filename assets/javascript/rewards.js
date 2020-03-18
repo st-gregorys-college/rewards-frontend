@@ -18,9 +18,7 @@ function redeemReward(rewardsPoints, reward) {
           currentPoints = snapshot.val().Points
     })
 
-    // This code may need to move into the snapshot to work.
     if (currentPoints >= rewardsPoints) {
-        // Set some of the body of the modal
         var balance = currentPoints - rewardsPoints
         console.log(`Current Points: ${currentPoints}. Reward Cost: ${rewardsPoints} Balance: ${balance}.`)
         
@@ -44,7 +42,7 @@ function redeemRewardConfirmed() {
     try {
         Email.send({
             SecureToken : "1de1347d-5eef-4a20-a462-d02f14d25f51",
-            To : 'bvetrano@stgregs.nsw.edu.au',
+            To : 'rbisset@stgregs.nsw.edu.au',
             From : "rewards@stgregs.nsw.edu.au ",
             Subject : `${getUserName()} has redeemed a reward!`,
             Body : `Hi Mr Vetrano,</br>
