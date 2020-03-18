@@ -1,10 +1,46 @@
 function loadStaffInterface() {
-    //loadSearchInterface()
+    loadSearchInterface()
 }
 
 function loadAdministratorInterface() {
-    //loadSearchInterface()
+    loadSearchInterface()
 }
+
+function loadSearchInterface() {
+    // Focus on the search input field
+    document.getElementById('inputField').focus()
+
+    // Load student 
+    for (i = 1; i < 11; i++) {
+        document.getElementById(`loadRecentPoints-${i}`).innerHTML =
+
+        // HTML Code
+        `
+        <div id="last10PointsUI-${i}">
+            <div id="last10Points-${i}" class="topTen row">
+                <div id="last10Points-${i}-RecordedBy" class="col-3"></div>
+                <div id="last10Points-${i}-PointsModification" class="col-2"></div>
+                <div id="last10Points-${i}-Reason" class="col-4"></div>
+                <div id="last10Points-${i}-Time" class="col-3"></div>
+            </div>
+        </div>
+        `
+
+        document.getElementById(`loadTopTen-${i}`).innerHTML =
+
+        // HTML Code
+        `
+        <div id="top10InCohortUI-${i}">
+            <div id="top10InCohort-${i}" class="topTen row"> 
+                <div id="top10InCohort-${i}-Name" class="col-5"></div>
+                <div id="top10InCohort-${i}-Points" class="col-2"></div>
+                <div id="top10InCohort-${i}-Year" class="col-4"></div>
+            </div>
+        </div>
+        `
+    }
+}
+
 function loadDropdownItems() {
     getDropdownSnapshot('Items/Points', true)
     getDropdownSnapshot('Items/Reasons', false)

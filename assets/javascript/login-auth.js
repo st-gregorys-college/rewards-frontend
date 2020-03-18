@@ -33,6 +33,8 @@ function login() {
         if (user) {
             setLocalStorageItem('userId', user.uid)
             setLocalStorageItem('userEmail', user.email)
+            setLocalStorageItem('userFirst', user.email.charAt(0))
+            setLocalStorageItem('userLast', user.email.charAt(1))
         }
     })
 }
