@@ -80,10 +80,26 @@
         <!-- Lighblue separation bar -->
         <div class="navbar-underline" id="navbar-underline"></div>
 
+
         <!-- Linear progress bar -->
         <div class="linear-progress-material" id="navbar-loader">
             <div class="bar bar1"></div>
             <div class="bar bar2"></div>
+        </div>
+
+        <!-- Success and Failure Alerts -->
+        <div class="alert alert-success alert-dismissible fade show" role="alert" id="successAlert" style="display: none">
+        Reward redeemed successfully! Mr Vetrano will contact you with further instructions. 
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+        </div>
+        
+        <div class="alert alert-danger alert-dismissible fade show" role="alert" id="failureAlert" style="display: none">
+        Whoops! There's been a problem. Please see the IT Department.
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
         </div>
 
         <!-- Dynamically added items today -->
