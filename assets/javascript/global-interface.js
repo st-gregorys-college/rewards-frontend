@@ -212,40 +212,40 @@ function getRecentPoints() {
     })
   }
 
-  function dipslayRecentTransactions(recentArray, isStudent) {
-    if (recentArray.length < 1) {
+function dipslayRecentTransactions(recentArray, isStudent) {
+  if (recentArray.length < 1) {
+    if (isStudent) {
+      writeToElement(`last10Points-subHeading`, `You currently have no points awarded to you...`)
+    } else {
+      writeToElement(`last10Points-subHeading`, `You have not given any points out yet...`)
+    }
+
+    showElement('last10Points-subHeading')
+    hideElement('recentPoints-Loader')
+  }else{
+    for (i = 0; i < recentArray.length -1; i++) {
       if (isStudent) {
-        writeToElement(`last10Points-subHeading`, `You currently have no points awarded to you...`)
-      } else {
-        writeToElement(`last10Points-subHeading`, `You have not given any points out yet...`)
+        writeToElement(`last10Points-${i + 1}-RecordedBy`, recentArray[i].Staff)
+      }else{
+        writeToElement(`last10Points-${i + 1}-RecordedBy`, recentArray[i].Student)
       }
-
-      showElement('last10Points-subHeading')
-      hideElement('recentPoints-Loader')
-    }else{
-      for (i = 0; i < recentArray.length -1; i++) {
-        if (isStudent) {
-          writeToElement(`last10Points-${i + 1}-RecordedBy`, recentArray[i].Staff)
-        }else{
-          writeToElement(`last10Points-${i + 1}-RecordedBy`, recentArray[i].Student)
-        }
-    
-        writeToElement(`last10Points-${i + 1}-PointsModification`, recentArray[i].Points)
-        writeToElement(`last10Points-${i + 1}-Reason`, recentArray[i].Reason)
-        writeToElement(`last10Points-${i + 1}-Time`, recentArray[i].Time)
-      }
-
-      showElement('recentPoints-Headings')
-      hideElement('recentPoints-Loader')
-    }
   
-    // Show 10 elements
-    for (i = 1; i < 10; i++) {
-      document.getElementById(`last10PointsUI-${i}`).style = 'display: block'
+      writeToElement(`last10Points-${i + 1}-PointsModification`, recentArray[i].Points)
+      writeToElement(`last10Points-${i + 1}-Reason`, recentArray[i].Reason)
+      writeToElement(`last10Points-${i + 1}-Time`, recentArray[i].Time)
     }
+
+    showElement('recentPoints-Headings')
+    hideElement('recentPoints-Loader')
   }
 
-  function refreshAfterAddingPoints() {
-    clearAll()
-    document.getElementById('inputField').value = ""
+  // Show 10 elements
+  for (i = 1; i < 10; i++) {
+    document.getElementById(`last10PointsUI-${i}`).style = 'display: block'
   }
+}
+
+function refreshAfterAddingPoints() {
+  clearAll()
+  document.getElementById('inputField').value = ""
+}
