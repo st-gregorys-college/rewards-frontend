@@ -12,7 +12,7 @@ if (isUserStudent(getUser())){
 function redeemReward(rewardsPoints, reward) {
     selectedReward = reward
     selectedRewardPoints = rewardsPoints
-    var currentPoints
+    var currentPoints = 0
 
     database.ref('Users/Students/').child(getUser(false)).once('value', function(snapshot) {
           currentPoints = snapshot.val().Points
@@ -52,7 +52,7 @@ function redeemRewardConfirmed() {
             <a href="mailto:${getUser()}@stgregs.nsw.edu.au">${getUser()}@stgregs.nsw.edu.au</a></br>
             </br>
             St Greg's Rewards</br>
-            <a href="rewards.stgregs.nsw.edu.au">Rewards</a>`
+            <a href="rewards.stgregs.nsw.edu.au">St Greg's Rewards</a>`
         }).then(
           console.log('Email sent!')
         );
