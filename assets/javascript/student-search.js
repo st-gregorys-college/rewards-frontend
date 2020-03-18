@@ -7,6 +7,9 @@ function searchStudentData() {
   studentData = [];
   studentCount = [];
 
+  // show dropdowns
+  showElement('student-dropdowns')
+
   clearAll();
   document.getElementById('error-text-search').style = "display: none";
   document.getElementById('error-text-search').innerText = "";

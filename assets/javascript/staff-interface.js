@@ -1,9 +1,9 @@
 function loadStaffInterface() {
-    loadSearchInterface()
+    //loadSearchInterface()
 }
 
 function loadAdministratorInterface() {
-    loadSearchInterface()
+    //loadSearchInterface()
 }
 function loadDropdownItems() {
     getDropdownSnapshot('Items/Points', true)

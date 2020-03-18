@@ -98,7 +98,16 @@
                                     </div>
                                 </div>
                                 <p class="error" id="error-text-search"></p>
-                            </div>
+
+                                <!-- Student dropdowns-->
+                                <div style="display: none;" id="student-dropdowns">
+                                    <div id="student-dropdown-0"></div>
+                                    <div id="student-dropdown-1"></div>
+                                    <div id="student-dropdown-2"></div>
+                                    <div id="student-dropdown-3"></div>
+                                    <div id="student-dropdown-4"></div>
+                                </div>
+                            </div>                           
                         </div>
                     </div>
                 </div>
@@ -338,7 +347,6 @@
         <script src="/assets/javascript/interface-events.js"></script>
         <script src="/assets/javascript/points-transactions.js"></script>
         <script src="/assets/javascript/qr-code.js"></script>
-        <script src="/assets/javascript/search-interface.js"></script>
         <script src="/assets/javascript/staff-interface.js"></script>
         <script src="/assets/javascript/student-interface.js"></script>
         <script src="/assets/javascript/student-search.js"></script>
@@ -350,6 +358,7 @@
                 // Focus on the search input field
                 document.getElementById('inputField').focus()
 
+                // Load student 
                 for (i = 1; i < 11; i++) {
                     document.getElementById(`loadRecentPoints-${i}`).innerHTML =
 
@@ -378,6 +387,47 @@
                     </div>
                     `
                 }
+
+                // Load student 
+                for (i = 0; i < 5; i ++) {
+                    document.getElementById(`student-dropdown-${i}`).innerHTML = 
+
+                    // HTML Code
+                    `
+                    <div class="card collapse collapse-properties" id="studentObject${i}" style="display: block;">
+                        <div class="card-header" id="studentName${i}" style="font-size: 15px;" onclick="showDropDown(this.id.replace('studentName', ''))"></div>
+                        <div class="card-body" id="studentInformation${i}" style="display: none;">
+                            <p class="card-text" style="margin-bottom: 8px;">Points:</p>
+                            <div class="dropdown"></div>
+                                <button class="btn btn-primary dropdown-toggle" type="button" id="coinDropDown${i}" data-toggle="dropdown">Point Selection</button>
+                                <div class="dropdown-menu" id="coinDropdownMenu${i}">
+                                    
+                                </div>
+                                <div class="input-properties" id="coinDisplayInput${i}" style="display: none;">
+                                    <div class="input-group mb-2">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">+</div>
+                                        </div>
+                                        <input type="number" class="form-control" id="coinInput${i}" max="50" placeholder="Other..." style="text-align: left; cursor: text;">
+                                    </div>
+                                </div>
+                                <div style="padding-top: 15px;">
+                                    <p class="card-text" style="margin-bottom: 5px;">Reasons:</p>
+                                    <div>
+                                        <button class="btn btn-primary dropdown-toggle" type="button" id="reasonDropDown${i}" data-toggle="dropdown">Reason Selection</button>
+                                        <div class="dropdown-menu" id="reasonDropdownMenu${i}">
+                                            
+                                        </div>
+                                    </div>
+                                    <input class="form-control input-reason input-properties" type="text" id="reasonField${i}" placeholder="Other..." style="display: none;">
+                                    <button class="btn btn-success btn-save" id="save${i}" style="margin-top: 15px;" onclick="updateStudentData(this.id.replace('save', ''))">Save</button>
+                                    <p class="error" id="error-text-save" style="display: none;"></p>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                }
+                
 
                 getUser()
                 checkUserAccessLevel()

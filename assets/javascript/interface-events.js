@@ -1,6 +1,5 @@
-function showDropDown(elementId) {
-  
-    clearStudents();//? Why is these here twice?
+function showDropDown(elementId) {  
+    clearStudents();
   
     if (elementId != 5) {
       document.getElementById('studentInformation' + elementId).style = 'display: block';
