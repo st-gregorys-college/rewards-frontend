@@ -25,14 +25,14 @@ function displayUserPoints() {
 
     // Check administrators and staff
     database.ref('Users/Staff').child(getUser()).on('value', function(snapshot) {
-      if (snapshot.val().isAdministrator == true) {
+      if (snapshot.child('isAdministrator').val() == true) {
         writeToElement('userPoints', 'Administrator')
-      } else if (snapshot.val().isAdministrator == false) {
+      } else if (snapshot.child('isAdministrator').val() == false) {
         writeToElement('userPoints', 'Staff')
       }
 
       hideElement(`navbar-loader`)
-        showElement(`navbar-underline`)
+      showElement(`navbar-underline`)
     })
   }
 }

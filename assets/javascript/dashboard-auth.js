@@ -22,13 +22,13 @@ function checkUserAccessLevel() {
                 // Staff member doesn't exist yet
                 addStaff(getUser())
 
-            }else if (snapshot.child('isAdministrator').val() == false) {
+            } else if (snapshot.child('isAdministrator').val() == false) {
                 isStaff()
 
-            }else if (snapshot.child('isAdministrator').val() == true) {
+            } else if (snapshot.child('isAdministrator').val() == true) {
                 isAdministrator()
 
-            }else{
+            } else {
                 //! Guest user - No access rights
                 logOut()
             }
