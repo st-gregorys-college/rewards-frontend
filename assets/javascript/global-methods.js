@@ -29,7 +29,7 @@ function setLocalStorageItem(key, value) {
 }
 
 function getUser() {
-    return getLocalStorageItem('userEmail').replace('@stgregs.nsw.edu.au', '')
+    return getLocalStorageItem('userEmail').replace('@stgregs.nsw.edu.au', '').toLowerCase()
 }
 
 function isUserAdministrator(user) {
