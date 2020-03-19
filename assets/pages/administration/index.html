@@ -125,12 +125,12 @@
 
                     <div class="input-group mb-3">
                         <div class="input-group-prepend">
-                          <button class="btn btn-primary" style="margin-right: 14px; border-radius: 4px;">Add</button>
+                          <button class="btn btn-primary" style="margin-right: 14px; border-radius: 4px;" onclick="addPoints(pointsField.length)">Add</button>
                         </div>
-                        <input type="text" class="form-control" placeholder="Points dropdown options" style="border-radius: 4px;">
+                        <input type="number" max="50" maxlength="50" class="form-control" placeholder="Points dropdown options" id="pointsField" style="border-radius: 4px;">
                       </div>
 
-                      <div id="pointsList-1"></div>
+                      <div id="pointsList-1">Loading...</div>
                       <div id="pointsList-2"></div>
                       <div id="pointsList-3"></div>
                       <div id="pointsList-4"></div>
@@ -166,7 +166,7 @@
                         <input type="text" class="form-control" placeholder="Rewards dropdown options" style="border-radius: 4px;">
                       </div>
 
-                      <div id="reasonsList-1"></div>
+                      <div id="reasonsList-1">Loading...</div>
                       <div id="reasonsList-2"></div>
                       <div id="reasonsList-3"></div>
                       <div id="reasonsList-4"></div>
@@ -187,7 +187,7 @@
             </div>
         </div>
 
-        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px;">
+        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px; margin-bottom: 10px;">
             <div class="card">
                 <div class="card-header card-title">
                     Caught Errors
