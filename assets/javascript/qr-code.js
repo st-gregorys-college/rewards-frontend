@@ -31,24 +31,34 @@ function getStudentFromUrl() {
 }
 
 function writeToModal(studentNumber, points, studentYear, studentName) {
-    
     var pointsWording = " point has"
 
     // change wording depending on number of points
     if (points > 1) {
       pointsWording = " points have"
     }
+
     points = points.toString()
 
     let modalTextContent = `<b>${points}</b> ${pointsWording} been added to <b>${studentName} (${studentNumber})</b> in <b>Year ${studentYear}</b>.`
     writeToElement('modalText', modalTextContent)
 }
 
-function qrWriteToDatabase(studentNumber, studentName) {
+function qrWriteToDatabase(studentNumber, studentName, yearGroup) {
     const staff = getUser()
     const time = getDate()
     const points = 1
     const reasons = "QR"
+
+    // Change reason depending on user type. 
+    //! This will only happen on student services staff
+    if (getUser() == 'dsherd' || getUser() == 'lwilloughby' || getUser() == 'junderwood') {
+        if (yearGroup == '8') {
+            reasons = "Office Boy"
+        } else if (yearGroup == '9') {
+            reasons = "Flag Boy"
+        }
+    }
 
     var databaseReference = database.ref('Users/Students/').child(studentNumber)
     var logStudentReference = database.ref('Logs/Students').child(studentNumber)
