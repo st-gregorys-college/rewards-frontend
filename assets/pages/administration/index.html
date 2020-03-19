@@ -30,7 +30,7 @@
         <link rel="stylesheet" href="/assets/stylesheets/admin.css">
     </head>
      
-    <body>
+    <body onload="runLoad()">
         
         <!-- Navbar -->
         <nav class="navbar navbar-expand-lg navbar-dark"> 
@@ -130,6 +130,9 @@
                         <input type="text" class="form-control" placeholder="Points dropdown options" style="border-radius: 4px;">
                       </div>
 
+                      <div id="pointsList">
+                        
+                      </div>
                     <div class="alert alert-primary points-fields"><strong>1.</strong> Picking up rubbish</div>
                     <div class="alert alert-primary points-fields"><strong>2.</strong> Student services</div>
                     <div class="alert alert-primary points-fields"><strong>3.</strong> Helping another student</div>
@@ -192,5 +195,6 @@
         <script src="/assets/javascript/global-methods.js"></script>
         <script src="/assets/javascript/globals.js"></script>
         <script src="/assets/javascript/administration-auth-redirection.js"></script>
+        <script src="/assets/javascript/admin.js"></script>
     </body>
  </html>
