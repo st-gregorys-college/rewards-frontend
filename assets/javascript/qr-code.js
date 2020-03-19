@@ -22,7 +22,7 @@ function getStudentFromUrl() {
                 var studentYear = snapshot.child('YearGroup').val()
 
                 writeToModal(studentNumber, 1, studentYear, studentName)
-                qrWriteToDatabase(studentNumber, studentName)
+                qrWriteToDatabase(studentNumber, studentName, studentYear)
             } else {
                 throw("Student not found in database. Snapshot = null")
             }
@@ -48,11 +48,11 @@ function qrWriteToDatabase(studentNumber, studentName, yearGroup) {
     const staff = getUser()
     const time = getDate()
     const points = 1
-    const reasons = "QR"
+    var reasons = "QR"
 
     // Change reason depending on user type. 
     //! This will only happen on student services staff
-    if (getUser() == 'dsherd' || getUser() == 'lwilloughby' || getUser() == 'junderwood') {
+    if (getUser() == 'dsherd' || getUser() == 'lwilloughby' || getUser() == 'junderwood' || getUser() == 'administrator') {
         if (yearGroup == '8') {
             reasons = "Office Boy"
         } else if (yearGroup == '9') {
