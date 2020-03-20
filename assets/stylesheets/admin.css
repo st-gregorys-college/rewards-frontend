@@ -10,3 +10,12 @@
     margin-bottom: .5rem;
     padding: .5rem .5rem;
 }
+
+.list-item:hover:hover {
+    cursor: hand;
+}
+
+.list-item:hover > strong { 
+    color: red;
+    text-decoration: line-through;
+}

@@ -125,12 +125,14 @@
 
                     <div class="input-group mb-3">
                         <div class="input-group-prepend">
-                          <button class="btn btn-primary" style="margin-right: 14px; border-radius: 4px;" onclick="addPoints(pointsField.length)">Add</button>
+                          <button class="btn btn-primary" style="margin-right: 14px; border-radius: 4px;" onclick="addPoints()">Add</button>
                         </div>
                         <input type="number" max="50" maxlength="50" class="form-control" placeholder="Points dropdown options" id="pointsField" style="border-radius: 4px;">
                       </div>
 
-                      <div id="pointsList-1">Loading...</div>
+                      <p class="error message-green" id="points-error">Successfully added point dropdown item</p>
+
+                      <div id="pointsList-1"></div>
                       <div id="pointsList-2"></div>
                       <div id="pointsList-3"></div>
                       <div id="pointsList-4"></div>
@@ -145,8 +147,6 @@
                       <div id="pointsList-13"></div>
                       <div id="pointsList-14"></div>
                       <div id="pointsList-15"></div>
-
-                    <p class="error" id="incorrect-input-error">Undefined Error</p>
                 </div>
             </div>
         </div>
@@ -161,12 +161,14 @@
 
                     <div class="input-group mb-3">
                         <div class="input-group-prepend">
-                          <button class="btn btn-primary" style="margin-right: 14px; border-radius: 4px;">Add</button>
+                          <button class="btn btn-primary" style="margin-right: 14px; border-radius: 4px;" onclick="addReasons()">Add</button>
                         </div>
-                        <input type="text" class="form-control" placeholder="Rewards dropdown options" style="border-radius: 4px;">
+                        <input type="text" class="form-control" placeholder="Rewards dropdown options" id="reasonsField" style="border-radius: 4px;">
                       </div>
 
-                      <div id="reasonsList-1">Loading...</div>
+                      <p class="error message-green" id="reasons-error">Successfully added reason dropdown item</p>
+
+                      <div id="reasonsList-1"></div>
                       <div id="reasonsList-2"></div>
                       <div id="reasonsList-3"></div>
                       <div id="reasonsList-4"></div>
@@ -181,8 +183,6 @@
                       <div id="reasonsList-13"></div>
                       <div id="reasonsList-14"></div>
                       <div id="reasonsList-15"></div>
-
-                    <p class="error" id="incorrect-input-error">Undefined Error</p>
                 </div>
             </div>
         </div>
