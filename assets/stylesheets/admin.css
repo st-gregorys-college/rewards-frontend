@@ -19,3 +19,20 @@
     color: red;
     text-decoration: line-through;
 }
+
+
+.loader-small {
+    /* Center Loading Div */
+    margin-top: 5px;
+    border: 3px solid #dbdbdb; /* Background Colour */
+    border-top: 3px solid #820024; /* Spinning Colour */
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

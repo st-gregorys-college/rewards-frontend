@@ -23,6 +23,8 @@ function getPoints() {
 
             index++
         })
+        
+        document.getElementById('points-loader').style = 'display: none'
     })
 }
 
@@ -38,6 +40,8 @@ function getRewards() {
 
             index++
         })
+
+        document.getElementById('reasons-loader').style = 'display: none'
     })
 }
 
