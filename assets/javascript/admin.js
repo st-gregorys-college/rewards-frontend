@@ -74,8 +74,13 @@ function removePoint(itemIndex, itemText) {
 
 function exportData(type) {
     console.log(`Exporting ${type} data.`)
+    var path = `/Users/${type}`
 
-    database.ref(`Users/${type}/`).once('value', function(snapshot) {
+    if (type == "Logs") {  
+        path = '/Logs/'
+    }
+
+    database.ref(path).once('value', function(snapshot) {
         var csvContent = "data:text/csv;charset=utf-8,"
         var index = 0
 
@@ -84,7 +89,7 @@ function exportData(type) {
         } else if (type == "Staff") {
             csvContent += ["StaffName","isAdministrator","UID","\r\n"]
         } else if (type == "Logs") {
-            console.log('Logs')
+            
         }
 
         // Convert objects to an array
@@ -93,20 +98,30 @@ function exportData(type) {
                 csvContent += (Object.values(childSnapshot.val()) + ",\r\n")                
             } else if (type == "Staff") {
                 csvContent += (Object.keys(snapshot.val())[index] + "," + Object.values(childSnapshot.val()) + ",\r\n")
-            } else if (type == "Logs") {
-                console.log('Logs')
+            } else if (type == "Logs") {                
+                var ii = 0
+                childSnapshot.forEach(function(users) {
+                    // Format:
+                    // 63895
+                    // logs
+                    console.log(Object.keys(childSnapshot.val())[ii])
+                    users.forEach(function(logItem) {
+                        console.log(logItem.val())
+                    })
+                    ii++
+                })
             } 
 
             index++
         })
 
         // Download CSV
-        var encodedUri = encodeURI(csvContent);
-        var link = document.createElement("a");
-        link.setAttribute("href", encodedUri);
-        link.setAttribute("download", "rewards_export.csv");
-        document.body.appendChild(link); // Required for FF
-        link.click();
+        // var encodedUri = encodeURI(csvContent);
+        // var link = document.createElement("a");
+        // link.setAttribute("href", encodedUri);
+        // link.setAttribute("download", "rewards_export.csv");
+        // document.body.appendChild(link); // Required for FF
+        // link.click();
     })
     
 }
