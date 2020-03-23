@@ -85,7 +85,7 @@
                     Import Data
                 </div>
                 <div class="card-body">
-                    <p class="card-text">Upload a Microsoft Excel Comma Separated Values file (CSV). </br>Make sure the file is formatted in the following manner: <strong>Points, YearGroup, FirstName, LastName, StudentNumber.</strong></p>
+                    <p class="card-text">Import student data from a Microsoft Excel (CSV) file. </br>Make sure the file is formatted in the following manner: <strong>StudentNumber, FirstName, LastName, YearGroup.</strong> (Note: Points will remain unchanged.)</p>
 
                     <div class="input-group">
                         <div class="custom-file">
@@ -105,10 +105,11 @@
                     Export Data
                 </div>
                 <div class="card-body">
-                    <p class="card-text">Export data to a Microsoft Excel Comma Separated Values file (CSV). </br>The file will be formatted in the following manner: <strong>Points, YearGroup, FirstName, LastName, StudentNumber.</strong></p>
+                    <p class="card-text">Export data to a Microsoft Excel (CSV) file. </br>The file will be formatted in the following manner: <strong>StudentNumber, FirstName, LastName, YearGroup, Points.</strong></p>
 
-                    <button class="btn btn-primary">Export Entire Database</button>
-                    <button class="btn btn-primary" style="margin-left: 10px;">Export Specific Node</button>
+                    <button class="btn btn-primary" onclick="exportData('Students')">Export Student Data</button>
+                    <button class="btn btn-primary" style="margin-left: 10px;" onclick="exportData('Staff')">Export Staff Data</button>
+                    <button class="btn btn-primary" style="margin-left: 10px;" onclick="exportData('Logs')">Export Log Data</button>
                     
                     <p class="error" id="incorrect-input-error">Undefined Error</p>
                 </div>
@@ -197,7 +198,7 @@
                     Caught Errors
                 </div>
                 <div class="card-body">
-                    <p class="card-text">Export data to a Microsoft Excel Comma Separated Values file (CSV). </br>The file will be formatted in the following manner: <strong>Points, YearGroup, FirstName, LastName, StudentNumber.</strong></p>
+                    <p class="card-text">Export error data to a Microsoft Excel (CSV) file. </br>The file will be formatted in the following manner: <strong>StudentNumber, FirstName, LastName, YearGroup, Points.</strong></p>
 
                     <button class="btn btn-primary">Export Entire Database</button>
                     <button class="btn btn-primary" style="margin-left: 10px;">Export Specific Node</button>

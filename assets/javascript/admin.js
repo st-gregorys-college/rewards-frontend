@@ -7,7 +7,6 @@ function clearLists() {
     for (i = 1; i < 15; i++) {
         document.getElementById(`pointsList-${i}`).style = 'display: none'
         document.getElementById(`reasonsList-${i}`).style = 'display: none'
-
     }
 }
 
@@ -71,4 +70,31 @@ function removeReason(itemIndex, itemText) {
 
 function removePoint(itemIndex, itemText) {
     console.log(`Point to remove at ${itemIndex} with content ${itemText}`)
+}
+
+function exportData(type) {
+    console.log(`Exporting ${type} data.`)
+
+    database.ref(`Users/${type}/`).once('value', function(snapshot) {
+        var csvContent = "data:text/csv;charset=utf-8,"
+        csvContent += ["StudentName","Points","StudentNumber","Year","FCM Token","\r\n"]
+        
+        var index = 0
+        snapshot.forEach(function(childSnapshot) {
+            // Convert objects to an array
+            csvContent += (Object.values(childSnapshot.val()) + ",\r\n")
+            console.log(Object.keys(snapshot.val()))
+
+            index++
+        })
+
+        // Download CSV
+        var encodedUri = encodeURI(csvContent);
+        var link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", "exportedDatabase.csv");
+        document.body.appendChild(link); // Required for FF
+        link.click();
+    })
+    
 }
