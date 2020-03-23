@@ -89,24 +89,40 @@ function exportData(type) {
         } else if (type == "Staff") {
             csvContent += ["StaffName","isAdministrator","UID","\r\n"]
         } else if (type == "Logs") {
-            
+
         }
 
         // Convert objects to an array
         snapshot.forEach(function(childSnapshot) {
             if (type == "Students") {
-                csvContent += (Object.values(childSnapshot.val()) + ",\r\n")                
+                csvContent += (Object.values(childSnapshot.val()) + ",\r\n")
             } else if (type == "Staff") {
                 csvContent += (Object.keys(snapshot.val())[index] + "," + Object.values(childSnapshot.val()) + ",\r\n")
             } else if (type == "Logs") {                
                 var ii = 0
                 childSnapshot.forEach(function(users) {
                     // Format:
+                    // Space
                     // 63895
+                    // Space
+                    // Headings
                     // logs
-                    console.log(Object.keys(childSnapshot.val())[ii])
-                    users.forEach(function(logItem) {
-                        console.log(logItem.val())
+
+                    // Add space for log data
+                    csvContent += (" ,\r\n")
+
+                    // User name
+                    csvContent += (Object.keys(childSnapshot.val())[ii] + ",\r\n")
+
+                    // Add space for log data
+                    csvContent += (" ,\r\n")
+
+                    // Headings
+                    csvContent += ["Points","Reason","Name","Time","\r\n"]    
+
+                    // Enumerate logs
+                    users.forEach(function(log) {
+                        csvContent += (Object.values(log.val()) + ",\r\n")
                     })
                     ii++
                 })
@@ -116,12 +132,12 @@ function exportData(type) {
         })
 
         // Download CSV
-        // var encodedUri = encodeURI(csvContent);
-        // var link = document.createElement("a");
-        // link.setAttribute("href", encodedUri);
-        // link.setAttribute("download", "rewards_export.csv");
-        // document.body.appendChild(link); // Required for FF
-        // link.click();
+        var encodedUri = encodeURI(csvContent);
+        var link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", "rewards_export.csv");
+        document.body.appendChild(link); // Required for FF
+        link.click();
     })
     
 }
