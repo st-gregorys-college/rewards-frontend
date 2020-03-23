@@ -77,13 +77,25 @@ function exportData(type) {
 
     database.ref(`Users/${type}/`).once('value', function(snapshot) {
         var csvContent = "data:text/csv;charset=utf-8,"
-        csvContent += ["StudentName","Points","StudentNumber","Year","FCM Token","\r\n"]
-        
         var index = 0
+
+        if (type == "Students") {
+            csvContent += ["StudentName","Points","StudentNumber","Year","FCM Token","\r\n"]               
+        } else if (type == "Staff") {
+            csvContent += ["StaffName","isAdministrator","UID","\r\n"]
+        } else if (type == "Logs") {
+            console.log('Logs')
+        }
+
+        // Convert objects to an array
         snapshot.forEach(function(childSnapshot) {
-            // Convert objects to an array
-            csvContent += (Object.values(childSnapshot.val()) + ",\r\n")
-            console.log(Object.keys(snapshot.val()))
+            if (type == "Students") {
+                csvContent += (Object.values(childSnapshot.val()) + ",\r\n")                
+            } else if (type == "Staff") {
+                csvContent += (Object.keys(snapshot.val())[index] + "," + Object.values(childSnapshot.val()) + ",\r\n")
+            } else if (type == "Logs") {
+                console.log('Logs')
+            } 
 
             index++
         })
@@ -92,7 +104,7 @@ function exportData(type) {
         var encodedUri = encodeURI(csvContent);
         var link = document.createElement("a");
         link.setAttribute("href", encodedUri);
-        link.setAttribute("download", "exportedDatabase.csv");
+        link.setAttribute("download", "rewards_export.csv");
         document.body.appendChild(link); // Required for FF
         link.click();
     })
