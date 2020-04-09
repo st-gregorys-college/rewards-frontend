@@ -17,7 +17,7 @@ function getPoints() {
         var index = 1
 
         snapshot.forEach(function(childSnapshot) {
-            document.getElementById(`pointsList-${index}`).innerHTML = `<div class="alert alert-primary points-fields list-item" onclick="${index}, ${childSnapshot.val()}">${index}. <strong>${childSnapshot.val()}</strong></div>`
+            document.getElementById(`pointsList-${index}`).innerHTML = `<div class="alert alert-primary points-fields list-item" onclick="removePoint(${index}, ${childSnapshot.val()})">${index}. <strong>${childSnapshot.val()}</strong></div>`
             document.getElementById(`pointsList-${index}`).style = 'display: block'
 
             index++
@@ -34,7 +34,7 @@ function getRewards() {
         var index = 1
 
         snapshot.forEach(function(childSnapshot) {
-            document.getElementById(`reasonsList-${index}`).innerHTML = `<div class="alert alert-primary points-fields list-item">${index}. <strong>${childSnapshot.val()}</strong></div>`
+            document.getElementById(`reasonsList-${index}`).innerHTML = `<div class="alert alert-primary points-fields list-item" onclick="removePoint(${index}, '${childSnapshot.val()}')">${index}. <strong>${childSnapshot.val()}</strong></div>`
             document.getElementById(`reasonsList-${index}`).style = 'display: block'
 
             index++
@@ -135,7 +135,7 @@ function exportData(type) {
         var encodedUri = encodeURI(csvContent);
         var link = document.createElement("a");
         link.setAttribute("href", encodedUri);
-        link.setAttribute("download", "rewards_export.csv");
+        link.setAttribute("download", `${type}_export.csv`);
         document.body.appendChild(link); // Required for FF
         link.click();
     })
