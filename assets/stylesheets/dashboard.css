@@ -15,8 +15,16 @@
 
 */
 
+.wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 49.5%);
+    gap: 10px;
+    margin:10px;
+}
+
 .search-interface {
-    margin-top: 10px;
+    margin: 10px;
+    padding-right: 10px;
     color: black;
 }
 
@@ -49,18 +57,6 @@
 .top-ten-list {
     font-size: 14px;
     margin-top: 6px;
-}
-
-.student-first {
-    
-}
-
-.student-second {
-    
-}
-
-.student-third {
-    
 }
 
 .list-padding {
@@ -137,7 +133,7 @@
     font-weight: 400;
 }
 
-@media only screen and (max-width: 830px) {
+/* @media only screen and (max-width: 830px) {
     .recent-points-scaling {
         margin-bottom: 10px;
     }
@@ -145,4 +141,4 @@
     .top-ten-scaling {
         margin-left: 10px;
     }
-}
+} */

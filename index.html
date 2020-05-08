@@ -25,6 +25,8 @@
         <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
         <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+        <!-- Chart-JS -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@2.8.0"></script>
 
         <link rel="stylesheet" href="/assets/stylesheets/global.css">
         <link rel="stylesheet" href="/assets/stylesheets/dashboard.css">
@@ -83,7 +85,7 @@
         <div class="container-fluid search-interface">
             <div id="searchInterface">
                 <div class="row">
-                    <div class="col no-padding margin-left margin-right">
+                    <div class="col no-padding">
                         <div class="card card-panel">
                             <div class="card-header">
                                 <span class="card-title-text">Search</span>
@@ -114,169 +116,202 @@
             </div>
         </div>
 
+
+
         <!-- Student interface -->
-        <div class="container-fluid student-interface">
-            <div id="studentInterface">
-                <div class="row">
+        <div class="wrapper student-interface">
+            <!-- Recent points -->
+            <div class="no-padding">
+                <div class="card text-dark card-points card-panel" id="recent-points-panel">
+                    <div class="card-header card-title-text">
+                        Recent
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text" id="last10Points-subHeading" style="display: none"></p>
 
-                    <!-- Recent points -->
-                    <div class="col no-padding recent-points-scaling">
-                        <div class="card text-dark card-points card-panel margin-left margin-right" id="recent-points-panel" style="min-width: 440px">
-                            <div class="card-header card-title-text">
-                                Recent
-                            </div>
-                            <div class="card-body">
-                                <p class="card-text" id="last10Points-subHeading" style="display: none"></p>
+                        <!-- Loading spinner -->
+                        <div class="loader" id="recentPoints-Loader"></div>
 
-                                <!-- Loading spinner -->
-                                <div class="loader" id="recentPoints-Loader"></div>
-
-                                <!-- Sub headings -->
-                                <div class="recent-points-subheadings" id="recentPoints-Headings" style="display: none;">
-                                    <div class="row last-ten-points-headings">
-                                        <div class="col-3 sub-title">Name</div>
-                                        <div class="col-2 sub-title">Points</div>
-                                        <div class="col-4 sub-title">Reason</div>
-                                        <div class="col-3 sub-title">Time</div>
-                                    </div>
-                                </div>
-
-                                <!-- Recent points list -->
-                                <div class="recent-points-list">
-                                    <div id="loadRecentPoints-1" class="list-padding"></div>
-                                    <div id="loadRecentPoints-2" class="list-padding"></div>
-                                    <div id="loadRecentPoints-3" class="list-padding"></div>
-                                    <div id="loadRecentPoints-4" class="list-padding"></div>
-                                    <div id="loadRecentPoints-5" class="list-padding"></div>
-                                    <div id="loadRecentPoints-6" class="list-padding"></div>
-                                    <div id="loadRecentPoints-7" class="list-padding"></div>
-                                    <div id="loadRecentPoints-8" class="list-padding"></div>
-                                    <div id="loadRecentPoints-9" class="list-padding"></div>
-                                    <div id="loadRecentPoints-10" class="list-padding"></div>
-                                </div>
+                        <!-- Sub headings -->
+                        <div class="recent-points-subheadings" id="recentPoints-Headings" style="display: none;">
+                            <div class="row last-ten-points-headings">
+                                <div class="col-3 sub-title">Name</div>
+                                <div class="col-2 sub-title">Points</div>
+                                <div class="col-4 sub-title">Reason</div>
+                                <div class="col-3 sub-title">Time</div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- School top ten -->
-                    <div class="col no-padding margin-right top-ten-scaling">
-                        <div class="card text-dark card-points card-panel" id="school-topten-panel" style="min-width: 400px;">
-                            <div class="card-header">
-                                <div class="row">
-                                    <div class="col-8 card-title-text">
-                                        Top Ten
-                                    </div>
-                                    <div class="col-4 no-padding">
-
-                                        <!-- Dropdown selection -->
-                                        <div class="cohort-selection-dropdown" id="cohortSelectionDropdown" style="display: none;">
-                                            <select id="cohortSelection" onchange="populateTopTen()">
-                                                <option value="All">All Students</option>
-                                                <option value="7">Year 7</option>
-                                                <option value="8">Year 8</option>
-                                                <option value="9">Year 9</option>
-                                                <option value="10">Year 10</option>
-                                                <option value="11">Year 11</option>
-                                                <option value="12">Year 12</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="card-body">
-                                <p class="card-text" id="schoolTopTen-subHeading" style="display: none;">No one has received any points yet...</p>
-
-                                <!-- Loader spinner -->
-                                <div class="loader" id="schoolTopTen-Loader"></div>
-
-                                <!-- Sub headings -->
-                                <div class="recent-points-subheadings" id="last10PointsHeadings" style="display: none;">
-                                    <div class="row last-ten-points-headings">
-                                        <div class="col-5 sub-title" id="top-ten-name">Name</div>
-                                        <div class="col-2 sub-title" id="top-ten-points">Points</div>
-                                        <div class="col-4 sub-title" id="top-ten-year">Year</div>
-                                    </div>
-                                </div>
-
-                                <!-- Recent points list -->
-                                <div class="top-ten-list">
-                                    <div id="loadTopTen-1" class="list-padding student-first"></div>
-                                    <div id="loadTopTen-2" class="list-padding student-second"></div>
-                                    <div id="loadTopTen-3" class="list-padding student-third"></div>
-                                    <div id="loadTopTen-4" class="list-padding"></div>
-                                    <div id="loadTopTen-5" class="list-padding"></div>
-                                    <div id="loadTopTen-6" class="list-padding"></div>
-                                    <div id="loadTopTen-7" class="list-padding"></div>
-                                    <div id="loadTopTen-8" class="list-padding"></div>
-                                    <div id="loadTopTen-9" class="list-padding"></div>
-                                    <div id="loadTopTen-10" class="list-padding"></div>
-                                </div>
-                            </div>
+                        <!-- Recent points list -->
+                        <div class="recent-points-list">
+                            <div id="loadRecentPoints-1" class="list-padding"></div>
+                            <div id="loadRecentPoints-2" class="list-padding"></div>
+                            <div id="loadRecentPoints-3" class="list-padding"></div>
+                            <div id="loadRecentPoints-4" class="list-padding"></div>
+                            <div id="loadRecentPoints-5" class="list-padding"></div>
+                            <div id="loadRecentPoints-6" class="list-padding"></div>
+                            <div id="loadRecentPoints-7" class="list-padding"></div>
+                            <div id="loadRecentPoints-8" class="list-padding"></div>
+                            <div id="loadRecentPoints-9" class="list-padding"></div>
+                            <div id="loadRecentPoints-10" class="list-padding"></div>
                         </div>
                     </div>
                 </div>
-
-                <div class="row">
-                    <div class="col no-padding" id="year-groups-panel" style="min-width: 440px">
-                        <div class="card card-points card-panel text-dark margin-top margin-left margin-right">
-                            <div class="card-header card-title-text">
-                                Year Totals
-                            </div>
-                            <div class="card-body">
-
-                                <!-- Loading spinner -->
-                                <div class="loader" id="yearGroupTotals-Loader"></div>
-
-                                <div class="row" id="YearGroupTotals">
-
-                                    <!-- Junior campus -->
-                                    <div class="col-6">
-                                        <h6 class="group-totals-title" id="group-totals-title-junior">Junior Campus</h6>
-                                        <div class="list-padding" id="year0Points"></div>
-                                        <div class="list-padding" id="year1Points"></div>
-                                        <div class="list-padding" id="year2Points"></div>
-                                        <div class="list-padding" id="year3Points"></div>
-                                        <div class="list-padding" id="year4Points"></div>
-                                        <div class="list-padding" id="year5Points"></div>
-                                        <div class="list-padding" id="year6Points"></div>
-                                    </div>
-
-                                    <!-- Senior campus -->
-                                    <div class="col-6">
-                                        <h6 class="group-totals-title" id="group-totals-title-senior">Senior Campus</h6>
-                                        <div class="list-padding" id="year7Points"></div>
-                                        <div class="list-padding" id="year8Points"></div>
-                                        <div class="list-padding" id="year9Points"></div>
-                                        <div class="list-padding" id="year10Points"></div>
-                                        <div class="list-padding" id="year11Points"></div>
-                                        <div class="list-padding" id="year12Points"></div>
-                                    </div>
+            </div>
+            <!-- School top ten -->
+            <div class="no-padding top-ten-scaling">
+                <div class="card text-dark card-points card-panel" id="school-topten-panel">
+                    <div class="card-header">
+                            <div class="card-title-text">
+                                Top Ten
+                                <!-- Dropdown selection -->
+                                <div class="cohort-selection-dropdown" id="cohortSelectionDropdown" style="display: none;">
+                                    <select id="cohortSelection" onchange="populateTopTen()">
+                                        <option value="All">All Students</option>
+                                        <option value="7">Year 7</option>
+                                        <option value="8">Year 8</option>
+                                        <option value="9">Year 9</option>
+                                        <option value="10">Year 10</option>
+                                        <option value="11">Year 11</option>
+                                        <option value="12">Year 12</option>
+                                    </select>
                                 </div>
                             </div>
+
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text" id="schoolTopTen-subHeading" style="display: none;">No one has received any points yet...</p>
+
+                        <!-- Loader spinner -->
+                        <div class="loader" id="schoolTopTen-Loader"></div>
+
+                        <!-- Sub headings -->
+                        <div class="recent-points-subheadings" id="last10PointsHeadings" style="display: none;">
+                            <div class="row last-ten-points-headings">
+                                <div class="col-5 sub-title" id="top-ten-name">Name</div>
+                                <div class="col-3 sub-title" id="top-ten-points">Points</div>
+                                <div class="col-4 sub-title" id="top-ten-year">Year</div>
+                            </div>
+                        </div>
+
+                        <!-- Recent points list -->
+                        <div class="top-ten-list">
+                            <div id="loadTopTen-1" class="list-padding student-first"></div>
+                            <div id="loadTopTen-2" class="list-padding student-second"></div>
+                            <div id="loadTopTen-3" class="list-padding student-third"></div>
+                            <div id="loadTopTen-4" class="list-padding"></div>
+                            <div id="loadTopTen-5" class="list-padding"></div>
+                            <div id="loadTopTen-6" class="list-padding"></div>
+                            <div id="loadTopTen-7" class="list-padding"></div>
+                            <div id="loadTopTen-8" class="list-padding"></div>
+                            <div id="loadTopTen-9" class="list-padding"></div>
+                            <div id="loadTopTen-10" class="list-padding"></div>
                         </div>
                     </div>
-                    <div class="col no-padding" id="year-challenge-panel" style="min-width: 440px;">
-                        <div class="card card-points card-panel text-dark margin-top">
-                            <div class="card-header card-title-text">
-                                Year Competition
-                            </div>
-                            <div class="card-body">
-                                <p style="font-size: 14px;">This feature is currently being developed. Come back later to check it out!</p>
+                </div>
+            </div>
 
-                                <!-- Loading spinner -->
-                                <div class="loader" id="yearGroupTotals-Loader" style="display: none;"></div>
-                                
+            <!-- Year Totals -->
+            <div class="no-padding" id="year-groups-panel">
+                <div class="card card-points card-panel text-dark">
+                    <div class="card-header card-title-text">
+                        Year Totals
+                        <button id="yearTotalsToggle" onclick='switchTableAndChart("yearTotals")' style="display: inline-block;">View Table</button>
+                    </div>
+                    <div class="card-body">
+
+                        <!-- Loading spinner -->
+                        <div class="loader" id="yearGroupTotals-Loader"></div>
+
+                        <canvas id="yearTotalsChart" style="display: none"></canvas>
+
+                        <div class="row" id="YearGroupTotals" style="display: none">
+
+                            <!-- Junior campus -->
+                            <div class="col-6">
+                                <h6 class="group-totals-title" id="group-totals-title-junior">Junior Campus</h6>
+                                <div class="list-padding" id="year0Points"></div>
+                                <div class="list-padding" id="year1Points"></div>
+                                <div class="list-padding" id="year2Points"></div>
+                                <div class="list-padding" id="year3Points"></div>
+                                <div class="list-padding" id="year4Points"></div>
+                                <div class="list-padding" id="year5Points"></div>
+                                <div class="list-padding" id="year6Points"></div>
+                            </div>
+
+                            <!-- Senior campus --> 
+                            <div class="col-6">
+                                <h6 class="group-totals-title" id="group-totals-title-senior">Senior Campus</h6>
+                                <div class="list-padding" id="year7Points"></div>
+                                <div class="list-padding" id="year8Points"></div>
+                                <div class="list-padding" id="year9Points"></div>
+                                <div class="list-padding" id="year10Points"></div>
+                                <div class="list-padding" id="year11Points"></div>
+                                <div class="list-padding" id="year12Points"></div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <!-- Stage Challenge-->
+            <div class="no-padding" id="year-challenge-panel">
+                <div class="card card-points card-panel text-dark">
+                    <div class="card-header card-title-text">
+                        Senior School Stage Challenge
+                        <button id="stageChallengeToggle" onclick='switchTableAndChart("stageChallenge")' style="display: inline-block;">View Table</button>
+                        <button id="yearTotalsToggle" onclick='generateStageChallengeChart("7","8")' style="display: inline-block;">Stage 4</button>
+                        <button id="yearTotalsToggle" onclick='generateStageChallengeChart("9","10")' style="display: inline-block;">Stage 5</button>
+                        <button id="yearTotalsToggle" onclick='generateStageChallengeChart("11","12")' style="display: inline-block;">Stage 6</button>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="stageChallengeChart" style="display: none"></canvas>
+
+                        <div class="row" id="stageChallengeTotals" style="display: none">
+
+                            <!-- Junior campus -->
+                            <div class="col-6">
+                                <h6 class="group-totals-title" id="stage-Challenge-title-junior">Junior Campus</h6>
+                                <div class="list-padding" id="year0Points"></div>
+                                <div class="list-padding" id="year1Points"></div>
+                                <div class="list-padding" id="year2Points"></div>
+                                <div class="list-padding" id="year3Points"></div>
+                                <div class="list-padding" id="year4Points"></div>
+                                <div class="list-padding" id="year5Points"></div>
+                                <div class="list-padding" id="year6Points"></div>
+                            </div>
+
+                            <!-- Senior campus --> 
+                            <div class="col-6">
+                                <h6 class="group-totals-title" id="stage-Challenge-title-senior">Senior Campus</h6>
+                                <div class="list-padding" id="year7Points"></div>
+                                <div class="list-padding" id="year8Points"></div>
+                                <div class="list-padding" id="year9Points"></div>
+                                <div class="list-padding" id="year10Points"></div>
+                                <div class="list-padding" id="year11Points"></div>
+                                <div class="list-padding" id="year12Points"></div>
+                            </div>
+                        </div>
+                        
+                        
+                        <!-- Loading spinner -->
+                        <div class="loader" id="stageChallengeTotals-Loader"></div>
+                        
+                    </div>
+                </div>
+            </div>
+
         </div>
 
-        <div class="row">
-            <div class="col">
+        
+
+        
+
+         <!--Footer-->
+        <div>
+            <div>
                 <div class="footer">
-                    <span>Version 1.8.7 Pre-Release. Developed by Cooper Beltrami and Robert Bisset.</span>
+                    <span>Version 2.0. Developed by Cooper Beltrami and Robert Bisset.</span>
                 </div>
             </div>
         </div>
@@ -373,10 +408,12 @@
         <script src="/assets/javascript/student-interface.js"></script>
         <script src="/assets/javascript/student-search.js"></script>
         <script src="/assets/javascript/firebase-notifications.js"></script>
-
+        <script src="/assets/javascript/charts.js"></script>
+        
         <!-- Embedded javascript code -->
         <script>
             function onLoad() {
+                
                 for (i = 1; i < 11; i++) {
                     document.getElementById(`loadRecentPoints-${i}`).innerHTML =
 
@@ -399,7 +436,7 @@
                     <div id="top10InCohortUI-${i}">
                         <div id="top10InCohort-${i}" class="topTen row"> 
                             <div id="top10InCohort-${i}-Name" class="col-5"></div>
-                            <div id="top10InCohort-${i}-Points" class="col-2"></div>
+                            <div id="top10InCohort-${i}-Points" class="col-3"></div>
                             <div id="top10InCohort-${i}-Year" class="col-4"></div>
                         </div>
                     </div>
@@ -409,27 +446,29 @@
                 getUser()
                 checkUserAccessLevel()
                 resizePanels()
+                
+                
             }
 
-            function resizePanels() {
-                var windowWidth = document.documentElement.clientWidth
+            // function resizePanels() {
+            //     var windowWidth = document.documentElement.clientWidth
 
-                if (windowWidth <= 500) {
-                    document.getElementById('recent-points-panel').style = `min-width:${windowWidth - 20}px`
-                    document.getElementById('school-topten-panel').style = `min-width:${windowWidth - 20}px`
-                    document.getElementById('year-groups-panel').style = `min-width:${windowWidth - 20}px`
-                } else {
-                    document.getElementById('recent-points-panel').style = `min-width: 400px`
-                    document.getElementById('school-topten-panel').style = `min-width: 400px`
-                    document.getElementById('year-groups-panel').style = `min-width: 400px`
-                }
+            //     if (windowWidth <= 500) {
+            //         document.getElementById('recent-points-panel').style = `min-width:${windowWidth - 20}px`
+            //         document.getElementById('school-topten-panel').style = `min-width:${windowWidth - 20}px`
+            //         document.getElementById('year-groups-panel').style = `min-width:${windowWidth - 20}px`
+            //     } else {
+            //         document.getElementById('recent-points-panel').style = `min-width: 400px`
+            //         document.getElementById('school-topten-panel').style = `min-width: 400px`
+            //         document.getElementById('year-groups-panel').style = `min-width: 400px`
+            //     }
 
-                var recentPointsWidth = document.getElementById('recent-points-panel').clientWidth
-                document.getElementById('year-groups-panel').style = `max-width:${recentPointsWidth + 22}px`
+            //     var recentPointsWidth = document.getElementById('recent-points-panel').clientWidth
+            //     document.getElementById('year-groups-panel').style = `max-width:${recentPointsWidth + 22}px`
 
-                var topTenWidth = document.getElementById('school-topten-panel').clientWidth
-                document.getElementById('year-challenge-panel').style = `max-width:${recentPointsWidth + 22}px`
-            }
+            //     var topTenWidth = document.getElementById('school-topten-panel').clientWidth
+            //     document.getElementById('year-challenge-panel').style = `max-width:${recentPointsWidth + 22}px`
+            // }
         </script>
     </body>
  </html>

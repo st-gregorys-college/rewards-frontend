@@ -43,6 +43,7 @@ function checkUserAccessLevel() {
     displayUserPoints()
     populateTopTen()
     getYearGroupTotals()
+    stageChallenge()
 }
 
 function isStudent() {

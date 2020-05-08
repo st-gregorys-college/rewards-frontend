@@ -143,6 +143,8 @@ function getYearGroupTotals() {
         })
         
         hideElement('yearGroupTotals-Loader')
+        document.getElementById('yearTotalsChart').style.display = 'flex'
+        generateYearTotalsChart()
         showElement('group-totals-title-junior')
         showElement('group-totals-title-senior')
 
@@ -248,4 +250,12 @@ function dipslayRecentTransactions(recentArray, isStudent) {
 function refreshAfterAddingPoints() {
   clearAll()
   document.getElementById('inputField').value = ""
+}
+
+function stageChallenge(){
+  hideElement('stageChallengeTotals-Loader')
+  document.getElementById('stageChallengeChart').style.display = 'flex'
+  generateStageChallengeChart("11","12")
+  showElement('stage-challenge-title-junior')
+  showElement('stage-challenge-title-senior')
 }
