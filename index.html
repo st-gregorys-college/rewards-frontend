@@ -81,45 +81,47 @@
             <div class="bar bar2"></div>
         </div>
 
+
+        <div class="wrapper student-interface">
         <!-- Student search interface -->
-        <div class="container-fluid search-interface">
-            <div id="searchInterface">
-                <div class="row">
-                    <div class="col no-padding">
-                        <div class="card card-panel">
-                            <div class="card-header">
-                                <span class="card-title-text">Search</span>
-                                <p class="card-text" style="margin-top: 6px;">Search for a student using their first name, last name or student number</p>
-                            </div>
-                            <div class="card-body" id="cardPanel">                                
-                                <div class="form-row align-items-center">
-                                    <div class="col">
-                                        <div class="input-group">
-                                            <input type="text" class="form-control student-search-input" id="inputField" maxlength="30" oninput="searchStudentData()" placeholder="Student">
+            <div class="container-fluid search-interface" style="grid-column: 1 / 3">
+                <div id="searchInterface">
+                    <div class="row">
+                        <div class="col no-padding">
+                            <div class="card card-panel">
+                                <div class="card-header">
+                                    <span class="card-title-text">Search</span>
+                                    <p class="card-text" style="margin-top: 6px;">Search for a student using their first name, last name or student number</p>
+                                </div>
+                                <div class="card-body" id="cardPanel">                                
+                                    <div class="form-row align-items-center">
+                                        <div class="col">
+                                            <div class="input-group">
+                                                <input type="text" class="form-control student-search-input" id="inputField" maxlength="30" oninput="searchStudentData()" placeholder="Student">
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <p class="error" id="error-text-search"></p>
+                                    <p class="error" id="error-text-search"></p>
 
-                                <!-- Student dropdowns-->
-                                <div style="display: none;" id="student-dropdowns">
-                                    <div id="student-dropdown-0"></div>
-                                    <div id="student-dropdown-1"></div>
-                                    <div id="student-dropdown-2"></div>
-                                    <div id="student-dropdown-3"></div>
-                                    <div id="student-dropdown-4"></div>
-                                </div>
-                            </div>                           
+                                    <!-- Student dropdowns-->
+                                    <div style="display: none;" id="student-dropdowns">
+                                        <div id="student-dropdown-0"></div>
+                                        <div id="student-dropdown-1"></div>
+                                        <div id="student-dropdown-2"></div>
+                                        <div id="student-dropdown-3"></div>
+                                        <div id="student-dropdown-4"></div>
+                                    </div>
+                                </div>                           
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
 
 
 
         <!-- Student interface -->
-        <div class="wrapper student-interface">
+        
             <!-- Recent points -->
             <div class="no-padding">
                 <div class="card text-dark card-points card-panel" id="recent-points-panel">
@@ -216,7 +218,7 @@
                 <div class="card card-points card-panel text-dark">
                     <div class="card-header card-title-text">
                         Year Totals
-                        <button id="yearTotalsToggle" onclick='switchTableAndChart("yearTotals")' style="display: inline-block;">View Table</button>
+                        <button id="yearTotalsToggle" onclick='switchTableAndChart("yearTotals")' style="float: right; margin-right: 10px;">View Table</button>
                     </div>
                     <div class="card-body">
 
@@ -259,10 +261,9 @@
                 <div class="card card-points card-panel text-dark">
                     <div class="card-header card-title-text">
                         Senior School Stage Challenge
-                        <button id="stageChallengeToggle" onclick='switchTableAndChart("stageChallenge")' style="display: inline-block;">View Table</button>
-                        <button id="yearTotalsToggle" onclick='generateStageChallengeChart("7","8")' style="display: inline-block;">Stage 4</button>
-                        <button id="yearTotalsToggle" onclick='generateStageChallengeChart("9","10")' style="display: inline-block;">Stage 5</button>
-                        <button id="yearTotalsToggle" onclick='generateStageChallengeChart("11","12")' style="display: inline-block;">Stage 6</button>
+                        <button style="float: right;" onclick='generateStageChallengeChart("11","12")'>Stage 6</button>
+                        <button style="float: right; margin-right: 10px;" onclick='generateStageChallengeChart("9","10")'>Stage 5</button>
+                        <button style="float: right; margin-right: 10px;" onclick='generateStageChallengeChart("7","8")'>Stage 4</button>
                     </div>
                     <div class="card-body">
                         <canvas id="stageChallengeChart" style="display: none"></canvas>
