@@ -256,8 +256,6 @@ function refreshAfterAddingPoints() {
 
 function stageChallenge(){
   document.getElementById('stageChallengeChart').style.display = 'flex'
-  generateStageChallengeChart("11","12")
+  // generateStageChallengeChart("11","12")
   hideElement('stageChallengeTotals-Loader')
-  showElement('stage-challenge-title-junior')
-  showElement('stage-challenge-title-senior')
 }

@@ -1,7 +1,11 @@
+var yearGroupDataGlobal = []
+
 function generateYearTotalsChart(yearGroupData){
+
+  yearGroupDataGlobal = yearGroupData
     var ctx = document.getElementById('yearTotalsChart').getContext('2d');
 
-    var chart = new Chart(ctx, {
+    var yearChart = new Chart(ctx, {
         // The type of chart we want to create
         type: 'line',
 
@@ -13,7 +17,7 @@ function generateYearTotalsChart(yearGroupData){
                 backgroundColor: 'rgba(123, 180, 223, 0.6)',
                 borderColor: 'rgba(136, 0, 36, 1)',
                 pointBackgroundColor:  'rgb(238, 179, 20)',
-                data: yearGroupData,//yearGroupTotalData
+                data: yearGroupDataGlobal,
             }]
         },
 
@@ -30,48 +34,47 @@ function generateYearTotalsChart(yearGroupData){
                     backgroundColor: 'rgba(126, 0, 1, 1)'
                 }
             },
+            scales: {
+              xAxes: [{
+                gridLines: {
+                  display: false,
+                }
+              }],
+              yAxes: [{
+                gridLines: {
+                    display:false
+                },
+                ticks: {
+                  beginAtZero: true
+                }     
+            }]
+            }
         }
     });
 }
 
+
 function generateStageChallengeChart(yearGroup1,yearGroup2){
-  var ctx = document.getElementById('stageChallengeChart').getContext('2d');
 
-  var chart = new Chart(ctx, {
-      // The type of chart we want to create
-      type: 'bar',
+  stageChart.data.datasets[0].data[0] = yearGroupDataGlobal[yearGroup1]
+  stageChart.data.datasets[0].data[1] = yearGroupDataGlobal[yearGroup2]
+  stageChart.data.labels = ["Year " + yearGroup1,"Year " + yearGroup2]
+  if (yearGroupDataGlobal[yearGroup1] < yearGroupDataGlobal[yearGroup2]){
+    stageChart.data.datasets[0].backgroundColor = ['rgba(123, 180, 223, 0.6)','rgba(136, 0, 36, 0.6)']
+    stageChart.data.datasets[0].borderColor = ['rgba(136, 0, 36)','rgba(123, 180, 223)']
+  } else if (yearGroupDataGlobal[yearGroup1] > yearGroupDataGlobal[yearGroup2]) {
+    stageChart.data.datasets[0].backgroundColor = ['rgba(136, 0, 36, 0.6)','rgba(123, 180, 223, 0.6)']
+    stageChart.data.datasets[0].borderColor = ['rgba(123, 180, 223)','rgba(136, 0, 36)']
+  } else {
+    stageChart.data.datasets[0].backgroundColor = ['rgba(136, 0, 36, 0.6)','rgba(136, 0, 36, 0.6)']
+    stageChart.data.datasets[0].borderColor = 'rgba(123, 180, 223)'
+  }
 
-      // The data for our dataset
-      data: {
-          labels: ["Year " + yearGroup1,"Year " + yearGroup2],
-          datasets: [{
-              label: '',
-              backgroundColor: 'rgba(123, 180, 223, 0.6)',
-              borderColor: 'rgba(136, 0, 36, 1)',
-              pointBackgroundColor:  'rgb(238, 179, 20)',
-              data: [0,0],//yearGroupTotalData needs to go here.
-          }]
-      },
-
-      // Configuration options go here
-      options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          
-          legend: {
-              display: false,
-          },
-          elements: {
-              point: {
-                  backgroundColor: 'rgba(126, 0, 1, 1)'
-              }
-          },
-      }
-  });
+  stageChart.update();
 }
 
+
 function switchTableAndChart(heading) {
-    console.log(heading)
     if (heading == "yearTotals"){
         if (document.getElementById('yearTotalsChart').style.display === 'none') {
             getYearGroupTotals()
@@ -97,3 +100,53 @@ function switchTableAndChart(heading) {
     }
     }
 }
+
+var ctx = document.getElementById('stageChallengeChart').getContext('2d');
+
+var stageChart = new Chart(ctx, {
+    // The type of chart we want to create
+    type: 'bar',
+
+    // The data for our dataset
+    data: {
+        labels: ["Year 11", "Year 12"],
+        datasets: [{
+            label: '',
+            backgroundColor: 'rgba(123, 180, 223, 0.6)',
+            borderColor: 'rgb(130,0,36)',
+            pointBackgroundColor:  'rgb(238, 179, 20)',
+            borderWidth: '2',
+            data: [yearGroupDataGlobal[11],yearGroupDataGlobal[12]],
+        }]
+    },
+
+    // Configuration options go here
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        
+        legend: {
+            display: false,
+        },
+        elements: {
+            point: {
+                backgroundColor: 'rgba(126, 0, 1, 1)'
+            }
+        },
+        scales: {
+          xAxes: [{
+            gridLines: {
+              display: false,
+            }
+          }],
+          yAxes: [{
+            gridLines: {
+                display:false
+            },
+            ticks: {
+              beginAtZero: true
+            }   
+        }]
+        }
+    }
+});
