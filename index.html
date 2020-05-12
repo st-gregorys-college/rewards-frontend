@@ -266,6 +266,9 @@
                         <button style="float: right; margin-right: 10px;" onclick='generateStageChallengeChart("7","8")'>Stage 4</button>
                     </div>
                     <div class="card-body">
+                        <!-- Loading spinner -->
+                        <div class="loader" id="stageChallengeTotals-Loader"></div>
+                        
                         <canvas id="stageChallengeChart" style="display: none"></canvas>
 
                         <div class="row" id="stageChallengeTotals" style="display: none">
@@ -292,12 +295,7 @@
                                 <div class="list-padding" id="year11Points"></div>
                                 <div class="list-padding" id="year12Points"></div>
                             </div>
-                        </div>
-                        
-                        
-                        <!-- Loading spinner -->
-                        <div class="loader" id="stageChallengeTotals-Loader"></div>
-                        
+                        </div>                       
                     </div>
                 </div>
             </div>

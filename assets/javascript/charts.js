@@ -1,63 +1,4 @@
-var yearGroupTotalData = database.ref('Users/Students/').on('value', function(snapshot) {
-      var year0Totals = 0, year1Totals = 0, year2Totals = 0, year3Totals = 0, year4Totals = 0, year5Totals = 0
-      ,year6Totals = 0, year7Totals = 0, year8Totals = 0, year9Totals = 0, year10Totals = 0, year11Totals = 0, year12Totals = 0
-  
-        snapshot.forEach(function(childSnapshot) {
-            switch(childSnapshot.child("YearGroup").val()){
-              case "K": 
-                year0Totals += childSnapshot.child("Points").val();
-                break;
-              case "1": 
-                year1Totals += childSnapshot.child("Points").val();
-                break;
-              case "2": 
-                year2Totals += childSnapshot.child("Points").val();
-                break;
-              case "3": 
-                year3Totals += childSnapshot.child("Points").val();
-                break;
-              case "4": 
-                year4Totals += childSnapshot.child("Points").val();
-                break;
-              case "5": 
-                year5Totals += childSnapshot.child("Points").val();
-                break;
-              case "6": 
-                year6Totals += childSnapshot.child("Points").val();
-                break;a
-              case "7": 
-                year7Totals += childSnapshot.child("Points").val();
-                break;
-              case "8": 
-                year8Totals += childSnapshot.child("Points").val();
-                break;
-              case "9":
-                year9Totals += childSnapshot.child("Points").val();
-                break;
-              case "10":
-                year10Totals += childSnapshot.child("Points").val();
-                break;
-              case "11":
-                year11Totals += childSnapshot.child("Points").val();
-                break;
-              case "12":
-                year12Totals += childSnapshot.child("Points").val();
-                break;
-              default:
-                console.log(`From Cohort Top Ten Function. Year group of current user is: ${childSnapshot.child("YearGroup").val()}`)
-            }
-        })
-        
-        // hideElement('yearGroupTotals-Loader')
-        // showElement('group-totals-title-junior')
-        // showElement('group-totals-title-senior')
-        
-    
-        return [year0Totals,year1Totals,year2Totals,year3Totals,year4Totals,year5Totals,year6Totals,year7Totals,year8Totals,year9Totals,year10Totals,year11Totals,year12Totals]
-
-    })
-
-function generateYearTotalsChart(){
+function generateYearTotalsChart(yearGroupData){
     var ctx = document.getElementById('yearTotalsChart').getContext('2d');
 
     var chart = new Chart(ctx, {
@@ -72,7 +13,7 @@ function generateYearTotalsChart(){
                 backgroundColor: 'rgba(123, 180, 223, 0.6)',
                 borderColor: 'rgba(136, 0, 36, 1)',
                 pointBackgroundColor:  'rgb(238, 179, 20)',
-                data: [65,55,43,55,93,88,77,99,78,92,62,78,100],//yearGroupTotalData
+                data: yearGroupData,//yearGroupTotalData
             }]
         },
 
@@ -108,7 +49,7 @@ function generateStageChallengeChart(yearGroup1,yearGroup2){
               backgroundColor: 'rgba(123, 180, 223, 0.6)',
               borderColor: 'rgba(136, 0, 36, 1)',
               pointBackgroundColor:  'rgb(238, 179, 20)',
-              data: [55,43,55,93,88,77,99,78,92,62,78,100],//yearGroupTotalData needs to go here.
+              data: [0,0],//yearGroupTotalData needs to go here.
           }]
       },
 
@@ -133,7 +74,7 @@ function switchTableAndChart(heading) {
     console.log(heading)
     if (heading == "yearTotals"){
         if (document.getElementById('yearTotalsChart').style.display === 'none') {
-            generateYearTotalsChart();
+            getYearGroupTotals()
             document.getElementById('yearTotalsChart').style.display = 'flex'
             document.getElementById('yearTotalsToggle').innerText = 'View Table'
             hideElement('YearGroupTotals')

@@ -142,11 +142,13 @@ function getYearGroupTotals() {
             }
         })
         
-        hideElement('yearGroupTotals-Loader')
+
         document.getElementById('yearTotalsChart').style.display = 'flex'
-        generateYearTotalsChart()
+        generateYearTotalsChart([year0Totals,year1Totals,year2Totals,year3Totals,year4Totals,year5Totals,year6Totals,year7Totals,year8Totals,year9Totals,year10Totals,year11Totals,year12Totals])
+        hideElement('yearGroupTotals-Loader')
         showElement('group-totals-title-junior')
         showElement('group-totals-title-senior')
+
 
         writeToElement('year0Points', `<strong>Kindy:</strong> ${year0Totals}`)
         writeToElement('year1Points', `<strong>Year 1:</strong> ${year1Totals}`)
@@ -253,9 +255,9 @@ function refreshAfterAddingPoints() {
 }
 
 function stageChallenge(){
-  hideElement('stageChallengeTotals-Loader')
   document.getElementById('stageChallengeChart').style.display = 'flex'
   generateStageChallengeChart("11","12")
+  hideElement('stageChallengeTotals-Loader')
   showElement('stage-challenge-title-junior')
   showElement('stage-challenge-title-senior')
 }
