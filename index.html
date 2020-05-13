@@ -32,7 +32,7 @@
         <link rel="stylesheet" href="/assets/stylesheets/dashboard.css">
     </head>
      
-    <body onload="onLoad()" onresize="resizePanels()">
+    <body onload="onLoad()">
 
         <!-- Navbar -->
         <nav class="navbar navbar-expand-lg navbar-dark" style="min-height: 55px;"> 
@@ -167,7 +167,7 @@
                             <div class="card-title-text">
                                 Top Ten
                                 <!-- Dropdown selection -->
-                                <div class="cohort-selection-dropdown" id="cohortSelectionDropdown" style="display: none;">
+                                <div class="cohort-selection-dropdown" id="cohortSelectionDropdown">
                                     <select id="cohortSelection" onchange="populateTopTen()">
                                         <option value="All">All Students</option>
                                         <option value="7">Year 7</option>
@@ -218,7 +218,7 @@
                 <div class="card card-points card-panel text-dark">
                     <div class="card-header card-title-text">
                         Year Totals
-                        <button id="yearTotalsToggle" onclick='switchTableAndChart("yearTotals")' style="float: right; margin-right: 10px;">View Table</button>
+                        <button id="yearTotalsToggle" onclick='switchTableAndChart("yearTotals")'>View Table</button>
                     </div>
                     <div class="card-body">
 
@@ -261,9 +261,16 @@
                 <div class="card card-points card-panel text-dark">
                     <div class="card-header card-title-text">
                         Senior School Stage Challenge
-                        <button style="float: right;" onclick='generateStageChallengeChart("11","12")'>Stage 6</button>
+                        <div class="year-challenge-dropdown" id="yearChallengeDropdown" style="float: right">
+                            <select id="stageSelection" onchange="generateStageChallengeChart()">
+                                <option value="4">Stage 4</option>
+                                <option value="5">Stage 5</option>
+                                <option value="6" selected>Stage 6</option>
+                            </select>
+                        </div>
+                        <!-- <button style="float: right;" onclick='generateStageChallengeChart("11","12")'>Stage 6</button>
                         <button style="float: right; margin-right: 10px;" onclick='generateStageChallengeChart("9","10")'>Stage 5</button>
-                        <button style="float: right; margin-right: 10px;" onclick='generateStageChallengeChart("7","8")'>Stage 4</button>
+                        <button style="float: right; margin-right: 10px;" onclick='generateStageChallengeChart("7","8")'>Stage 4</button> -->
                     </div>
                     <div class="card-body">
                         <!-- Loading spinner -->

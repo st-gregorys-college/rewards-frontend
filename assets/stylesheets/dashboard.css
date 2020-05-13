@@ -131,6 +131,17 @@
     font-weight: 400;
 }
 
+#yearTotalsToggle {
+    height: 27px;
+    font-size: medium;
+    float: right; 
+    margin-right: 10px;
+}
+
+select {
+    font-size: medium;
+}
+
 /* @media only screen and (max-width: 830px) {
     .recent-points-scaling {
         margin-bottom: 10px;
