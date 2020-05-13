@@ -126,10 +126,10 @@
             <div class="no-padding" id="recent-points-resize"> 
                 <div class="card text-dark card-points card-panel" id="recent-points-panel">
                     <div class="card-header card-title-text">
-                        Recent
-                        <button class="recent-points-toggle">Filter</button>
+                        <span style="font-size: 18px;" id="recent-points-header">Recent</span>
+                        <button class="recent-points-toggle" style="outline: none" onclick="filterRecentPoints()" id="recent-points-button">View Filtered</button>
                     </div>
-                    <div class="card-body">
+                    <div class="card-body" id="show-recent-points">
                         <p class="card-text" id="last10Points-subHeading" style="display: none"></p>
 
                         <!-- Loading spinner -->
@@ -158,6 +158,9 @@
                             <div id="loadRecentPoints-9" class="list-padding"></div>
                             <div id="loadRecentPoints-10" class="list-padding"></div>
                         </div>
+                    </div>
+                    <div class="card-body" id="show-filted-recents">
+                        <p class="card-text">Filtered Recent Points</p>
                     </div>
                 </div>
             </div>

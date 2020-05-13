@@ -50,3 +50,17 @@ function getCohortTop10() {
     }
   })
 }
+
+var filtered = false
+
+function filterRecentPoints() {
+  if (filtered === false) {
+    document.getElementById('recent-points-header').innerText = 'Filtered Points'
+    document.getElementById('recent-points-button').innerText = 'View Recent'
+    filtered = true
+  } else {
+    document.getElementById('recent-points-header').innerText = 'Recent'
+    document.getElementById('recent-points-button').innerText = 'View Filtered'
+    filtered = false
+  }
+}
