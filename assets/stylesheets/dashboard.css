@@ -86,13 +86,6 @@
     100% { transform: rotate(360deg); }
 }
 
-.cohort-selection-dropdown {
-    display: block;
-    margin-top: 2px;
-    float: right;
-    margin-right: 10px;
-}
-
 .dropdown-label {
     margin-right: 10px;
     font-size: 14px;
@@ -135,7 +128,30 @@
     height: 27px;
     font-size: medium;
     float: right; 
-    margin-right: 10px;
+    background-color: white;
+    border: 1px solid black;
+    outline: none;
+}
+
+.recent-points-toggle {
+    height: 27px;
+    font-size: medium;
+    float: right; 
+    background-color: white;
+    border: 1px solid black;
+    outline: none;
+}
+
+.year-challenge-dropdown {
+    display: block;
+    float: right;
+    margin-top: 2px;
+}
+
+.cohort-selection-dropdown {
+    display: block;
+    margin-top: 2px;
+    float: right;
 }
 
 select {
