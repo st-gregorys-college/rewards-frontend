@@ -127,13 +127,16 @@
                 <div class="card text-dark card-points card-panel" id="recent-points-panel">
                     <div class="card-header card-title-text">
                         <span style="font-size: 18px;" id="recent-points-header">Recent</span>
-                        <button class="recent-points-toggle" style="outline: none; display: none" onclick="filterRecentPoints()" id="recent-points-button">View Totals</button>
+                        <button class="recent-points-toggle" style="outline: none; display: none" onclick="switchTableAndChart('totalPoints')" id="recent-points-button">View Totals</button>
                     </div>
                     <div class="card-body" id="show-recent-points">
                         <p class="card-text" id="last10Points-subHeading" style="display: none"></p>
 
                         <!-- Loading spinner -->
                         <div class="loader" id="recentPoints-Loader"></div>
+
+
+                        <canvas id="totalsChart" style="display: none"></canvas>
 
                         <!-- Sub headings -->
                         <div class="recent-points-subheadings" id="recentPoints-Headings" style="display: none;">
@@ -146,7 +149,7 @@
                         </div>
 
                         <!-- Recent points list -->
-                        <div class="recent-points-list">
+                        <div class="recent-points-list" id="recent-points-list">
                             <div id="loadRecentPoints-1" class="list-padding"></div>
                             <div id="loadRecentPoints-2" class="list-padding"></div>
                             <div id="loadRecentPoints-3" class="list-padding"></div>
@@ -161,9 +164,7 @@
                     </div>
 
 
-                    <div class="card-body" id="show-filted-recents" style="display: none;">
-                        <canvas id="totaled-recent-graph"></canvas>
-                    </div>
+                    
                 </div>
             </div>
             <!-- School top ten -->
