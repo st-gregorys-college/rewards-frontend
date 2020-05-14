@@ -165,3 +165,9 @@ select {
 .input-coin {
     margin-top: 8px;
 }
+
+.truncate {
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis;
+}

@@ -364,9 +364,9 @@ function getRecentPoints() {
 
     snapshot.forEach(function(childSnapshot) {
       if (isUserStudent(getUser()) == false) {
-        recentStaffArray[index] = {Student: childSnapshot.val().Student, Points: childSnapshot.val().Points, Reason: childSnapshot.val().Reason, Time: `${childSnapshot.val().Time.substring(16,21)} - ${childSnapshot.val().Time.substring(4, 15)}`}
+        recentStaffArray[index] = {Student: childSnapshot.val().Student, Points: childSnapshot.val().Points, Reason: childSnapshot.val().Reason, Time: `${childSnapshot.val().Time.substring(4, 15)} - ${childSnapshot.val().Time.substring(16,21)}`}
       }else{
-        recentStudentArray[index] = {Staff: childSnapshot.val().Staff, Points: childSnapshot.val().Points, Reason: childSnapshot.val().Reason, Time: `${childSnapshot.val().Time.substring(16, 21)} - ${childSnapshot.val().Time.substring(4, 15)}`}
+        recentStudentArray[index] = {Staff: childSnapshot.val().Staff, Points: childSnapshot.val().Points, Reason: childSnapshot.val().Reason, Time: `${childSnapshot.val().Time.substring(4, 15)} - ${childSnapshot.val().Time.substring(16, 21)}`}
       }
       
       showElement(`last10PointsUI-${index}`)
@@ -378,9 +378,6 @@ function getRecentPoints() {
     recentStaffArray.reverse()
 
     if (isUserStudent(getUser()) == false) {
-      // Staff
-      console.log('Loading Recent Transactions for Staff')
-
       // Display elements
       dipslayRecentTransactions(recentStaffArray, false)
 
