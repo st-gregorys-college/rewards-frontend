@@ -1,5 +1,25 @@
 var yearGroupDataGlobal = []
 
+// Generate Total Points Chart
+// Done here so that the stageChart var can be accessed later.
+var filtered = false
+function filterRecentPoints() {
+  if (filtered === false) {
+    document.getElementById('recent-points-header').innerText = 'Total Points'
+    document.getElementById('recent-points-button').innerText = 'View Recent'
+    showElement('showTotals')
+    hideElement('show-recent-points')
+
+    filtered = true
+  } else {
+    document.getElementById('recent-points-header').innerText = 'Recent'
+    document.getElementById('recent-points-button').innerText = 'View Totals'
+    hideElement('showTotals')
+    showElement('show-recent-points')
+    filtered = false
+  }
+}
+
 // Generate Stage Challenge Chart 
 // Done here so that the stageChart var can be accessed later.
 var ctx = document.getElementById('stageChallengeChart').getContext('2d');
@@ -150,7 +170,7 @@ function generateYearTotalsChart(yearGroupData){
             labels: ['Kindy', 'Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5', 'Year 6', 'Year 7', 'Year 8', 'Year 9', 'Year 10', 'Year 11', 'Year 12'],
             datasets: [{
                 label: '',
-                backgroundColor: 'rgba(123, 180, 223, 0.6)',
+                backgroundColor: 'rgba(123, 180, 223, 0.4)',
                 borderColor: 'rgba(136, 0, 36, 1)',
                 pointBackgroundColor:  'rgb(238, 179, 20)',
                 data: yearGroupDataGlobal,
@@ -167,7 +187,7 @@ function generateYearTotalsChart(yearGroupData){
             },
             elements: {
                 point: {
-                    backgroundColor: 'rgba(126, 0, 1, 1)'
+                    backgroundColor: 'rgba(126, 0, 1)'
                 }
             },
             scales: {
@@ -212,14 +232,14 @@ function generateStageChallengeChart(){
   stageChart.data.datasets[0].data[1] = yearGroupDataGlobal[yearGroup2]
   stageChart.data.labels = ["Year " + yearGroup1,"Year " + yearGroup2]
   if (yearGroupDataGlobal[yearGroup1] < yearGroupDataGlobal[yearGroup2]) {
-    stageChart.data.datasets[0].backgroundColor = ['rgba(123, 180, 223, 0.6)','rgba(136, 0, 36, 0.6)']
-    stageChart.data.datasets[0].borderColor = ['rgba(136, 0, 36)','rgba(123, 180, 223)']
-  } else if (yearGroupDataGlobal[yearGroup1] > yearGroupDataGlobal[yearGroup2]) {
-    stageChart.data.datasets[0].backgroundColor = ['rgba(136, 0, 36, 0.6)','rgba(123, 180, 223, 0.6)']
+    stageChart.data.datasets[0].backgroundColor = ['rgba(123, 180, 223, 0.4)','rgba(136, 0, 36, 0.4)']
     stageChart.data.datasets[0].borderColor = ['rgba(123, 180, 223)','rgba(136, 0, 36)']
+  } else if (yearGroupDataGlobal[yearGroup1] > yearGroupDataGlobal[yearGroup2]) {
+    stageChart.data.datasets[0].backgroundColor = ['rgba(136, 0, 36, 0.4)','rgba(123, 180, 223, 0.4)']
+    stageChart.data.datasets[0].borderColor = ['rgba(136, 0, 36)','rgba(123, 180, 223)']
   } else {
-    stageChart.data.datasets[0].backgroundColor = ['rgba(136, 0, 36, 0.6)','rgba(136, 0, 36, 0.6)']
-    stageChart.data.datasets[0].borderColor = 'rgba(123, 180, 223)'
+    stageChart.data.datasets[0].backgroundColor = ['rgba(136, 0, 36, 0.4)','rgba(136, 0, 36, 0.4)']
+    stageChart.data.datasets[0].borderColor = 'rgba(136, 0, 36)'
   }
 
   stageChart.update();
@@ -239,6 +259,7 @@ function switchTableAndChart(heading) {
             document.getElementById('yearTotalsToggle').innerText = 'View Graph'
         }
     }
+
     if (heading == "stageChallenge"){
       if (document.getElementById('stageChallengeChart').style.display === 'none') {
         generateStageChallengeChart("11","12");
@@ -249,23 +270,39 @@ function switchTableAndChart(heading) {
         hideElement('stageChallengeChart')
         document.getElementById('stageChallengeTotals').style.display = 'flex'
         document.getElementById('stageChallengeToggle').innerText = 'View Graph'
+      }
     }
+
+    if (heading == "totalPoints"){
+      if (document.getElementById('totalsChart').style.display === 'none') {
+        document.getElementById('totalsChart').style.display = 'flex'
+        document.getElementById('recent-points-button').innerText = 'View Recents'
+        document.getElementById('recentPoints-Headings').style.display = 'none'
+        hideElement('recent-points-list')
+        totalsChart.update()
+    } else  {
+        hideElement('totalsChart')
+        document.getElementById('recent-points-list').style.display = 'block'
+        document.getElementById('recent-points-button').innerText = 'View Totals'
+        document.getElementById('recentPoints-Headings').style.display = 'block'
+      }
     }
+
 }
 
-var ctx = document.getElementById('totaled-recent-graph').getContext('2d');
+var ctx = document.getElementById('totalsChart').getContext('2d');
 
-  var totaledRecentChart = new Chart(ctx, {
+  var totalsChart = new Chart(ctx, {
       // The type of chart we want to create
       type: 'bar',
 
       // The data for our datase t
       data: {
-          labels: ["Green Stamp", "Positive Merits"],
+          labels: ["Green Stamps", "Positive Merits", "Others"],
           datasets: [{
               label: '',
-              backgroundColor: 'rgba(123, 180, 223, 0.6)',
-              borderColor: 'rgb(130,0,36)',
+              backgroundColor: ['rgba(123, 180, 223, 0.4)','rgba(136, 0, 36, 0.4)','rgb(238, 179, 20, 0.4)'],
+              borderColor: ['rgb(123, 180, 223)','rgba(136, 0, 36)','rgb(238, 179, 20)'],
               pointBackgroundColor:  'rgb(238, 179, 20)',
               borderWidth: '2',
               data: [],
@@ -311,6 +348,7 @@ function getRecentPoints() {
   databaseReference.on('value', function(snapshot) {
     var totalGreenStamp = 0
     var totalPositiveMerit = 0
+    var totalOther = 0
 
     var rewardsArray = []
 
@@ -320,10 +358,12 @@ function getRecentPoints() {
 
       } else if (points.val().Reason == "Positive Merit") {
         totalPositiveMerit += points.val().Points
+      } else {
+        totalOther += points.val().Points
       }
     })
     
-    rewardsArray = {greenStamp: totalGreenStamp, positiveMerit: totalPositiveMerit}
+    rewardsArray = {greenStamp: totalGreenStamp, positiveMerit: totalPositiveMerit, otherPoints: totalOther}
 
     loadRewardsGraphData(rewardsArray)
   })
@@ -374,8 +414,9 @@ function getRecentPoints() {
 }
 
 function loadRewardsGraphData(rewardsArray) {
-  totaledRecentChart.data.datasets[0].data[0] = rewardsArray.greenStamp
-  totaledRecentChart.data.datasets[0].data[1] = rewardsArray.positiveMerit
+  totalsChart.data.datasets[0].data[0] = rewardsArray.greenStamp
+  totalsChart.data.datasets[0].data[1] = rewardsArray.positiveMerit
+  totalsChart.data.datasets[0].data[2] = rewardsArray.otherPoints
   
-  stageChart.update()
+  totalsChart.update()
 }
