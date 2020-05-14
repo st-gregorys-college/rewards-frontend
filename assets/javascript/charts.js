@@ -65,7 +65,8 @@ var stageChart = new Chart(ctx, {
                 display:false
             },
             ticks: {
-              beginAtZero: true
+              beginAtZero: true,
+              precision:0
             }   
         }]
         }
@@ -201,7 +202,8 @@ function generateYearTotalsChart(yearGroupData){
                     display:false
                 },
                 ticks: {
-                  beginAtZero: true
+                  beginAtZero: true,
+                  precision:0
                 }     
             }]
             }
@@ -333,7 +335,8 @@ var ctx = document.getElementById('totalsChart').getContext('2d');
                   display:false
               },
               ticks: {
-                beginAtZero: true
+                beginAtZero: true,
+                precision:0
               }   
           }]
           }

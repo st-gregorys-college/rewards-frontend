@@ -53,10 +53,14 @@ function isStudent() {
     if (isUserStudent(getUser())) {
         database.ref('Users/Students/').child(getUser()).once('value', function(snapshot) {
             var yearGroup = snapshot.val().YearGroup
-            var 
+            var dropdown = document.getElementById('stageSelection')
 
             if (yearGroup == 12 || yearGroup == 11) {
-                
+                dropdown.value = "6"
+            } else if (yearGroup == 10 || yearGroup == 9) {
+                dropdown.value = "5"
+            } else if (yearGroup == 8 || yearGroup == 7) {
+                dropdown.value = "4"
             }
         })
     }

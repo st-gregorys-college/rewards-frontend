@@ -1,6 +1,5 @@
 function loadStudentInterface() {
-    hideElement('searchInterface')
-    //showElement('studentInterface')
+    showElement('studentInterface')
 }
 
 function populateTopTen() {
@@ -49,4 +48,19 @@ function getCohortTop10() {
       document.getElementById(`top10InCohort-${i}-Year`).innerText = "" //`Year ${yearXStudents[i-1].Year}`
     }
   })
+}
+
+var filtered = false
+
+function filterRecentPoints() {
+  if (filtered === false) {
+    document.getElementById('recent-points-header').innerText = 'Filtered Points'
+    document.getElementById('recent-points-button').innerText = 'View Recent'
+    hideElement('')
+    filtered = true
+  } else {
+    document.getElementById('recent-points-header').innerText = 'Recent'
+    document.getElementById('recent-points-button').innerText = 'View Filtered'
+    filtered = false
+  }
 }
