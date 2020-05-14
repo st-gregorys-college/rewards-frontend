@@ -171,3 +171,11 @@ select {
     overflow: hidden; 
     text-overflow: ellipsis;
 }
+
+.studentNameHover {
+    cursor: pointer;
+}
+
+.studentNameHover:hover {
+    font-weight: 600;
+}

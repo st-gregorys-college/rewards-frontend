@@ -14,7 +14,7 @@ function loadSearchInterface() {
         // HTML Code
         `
         <div class="card collapse collapse-properties" id="studentObject${i}" style="display: block;">
-            <div class="card-header" id="studentName${i}" style="font-size: 15px; cursor: pointer;" onclick="showDropDown(this.id.replace('studentName', ''))"></div>
+            <div class="card-header studentNameHover" id="studentName${i}" style="font-size: 15px; cursor: pointer;" onclick="showDropDown(this.id.replace('studentName', ''))"></div>
             <div class="card-body" id="studentInformation${i}" style="display: none;">
                 <p class="card-text" style="margin-bottom: 8px;">Points:</p>
                 <div class="dropdown"></div>
