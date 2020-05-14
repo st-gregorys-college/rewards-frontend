@@ -253,23 +253,22 @@ function switchTableAndChart(heading) {
     }
 }
 
-function generateTotaledRecentChart() {
-  var ctx = document.getElementById('totaled-recent-graph').getContext('2d');
+var ctx = document.getElementById('totaled-recent-graph').getContext('2d');
 
-  var stageChart = new Chart(ctx, {
+  var totaledRecentChart = new Chart(ctx, {
       // The type of chart we want to create
-      type: 'horizontalBar',
+      type: 'bar',
 
-      // The data for our dataset
+      // The data for our datase t
       data: {
-          labels: ["Year 11", "Year 12"],
+          labels: ["Green Stamp", "Positive Merits"],
           datasets: [{
               label: '',
               backgroundColor: 'rgba(123, 180, 223, 0.6)',
               borderColor: 'rgb(130,0,36)',
               pointBackgroundColor:  'rgb(238, 179, 20)',
               borderWidth: '2',
-              data: [11, 12]
+              data: [],
           }]
       },
 
@@ -303,4 +302,80 @@ function generateTotaledRecentChart() {
           }
       }
   })
+
+function getRecentPoints() {
+  var databaseReference = database.ref(`Logs/Students/${getUser()}`)
+  var recentStaffArray = []
+  var recentStudentArray = []
+
+  databaseReference.on('value', function(snapshot) {
+    var totalGreenStamp = 0
+    var totalPositiveMerit = 0
+
+    var rewardsArray = []
+
+    snapshot.forEach(function(points) {
+      if (points.val().Reason == "Green Stamp") {
+        totalGreenStamp += points.val().Points
+
+      } else if (points.val().Reason == "Positive Merit") {
+        totalPositiveMerit += points.val().Points
+      }
+    })
+    
+    rewardsArray = {greenStamp: totalGreenStamp, positiveMerit: totalPositiveMerit}
+
+    loadRewardsGraphData(rewardsArray)
+  })
+
+  // Change the database reference to the staff one
+  if (isUserStudent(getUser()) == false) {
+    databaseReference = database.ref(`Logs/Staff/${getUser()}`)
+  }
+
+  // Get the data from firebase using the reference above
+  databaseReference.limitToLast(10).on('value', function(snapshot) {
+    recentStaffArray = []
+    recentStudentArray = []
+    var index = 1
+
+    hideElement('last10Points-subHeading')
+
+    snapshot.forEach(function(childSnapshot) {
+      if (isUserStudent(getUser()) == false) {
+        recentStaffArray[index] = {Student: childSnapshot.val().Student, Points: childSnapshot.val().Points, Reason: childSnapshot.val().Reason, Time: `${childSnapshot.val().Time.substring(16,21)} - ${childSnapshot.val().Time.substring(4, 15)}`}
+      }else{
+        recentStudentArray[index] = {Staff: childSnapshot.val().Staff, Points: childSnapshot.val().Points, Reason: childSnapshot.val().Reason, Time: `${childSnapshot.val().Time.substring(16, 21)} - ${childSnapshot.val().Time.substring(4, 15)}`}
+      }
+      
+      showElement(`last10PointsUI-${index}`)
+      index ++
+    })
+
+    // Reverse order of array to make sure that the latest record is on top
+    recentStudentArray.reverse()
+    recentStaffArray.reverse()
+
+    if (isUserStudent(getUser()) == false) {
+      // Staff
+      console.log('Loading Recent Transactions for Staff')
+
+      // Display elements
+      dipslayRecentTransactions(recentStaffArray, false)
+
+    }else{
+      // Student
+      console.log('Loading Recent Transactions for Student')
+      
+      // Display elements
+      dipslayRecentTransactions(recentStudentArray, true)
+    }
+  })
+}
+
+function loadRewardsGraphData(rewardsArray) {
+  totaledRecentChart.data.datasets[0].data[0] = rewardsArray.greenStamp
+  totaledRecentChart.data.datasets[0].data[1] = rewardsArray.positiveMerit
+  
+  stageChart.update()
 }

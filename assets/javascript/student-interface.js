@@ -1,5 +1,6 @@
 function loadStudentInterface() {
     hideElement('searchInterface')
+    //showElement('studentInterface')
 }
 
 function populateTopTen() {

@@ -219,56 +219,6 @@ function getSchoolTopTen() {
 // });
 // }
 
-function getRecentPoints() {
-    var databaseReference = database.ref(`Logs/Students/${getUser()}`)
-    var recentStaffArray = []
-    var recentStudentArray = []
-  
-    // Change the database reference to the staff one
-    if (isUserStudent(getUser()) == false) {
-      databaseReference = database.ref(`Logs/Staff/${getUser()}`)
-    }
-  
-    // Get the data from firebase using the reference above
-    databaseReference.limitToLast(10).on('value', function(snapshot) {
-      recentStaffArray = []
-      recentStudentArray = []
-      var index = 1
-  
-      hideElement('last10Points-subHeading')
-  
-      snapshot.forEach(function(childSnapshot) {
-        if (isUserStudent(getUser()) == false) {
-          recentStaffArray[index] = {Student: childSnapshot.val().Student, Points: childSnapshot.val().Points, Reason: childSnapshot.val().Reason, Time: `${childSnapshot.val().Time.substring(16,21)} - ${childSnapshot.val().Time.substring(4, 15)}`}
-        }else{
-          recentStudentArray[index] = {Staff: childSnapshot.val().Staff, Points: childSnapshot.val().Points, Reason: childSnapshot.val().Reason, Time: `${childSnapshot.val().Time.substring(16, 21)} - ${childSnapshot.val().Time.substring(4, 15)}`}
-        }
-        
-        showElement(`last10PointsUI-${index}`)
-        index ++
-      })
-  
-      // Reverse order of array to make sure that the latest record is on top
-      recentStudentArray.reverse()
-      recentStaffArray.reverse()
-  
-      if (isUserStudent(getUser()) == false) {
-        // Staff
-        console.log('Loading Recent Transactions for Staff')
-  
-        // Display elements
-        dipslayRecentTransactions(recentStaffArray, false)
-  
-      }else{
-        // Student
-        console.log('Loading Recent Transactions for Student')
-        
-        // Display elements
-        dipslayRecentTransactions(recentStudentArray, true)
-      }
-    })
-  }
-
 function dipslayRecentTransactions(recentArray, isStudent) {
   if (recentArray.length < 1) {
     if (isStudent) {
