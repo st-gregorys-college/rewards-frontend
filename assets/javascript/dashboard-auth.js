@@ -50,6 +50,18 @@ function isStudent() {
     loadStudentInterface()
     notificationPermission()
 
+    if (isUserStudent(getUser())) {
+        database.ref('Users/Students/').child(getUser()).once('value', function(snapshot) {
+            var yearGroup = snapshot.val().YearGroup
+            var 
+
+            if (yearGroup == 12 || yearGroup == 11) {
+                
+            }
+        })
+    }
+    
+
     document.getElementById('recent-points-button').style = "display: block; outline: none;"
 }
 
