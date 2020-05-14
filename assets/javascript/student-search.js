@@ -24,8 +24,6 @@ function searchStudentData() {
     var studentNumberQuery = firebase.database().ref('Users/Students/')
     var studentNameQuery = firebase.database().ref('Users/Students/')
 
-    // TODO: Check if input is an integer and search for student number (isInteger()))
-    // TODO: Change forEach to only retreive top five results instead of getting all records and adding five to the array.
     if (document.getElementById('inputField').value.startsWith('5') || document.getElementById('inputField').value.startsWith('6')) {
       studentNumberQuery.once('value', function(snapshot) {
         snapshot.forEach(function(childSnapshot) {
@@ -60,7 +58,7 @@ function searchStudentData() {
   }
 }
 
-// TODO: Work on this functionality
+// TODO: Cache the student array so it doesn't have to be pulled each time query's are created
 function searchStudentDataTest() {
   if (studentNameSearch(document.getElementById('inputField').value) == true) {
     // Student Name

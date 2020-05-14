@@ -158,12 +158,10 @@ select {
     font-size: medium;
 }
 
-/* @media only screen and (max-width: 830px) {
-    .recent-points-scaling {
-        margin-bottom: 10px;
-    }
+.input-reason {
+    margin-top: 8px;
+}
 
-    .top-ten-scaling {
-        margin-left: 10px;
-    }
-} */
+.input-coin {
+    margin-top: 8px;
+}

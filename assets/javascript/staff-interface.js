@@ -14,7 +14,7 @@ function loadSearchInterface() {
         // HTML Code
         `
         <div class="card collapse collapse-properties" id="studentObject${i}" style="display: block;">
-            <div class="card-header" id="studentName${i}" style="font-size: 15px;" onclick="showDropDown(this.id.replace('studentName', ''))"></div>
+            <div class="card-header" id="studentName${i}" style="font-size: 15px; cursor: pointer;" onclick="showDropDown(this.id.replace('studentName', ''))"></div>
             <div class="card-body" id="studentInformation${i}" style="display: none;">
                 <p class="card-text" style="margin-bottom: 8px;">Points:</p>
                 <div class="dropdown"></div>
@@ -22,7 +22,7 @@ function loadSearchInterface() {
                     <div class="dropdown-menu" id="coinDropdownMenu${i}">
                         
                     </div>
-                    <div class="input-properties" id="coinDisplayInput${i}" style="display: none;">
+                    <div class="input-properties input-coin" id="coinDisplayInput${i}" style="display: none;">
                         <div class="input-group mb-2">
                             <div class="input-group-prepend">
                                 <div class="input-group-text">+</div>
@@ -87,6 +87,7 @@ function populateReasons(item, index) {
     for (count = 0; count < 5; count ++) {
         var a = document.createElement('A')
         a.className = 'dropdown-item'
+        a.style = 'cursor: pointer;'
         a.innerText = item
         a.id = 'reasonItem' + index
         document.getElementById('reasonDropdownMenu' + count).appendChild(a)
@@ -106,6 +107,7 @@ function populatePoints(item, index) {
     for (count = 0; count < 5; count ++) {
         var a = document.createElement('A')
         a.className = 'dropdown-item'
+        a.style = 'cursor: pointer;'
         a.innerText = '+' + item
         a.id = 'coinItem' + index
         document.getElementById('coinDropdownMenu' + count).appendChild(a)
@@ -129,6 +131,7 @@ function populateReasonOther() {
 
         var a1 = document.createElement('A')
         a1.className = 'dropdown-item'
+        a1.style = 'cursor: pointer'
         a1.innerText = 'Other'
         document.getElementById('reasonDropdownMenu' + i).appendChild(a1)
         a1.addEventListener('click', function() {
@@ -147,6 +150,7 @@ function populatePointOther() {
 
         var a1 = document.createElement('A')
         a1.className = 'dropdown-item'
+        a1.style = 'cursor: pointer;'
         a1.innerText = 'Other'
         document.getElementById('coinDropdownMenu' + i).appendChild(a1)
         a1.addEventListener('click', function() {

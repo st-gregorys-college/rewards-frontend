@@ -70,8 +70,10 @@ body {
 
 .error {
   font-size: 12;
+  margin-left: 2px;
   margin-top: 10px;
   display: none;
+  color: red;
 }
 
 .avatar {

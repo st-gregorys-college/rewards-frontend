@@ -1,9 +1,21 @@
-function showDropDown(elementId) {  
-    clearStudents();
-  
-    if (elementId != 5) {
-      document.getElementById('studentInformation' + elementId).style = 'display: block';
-      document.getElementById('studentObject' + elementId).style = 'display: block';
+var dropdownSelected = false
+function showDropDown(elementId) {
+    if (dropdownSelected == false) {
+      clearStudents();
+
+      if (elementId != 5) {
+        document.getElementById('studentInformation' + elementId).style = 'display: block';
+        document.getElementById('studentObject' + elementId).style = 'display: block';
+
+        dropdownSelected = true
+      }
+    } else {
+      for (i = 0; i < studentCount.length; i++) {
+        document.getElementById('studentInformation' + i).style = 'display: none';
+        document.getElementById('studentObject' + i).style = 'display: block';
+      }
+
+      dropdownSelected = false
     }
   }
   
