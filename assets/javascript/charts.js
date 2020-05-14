@@ -254,8 +254,6 @@ function switchTableAndChart(heading) {
 }
 
 function generateTotaledRecentChart() {
-  firebase.database().ref(`users/`)
-
   var ctx = document.getElementById('totaled-recent-graph').getContext('2d');
 
   var stageChart = new Chart(ctx, {

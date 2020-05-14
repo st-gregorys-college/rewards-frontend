@@ -1,5 +1,4 @@
 function loadStudentInterface() {
-    showElement('studentInterface')
     hideElement('searchInterface')
 }
 
