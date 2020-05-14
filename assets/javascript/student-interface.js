@@ -55,12 +55,17 @@ var filtered = false
 
 function filterRecentPoints() {
   if (filtered === false) {
-    document.getElementById('recent-points-header').innerText = 'Filtered Points'
+    document.getElementById('recent-points-header').innerText = 'Totaled Points'
     document.getElementById('recent-points-button').innerText = 'View Recent'
+    showElement('show-filted-recents')
+    hideElement('show-recent-points')
+
     filtered = true
   } else {
     document.getElementById('recent-points-header').innerText = 'Recent'
-    document.getElementById('recent-points-button').innerText = 'View Filtered'
+    document.getElementById('recent-points-button').innerText = 'View Totals'
+    hideElement('show-filted-recents')
+    showElement('show-recent-points')
     filtered = false
   }
 }

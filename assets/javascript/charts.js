@@ -253,4 +253,56 @@ function switchTableAndChart(heading) {
     }
 }
 
+function generateTotaledRecentChart() {
+  firebase.database().ref(`users/`)
 
+  var ctx = document.getElementById('totaled-recent-graph').getContext('2d');
+
+  var stageChart = new Chart(ctx, {
+      // The type of chart we want to create
+      type: 'horizontalBar',
+
+      // The data for our dataset
+      data: {
+          labels: ["Year 11", "Year 12"],
+          datasets: [{
+              label: '',
+              backgroundColor: 'rgba(123, 180, 223, 0.6)',
+              borderColor: 'rgb(130,0,36)',
+              pointBackgroundColor:  'rgb(238, 179, 20)',
+              borderWidth: '2',
+              data: [11, 12]
+          }]
+      },
+
+      // Configuration options go here
+      options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          
+          legend: {
+              display: false,
+          },
+          elements: {
+              point: {
+                  backgroundColor: 'rgba(126, 0, 1, 1)'
+              }
+          },
+          scales: {
+            xAxes: [{
+              gridLines: {
+                display: false,
+              }
+            }],
+            yAxes: [{
+              gridLines: {
+                  display:false
+              },
+              ticks: {
+                beginAtZero: true
+              }   
+          }]
+          }
+      }
+  })
+}

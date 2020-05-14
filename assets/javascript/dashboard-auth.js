@@ -49,6 +49,9 @@ function checkUserAccessLevel() {
 function isStudent() {
     loadStudentInterface()
     notificationPermission()
+    generateTotaledRecentChart()
+
+    showElement('recent-points-toggle')
 }
 
 function isStaff() {

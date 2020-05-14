@@ -127,7 +127,7 @@
                 <div class="card text-dark card-points card-panel" id="recent-points-panel">
                     <div class="card-header card-title-text">
                         <span style="font-size: 18px;" id="recent-points-header">Recent</span>
-                        <button class="recent-points-toggle" style="outline: none" onclick="filterRecentPoints()" id="recent-points-button">View Filtered</button>
+                        <button class="recent-points-toggle" style="outline: none; display: none" onclick="filterRecentPoints()" id="recent-points-button">View Totals</button>
                     </div>
                     <div class="card-body" id="show-recent-points">
                         <p class="card-text" id="last10Points-subHeading" style="display: none"></p>
@@ -159,8 +159,10 @@
                             <div id="loadRecentPoints-10" class="list-padding"></div>
                         </div>
                     </div>
-                    <div class="card-body" id="show-filted-recents">
-                        <p class="card-text">Filtered Recent Points</p>
+
+
+                    <div class="card-body" id="show-filted-recents" style="display: none;">
+                        <canvas id="totaled-recent-graph"></canvas>
                     </div>
                 </div>
             </div>
