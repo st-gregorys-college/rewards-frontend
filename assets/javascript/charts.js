@@ -1,25 +1,5 @@
 var yearGroupDataGlobal = []
 
-// Generate Total Points Chart
-// Done here so that the stageChart var can be accessed later.
-var filtered = false
-function filterRecentPoints() {
-  if (filtered === false) {
-    document.getElementById('recent-points-header').innerText = 'Total Points'
-    document.getElementById('recent-points-button').innerText = 'View Recent'
-    showElement('showTotals')
-    hideElement('show-recent-points')
-
-    filtered = true
-  } else {
-    document.getElementById('recent-points-header').innerText = 'Recent'
-    document.getElementById('recent-points-button').innerText = 'View Totals'
-    hideElement('showTotals')
-    showElement('show-recent-points')
-    filtered = false
-  }
-}
-
 // Generate Stage Challenge Chart 
 // Done here so that the stageChart var can be accessed later.
 var ctx = document.getElementById('stageChallengeChart').getContext('2d');
@@ -74,6 +54,54 @@ var stageChart = new Chart(ctx, {
 });
 
 // Get Data for Charts
+var ctx = document.getElementById('yearTotalsChart').getContext('2d')
+    var yearChart = new Chart(ctx, {
+        // The type of chart we want to create
+        type: 'line',
+
+        // The data for our dataset
+        data: {
+            labels: ['Kindy', 'Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5', 'Year 6', 'Year 7', 'Year 8', 'Year 9', 'Year 10', 'Year 11', 'Year 12'],
+            datasets: [{
+                label: '',
+                backgroundColor: 'rgba(123, 180, 223, 0.4)',
+                borderColor: 'rgba(136, 0, 36, 1)',
+                pointBackgroundColor:  'rgb(238, 179, 20)',
+                data: yearGroupDataGlobal,
+            }]
+        },
+
+        // Configuration options go here
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            
+            legend: {
+                display: false,
+            },
+            elements: {
+                point: {
+                    backgroundColor: 'rgba(126, 0, 1)'
+                }
+            },
+            scales: {
+              xAxes: [{
+                gridLines: {
+                  display: false,
+                }
+              }],
+              yAxes: [{
+                gridLines: {
+                    display:false
+                },
+                ticks: {
+                  beginAtZero: true,
+                  precision:0
+                }     
+            }]
+            }
+        }
+  })
 
 function getYearGroupTotals() {
 
@@ -127,14 +155,18 @@ function getYearGroupTotals() {
           }
       })
       
-
+      yearGroupDataGlobal = ([year0Totals,year1Totals,year2Totals,year3Totals,year4Totals,year5Totals,year6Totals,year7Totals,year8Totals,year9Totals,year10Totals,year11Totals,year12Totals])
       
-      generateYearTotalsChart([year0Totals,year1Totals,year2Totals,year3Totals,year4Totals,year5Totals,year6Totals,year7Totals,year8Totals,year9Totals,year10Totals,year11Totals,year12Totals])
+      // Iterate through and populate chart with all data from array
+      for (var i = 0; i < 13; i++) {
+        yearChart.data.datasets[0].data[i] = yearGroupDataGlobal[i]
+      }
+
+      yearChart.update()
+
       document.getElementById('yearTotalsChart').style.display = 'flex'
       hideElement('yearGroupTotals-Loader')
-      // stageChart.data.datasets[0].data[0] = year11Totals
-      // stageChart.data.datasets[0].data[1] = year12Totals
-      // stageChart.update();
+      
       generateStageChallengeChart()
       hideElement('stageChallengeTotals-Loader')
       document.getElementById('stageChallengeChart').style.display = 'flex'
@@ -155,60 +187,6 @@ function getYearGroupTotals() {
 
   })
   
-}
-
-function generateYearTotalsChart(yearGroupData){
-
-  yearGroupDataGlobal = yearGroupData
-    var ctx = document.getElementById('yearTotalsChart').getContext('2d');
-
-    var yearChart = new Chart(ctx, {
-        // The type of chart we want to create
-        type: 'line',
-
-        // The data for our dataset
-        data: {
-            labels: ['Kindy', 'Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5', 'Year 6', 'Year 7', 'Year 8', 'Year 9', 'Year 10', 'Year 11', 'Year 12'],
-            datasets: [{
-                label: '',
-                backgroundColor: 'rgba(123, 180, 223, 0.4)',
-                borderColor: 'rgba(136, 0, 36, 1)',
-                pointBackgroundColor:  'rgb(238, 179, 20)',
-                data: yearGroupDataGlobal,
-            }]
-        },
-
-        // Configuration options go here
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            
-            legend: {
-                display: false,
-            },
-            elements: {
-                point: {
-                    backgroundColor: 'rgba(126, 0, 1)'
-                }
-            },
-            scales: {
-              xAxes: [{
-                gridLines: {
-                  display: false,
-                }
-              }],
-              yAxes: [{
-                gridLines: {
-                    display:false
-                },
-                ticks: {
-                  beginAtZero: true,
-                  precision:0
-                }     
-            }]
-            }
-        }
-    });
 }
 
 

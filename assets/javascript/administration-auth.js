@@ -41,12 +41,13 @@ function checkUserAccessLevel() {
     runLoad()
 }
 
-// NOTE: These functions are redundans as only administrators can access this page.
+
 function isStudent() {
+    window.location.href = "/"
 }
 
 function isStaff() {
-
+    window.location.href = "/"
 }
 
 function isAdministrator() {
