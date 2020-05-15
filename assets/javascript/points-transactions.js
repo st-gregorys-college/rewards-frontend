@@ -54,7 +54,7 @@ function updateStudentData(elementId) {
 
 
   if (!error) {
-    writeDatabaseLog(staff, studentName, points, time, reason, logStudentReference, logStaffReference)
+    writeDatabaseLog(staff, studentName, points, time, reason, studentNumber, logStudentReference, logStaffReference)
     writeToModal(studentNumber, points, studentYear, studentName)
     updatePoints(databaseReference, points, false)
   } else {
