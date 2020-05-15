@@ -67,11 +67,12 @@ function getSchoolTopTen() {
       snapshot.forEach(function(childSnapshot) {
         if (childSnapshot.val().Points != 0) {
           document.getElementById(`top10InCohort-${index}-Name`).innerHTML = `<strong style="padding-right: 5px;">${index}.</strong> ${childSnapshot.child('Name').val()}`
+          document.getElementById(`top10InCohort-${index}-Name`).setAttribute('studentNumber', childSnapshot.val().StudentNumber)
           document.getElementById(`top10InCohort-${index}-Year`).innerText = `${childSnapshot.child('YearGroup').val()}`
           document.getElementById(`top10InCohort-${index}-Points`).innerText = `${childSnapshot.child('Points').val()}`
         } else {
           zeroIndex++
-        }  
+        }
         index --
       })
 
@@ -105,6 +106,7 @@ function dipslayRecentTransactions(recentArray, isStudent) {
         writeToElement(`last10Points-${i + 1}-RecordedBy`, recentArray[i].Staff)
       }else{
         writeToElement(`last10Points-${i + 1}-RecordedBy`, recentArray[i].Student)
+        document.getElementById(`last10Points-${i + 1}-RecordedBy`).setAttribute('studentNumber', recentArray[i].StudentNumber)
       }
   
       writeToElement(`last10Points-${i + 1}-PointsModification`, recentArray[i].Points)

@@ -396,6 +396,34 @@
         </div>
     </div>
 
+    <!-- Student Profile Modal -->
+
+    <button style="display: none" id="profileModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#profileModal">Launch Modal</button>
+
+    <!-- Profile Modal -->
+    <div class="modal fade" id="profileModal" tabindex="-1" role="dialog" aria-labelledby="profileModalCenterTitle" aria-hidden="true" style="color: black;">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="profileModalLongTitle"></h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <h6 id=profileModalName></h6>
+                    <h6 id=profileModalStudentNumber></h6>
+                    <h6 id=profileModalPoints></h6>
+                    <h6 id=profileModalYearGroup></h6>
+                    <h6 id=profileModalNotificationsEnabled></h6>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">Okay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
         <!-- Firebase SDK -->
         <script src="https://www.gstatic.com/firebasejs/7.9.3/firebase.js"></script>
 
@@ -427,11 +455,11 @@
                     `
                     <div id="last10PointsUI-${i}">
                         <div id="last10Points-${i}" class="topTen row">
-                            <div id="last10Points-${i}-RecordedBy" class="col-3 truncate studentNameHover"></div>
+                            <div id="last10Points-${i}-RecordedBy" class="col-3 truncate studentNameHover" onClick="loadStudentProfile('last10Points-${i}-RecordedBy')"></div>
                             <div id="last10Points-${i}-PointsModification" class="col-2 truncate"></div>
                             <div id="last10Points-${i}-Reason" class="col-4 truncate"></div>
                             <div id="last10Points-${i}-Time" class="col-3 truncate"></div>
-                        </div>
+                        </>
                     </div>
                     `
 
@@ -441,7 +469,7 @@
                     `
                     <div id="top10InCohortUI-${i}">
                         <div id="top10InCohort-${i}" class="topTen row"> 
-                            <div id="top10InCohort-${i}-Name" class="col-6 truncate studentNameHover"></div>
+                            <div id="top10InCohort-${i}-Name" class="col-6 truncate studentNameHover" onClick="loadStudentProfile('top10InCohort-${i}-Name')"></div>
                             <div id="top10InCohort-${i}-Points" class="col-3 truncate"></div>
                             <div id="top10InCohort-${i}-Year" class="col-3 truncate"></div>
                         </div>

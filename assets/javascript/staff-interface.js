@@ -158,3 +158,17 @@ function populatePointOther() {
         })
     }
 }
+
+function loadStudentProfile(id) {
+    var studentNumber = document.getElementById(id).getAttribute('studentnumber')
+
+    firebase.database().ref(`Users/Students/${studentNumber}/`).once('value', function(snapshot) {
+        writeToElement('profileModalLongTitle', `${snapshot.val().Name.substring(0, snapshot.val().Name.indexOf(' '))}'s Profile`)
+        writeToElement('profileModalName', `<strong>Name: </strong>${snapshot.val().Name}`)
+        writeToElement('profileModalStudentNumber', `<strong>Student Number: </strong>${snapshot.val().StudentNumber}`)
+        writeToElement('profileModalPoints', `<strong>Points: </strong>${snapshot.val().Points}`)
+        writeToElement('profileModalYearGroup', `<strong>Year Group: </strong>${snapshot.val().YearGroup}`)
+        writeToElement('profileModalNotificationsEnabled', `<strong>Notifications: </strong>${(snapshot.val().fcmToken) ? 'Enabled' : 'Disabled'}`)
+        document.getElementById('profileModalButton').click()
+    })
+}
