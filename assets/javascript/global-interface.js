@@ -71,8 +71,7 @@ function getSchoolTopTen() {
           document.getElementById(`top10InCohort-${index}-Points`).innerText = `${childSnapshot.child('Points').val()}`
         } else {
           zeroIndex++
-        }
-  
+        }  
         index --
       })
 

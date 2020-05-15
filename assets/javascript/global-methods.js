@@ -120,7 +120,7 @@ function setUserToken(fcmToken) {
       })
 }
 
-function writeDatabaseLog(staff, student, points, time, reason, studentPushRequest, staffPushRequest) {
+function writeDatabaseLog(staff, student, points, time, reason, studentnumber, studentPushRequest, staffPushRequest) {
     studentPushRequest.push({
         Reason: reason,
         Time: time,
@@ -132,7 +132,8 @@ function writeDatabaseLog(staff, student, points, time, reason, studentPushReque
         Reason: reason,
         Time: time,
         Points: points,
-        Student: student
+        Student: student,
+        StudentNumber: studentnumber,
     })
 }
 
