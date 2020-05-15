@@ -47,11 +47,15 @@ function loginWithMicrosoft() {
     })
 
     firebase.auth().signInWithPopup(provider).then(function(result) {
+        console.log(result.user)
+
         setLocalStorageItem('userId', result.user.uid)
         setLocalStorageItem('userEmail', result.additionalUserInfo.profile.userPrincipalName)
         setLocalStorageItem('userType', result.additionalUserInfo.profile.jobTitle)
         setLocalStorageItem('userFirst', result.additionalUserInfo.profile.givenName)
         setLocalStorageItem('userLast', result.additionalUserInfo.profile.surname)
+
+        alert('BREAKPOINT')
     }).catch(function(err) {
         showError('red', err.message, 'login-error')
     })
