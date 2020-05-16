@@ -38,12 +38,10 @@ function displayUserPoints() {
 }
 
 function loadAvatar() {
-  var firstInitial = getLocalStorageItem('userFirst').charAt(0).toUpperCase()
-  var lastInitial = getLocalStorageItem('userLast').charAt(0).toUpperCase()
   var email = getLocalStorageItem('userEmail').toUpperCase()
 
   if (isUserStudent(getUser())) {
-    writeToElement('avatarInitials', firstInitial + lastInitial)
+    document.getElementById('user-profile-image').setAttribute('src', getLocalStorageItem('profilePicture'))
   } else {
     writeToElement('avatarInitials', email.charAt(0) + email.charAt(1))
   }

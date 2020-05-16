@@ -47,19 +47,12 @@ function loginWithMicrosoft() {
     })
 
     firebase.auth().signInWithPopup(provider).then(function(result) {
-        firebase.database().ref(`Users/Students/${result.additionalUserInfo.profile.userPrincipalName.substring(0, 5)}/`).update({
-            microsoftToken: result.credential.accessToken,
-        }).then(function(error) {
-            if (error) {
-                console.log(error)
-            } else {
-                setLocalStorageItem('userId', result.user.uid)
-                setLocalStorageItem('userEmail', result.additionalUserInfo.profile.userPrincipalName)
-                setLocalStorageItem('userType', result.additionalUserInfo.profile.jobTitle)
-                setLocalStorageItem('userFirst', result.additionalUserInfo.profile.givenName)
-                setLocalStorageItem('userLast', result.additionalUserInfo.profile.surname)
-            }
-        })
+        setLocalStorageItem('userId', result.user.uid)
+        setLocalStorageItem('microsoftToken', result.credential.accessToken)
+        setLocalStorageItem('userEmail', result.additionalUserInfo.profile.userPrincipalName)
+        setLocalStorageItem('userType', result.additionalUserInfo.profile.jobTitle)
+        setLocalStorageItem('userFirst', result.additionalUserInfo.profile.givenName)
+        setLocalStorageItem('userLast', result.additionalUserInfo.profile.surname)
     }).catch(function(err) {
         showError('red', err.message, 'login-error')
     })
