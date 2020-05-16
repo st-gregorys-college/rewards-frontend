@@ -61,7 +61,7 @@ var ctx = document.getElementById('yearTotalsChart').getContext('2d')
 
         // The data for our dataset
         data: {
-            labels: ['Kindy', 'Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5', 'Year 6', 'Year 7', 'Year 8', 'Year 9', 'Year 10', 'Year 11', 'Year 12'],
+            labels: ['Year 7', 'Year 8', 'Year 9', 'Year 10', 'Year 11', 'Year 12'],
             datasets: [{
                 label: '',
                 backgroundColor: 'rgba(123, 180, 223, 0.4)',
@@ -158,8 +158,8 @@ function getYearGroupTotals() {
       yearGroupDataGlobal = ([year0Totals,year1Totals,year2Totals,year3Totals,year4Totals,year5Totals,year6Totals,year7Totals,year8Totals,year9Totals,year10Totals,year11Totals,year12Totals])
       
       // Iterate through and populate chart with all data from array
-      for (var i = 0; i < 13; i++) {
-        yearChart.data.datasets[0].data[i] = yearGroupDataGlobal[i]
+      for (i = 7, a = 0; i < 13; i++, a++) {
+        yearChart.data.datasets[0].data[a] = yearGroupDataGlobal[i]
       }
 
       yearChart.update()

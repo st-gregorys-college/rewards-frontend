@@ -33,7 +33,7 @@ function getUser() {
 }
 
 function isUserAdministrator(user) {
-  if (user == 'bvetrano' || user == 'pputland' || user == 'rbisset' ||user == 'hmcwilliams' || user == 'administrator') {
+  if (user == 'bvetrano' || user == 'pputland' || user == 'rbisset' ||user == 'hmcwilliams' || user == 'administrator' || user == '63895') {
     return true
   } else {
     return false
@@ -63,7 +63,6 @@ function getUserName() {
     return `${firstName} ${lastName}`
 }
 
-// https://www.sitepoint.com/sort-an-array-of-objects-in-javascript/
 function sortArrayByKey(key, order = 'asc') {
     return function innerSort(a, b) {
       if (!a.hasOwnProperty(key) || !b.hasOwnProperty(key)) {
@@ -107,8 +106,8 @@ function getUserYearGroup() {
 
     if (isUserStudent(getUser())) {
         database.ref('Users/Students/').child(getUser()).once('value', function(snapshot) {
-            studentYearGroup = snapshot.val().YearGroup
-          })
+          studentYearGroup = snapshot.val().YearGroup
+        })
     }
 
     return studentYearGroup
@@ -116,8 +115,8 @@ function getUserYearGroup() {
 
 function setUserToken(fcmToken) {
     database.ref('Users/Students/').child(getUser()).update({
-        fcmToken: fcmToken
-      })
+      fcmToken: fcmToken
+    })
 }
 
 function writeDatabaseLog(staff, student, points, time, reason, studentnumber, studentPushRequest, staffPushRequest) {

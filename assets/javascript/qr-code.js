@@ -16,6 +16,7 @@ function getStudentFromUrl() {
     if (url.includes('/?=')) {
         let studentNumber = url.substring(url.length - 5, url.length) // get student number from url
 
+        // make sure the student exists in the database
         database.ref('Users/Students/').child(studentNumber).once('value', function(snapshot) {
             if (snapshot.val() != null){
                 var studentName = snapshot.child('Name').val()
@@ -52,7 +53,7 @@ function qrWriteToDatabase(studentNumber, studentName, yearGroup) {
 
     // Change reason depending on user type. 
     //! This will only happen on student services staff
-    if (getUser() == 'dsherd' || getUser() == 'lwilloughby' || getUser() == 'junderwood' || getUser() == 'administrator') {
+    if (getUser() == 'dsherd' || getUser() == 'lwilloughby' || getUser() == 'junderwood') {
         if (yearGroup == '8') {
             reasons = "Office Boy"
         } else if (yearGroup == '9') {

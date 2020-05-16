@@ -33,7 +33,7 @@ function checkUserAccessLevel() {
                 logOut()
             }
         })
-      }
+    }
     
     // Functions to be called at runtime
     loadAvatar()
@@ -49,7 +49,22 @@ function checkUserAccessLevel() {
 function isStudent() {
     loadStudentInterface()
     notificationPermission()
+}
 
+function isStaff() {
+    loadStaffInterface()
+    getStudentFromUrl()
+    loadDropdownItems()
+}
+
+function isAdministrator() {
+    loadAdministratorInterface()
+    getStudentFromUrl()
+    loadDropdownItems()
+    showAdminLink()
+}
+
+function changeStageChallengeDropdown() {
     if (isUserStudent(getUser())) {
         database.ref('Users/Students/').child(getUser()).once('value', function(snapshot) {
             var yearGroup = snapshot.val().YearGroup
@@ -64,20 +79,6 @@ function isStudent() {
             }
         })
     }
-    
 
     document.getElementById('recent-points-button').style = "display: block; outline: none;"
-}
-
-function isStaff() {
-    loadStaffInterface()
-    getStudentFromUrl()
-    loadDropdownItems()
-}
-
-function isAdministrator() {
-    loadAdministratorInterface()
-    getStudentFromUrl()
-    loadDropdownItems()
-    showAdminLink()
 }
