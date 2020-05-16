@@ -23,5 +23,9 @@ var firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig)
 
+// Enable Firebase Analytical Services
+firebase.analytics()
+
+// Initialise Firebase SDK Services
 const database = firebase.database()
 const messaging = firebase.messaging()
