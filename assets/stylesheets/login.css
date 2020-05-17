@@ -69,7 +69,7 @@ html, body {
     width: 90%;
     height: 38px;
     margin-bottom: 20px;
-    
+    font-size: 13px;
 }
 
 .login-button {

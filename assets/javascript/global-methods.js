@@ -167,7 +167,7 @@ function refreshAfterAddingPoints() {
 function addStaff(user) {
     var queryReference = database.ref('Users/Staff/' + getUser().toLowerCase())
     var userId = getLocalStorageItem('userId')
-  console.log(user)
+
     // Check user type
     if (user == 'bvetrano' || user == 'pputland' || user == 'rbisset' || user == 'administrator') {
         // Create database node

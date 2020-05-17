@@ -39,5 +39,18 @@ function adminLogin() {
             console.log(error)
             alert(error.code + error.message)
         }
+    }).then((user) => {
+        setLocalStorageItem('userEmail', email)
+        setLocalStorageItem('userFirst', email.substring(0, email.indexOf('@')))
+        setLocalStorageItem('userLast', email.substring(0, email.indexOf('@')))
+        setLocalStorageItem('userType', 'Administrator')
     })
+}
+
+function gotoAdmin() {
+    if (document.title == 'St Greg\'s Rewards - Login') {
+        window.location.href = '/assets/pages/login/admin/'
+    } else {
+        window.location.href = '/assets/pages/login/'
+    }
 }
