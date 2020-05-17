@@ -42,7 +42,7 @@ function redeemRewardConfirmed() {
     try {
         Email.send({
             SecureToken : "1de1347d-5eef-4a20-a462-d02f14d25f51",
-            To : 'bvetrano@stgregs.nsw.edu.au',
+            To : '63895@stgregs.nsw.edu.au',
             From : "rewards@stgregs.nsw.edu.au",
             Subject : `${getUserName()} has redeemed a reward!`,
             Body : `Hi Mr Vetrano,</br>
