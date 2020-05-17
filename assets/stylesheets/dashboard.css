@@ -179,3 +179,23 @@ select {
 .studentNameHover:hover {
     font-weight: 600;
 }
+
+.student-search-button {
+    font-size: 12px;
+    float: right;
+}
+
+.left-buttons {
+    float: right; 
+    padding: 9px;
+}
+
+@media only screen and (max-width: 560px) {
+    .student-search-button {
+        display: none;
+    }
+    .left-buttons {
+        display: none;
+    }
+    
+}
