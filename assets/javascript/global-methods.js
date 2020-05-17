@@ -33,7 +33,7 @@ function getUser() {
 }
 
 function isUserAdministrator(user) {
-  if (user == 'bvetrano' || user == 'pputland' || user == 'rbisset' ||user == 'hmcwilliams') {
+  if (user == 'bvetrano' || user == 'pputland' || user == 'rbisset' ||user == 'hmcwilliams' || user == 'administrator') {
     return true
   } else {
     return false

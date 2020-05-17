@@ -19,7 +19,7 @@ var firebaseConfig = {
     messagingSenderId: "444363101866",
     appId: "1:444363101866:web:5b26cb8a371e2b4398e2d3",
     measurementId: "G-000E8GS66L"
-};
+}
 
 firebase.initializeApp(firebaseConfig)
 
@@ -30,3 +30,4 @@ firebase.analytics()
 const database = firebase.database()
 const messaging = firebase.messaging()
 
+emailjs.init("user_1JzAnECVhUiYt2jxnIEun")

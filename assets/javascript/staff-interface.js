@@ -185,7 +185,6 @@ function loadStudentProfile(id) {
         writeToElement('profile-notifications', Notifications)
         document.getElementById('profile-picture').setAttribute('src', ProfilePicture)
         document.getElementById('profileModalButton').click()
-        console.log(snapshot.val())
     })
 }
 
@@ -207,6 +206,8 @@ function awardStudentMerit(id) {
     var subject = document.getElementById('subjectInputField')
 
     firebase.database().ref(`Users/Students/${studentNumber}/`).once('value', snapshot => {
+        var firstName = snapshot.val().Name.substring(0, snapshot.val().Name.indexOf(' '))
+        
         // Send email
         try {
             Email.send({
@@ -214,13 +215,14 @@ function awardStudentMerit(id) {
                 To : `${studentNumber}@stgregs.nsw.edu.au`,
                 From : "rewards@stgregs.nsw.edu.au",
                 Subject : 'Positive Merit Notification',
-                Body : `Dear ${snapshot.val().Name.substring(0, snapshot.val().Name.indexOf(' '))},</br>
+                Body : `Dear ${firstName},
+                </br></br>
+                <strong>${getUser().substring(1, getUser().length).toUpperCase()}</strong> has recognised your positive efforts in <strong>${subject.value.toUpperCase()}</strong>.
+                </br></br>
+                Teachers comment:
                 </br>
-                <strong>${getUser().substring(1, getUser().length).toUpperCase()}</strong> has recognised your positive efforts in <strong>${subject.value.toUpperCase()}</strong>.</br></br>
-                Teachers comment:</br>
                 ${comment.value}
                 </br>
-                
                 </br>
                 St Greg's Rewards</br>
                 <a href="rewards.stgregs.nsw.edu.au">St Greg's Rewards</a>`

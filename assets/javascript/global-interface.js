@@ -38,7 +38,14 @@ function displayUserPoints() {
 }
 
 function loadAvatar() {
-  document.getElementById('user-profile-image').setAttribute('src', getLocalStorageItem('profilePicture'))
+  if (isUserAdministrator(getUser())) {
+    document.getElementById('user-profile-image').setAttribute('src', 'https://img.icons8.com/color/50/000000/admin-settings-male.png')
+  } else {
+    firebase.database().ref(`Users/Students/${getUser()}/profileUrl`).once('value', snapshot => {
+      document.getElementById('user-profile-image').setAttribute('src', snapshot.val())
+    })
+  }
+  
 }
 
 function showAdminLink() {
