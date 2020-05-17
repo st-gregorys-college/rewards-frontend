@@ -10,35 +10,6 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
-function showAdministratorLogin() {
-  document.getElementById("userField").style = "display: block";
-  document.getElementById("passwordField").style = "display: block";
-  document.getElementById("login").style = "display: block";
-
-  sizeInterface(540)
-}
-
-function login() {
-    var userField = `${document.getElementById('userField').value}@stgregs.nsw.edu.au`
-    var passwordField = document.getElementById('passwordField').value
-
-    showError('green', 'Signing into account...' , 'login-error')
-
-    firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL)
-    firebase.auth().signInWithEmailAndPassword(userField, passwordField).catch(function(err) {
-        showError('red', err.message, 'login-error')
-    })
-
-    firebase.auth().onAuthStateChanged(function(user) {
-        if (user) {
-            setLocalStorageItem('userId', user.uid)
-            setLocalStorageItem('userEmail', user.email)
-            setLocalStorageItem('userFirst', user.email.charAt(0))
-            setLocalStorageItem('userLast', user.email.charAt(1))
-        }
-    })
-}
-
 function loginWithMicrosoft() {
     var provider = new firebase.auth.OAuthProvider('microsoft.com')
 
@@ -55,5 +26,17 @@ function loginWithMicrosoft() {
         setLocalStorageItem('userLast', result.additionalUserInfo.profile.surname)
     }).catch(function(err) {
         showError('red', err.message, 'login-error')
+    })
+}
+
+function adminLogin() {
+    var email = document.getElementById('email_field').value + '@stgregs.nsw.edu.au'
+    var password = document.getElementById('password_field').value
+
+    firebase.auth().signInWithEmailAndPassword(email, password).catch(error => {
+        if (error) {
+            console.log(error)
+            showError('red', error.message, 'login-error')
+        }
     })
 }

@@ -38,13 +38,8 @@ function displayUserPoints() {
 }
 
 function loadAvatar() {
-  var email = getLocalStorageItem('userEmail').toUpperCase()
-
-  if (isUserStudent(getUser())) {
-    document.getElementById('user-profile-image').setAttribute('src', getLocalStorageItem('profilePicture'))
-  } else {
-    writeToElement('avatarInitials', email.charAt(0) + email.charAt(1))
-  }
+  document.getElementById('user-profile-image').setAttribute('src', getLocalStorageItem('profilePicture'))
+  document.getElementById('user-profile-image').style = "display: block"
 }
 
 function showAdminLink() {
@@ -53,6 +48,15 @@ function showAdminLink() {
 
 function getSchoolTopTen() {
     database.ref('Users/Students/').orderByChild('Points').limitToLast(10).on('value', function(snapshot) {
+      // Wipe out existing values
+      for (i = 1; i < 11; i ++) {
+        document.getElementById(`top10InCohort-${i}-Name`).innerText = ""
+        document.getElementById(`top10InCohort-${i}-Points`).innerText = ""
+        document.getElementById(`top10InCohort-${i}-Year`).innerText = ""
+      }
+
+      hideElement('schoolTopTen-subHeading')
+
       var index = 10
       var zeroIndex = 0
       

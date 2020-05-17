@@ -49,6 +49,8 @@ function checkUserAccessLevel() {
 function isStudent() {
     loadStudentInterface()
     notificationPermission()
+    changeStageChallengeDropdown()
+    enableTotalsButton()
 }
 
 function isStaff() {
@@ -64,21 +66,28 @@ function isAdministrator() {
     showAdminLink()
 }
 
+function enableTotalsButton() {
+    firebase.database().ref(`Users/Students/${getUser()}/Points`).on('value', snapshot => {
+        if (snapshot.val() == 0) {
+            console.log('No Points')
+            document.getElementById('recent-points-button').style = "display: none; outline: none;"
+        } else {
+            document.getElementById('recent-points-button').style = "display: block; outline: none;"
+        }
+    })
+}
+
 function changeStageChallengeDropdown() {
-    if (isUserStudent(getUser())) {
-        database.ref('Users/Students/').child(getUser()).once('value', function(snapshot) {
-            var yearGroup = snapshot.val().YearGroup
-            var dropdown = document.getElementById('stageSelection')
+    database.ref('Users/Students/').child(getUser()).once('value', function(snapshot) {
+        var yearGroup = snapshot.val().YearGroup
+        var dropdown = document.getElementById('stageSelection')
 
-            if (yearGroup == 12 || yearGroup == 11) {
-                dropdown.value = "6"
-            } else if (yearGroup == 10 || yearGroup == 9) {
-                dropdown.value = "5"
-            } else if (yearGroup == 8 || yearGroup == 7) {
-                dropdown.value = "4"
-            }
-        })
-    }
-
-    document.getElementById('recent-points-button').style = "display: block; outline: none;"
+        if (yearGroup == 12 || yearGroup == 11) {
+            dropdown.value = "6"
+        } else if (yearGroup == 10 || yearGroup == 9) {
+            dropdown.value = "5"
+        } else if (yearGroup == 8 || yearGroup == 7) {
+            dropdown.value = "4"
+        }
+    })
 }

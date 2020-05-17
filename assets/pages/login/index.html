@@ -30,20 +30,14 @@
         <link rel="stylesheet" href="/assets/stylesheets/login.css">
      </head>
      
-     <body onload="sizeInterface(340)" onresize="sizeInterface(340)">
-         <div class="container-fluid" id="loginContainer">
-             <div class="login-container">
-                <img class="login-logo" src="/assets/images/logo.png" onclick="showAdministratorLogin()" id="showLogin">
+     <body>
+         <div class="center-container">
+            <div class="container-fluid login-container">
+                <img class="login-logo" src="/assets/images/logo.png">
                 <h3 class="login-title">St Greg's Rewards</h3>
-                <img class="microsoft-button" src="/assets/images/microsoft_signin.png" onclick="loginWithMicrosoft()">
-
-                <input class="loginInput user-field" type="user" placeholder="User name..." id="userField">
-                <input class="loginInput password-field" type="password" placeholder="Password..." id="passwordField">
-                
-                <button class="loginButton login-field" id="login" onclick="login()">Administrator Login</button>
-                
+                <img style="width: 100%; cursor: pointer; margin-bottom: 20px;" src="/assets/images/microsoft_signin.png" onclick="loginWithMicrosoft()">
                 <p class="error" id="login-error"></p>
-            </div>
+             </div>
          </div>
 
          <!-- Firebase SDK -->
@@ -59,7 +53,6 @@
          <!-- Local scripts -->
          <script src="/assets/javascript/firebase-configuration.js"></script>
          <script src="/assets/javascript/login-auth.js"></script>
-         <script src="/assets/javascript/login-interface.js"></script>
          <script src="/assets/javascript/login-auth-redirection.js"></script>
          <script src="/assets/javascript/global-methods.js"></script>
          <script src="/assets/javascript/globals.js"></script>

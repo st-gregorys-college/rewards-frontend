@@ -33,7 +33,7 @@ function getUser() {
 }
 
 function isUserAdministrator(user) {
-  if (user == 'bvetrano' || user == 'pputland' || user == 'rbisset' ||user == 'hmcwilliams' || user == 'administrator') {
+  if (user == 'bvetrano' || user == 'pputland' || user == 'rbisset' ||user == 'hmcwilliams') {
     return true
   } else {
     return false
@@ -41,11 +41,11 @@ function isUserAdministrator(user) {
 }
 
 function isUserStudent(user) {
-    if (user.startsWith(5) || user.startsWith(6)) {
-        return true
-    }else{
-        return false
-    }
+  if (user.startsWith(5) || user.startsWith(6)) {
+      return true
+  }else{
+      return false
+  }
 }
 
 function writeToElement(elementId, elementText) {
@@ -167,7 +167,7 @@ function refreshAfterAddingPoints() {
 function addStaff(user) {
     var queryReference = database.ref('Users/Staff/' + getUser().toLowerCase())
     var userId = getLocalStorageItem('userId')
-
+  console.log(user)
     // Check user type
     if (user == 'bvetrano' || user == 'pputland' || user == 'rbisset' || user == 'administrator') {
         // Create database node
