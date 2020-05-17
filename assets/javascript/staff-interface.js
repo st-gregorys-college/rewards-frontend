@@ -15,12 +15,12 @@ function loadSearchInterface() {
         `
         <div class="card collapse collapse-properties" id="studentObject${i}" style="display: block;">
             <div class="card-header studentNameHover" style="height: 46px; padding: 0px; border: none;">
-                <div style="float: left; padding: 12px;">
+                <div style="float: left; padding: 12px; padding-right: 0;">
                     <div id="studentName${i}" style="font-size: 15px; cursor: pointer;" onclick="showDropDown(this.id.replace('studentName', ''))"></div>
                 </div>
                 <div class="left-buttons">
-                    <button class="student-search-button btn btn-primary btn-sm">Profile</button>
-                    <button class="student-search-button btn btn-primary btn-sm" style="margin-right: 10px;">Merit</button>
+                    <button class="student-search-button btn btn-primary btn-sm" id="profileButton${i}" onclick="loadStudentProfile('profileButton${i}')">Profile</button>
+                    <button class="student-search-button btn btn-primary btn-sm" style="margin-right: 10px;" id="meritButton${i}" onclick="showStudentMerit('meritButton${i}')">Merit</button>
                 </div>
             </div>
             <div class="card-body" id="studentInformation${i}" style="display: none;">
@@ -171,12 +171,73 @@ function loadStudentProfile(id) {
     var studentNumber = document.getElementById(id).getAttribute('studentnumber')
 
     firebase.database().ref(`Users/Students/${studentNumber}/`).once('value', function(snapshot) {
-        writeToElement('profileModalLongTitle', `${snapshot.val().Name.substring(0, snapshot.val().Name.indexOf(' '))}'s Profile`)
-        writeToElement('profileModalName', `<strong>Name: </strong>${snapshot.val().Name}`)
-        writeToElement('profileModalStudentNumber', `<strong>Student Number: </strong>${snapshot.val().StudentNumber}`)
-        writeToElement('profileModalPoints', `<strong>Points: </strong>${snapshot.val().Points}`)
-        writeToElement('profileModalYearGroup', `<strong>Year Group: </strong>${snapshot.val().YearGroup}`)
-        writeToElement('profileModalNotificationsEnabled', `<strong>Notifications: </strong>${(snapshot.val().fcmToken) ? 'Enabled' : 'Disabled'}`)
+        var modalHeader = `${snapshot.val().Name.substring(0, snapshot.val().Name.indexOf(' '))}'s Profile`
+        var NameLine = `${snapshot.val().Name} (${snapshot.val().StudentNumber})`
+        var Points = `<strong>Points </strong> ${snapshot.val().Points}`
+        var Notifications = `<strong>Notifications </strong>${(snapshot.val().fcmToken) ? 'Enabled' : 'Disabled'}`
+        var YearGroup = `<strong>Year</strong> ${snapshot.val().YearGroup}`
+        var ProfilePicture = (snapshot.val().profileUrl) ? snapshot.val().profileUrl : 'https://img.icons8.com/material-outlined/100/000000/user-male-circle.png'
+
+        writeToElement('profileModalLongTitle', modalHeader)
+        writeToElement('profile-yeargroup', YearGroup)
+        writeToElement('profile-name', NameLine)
+        writeToElement('profile-points', Points)
+        writeToElement('profile-notifications', Notifications)
+        document.getElementById('profile-picture').setAttribute('src', ProfilePicture)
         document.getElementById('profileModalButton').click()
+        console.log(snapshot.val())
+    })
+}
+
+function showStudentMerit(id) {
+    var studentNumber = document.getElementById(id).getAttribute('studentnumber')
+
+    firebase.database().ref(`Users/Students/${studentNumber}/`).once('value', function(snapshot) {
+        writeToElement('meritModalText', `Award a positive merit to <strong>${snapshot.val().Name}</strong> in <strong>Year ${snapshot.val().YearGroup}</strong>`)
+
+    })
+    
+    document.getElementById('awardMerit').setAttribute('studentnumber', studentNumber)
+    document.getElementById('meritModalButton').click()
+}
+
+function awardStudentMerit(id) {
+    var studentNumber = document.getElementById(id).getAttribute('studentnumber')
+    var comment = document.getElementById('reasonInputField')
+    var subject = document.getElementById('subjectInputField')
+
+    firebase.database().ref(`Users/Students/${studentNumber}/`).once('value', snapshot => {
+        // Send email
+        try {
+            Email.send({
+                SecureToken : "1de1347d-5eef-4a20-a462-d02f14d25f51",
+                To : `${studentNumber}@stgregs.nsw.edu.au`,
+                From : "rewards@stgregs.nsw.edu.au",
+                Subject : 'Positive Merit Notification',
+                Body : `Dear ${snapshot.val().Name.substring(0, snapshot.val().Name.indexOf(' '))},</br>
+                </br>
+                <strong>${getUser().substring(1, getUser().length).toUpperCase()}</strong> has recognised your positive efforts in <strong>${subject.value.toUpperCase()}</strong>.</br></br>
+                Teachers comment:</br>
+                ${comment.value}
+                </br>
+                
+                </br>
+                St Greg's Rewards</br>
+                <a href="rewards.stgregs.nsw.edu.au">St Greg's Rewards</a>`
+            }).then(() => {
+                console.log('Email sent!')
+
+                // Create new log
+                var databaseReference = database.ref('Users/Students/').child(studentNumber)
+                var logStudentReference = database.ref('Logs/Students/').child(studentNumber)
+                var logStaffReference = database.ref('Logs/Staff/').child(getUser())
+
+                writeDatabaseLog(getUser(), snapshot.val().Name, 3, getDate(), "Positive Merit", logStudentReference, logStaffReference)
+                updatePoints(databaseReference, 3, false)
+            })
+        } catch (error) {
+            alert(error)
+            console.log(error)
+        }
     })
 }

@@ -32,6 +32,8 @@ function searchStudentData() {
               studentData.push([childSnapshot.child('Name').val(), childSnapshot.child('StudentNumber').val(), childSnapshot.child('YearGroup').val()]);
               studentCount[index] = 'Student';
               document.getElementById('studentName' + index).innerHTML = `${childSnapshot.val().Name} (${childSnapshot.val().StudentNumber}/${childSnapshot.val().YearGroup})`
+              document.getElementById('profileButton' + index).setAttribute('studentnumber', childSnapshot.val().StudentNumber)
+              document.getElementById('meritButton' + index).setAttribute('studentnumber', childSnapshot.val().StudentNumber)
               document.getElementById('studentObject' + index).style = 'display: block';
 
               index++;
@@ -47,6 +49,8 @@ function searchStudentData() {
               studentData.push([childSnapshot.child('Name').val(), childSnapshot.child('StudentNumber').val(), childSnapshot.child('YearGroup').val()])
               studentCount[index] = 'Student';
               document.getElementById('studentName' + index).innerHTML = `${childSnapshot.val().Name} (${childSnapshot.val().StudentNumber}/${childSnapshot.val().YearGroup})`
+              document.getElementById('profileButton' + index).setAttribute('studentnumber', childSnapshot.val().StudentNumber)
+              document.getElementById('meritButton' + index).setAttribute('studentnumber', childSnapshot.val().StudentNumber)
               document.getElementById('studentObject' + index).style = 'display: block';
 
               index++;

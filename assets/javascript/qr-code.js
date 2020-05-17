@@ -62,7 +62,7 @@ function qrWriteToDatabase(studentNumber, studentName, yearGroup) {
     }
 
     var databaseReference = database.ref('Users/Students/').child(studentNumber)
-    var logStudentReference = database.ref('Logs/Students').child(studentNumber)
+    var logStudentReference = database.ref('Logs/Students/').child(studentNumber)
     var logStaffReference = database.ref('Logs/Staff/').child(staff)
 
     writeDatabaseLog(staff, studentName, points, time, reasons, studentNumber, logStudentReference, logStaffReference)
