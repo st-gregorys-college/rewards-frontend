@@ -14,51 +14,43 @@ firebase.auth().onAuthStateChanged(function(user) {
     if (user) {
         showError('green', 'Signing into account...', 'login-error')
         var token = getLocalStorageItem('microsoftToken')
+        var request = new XMLHttpRequest
 
-        if (token == 'null') {
-            console.log('admin')
-            setLocalStorageItem('profilePicture', 'https://img.icons8.com/color/100/000000/admin-settings-male.png')
-            document.location.href = '../../../../'
-        } else {
-            console.log('flag')
-            var request = new XMLHttpRequest
+        request.open("GET", "https://graph.microsoft.com/v1.0/me/photo/$value")
+        request.setRequestHeader("Authorization", "Bearer " + token)
+        request.responseType = "blob"
 
-            request.open("GET", "https://graph.microsoft.com/v1.0/me/photo/$value")
-            request.setRequestHeader("Authorization", "Bearer " + getLocalStorageItem('microsoftToken'))
-            request.responseType = "blob"
+        request.onload = function () {
+            if (request.readyState === 4 && request.status === 200) {
+                var reader = new FileReader()
+                var profilePictureUrl = ''
 
-            request.onload = function () {
-                if (request.readyState === 4 && request.status === 200) {
-                    var reader = new FileReader()
-                    var profilePictureUrl = ''
+                reader.onload = function () {
+                    // Display the user's profile picture
+                    var storageRef = firebase.storage().ref()
+                    var profilePictureRef = storageRef.child(`student-profile-pictures/${getUser()}.jpg`)
+                    
+                    profilePictureRef.put(request.response).then(snapshot => {
+                        snapshot.ref.getDownloadURL().then(downloadUrl => {
+                            profilePictureUrl = downloadUrl
 
-                    reader.onload = function () {
-                        // Display the user's profile picture
-                        var storageRef = firebase.storage().ref()
-                        var profilePictureRef = storageRef.child(`student-profile-pictures/${getUser()}.jpg`)
-                        
-                        profilePictureRef.put(request.response).then(snapshot => {
-                            snapshot.ref.getDownloadURL().then(downloadUrl => {
-                                profilePictureUrl = downloadUrl
-
-                                firebase.database().ref(`Users/Students/${getUser()}/`).update({
-                                    profileUrl: profilePictureUrl
-                                }).then(error => {
-                                    if (error) {
-                                        console.log(error)
-                                    } else {
-                                        setLocalStorageItem('microsoftToken', 'null')
-                                        setLocalStorageItem('profilePicture', profilePictureUrl)
-                                        document.location.href = '../../../'
-                                    }
-                                })
+                            firebase.database().ref(`Users/Students/${getUser()}/`).update({
+                                profileUrl: profilePictureUrl
+                            }).then(error => {
+                                if (error) {
+                                    console.log(error)
+                                } else {
+                                    setLocalStorageItem('microsoftToken', 'null')
+                                    setLocalStorageItem('profilePicture', profilePictureUrl)
+                                    document.location.href = '../../../'
+                                }
                             })
                         })
-                    }
-                    reader.readAsDataURL(request.response)
+                    })
                 }
+                reader.readAsDataURL(request.response)
             }
-            request.send(null)
         }
+        request.send(null)
     }
 })

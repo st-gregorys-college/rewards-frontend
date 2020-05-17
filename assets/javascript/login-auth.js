@@ -25,7 +25,8 @@ function loginWithMicrosoft() {
         setLocalStorageItem('userFirst', result.additionalUserInfo.profile.givenName)
         setLocalStorageItem('userLast', result.additionalUserInfo.profile.surname)
     }).catch(function(err) {
-        showError('red', err.message, 'login-error')
+        console.log(error)
+        alert(error.code + error.message)
     })
 }
 
@@ -36,7 +37,7 @@ function adminLogin() {
     firebase.auth().signInWithEmailAndPassword(email, password).catch(error => {
         if (error) {
             console.log(error)
-            showError('red', error.message, 'login-error')
+            alert(error.code + error.message)
         }
     })
 }

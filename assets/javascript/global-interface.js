@@ -39,7 +39,6 @@ function displayUserPoints() {
 
 function loadAvatar() {
   document.getElementById('user-profile-image').setAttribute('src', getLocalStorageItem('profilePicture'))
-  document.getElementById('user-profile-image').style = "display: block"
 }
 
 function showAdminLink() {
