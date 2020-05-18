@@ -9,7 +9,7 @@ function loadAdministratorInterface() {
 function loadSearchInterface() {
     // Load student 
     for (i = 0; i < 5; i ++) {
-        document.getElementById(`student-dropdown-${i}`).innerHTML = 
+        document.getElementById(`student-dropdown-${i}`).innerHTML =
 
         // HTML Code
         `

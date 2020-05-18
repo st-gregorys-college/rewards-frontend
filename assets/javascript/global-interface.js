@@ -39,10 +39,11 @@ function displayUserPoints() {
 
 function loadAvatar() {
   if (isUserAdministrator(getUser())) {
-    document.getElementById('user-profile-image').setAttribute('src', 'https://img.icons8.com/color/50/000000/admin-settings-male.png')
+    document.getElementById('user-profile-image').style = ''
+    document.getElementById('user-profile-text').innerText = getLocalStorageItem('userFirst').substring(0,1).toUpperCase()
   } else {
     firebase.database().ref(`Users/Students/${getUser()}/profileUrl`).once('value', snapshot => {
-      document.getElementById('user-profile-image').setAttribute('src', snapshot.val())
+      document.getElementById('user-profile-image').style = `background-image: url(${snapshot.val()}); background-position: center; background-size: cover;`
     })
   }
   

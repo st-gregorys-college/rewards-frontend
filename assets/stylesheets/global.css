@@ -80,7 +80,7 @@ body {
 .avatar {
     height: 40px;
     width: 40px;
-    background-color: white;
+    background-color: #7CB6E1;
     border-radius: 50%;
     display: inline-block;
     cursor: hand;
@@ -88,7 +88,7 @@ body {
 
 .avatar-text {
     text-align: center;
-    margin-top: -3.5px;
+    padding-top: 4.5px;
     font-size: 20px;
     font-weight: 500;
 }
