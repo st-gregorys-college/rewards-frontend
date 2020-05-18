@@ -29,5 +29,6 @@ firebase.analytics()
 // Initialise Firebase SDK Services
 const database = firebase.database()
 const messaging = firebase.messaging()
+const performance = firebase.performance()
 
 emailjs.init("user_1JzAnECVhUiYt2jxnIEun")

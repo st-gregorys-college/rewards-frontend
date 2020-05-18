@@ -21,34 +21,64 @@ firebase.auth().onAuthStateChanged(function(user) {
         request.responseType = "blob"
 
         request.onload = function () {
-            if (request.readyState === 4 && request.status === 200) {
-                var reader = new FileReader()
-                var profilePictureUrl = ''
+            if (request.status === 404) {
+                setLocalStorageItem('microsoftToken', null)
+                setLocalStorageItem('profilePicture', null)
+                document.location.href = '../../../'
+            } else {
+                if (request.readyState === 4 && request.status === 200) {
+                    var reader = new FileReader()
+                    var profilePictureUrl = ''
+    
+                    reader.onload = function () {
+                        // Display the user's profile picture
+                        var storageRef = firebase.storage().ref()
 
-                reader.onload = function () {
-                    // Display the user's profile picture
-                    var storageRef = firebase.storage().ref()
-                    var profilePictureRef = storageRef.child(`student-profile-pictures/${getUser()}.jpg`)
-                    
-                    profilePictureRef.put(request.response).then(snapshot => {
-                        snapshot.ref.getDownloadURL().then(downloadUrl => {
-                            profilePictureUrl = downloadUrl
+                        // Check if user is a student, if so, change ref paths
+                        if (isUserStudent(getUser())) {
+                            var profilePictureRef = storageRef.child(`student-profile-pictures/${getUser()}.jpg`)
+                        
+                            profilePictureRef.put(request.response).then(snapshot => {
+                                snapshot.ref.getDownloadURL().then(downloadUrl => {
+                                    profilePictureUrl = downloadUrl
+        
+                                    firebase.database().ref(`Users/Students/${getUser()}/`).update({
+                                        profileUrl: profilePictureUrl
+                                    }).then(error => {
+                                        if (error) {
+                                            console.log(error)
+                                        } else {
+                                            setLocalStorageItem('microsoftToken', 'null')
+                                            setLocalStorageItem('profilePicture', profilePictureUrl)
+                                            document.location.href = '../../../'
+                                        }
+                                    })
+                                })
+                            }) 
+                        } else {
+                            var profilePictureRef = storageRef.child(`staff-profile-pictures/${getUser()}.jpg`)
 
-                            firebase.database().ref(`Users/Students/${getUser()}/`).update({
-                                profileUrl: profilePictureUrl
-                            }).then(error => {
-                                if (error) {
-                                    console.log(error)
-                                } else {
-                                    setLocalStorageItem('microsoftToken', 'null')
-                                    setLocalStorageItem('profilePicture', profilePictureUrl)
-                                    document.location.href = '../../../'
-                                }
-                            })
-                        })
-                    })
+                            profilePictureRef.put(request.response).then(snapshot => {
+                                snapshot.ref.getDownloadURL().then(downloadUrl => {
+                                    profilePictureUrl = downloadUrl
+        
+                                    firebase.database().ref(`Users/Staff/${getUser()}/`).update({
+                                        profileUrl: profilePictureUrl
+                                    }).then(error => {
+                                        if (error) {
+                                            console.log(error)
+                                        } else {
+                                            setLocalStorageItem('microsoftToken', 'null')
+                                            setLocalStorageItem('profilePicture', profilePictureUrl)
+                                            document.location.href = '../../../'
+                                        }
+                                    })
+                                })
+                            }) 
+                        }
+                    }
+                    reader.readAsDataURL(request.response)
                 }
-                reader.readAsDataURL(request.response)
             }
         }
         request.send(null)

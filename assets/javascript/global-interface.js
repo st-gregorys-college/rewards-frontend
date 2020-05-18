@@ -22,7 +22,6 @@ function displayUserPoints() {
       showElement(`navbar-underline`)
     })
   } else {
-
     // Check administrators and staff
     database.ref('Users/Staff').child(getUser()).on('value', function(snapshot) {
       if (snapshot.child('isAdministrator').val() == true) {
@@ -38,15 +37,27 @@ function displayUserPoints() {
 }
 
 function loadAvatar() {
-  if (isUserAdministrator(getUser())) {
-    document.getElementById('user-profile-image').style = ''
-    document.getElementById('user-profile-text').innerText = getLocalStorageItem('userFirst').substring(0,1).toUpperCase()
-  } else {
+  // Check if the user is a student
+  if (isUserStudent(getUser())) {
+    // Check if the student has a profile picture or not
     firebase.database().ref(`Users/Students/${getUser()}/profileUrl`).once('value', snapshot => {
-      document.getElementById('user-profile-image').style = `background-image: url(${snapshot.val()}); background-position: center; background-size: cover;`
+      if (snapshot.val() != null) {
+        document.getElementById('user-profile-image').style = `background-image: url(${snapshot.val()}); background-position: center; background-size: cover;`
+      } else {
+        document.getElementById('user-profile-image').style = ''
+        document.getElementById('user-profile-text').innerText = getLocalStorageItem('userFirst').substring(0,1).toUpperCase()
+      }
     })
+  } else {
+    firebase.database().ref(`Users/Staff/${getUser()}/profileUrl`).once('value', snapshot => {
+      if (snapshot.val() != null) {
+        document.getElementById('user-profile-image').style = `background-image: url(${snapshot.val()}); background-position: center; background-size: cover;`
+      } else {
+        document.getElementById('user-profile-image').style = ''
+        document.getElementById('user-profile-text').innerText = getLocalStorageItem('userFirst').substring(0,1).toUpperCase()
+      }
+    }) 
   }
-  
 }
 
 function showAdminLink() {

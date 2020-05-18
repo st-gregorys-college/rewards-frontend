@@ -18,15 +18,13 @@ function loginWithMicrosoft() {
     })
 
     firebase.auth().signInWithPopup(provider).then(function(result) {
-        setLocalStorageItem('userId', result.user.uid)
         setLocalStorageItem('microsoftToken', result.credential.accessToken)
         setLocalStorageItem('userEmail', result.additionalUserInfo.profile.userPrincipalName)
-        setLocalStorageItem('userType', result.additionalUserInfo.profile.jobTitle)
         setLocalStorageItem('userFirst', result.additionalUserInfo.profile.givenName)
         setLocalStorageItem('userLast', result.additionalUserInfo.profile.surname)
     }).catch(function(err) {
-        console.log(error)
-        alert(error.code + error.message)
+        console.log(err)
+        alert(err.code + err.message)
     })
 }
 
@@ -43,7 +41,6 @@ function adminLogin() {
         setLocalStorageItem('userEmail', email)
         setLocalStorageItem('userFirst', email.substring(0, email.indexOf('@')))
         setLocalStorageItem('userLast', email.substring(0, email.indexOf('@')))
-        setLocalStorageItem('userType', 'Administrator')
     })
 }
 
