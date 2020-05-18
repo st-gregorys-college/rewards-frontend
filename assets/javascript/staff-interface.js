@@ -176,7 +176,7 @@ function loadStudentProfile(id) {
         var Points = `<strong>Points </strong> ${snapshot.val().Points}`
         var Notifications = `<strong>Notifications </strong>${(snapshot.val().fcmToken) ? 'Enabled' : 'Disabled'}`
         var YearGroup = `<strong>Year</strong> ${snapshot.val().YearGroup}`
-        var ProfilePicture = (snapshot.val().profileUrl) ? snapshot.val().profileUrl : 'https://img.icons8.com/material-outlined/100/000000/user-male-circle.png'
+        var ProfilePicture = (snapshot.val().profileUrl) ? snapshot.val().profileUrl : '../assets/images/user.png'
 
         writeToElement('profileModalLongTitle', modalHeader)
         writeToElement('profile-yeargroup', YearGroup)
