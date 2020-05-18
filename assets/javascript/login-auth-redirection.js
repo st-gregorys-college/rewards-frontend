@@ -42,14 +42,20 @@ firebase.auth().onAuthStateChanged(function(user) {
                                 snapshot.ref.getDownloadURL().then(downloadUrl => {
                                     profilePictureUrl = downloadUrl
         
+                                    const suffix = '_80x80'
+                                    var imageUrl = profilePictureUrl
+                                    var position = imageUrl.indexOf(getUser()) + getUser().length
+
+                                    var modifiedImageUrl = [imageUrl.slice(0, position), suffix, imageUrl.slice(position)].join('')
+
                                     firebase.database().ref(`Users/Students/${getUser()}/`).update({
-                                        profileUrl: profilePictureUrl
+                                        profileUrl: modifiedImageUrl
                                     }).then(error => {
                                         if (error) {
                                             console.log(error)
                                         } else {
                                             setLocalStorageItem('microsoftToken', 'null')
-                                            setLocalStorageItem('profilePicture', profilePictureUrl)
+                                            setLocalStorageItem('profilePicture', modifiedImageUrl)
                                             document.location.href = '../../../'
                                         }
                                     })
@@ -61,15 +67,21 @@ firebase.auth().onAuthStateChanged(function(user) {
                             profilePictureRef.put(request.response).then(snapshot => {
                                 snapshot.ref.getDownloadURL().then(downloadUrl => {
                                     profilePictureUrl = downloadUrl
+
+                                    const suffix = '_80x80'
+                                    var imageUrl = profilePictureUrl
+                                    var position = imageUrl.indexOf(getUser()) + getUser().length
+
+                                    var modifiedImageUrl = [imageUrl.slice(0, position), suffix, imageUrl.slice(position)].join('')
         
                                     firebase.database().ref(`Users/Staff/${getUser()}/`).update({
-                                        profileUrl: profilePictureUrl
+                                        profileUrl: modifiedImageUrl
                                     }).then(error => {
                                         if (error) {
                                             console.log(error)
                                         } else {
                                             setLocalStorageItem('microsoftToken', 'null')
-                                            setLocalStorageItem('profilePicture', profilePictureUrl)
+                                            setLocalStorageItem('profilePicture', modifiedImageUrl)
                                             document.location.href = '../../../'
                                         }
                                     })
