@@ -42,7 +42,13 @@ function loadAvatar() {
     // Check if the student has a profile picture or not
     firebase.database().ref(`Users/Students/${getUser()}/profileUrl`).once('value', snapshot => {
       if (snapshot.val() != null) {
-        document.getElementById('user-profile-image').style = `background-image: url(${snapshot.val()});`
+        const suffix = '_80x80'
+        var imageUrl = snapshot.val()
+        var position = imageUrl.indexOf(getUser()) + getUser().length
+
+        var modifiedImageUrl = [imageUrl.slice(0, position), suffix, imageUrl.slice(position)].join('')
+        
+        document.getElementById('user-profile-image').style = `background-image: url(${modifiedImageUrl}); background-position: center; background-size: cover;`
       } else {
         document.getElementById('user-profile-image').style = ''
         document.getElementById('user-profile-text').innerText = getLocalStorageItem('userFirst').substring(0,1).toUpperCase()
@@ -51,7 +57,13 @@ function loadAvatar() {
   } else {
     firebase.database().ref(`Users/Staff/${getUser()}/profileUrl`).once('value', snapshot => {
       if (snapshot.val() != null) {
-        document.getElementById('user-profile-image').style = `background-image: url(${snapshot.val()});`
+        var suffix = '_80x80'
+        var imageUrl = snapshot.val()
+        var position = imageUrl.indexOf(getUser()) + getUser().length
+
+        var modifiedImageUrl = [imageUrl.slice(0, position), suffix, imageUrl.slice(position)].join('')
+
+        document.getElementById('user-profile-image').style = `background-image: url(${modifiedImageUrl}); background-position: center; background-size: cover;`
       } else {
         document.getElementById('user-profile-image').style = ''
         document.getElementById('user-profile-text').innerText = getLocalStorageItem('userFirst').substring(0,1).toUpperCase()
