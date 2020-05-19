@@ -15,18 +15,18 @@ function loadSearchInterface() {
         `
         <div class="card collapse collapse-properties" id="studentObject${i}" style="display: block;">
             <div class="card-header studentNameHover" style="height: 46px; padding: 0px; border: none;">
-                <div style="float: left; padding: 12px; padding-right: 0;">
-                    <div id="studentName${i}" style="font-size: 15px; cursor: pointer;" onclick="showDropDown(this.id.replace('studentName', ''))"></div>
+                <div class="studentNameSelection" id="studentName${i}" style="" onclick="showDropDown(this.id.replace('studentName', ''))">
                 </div>
-                <div class="left-buttons">
-                    <button class="student-search-button btn btn-primary btn-sm" id="profileButton${i}" onclick="loadStudentProfile('profileButton${i}')">Profile</button>
-                    <button class="student-search-button btn btn-primary btn-sm" style="margin-right: 10px;" id="meritButton${i}" onclick="showStudentMerit('meritButton${i}')">Merit</button>
+                <div class="student-search-buttons">
+                    <button class="merit-button btn btn-primary btn-sm" style="margin-right: 10px;" id="meritButton${i}" onclick="showStudentMerit('meritButton${i}')">Merit</button>
+                    <button class="profile-button btn btn-primary btn-sm" id="profileButton${i}" onclick="loadStudentProfile('profileButton${i}')">Profile</button>
+ 
                 </div>
             </div>
             <div class="card-body" id="studentInformation${i}" style="display: none;">
-                <p class="card-text" style="margin-bottom: 8px;">Points:</p>
-                <div class="dropdown"></div>
-                    <button class="btn btn-primary dropdown-toggle" type="button" id="coinDropDown${i}" data-toggle="dropdown">Point Selection</button>
+                <p class="card-text" style="margin-bottom: 8px; display: none;">Points:</p>
+                <div class="dropdown" style="display: none;"></div>
+                    <button class="btn btn-primary dropdown-toggle" type="button" id="coinDropDown${i}" style="display: none;" data-toggle="dropdown">Point Selection</button>
                     <div class="dropdown-menu" id="coinDropdownMenu${i}">
                         
                     </div>
@@ -38,10 +38,9 @@ function loadSearchInterface() {
                             <input type="number" class="form-control" id="coinInput${i}" max="50" placeholder="Other..." style="text-align: left; cursor: text;">
                         </div>
                     </div>
-                    <div style="padding-top: 15px;">
-                        <p class="card-text" style="margin-bottom: 5px;">Reasons:</p>
+                    <div style="padding-top: 0px;">
                         <div>
-                            <button class="btn btn-primary dropdown-toggle" type="button" id="reasonDropDown${i}" data-toggle="dropdown">Reason Selection</button>
+                            <button class="btn btn-primary dropdown-toggle" type="button" id="reasonDropDown${i}" data-toggle="dropdown">Select Reason</button>
                             <div class="dropdown-menu" id="reasonDropdownMenu${i}">
                                 
                             </div>

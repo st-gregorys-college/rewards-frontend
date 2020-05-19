@@ -180,22 +180,45 @@ select {
     font-weight: 600;
 }
 
-.student-search-button {
-    font-size: 12px;
-    float: right;
-}
-
-.left-buttons {
+.student-search-buttons {
     float: right; 
     padding: 9px;
 }
 
-@media only screen and (max-width: 560px) {
-    .student-search-button {
-        display: none;
-    }
-    .left-buttons {
-        display: none;
-    }
-    
+.merit-button {
+    font-size: 12px;
 }
+
+.profile-button { 
+    font-size: 12px;
+}
+
+.studentNameSelection {
+    float: left; 
+    padding: 12px; 
+    padding-right: 0; 
+    font-size: 15px; 
+    cursor: pointer; 
+    width: 60%;
+}
+
+@media only screen and (max-width: 550px) {
+    .studentNameSelection {
+        width: 75%;
+    }
+    .merit-button{
+        display: none;
+    }
+}
+
+@media only screen and (max-width: 410px) {
+    .studentNameSelection {
+        width: 100%;
+    }
+
+    .profile-button{
+        display: none;
+    }
+}
+
+

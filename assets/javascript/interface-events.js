@@ -52,7 +52,7 @@ function showDropDown(elementId) {
   
   function clearReasonModifications() {
     for (i = 0; i < 5; i++) {
-    document.getElementById('reasonDropDown' + i).innerText = 'Reason Selection';
+    document.getElementById('reasonDropDown' + i).innerText = 'Select Reason';
     }
   }
   
@@ -89,11 +89,11 @@ function showDropDown(elementId) {
       for (i = 0; i < 5; i++) {
         document.getElementById('coinDropDown' + i).innerText = 'Coins: +1';
       }
-    }else if (index == 1) {
+    } else if (index == 1) {
       for (i = 0; i < 5; i++) {
         document.getElementById('coinDropDown' + i).innerText = 'Coins: +5';
       }
-    }else if (index == 2) {
+    } else if (index == 2) {
       for (i = 0; i < 5; i++) {
         document.getElementById('coinDropDown' + i).innerText = 'Coins: +10';
       }

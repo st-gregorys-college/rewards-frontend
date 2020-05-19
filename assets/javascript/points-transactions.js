@@ -41,7 +41,7 @@ function updateStudentData(elementId) {
     error = true
     writeToElement('modalErrorText', `Please enter a reason longer than 5 characters.`)
     document.getElementById(`reasonField${elementId}`).style.borderColor = "red"
-  } else if (reason == "Reason Selection") { 
+  } else if (reason == "Select Reason") { 
     error = true
     writeToElement('modalErrorText', `Please enter a valid reason.`)
     document.getElementById(`reasonDropDown${elementId}`).style.borderColor = "red"
