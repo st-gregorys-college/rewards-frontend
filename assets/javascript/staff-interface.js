@@ -20,7 +20,6 @@ function loadSearchInterface() {
                 <div class="student-search-buttons">
                     <button class="merit-button btn btn-primary btn-sm" style="margin-right: 10px;" id="meritButton${i}" onclick="showStudentMerit('meritButton${i}')">Merit</button>
                     <button class="profile-button btn btn-primary btn-sm" id="profileButton${i}" onclick="loadStudentProfile('profileButton${i}')">Profile</button>
- 
                 </div>
             </div>
             <div class="card-body" id="studentInformation${i}" style="display: none;">

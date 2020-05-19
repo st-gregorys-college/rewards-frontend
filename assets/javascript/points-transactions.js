@@ -4,7 +4,7 @@ function updateStudentData(elementId) {
   var studentYear = studentData[elementId][2]
   var staff = getUser()
   var time = getDate()
-  var points = 0
+  var points = 1
   var reason = ''
   var error = false
 
@@ -13,13 +13,13 @@ function updateStudentData(elementId) {
   var logStaffReference = database.ref('Logs/Staff/').child(staff)
 
   // Determine where to get the point input from
-  if (document.getElementById(`coinDropDown${elementId}`).innerText == 'Other') {
-    // Custom point input
-    points = parseInt(document.getElementById(`coinInput${elementId}`).value)
-  } else {
-    // Dropdown point input
-    points = parseInt(document.getElementById('coinDropDown' + elementId).innerText.replace('Points: +', ''))
-  }
+  // if (document.getElementById(`coinDropDown${elementId}`).innerText == 'Other') {
+  //   // Custom point input
+  //   points = parseInt(document.getElementById(`coinInput${elementId}`).value)
+  // } else {
+  //   // Dropdown point input
+  //   points = parseInt(document.getElementById('coinDropDown' + elementId).innerText.replace('Points: +', ''))
+  // }
 
   // Determine where to get the reason input from
   if (document.getElementById(`reasonDropDown${elementId}`).innerText == 'Other') {
