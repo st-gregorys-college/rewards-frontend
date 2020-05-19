@@ -17,7 +17,7 @@ function loadSearchInterface() {
             <div class="card-header" style="height: 46px; padding: 0px; border: none;">
                 <div class="studentNameSelection studentNameHover" id="studentName${i}" onclick="showDropDown(this.id.replace('studentName', ''))"></div>
                 <div class="student-search-buttons">
-                    <button class="merit-button btn btn-primary btn-sm" style="margin-right: 10px;" id="meritButton${i}" onclick="showStudentMerit('meritButton${i}')">Merit</button>
+                    <button class="merit-button btn btn-primary btn-sm" style="margin-right: 10px; display: none;" id="meritButton${i}" onclick="showStudentMerit('meritButton${i}')">Merit</button>
                     <button class="profile-button btn btn-primary btn-sm" id="profileButton${i}" onclick="loadStudentProfile('profileButton${i}')">Profile</button>
                 </div>
             </div>
