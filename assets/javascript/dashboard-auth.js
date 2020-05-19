@@ -57,6 +57,7 @@ function isStaff() {
     loadStaffInterface()
     getStudentFromUrl()
     loadDropdownItems()
+    showStaffLink()
 }
 
 function isAdministrator() {
@@ -64,6 +65,7 @@ function isAdministrator() {
     getStudentFromUrl()
     loadDropdownItems()
     showAdminLink()
+    showStaffLink()
 }
 
 function enableTotalsButton() {

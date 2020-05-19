@@ -14,8 +14,8 @@ function loadSearchInterface() {
         // HTML Code
         `
         <div class="card collapse collapse-properties" id="studentObject${i}" style="display: block;">
-            <div class="card-header studentNameHover" style="height: 46px; padding: 0px; border: none;">
-                <div class="studentNameSelection" id="studentName${i}" onclick="showDropDown(this.id.replace('studentName', ''))"></div>
+            <div class="card-header" style="height: 46px; padding: 0px; border: none;">
+                <div class="studentNameSelection studentNameHover" id="studentName${i}" onclick="showDropDown(this.id.replace('studentName', ''))"></div>
                 <div class="student-search-buttons">
                     <button class="merit-button btn btn-primary btn-sm" style="margin-right: 10px;" id="meritButton${i}" onclick="showStudentMerit('meritButton${i}')">Merit</button>
                     <button class="profile-button btn btn-primary btn-sm" id="profileButton${i}" onclick="loadStudentProfile('profileButton${i}')">Profile</button>

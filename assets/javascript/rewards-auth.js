@@ -47,9 +47,11 @@ function isStudent() {
 }
 
 function isStaff() {
+    showStaffLink()
 }
 
 function isAdministrator() {
     showAdminLink()
+    showStaffLink()
 }
 

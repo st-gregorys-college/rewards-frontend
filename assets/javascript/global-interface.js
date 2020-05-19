@@ -64,6 +64,10 @@ function showAdminLink() {
     showElement(`admin-link`)
 }
 
+function showStaffLink() {
+  showElement('staff-link')
+}
+
 function getSchoolTopTen() {
     database.ref('Users/Students/').orderByChild('Points').limitToLast(10).on('value', function(snapshot) {
       // Wipe out existing values
