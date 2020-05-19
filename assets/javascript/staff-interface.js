@@ -15,8 +15,7 @@ function loadSearchInterface() {
         `
         <div class="card collapse collapse-properties" id="studentObject${i}" style="display: block;">
             <div class="card-header studentNameHover" style="height: 46px; padding: 0px; border: none;">
-                <div class="studentNameSelection" id="studentName${i}" style="" onclick="showDropDown(this.id.replace('studentName', ''))">
-                </div>
+                <div class="studentNameSelection" id="studentName${i}" onclick="showDropDown(this.id.replace('studentName', ''))"></div>
                 <div class="student-search-buttons">
                     <button class="merit-button btn btn-primary btn-sm" style="margin-right: 10px;" id="meritButton${i}" onclick="showStudentMerit('meritButton${i}')">Merit</button>
                     <button class="profile-button btn btn-primary btn-sm" id="profileButton${i}" onclick="loadStudentProfile('profileButton${i}')">Profile</button>
@@ -202,16 +201,18 @@ function awardStudentMerit(id) {
     var studentNumber = document.getElementById(id).getAttribute('studentnumber')
     var comment = document.getElementById('reasonInputField')
     var subject = document.getElementById('subjectInputField')
+    var studentName = ''
 
     firebase.database().ref(`Users/Students/${studentNumber}/`).once('value', snapshot => {
         var firstName = snapshot.val().Name.substring(0, snapshot.val().Name.indexOf(' '))
+        studentName = snapshot.val().Name
         
         // Send email
         try {
             Email.send({
                 SecureToken : "1de1347d-5eef-4a20-a462-d02f14d25f51",
                 To : `${studentNumber}@stgregs.nsw.edu.au`,
-                From : "rewards@stgregs.nsw.edu.au",
+                From : "St Greg\'s Rewards <rewards@stgregs.nsw.edu.au>",
                 Subject : 'Positive Merit Notification',
                 Body : `Dear ${firstName},
                 </br></br>
@@ -232,9 +233,8 @@ function awardStudentMerit(id) {
                 var logStudentReference = database.ref(`Logs/Students/${studentNumber}/`)
                 var logStaffReference = database.ref(`Logs/Staff/${getUser()}/`)
 
-                console.log(snapshot.val().Name)
-
-                writeDatabaseLog(getUser(), snapshot.val().Name, 3, getDate(), "Positive Merit", logStudentReference, logStaffReference)
+                writeDatabaseLog(getUser(), studentName, 3, getDate(), "Positive Merit",studentNumber , logStudentReference, logStaffReference)
+                writeToModal(studentNumber, 3, snapshot.val().YearGroup, studentName)
                 updatePoints(databaseReference, 3, false)
             })
         } catch (error) {

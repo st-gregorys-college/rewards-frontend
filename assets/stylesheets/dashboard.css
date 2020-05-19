@@ -200,11 +200,12 @@ select {
     font-size: 15px; 
     cursor: pointer; 
     width: 60%;
+    white-space: nowrap;
 }
 
 @media only screen and (max-width: 550px) {
     .studentNameSelection {
-        width: 75%;
+        width: 78%;
     }
     .merit-button{
         display: none;
@@ -212,13 +213,8 @@ select {
 }
 
 @media only screen and (max-width: 410px) {
-    .studentNameSelection {
-        width: 100%;
-    }
-
-    .profile-button{
+    .profile-button {
         display: none;
     }
 }
-
 
