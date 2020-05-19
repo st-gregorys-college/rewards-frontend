@@ -217,22 +217,24 @@ function awardStudentMerit(id) {
                 Subject : 'Positive Merit Notification',
                 Body : `Dear ${firstName},
                 </br></br>
-                <strong>${getUser().substring(1, getUser().length).toUpperCase()}</strong> has recognised your positive efforts in <strong>${subject.value.toUpperCase()}</strong>.
+                <strong>${getUser().toUpperCase()}</strong> has recognised your positive efforts in <strong>${subject.value.toUpperCase()}</strong>.
                 </br></br>
-                Teachers comment:
+                Teacher's comment:
                 </br>
                 ${comment.value}
                 </br>
                 </br>
-                St Greg's Rewards</br>
+                Regards,</br>
                 <a href="rewards.stgregs.nsw.edu.au">St Greg's Rewards</a>`
             }).then(() => {
                 console.log('Email sent!')
 
                 // Create new log
-                var databaseReference = database.ref('Users/Students/').child(studentNumber)
-                var logStudentReference = database.ref('Logs/Students/').child(studentNumber)
-                var logStaffReference = database.ref('Logs/Staff/').child(getUser())
+                var databaseReference = database.ref(`Users/Students/${studentNumber}/`)
+                var logStudentReference = database.ref(`Logs/Students/${studentNumber}/`)
+                var logStaffReference = database.ref(`Logs/Staff/${getUser()}/`)
+
+                console.log(snapshot.val().Name)
 
                 writeDatabaseLog(getUser(), snapshot.val().Name, 3, getDate(), "Positive Merit", logStudentReference, logStaffReference)
                 updatePoints(databaseReference, 3, false)
