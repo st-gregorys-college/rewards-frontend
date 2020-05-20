@@ -151,7 +151,6 @@ function getYearGroupTotals() {
               year12Totals += childSnapshot.child("Points").val();
               break;
             default:
-              console.log(`From Cohort Top Ten Function. Year group of current user is: ${childSnapshot.child("YearGroup").val()}`)
           }
       })
       

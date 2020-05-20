@@ -13,6 +13,48 @@
     margin-left: 10px;
 }
 
+.modifier-buttons {
+    width: 30px;
+    height: 30px; 
+    font-size: 14px; 
+    font-weight: 600;
+}
+
+.points-input-group {
+    padding: 6px;
+}
+
+.student-item {
+    font-size: 15px;
+    border: 1px solid grey;
+    border-radius: 4px;
+    margin-top: 6px;
+    width: 360px;
+}
+
+.points-input-field {
+    width: 40px;
+    border: 0;
+    border-top: 1px solid rgb(118, 118, 118);
+    border-bottom: 1px solid rgb(118, 118, 118);
+    font-weight: 600;
+}
+
+.studentName {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    padding: 10px;
+    width: 240px
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
 @media only screen and (max-width: 645px) {
     .homeroom-button-group {
         float: left;
@@ -21,8 +63,8 @@
 
 @media only screen and (max-width: 480px) {
     .homeroomButton {
-        margin-top: 5px;
-        margin-bottom: 5px;
+        margin-top: 2.5px;
+        margin-bottom: 2.5px;
     }
 }
 
