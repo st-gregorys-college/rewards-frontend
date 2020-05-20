@@ -12,6 +12,6 @@
 
 firebase.auth().onAuthStateChanged(function(user) {
     if (user == null) {
-        window.location.href = "../../assets/pages/login/"
+        window.location.href = "../../../assets/pages/login/"
     }
 })
