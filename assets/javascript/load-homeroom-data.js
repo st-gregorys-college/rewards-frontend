@@ -29,9 +29,9 @@ function homeroomButtonClick(homeroomId) {
             <div class="input-group-prepend student-item studentNameHover" studentnumber="${student.val().StudentNumber}">
                 <div class="studentName">${student.val().Name} (${student.val().StudentNumber})</div>
                 <div class="input-group-prepend input-group-sm points-input-group">
-                    <button class="btn btn-primary btn-sm modifier-buttons" style="border-top-right-radius: 0; border-bottom-right-radius: 0; box-shadow: none;" id="increaseButton${index}" onclick="document.getElementById('pointsInput' + this.id.replace('increaseButton', '')).value = parseInt(document.getElementById('pointsInput' + this.id.replace('increaseButton', '')).value, 10) + 1">+</button>
+                    <button class="btn btn-primary btn-sm modifier-buttons" style="border-top-right-radius: 0; border-bottom-right-radius: 0; box-shadow: none;" id="decreaseButton${index}" onclick="document.getElementById('pointsInput' + this.id.replace('decreaseButton', '')).value = parseInt(document.getElementById('pointsInput' + this.id.replace('decreaseButton', '')).value, 10) - 1">-</button>
                     <input type="number" class="points-input-field" style="border-radius: 0; height: 30px; outline: none;" value="0" id="pointsInput${index}">
-                    <button class="btn btn-primary btn-sm modifier-buttons" style="border-top-left-radius: 0; border-bottom-left-radius: 0; box-shadow: none;" id="decreaseButton${index}" onclick="document.getElementById('pointsInput' + this.id.replace('decreaseButton', '')).value = parseInt(document.getElementById('pointsInput' + this.id.replace('decreaseButton', '')).value, 10) - 1">-</button>
+                    <button class="btn btn-primary btn-sm modifier-buttons" style="border-top-left-radius: 0; border-bottom-left-radius: 0; box-shadow: none;" id="increaseButton${index}" onclick="document.getElementById('pointsInput' + this.id.replace('increaseButton', '')).value = parseInt(document.getElementById('pointsInput' + this.id.replace('increaseButton', '')).value, 10) + 1">+</button>
                 </div>
             </div>
             `
@@ -42,4 +42,9 @@ function homeroomButtonClick(homeroomId) {
         // Load students into page
         document.getElementById(`year${yearGroup}-homeroom-students`).innerHTML = studentsHtml
     })
+}
+
+function cancelHomeroomSearch() {
+    var currentUrl = window.location.href
+    window.location.href = currentUrl
 }
