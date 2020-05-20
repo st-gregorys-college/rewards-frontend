@@ -1,0 +1,34 @@
+.homeroomButton:hover {
+    font-weight: 600;
+}
+
+.headerText {
+    padding: 14px;
+    margin: 0;
+}
+
+.homeroom-button-group {
+    float: right;
+    margin-right: 10px;
+    margin-left: 10px;
+}
+
+@media only screen and (max-width: 645px) {
+    .homeroom-button-group {
+        float: left;
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    .homeroomButton {
+        margin-top: 5px;
+        margin-bottom: 5px;
+    }
+}
+
+@media only screen and (min-width: 480px) {
+    .homeroomButton {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+}

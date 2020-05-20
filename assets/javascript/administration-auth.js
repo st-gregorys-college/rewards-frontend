@@ -51,5 +51,5 @@ function isStaff() {
 }
 
 function isAdministrator() {
-
+    showStaffLink()
 }

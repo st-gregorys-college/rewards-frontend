@@ -33,11 +33,12 @@
 
         <link rel="stylesheet" href="/assets/stylesheets/global.css">
         <link rel="stylesheet" href="/assets/stylesheets/dashboard.css">
+        <link rel="stylesheet" href="/assets/stylesheets/greenstamps.css">
 
         <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/emailjs-com@2.3.2/dist/email.min.js"></script>
     </head>
      
-    <body onload="onLoad()" onresize="resizePanels()">
+    <body onload="checkUserAccessLevel()">
 
         <!-- Navbar -->
         <nav class="navbar navbar-expand-lg navbar-dark" style="min-height: 55px;"> 
@@ -55,7 +56,7 @@
                     <li class="nav-item">
                         <a class="nav-link" href="/">Home</a>
                     </li>
-                    <li class="nav-item admin-link active id="staff-link">
+                    <li class="nav-item admin-link active" id="staff-link">
                         <a class="nav-link" href="/assets/pages/greenstamps/">Green Stamps</a>
                     </li>
                     <li class="nav-item">
@@ -98,26 +99,127 @@
                         <div class="col no-padding">
                             <div class="card card-panel">
                                 <div class="card-header">
-                                    <span class="card-title-text">Search</span>
-                                    <p class="card-text" style="margin-top: 6px;">Search for a student using their first name, last name or student number</p>
+                                    <span class="card-title-text">Homerooms</span>
+                                    <p class="card-text" style="margin-top: 6px;">Select a homeroom class to award students green stamps.</p>
                                 </div>
                                 <div class="card-body" id="cardPanel">                                
                                     <div class="form-row align-items-center">
                                         <div class="col">
                                             <div class="input-group">
-                                                <input type="text" class="form-control student-search-input" id="inputField" maxlength="30" oninput="searchStudentData()" placeholder="Student">
+                                                <input type="text" class="form-control student-search-input" style="display: none;" id="homeroom-field" maxlength="30" oninput="searchHomerooms()" placeholder="Homeroom">
                                             </div>
                                         </div>
                                     </div>
                                     <p class="error" id="error-text-search"></p>
 
-                                    <!-- Student dropdowns-->
-                                    <div style="display: none;" id="student-dropdowns">
-                                        <div id="student-dropdown-0"></div>
-                                        <div id="student-dropdown-1"></div>
-                                        <div id="student-dropdown-2"></div>
-                                        <div id="student-dropdown-3"></div>
-                                        <div id="student-dropdown-4"></div>
+                                    <!-- Homeroom dropdowns-->
+                                    <div class="card" id="year7-homerooms">
+                                        <div class="card-header studentNameHover" style="padding: 0; outline: 0;">
+                                            <div style="float: left;">
+                                                <p class="headerText">Year 7 Homerooms</p>
+                                            </div>
+                                            <div class="homeroom-button-group">
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">7HRA</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">7HRB</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">7HRC</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">7HRD</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">7HRE</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">7HRF</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">7HRG</button>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            
+                                        </div>
+                                    </div>
+                                    <div class="card" id="year8-homerooms">
+                                        <div class="card-header studentNameHover" style="padding: 0; outline: 0;">
+                                            <div style="float: left;">
+                                                <p class="headerText">Year 8 Homerooms</p>
+                                            </div>
+                                            <div class="homeroom-button-group">
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">8HRA</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">8HRB</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">8HRC</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">8HRD</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">8HRE</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">8HRF</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">8HRG</button>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+
+                                        </div>
+                                    </div>
+                                    <div class="card" id="year9-homerooms">
+                                        <div class="card-header studentNameHover" style="padding: 0; outline: 0;">
+                                            <div style="float: left;">
+                                                <p class="headerText">Year 9 Homerooms</p>
+                                            </div>
+                                            <div class="homeroom-button-group">
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">9HRA</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">9HRB</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">9HRC</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">9HRD</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">9HRE</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">9HRF</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">9HRG</button>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+
+                                        </div>
+                                    </div>
+                                    <div class="card" id="year10-homerooms">
+                                        <div class="card-header studentNameHover" style="padding: 0; outline: 0;">
+                                            <div style="float: left;">
+                                                <p class="headerText">Year 10 Homerooms</p>
+                                            </div>
+                                            <div class="homeroom-button-group">
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">10HRA</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">10HRB</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">10HRC</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">10HRD</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">10HRE</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">10HRF</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">10HRG</button>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+
+                                        </div>
+                                    </div>
+                                    <div class="card" id="year11-homerooms">
+                                        <div class="card-header studentNameHover" style="padding: 0; outline: 0;">
+                                            <div style="float: left;">
+                                                <p class="headerText">Year 11 Homerooms</p>
+                                            </div>
+                                            <div class="homeroom-button-group">
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">11HRA</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">11HRB</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">11HRC</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">11HRD</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">11HRE</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">11HRF</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">11HRG</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card" id="year12-homerooms">
+                                        <div class="card-header studentNameHover" style="padding: 0; outline: 0;">
+                                            <div style="float: left;">
+                                                <p class="headerText">Year 12 Homerooms</p>
+                                            </div>
+                                            <div class="homeroom-button-group">
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">12HRA</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">12HRB</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">12HRC</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">12HRD</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">12HRE</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">12HRF</button>
+                                                <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">12HRG</button>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>                           
                             </div>
@@ -125,259 +227,7 @@
                     </div>
                 </div>
             </div>
-
-
-
-        <!-- Student interface -->
-        
-            <!-- Recent points -->
-            <div class="no-padding" id="recent-points-resize"> 
-                <div class="card text-dark card-points card-panel" id="recent-points-panel">
-                    <div class="card-header card-title-text">
-                        <span style="font-size: 18px;" id="recent-points-header">Recent</span>
-                        <button class="recent-points-toggle" style="outline: none; display: none" onclick="switchTableAndChart('totalPoints')" id="recent-points-button">View Totals</button>
-                    </div>
-                    <div class="card-body" id="show-recent-points">
-                        <p class="card-text" id="last10Points-subHeading" style="display: none"></p>
-
-                        <!-- Loading spinner -->
-                        <div class="loader" id="recentPoints-Loader"></div>
-
-
-                        <canvas id="totalsChart" style="display: none"></canvas>
-
-                        <!-- Sub headings -->
-                        <div class="recent-points-subheadings" id="recentPoints-Headings" style="display: none;">
-                            <div class="row last-ten-points-headings">
-                                <div class="col-3 sub-title truncate">Name</div>
-                                <div class="col-2 sub-title truncate">Points</div>
-                                <div class="col-4 sub-title truncate">Reason</div>
-                                <div class="col-3 sub-title truncate">Time</div>
-                            </div>
-                        </div>
-
-                        <!-- Recent points list -->
-                        <div class="recent-points-list" id="recent-points-list">
-                            <div id="loadRecentPoints-1" class="list-padding"></div>
-                            <div id="loadRecentPoints-2" class="list-padding"></div>
-                            <div id="loadRecentPoints-3" class="list-padding"></div>
-                            <div id="loadRecentPoints-4" class="list-padding"></div>
-                            <div id="loadRecentPoints-5" class="list-padding"></div>
-                            <div id="loadRecentPoints-6" class="list-padding"></div>
-                            <div id="loadRecentPoints-7" class="list-padding"></div>
-                            <div id="loadRecentPoints-8" class="list-padding"></div>
-                            <div id="loadRecentPoints-9" class="list-padding"></div>
-                            <div id="loadRecentPoints-10" class="list-padding"></div>
-                        </div>
-                    </div>
-
-
-                    
-                </div>
-            </div>
-            <!-- School top ten -->
-            <div class="no-padding top-ten-scaling" id="school-top-ten-panel">
-                <div class="card text-dark card-points card-panel" id="school-topten-panel">
-                    <div class="card-header">
-                            <div class="card-title-text">
-                                Top Ten
-                                <!-- Dropdown selection -->
-                                <div class="cohort-selection-dropdown" id="cohortSelectionDropdown">
-                                    <select id="cohortSelection" onchange="populateTopTen()" style="border: 1px solid black; outline: none;">
-                                        <option value="All">All Students</option>
-                                        <option value="7">Year 7</option>
-                                        <option value="8">Year 8</option>
-                                        <option value="9">Year 9</option>
-                                        <option value="10">Year 10</option>
-                                        <option value="11">Year 11</option>
-                                        <option value="12">Year 12</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                    </div>
-                    <div class="card-body">
-                        <p class="card-text" id="schoolTopTen-subHeading" style="display: none;">No one has received any points yet...</p>
-
-                        <!-- Loader spinner -->
-                        <div class="loader" id="schoolTopTen-Loader"></div>
-
-                        <!-- Sub headings -->
-                        <div class="recent-points-subheadings" id="last10PointsHeadings" style="display: none;">
-                            <div class="row last-ten-points-headings">
-                                <div class="col-6 sub-title" id="top-ten-name">Name</div>
-                                <div class="col-3 sub-title" id="top-ten-points">Points</div>
-                                <div class="col-3 sub-title" id="top-ten-year">Year</div>
-                            </div>
-                        </div>
-
-                        <!-- Recent points list -->
-                        <div class="top-ten-list">
-                            <div id="loadTopTen-1" class="list-padding student-first"></div>
-                            <div id="loadTopTen-2" class="list-padding student-second"></div>
-                            <div id="loadTopTen-3" class="list-padding student-third"></div>
-                            <div id="loadTopTen-4" class="list-padding"></div>
-                            <div id="loadTopTen-5" class="list-padding"></div>
-                            <div id="loadTopTen-6" class="list-padding"></div>
-                            <div id="loadTopTen-7" class="list-padding"></div>
-                            <div id="loadTopTen-8" class="list-padding"></div>
-                            <div id="loadTopTen-9" class="list-padding"></div>
-                            <div id="loadTopTen-10" class="list-padding"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Year Totals -->
-            <div class="no-padding" id="year-groups-panel">
-                <div class="card card-points card-panel text-dark">
-                    <div class="card-header card-title-text">
-                        Year Totals
-                        <button id="yearTotalsToggle" onclick='switchTableAndChart("yearTotals")'>View Table</button>
-                    </div>
-                    <div class="card-body">
-
-                        <!-- Loading spinner -->
-                        <div class="loader" id="yearGroupTotals-Loader"></div>
-
-                        <canvas id="yearTotalsChart" style="display: none"></canvas>
-
-                        <div class="row" id="YearGroupTotals" style="display: none">
-
-                            <!-- Junior campus -->
-                            <div class="col-6">
-                                <h6 class="group-totals-title" id="group-totals-title-junior">Junior Campus</h6>
-                                <div class="list-padding" id="year0Points"></div>
-                                <div class="list-padding" id="year1Points"></div>
-                                <div class="list-padding" id="year2Points"></div>
-                                <div class="list-padding" id="year3Points"></div>
-                                <div class="list-padding" id="year4Points"></div>
-                                <div class="list-padding" id="year5Points"></div>
-                                <div class="list-padding" id="year6Points"></div>
-                            </div>
-
-                            <!-- Senior campus --> 
-                            <div class="col-6">
-                                <h6 class="group-totals-title" id="group-totals-title-senior">Senior Campus</h6>
-                                <div class="list-padding" id="year7Points"></div>
-                                <div class="list-padding" id="year8Points"></div>
-                                <div class="list-padding" id="year9Points"></div>
-                                <div class="list-padding" id="year10Points"></div>
-                                <div class="list-padding" id="year11Points"></div>
-                                <div class="list-padding" id="year12Points"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Stage Challenge-->
-            <div class="no-padding" id="year-challenge-panel">
-                <div class="card card-points card-panel text-dark">
-                    <div class="card-header card-title-text">
-                        Stage Challenge
-                        <div id="yearChallengeDropdown" class="year-challenge-dropdown">
-                            <select id="stageSelection" onchange="generateStageChallengeChart()" style="border: 1px solid black; outline: none;">
-                                <option value="4">Stage 4</option>
-                                <option value="5">Stage 5</option>
-                                <option value="6" selected>Stage 6</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <!-- Loading spinner -->
-                        <div class="loader" id="stageChallengeTotals-Loader"></div>
-
-                        <canvas id="stageChallengeChart" style="display: none"></canvas>
-
-                        <div class="row" id="stageChallengeTotals" style="display: none">
-
-                            <!-- Junior campus -->
-                            <div class="col-6">
-                                <h6 class="group-totals-title" id="stage-Challenge-title-junior">Junior Campus</h6>
-                                <div class="list-padding" id="year0Points"></div>
-                                <div class="list-padding" id="year1Points"></div>
-                                <div class="list-padding" id="year2Points"></div>
-                                <div class="list-padding" id="year3Points"></div>
-                                <div class="list-padding" id="year4Points"></div>
-                                <div class="list-padding" id="year5Points"></div>
-                                <div class="list-padding" id="year6Points"></div>
-                            </div>
-
-                            <!-- Senior campus --> 
-                            <div class="col-6">
-                                <h6 class="group-totals-title" id="stage-Challenge-title-senior">Senior Campus</h6>
-                                <div class="list-padding" id="year7Points"></div>
-                                <div class="list-padding" id="year8Points"></div>
-                                <div class="list-padding" id="year9Points"></div>
-                                <div class="list-padding" id="year10Points"></div>
-                                <div class="list-padding" id="year11Points"></div>
-                                <div class="list-padding" id="year12Points"></div>
-                            </div>
-                        </div>                       
-                    </div>
-                </div>
-            </div>
-
         </div>
-
-        
-         <!--Footer-->
-        <div>
-            <div>
-                <div class="footer truncate">
-                    <span>Version 2.5.3. Developed by Cooper Beltrami and Robert Bisset.</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Standard modal trigger button -->
-        <button style="display: none" id="displayModalButton" type="button" data-toggle="modal" data-target="#exampleModalCenter">Launch Modal</button>
-  
-        <!-- Standard modal -->
-        <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="color: black;">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalLongTitle">Points Successfully Added</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <h6 id=modalText></h6>                        
-                    </div>
-                    <div class="modal-footer">
-                      <button type="button" class="btn btn-primary" data-dismiss="modal" style="display: none" id="modalCancelButton">Cancel</button>
-                      <button type="button" class="btn btn-primary" data-dismiss="modal" id="modalOkayButton">Okay</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Error modal trigger button -->
-        <button style="display: none" id="displayErrorModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleErrorModalCenter">Launch Modal</button>
-  
-        <!-- Error modal -->
-        <div class="modal fade" id="exampleErrorModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="color: black;">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="exampleErrorModalLongTitle">Error</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <h6 id=modalErrorText></h6>
-                    </div>
-                    <div class="modal-footer">
-                      <button type="button" class="btn btn-primary" data-dismiss="modal" id="modalErrorOkayButton">Okay</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Logout Modal -->
 
@@ -399,33 +249,6 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
                   <button type="button" class="btn btn-danger" data-dismiss="modal" onclick="deauthenticate()">Sign Out</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Student Merit Modal -->
-
-    <button style="display: none" id="meritModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#meritModal">Launch Modal</button>
-
-    <!-- Student Merit Modal -->
-    <div class="modal fade" id="meritModal" tabindex="-1" role="dialog" aria-labelledby="logoutModalCenterTitle" aria-hidden="true" style="color: black;">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="meritModalLongTitle">Positive Merit</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <h6 id=meritModalText></h6>
-                    <input type="text" placeholder="Comment" class="form-control" style="margin-bottom: 10px; margin-top: 10px;" id="reasonInputField">
-                    <input type="text" placeholder="Subject" class="form-control" id="subjectInputField">
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-success" data-dismiss="modal" onclick="awardStudentMerit(this.id)" id="awardMerit">Award Merit</button>
                 </div>
             </div>
         </div>
@@ -477,104 +300,17 @@
 
         <!-- Local scripts -->
         <script src="/assets/javascript/firebase-configuration.js"></script>
-        <script src="/assets/javascript/dashboard-auth-redirection.js"></script>
-        <script src="/assets/javascript/dashboard-auth.js"></script>
-        <script src="/assets/javascript/dynamic-points.js"></script>
-        <script src="/assets/javascript/dynamic-points.js"></script>
+
+        <script src="/assets/javascript/greenstamp-auth-redirection.js"></script>
+        <script src="/assets/javascript/greenstamp-auth.js"></script>
+
         <script src="/assets/javascript/global-interface.js"></script>
         <script src="/assets/javascript/global-methods.js"></script>
         <script src="/assets/javascript/globals.js"></script>
-        <script src="/assets/javascript/interface-events.js"></script>
+        
         <script src="/assets/javascript/points-transactions.js"></script>
-        <script src="/assets/javascript/qr-code.js"></script>
         <script src="/assets/javascript/staff-interface.js"></script>
-        <script src="/assets/javascript/student-interface.js"></script>
-        <script src="/assets/javascript/student-search.js"></script>
-        <script src="/assets/javascript/firebase-notifications.js"></script>
-        <script src="/assets/javascript/charts.js"></script>
 
-        <!-- Embedded javascript code -->
-        <script>
-            function onLoad() {
-                if (isUserStudent(getUser()) == false) {
-                    for (i = 1; i < 11; i++) {
-                    document.getElementById(`loadRecentPoints-${i}`).innerHTML =
-
-                    // HTML Code
-                    `
-                    <div id="last10PointsUI-${i}">
-                        <div id="last10Points-${i}" class="topTen row">
-                            <div id="last10Points-${i}-RecordedBy" class="col-3 truncate studentNameHover" onClick="loadStudentProfile('last10Points-${i}-RecordedBy')"></div>
-                            <div id="last10Points-${i}-PointsModification" class="col-2 truncate"></div>
-                            <div id="last10Points-${i}-Reason" class="col-4 truncate"></div>
-                            <div id="last10Points-${i}-Time" class="col-3 truncate"></div>
-                        </>
-                    </div>
-                    `
-
-                    document.getElementById(`loadTopTen-${i}`).innerHTML =
-
-                    // HTML Code
-                    `
-                    <div id="top10InCohortUI-${i}">
-                        <div id="top10InCohort-${i}" class="topTen row"> 
-                            <div id="top10InCohort-${i}-Name" class="col-6 truncate studentNameHover" onClick="loadStudentProfile('top10InCohort-${i}-Name')"></div>
-                            <div id="top10InCohort-${i}-Points" class="col-3 truncate"></div>
-                            <div id="top10InCohort-${i}-Year" class="col-3 truncate"></div>
-                        </div>
-                    </div>
-                    `
-                    }
-                } else {
-                    for (i = 1; i < 11; i++) {
-                    document.getElementById(`loadRecentPoints-${i}`).innerHTML =
-
-                    // HTML Code
-                    `
-                    <div id="last10PointsUI-${i}">
-                        <div id="last10Points-${i}" class="topTen row">
-                            <div id="last10Points-${i}-RecordedBy" class="col-3 truncate"></div>
-                            <div id="last10Points-${i}-PointsModification" class="col-2 truncate"></div>
-                            <div id="last10Points-${i}-Reason" class="col-4 truncate"></div>
-                            <div id="last10Points-${i}-Time" class="col-3 truncate"></div>
-                        </>
-                    </div>
-                    `
-
-                    document.getElementById(`loadTopTen-${i}`).innerHTML =
-
-                    // HTML Code
-                    `
-                    <div id="top10InCohortUI-${i}">
-                        <div id="top10InCohort-${i}" class="topTen row"> 
-                            <div id="top10InCohort-${i}-Name" class="col-6 truncate"></div>
-                            <div id="top10InCohort-${i}-Points" class="col-3 truncate"></div>
-                            <div id="top10InCohort-${i}-Year" class="col-3 truncate"></div>
-                        </div>
-                    </div>
-                    `
-                    }
-                }
-
-                checkUserAccessLevel()
-                resizePanels()
-            }
-
-            function resizePanels() {
-                var windowWidth = document.documentElement.clientWidth
-
-                if (windowWidth <= 975) {
-                    document.getElementById('year-groups-panel').style = `grid-column: 1 / 3; width: ${windowWidth - 20}px`
-                    document.getElementById('recent-points-resize').style = `grid-column: 1 / 3; width: ${windowWidth - 20}px`
-                    document.getElementById('year-challenge-panel').style = `grid-column: 1 / 3; width: ${windowWidth - 20}px`
-                    document.getElementById('school-top-ten-panel').style = `grid-column: 1 / 3; width: ${windowWidth - 20}px`
-                } else {
-                    document.getElementById('year-groups-panel').style = ""
-                    document.getElementById('recent-points-resize').style = ""
-                    document.getElementById('year-challenge-panel').style = ""
-                    document.getElementById('school-top-ten-panel').style = ""
-                }
-            }
-        </script>
+        <script src="/assets/javascript/load-homeroom-data.js"></script>
     </body>
  </html>
