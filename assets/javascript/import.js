@@ -50,7 +50,7 @@ function importConfirmation() {
     document.getElementById('displayModalButton').click()
 }
 
-function confirmParse(replaceData) {
+function confirmParse() {
   parseString(parsedString.data)
 }
 
@@ -58,20 +58,14 @@ function parseString(parsedString) {
     var objectsLength = parsedString.length
     
     // Starting at 1 to disclude headings
-    for (i = 1; i < objectsLength -1; i++) {
-      var yearGroup = parsedString[i][0]
-      var homeroomCode = parsedString[i][1]
-      var firstName = parsedString[i][2]
-      var lastName = parsedString[i][3]
-      var studentNumber = parsedString[i][4]
+    for (i = 1; i < objectsLength -1; i++) { 
+      var studentData = {YearGroup: parsedString[i][0], HomeRoom: parsedString[i][1], Name: parsedString[i][2] + ' ' + parsedString[i][3].charAt(0).toUpperCase() + parsedString[i][3].slice(1).toLowerCase(), StudentNumber: parsedString[i][4]}
 
-      var fullName = firstName + ' ' + lastName.charAt(0).toUpperCase() + lastName.slice(1).toLowerCase()
-
-      firebase.database().ref(`Users/Students/${studentNumber}/`).update({
-        YearGroup: yearGroup,
-        HomeRoom: homeroomCode,
-        Name: fullName,
-        StudentNumber: studentNumber,
+      firebase.database().ref(`Users/Students/${studentData.StudentNumber}/`).update({
+        YearGroup: studentData.YearGroup,
+        HomeRoom: studentData.HomeRoom,
+        Name: studentData.Name,
+        StudentNumber: studentData.StudentNumber,
         Points: 0,
       })
 
