@@ -57,16 +57,29 @@ function confirmParse() {
 function parseString(parsedString) {
     var objectsLength = parsedString.length
     
-    // Starting at 1 to disclude headings
-    for (i = 1; i < objectsLength -1; i++) { 
+    // Starting at 1 to exclude headings
+    for (i = 1; i < objectsLength - 1; i++) { 
       var studentData = {YearGroup: parsedString[i][0], HomeRoom: parsedString[i][1], Name: parsedString[i][2] + ' ' + parsedString[i][3].charAt(0).toUpperCase() + parsedString[i][3].slice(1).toLowerCase(), StudentNumber: parsedString[i][4]}
-
-      firebase.database().ref(`Users/Students/${studentData.StudentNumber}/`).update({
-        YearGroup: studentData.YearGroup,
-        HomeRoom: studentData.HomeRoom,
-        Name: studentData.Name,
-        StudentNumber: studentData.StudentNumber,
-        Points: 0,
+      console.log(studentData.StudentNumber)
+      firebase.database().ref(`Users/Students/${studentData.StudentNumber}/`).once("value", snapshot=> {
+        if (snapshot.val() == null){
+          console.log(`Value equalled null. Student: ${studentData.StudentNumber}`)
+          firebase.database().ref(`Users/Students/${studentData.StudentNumber}/`).update({
+            YearGroup: studentData.YearGroup,
+            HomeRoom: studentData.HomeRoom,
+            Name: studentData.Name,
+            StudentNumber: studentData.StudentNumber,
+            Points: 0,
+          })
+        } else {
+          console.log(`Value did not equal null. Student: ${studentData.StudentNumber}`)
+          firebase.database().ref(`Users/Students/${studentData.StudentNumber}/`).update({
+            YearGroup: studentData.YearGroup,
+            HomeRoom: studentData.HomeRoom,
+            Name: studentData.Name,
+            StudentNumber: studentData.StudentNumber,
+          })
+        }
       })
 
       if (objectsLength - 2 == i) {
