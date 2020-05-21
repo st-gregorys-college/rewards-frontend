@@ -102,14 +102,7 @@
                                     <span class="card-title-text">Homerooms</span>
                                     <p class="card-text" style="margin-top: 6px;">Select a homeroom class to award green stamps.</p>
                                 </div>
-                                <div class="card-body" id="cardPanel">                                
-                                    <div class="form-row align-items-center">
-                                        <div class="col">
-                                            <div class="input-group">
-                                                <input type="text" class="form-control student-search-input" style="display: none;" id="homeroom-field" maxlength="30" oninput="searchHomerooms()" placeholder="Homeroom">
-                                            </div>
-                                        </div>
-                                    </div>
+                                <div class="card-body" id="cardPanel">
                                     <p class="error" id="error-text-search"></p>
 
                                     <!-- Homeroom dropdowns-->
@@ -134,7 +127,7 @@
                                             <div id="year7-homeroom-students"></div>
 
                                             <button class="btn btn-secondary" style="margin-top: 16px;" onclick="cancelHomeroomSearch()">Cancel</button>
-                                            <button class="btn btn-success" style="margin-top: 16px;" onclick="saveChanges(document.getElementById('year7-heading').innerText)">Save Changes</button>                                                                                      
+                                            <button class="btn btn-success" style="margin-top: 16px;" onclick="saveChanges(document.getElementById('year7-homeroom-students'))">Save Changes</button>                                                                                      
                                         </div>
                                     </div>
                                     <div class="card" id="year8-homerooms">
@@ -158,7 +151,7 @@
                                             <div id="year8-homeroom-students"></div>
 
                                             <button class="btn btn-secondary" style="margin-top: 16px;" onclick="cancelHomeroomSearch()">Cancel</button>
-                                            <button class="btn btn-success" style="margin-top: 16px;" onclick="saveChanges(document.getElementById('year8-heading').innerText)">Save Changes</button>
+                                            <button class="btn btn-success" style="margin-top: 16px;" onclick="saveChanges(document.getElementById('year8-homeroom-students'))">Save Changes</button>
                                         </div>
                                     </div>
                                     <div class="card" id="year9-homerooms">
@@ -182,7 +175,7 @@
                                             <div id="year9-homeroom-students"></div>
 
                                             <button class="btn btn-secondary" style="margin-top: 16px;" onclick="cancelHomeroomSearch()">Cancel</button>
-                                            <button class="btn btn-success" style="margin-top: 16px;" onclick="saveChanges(document.getElementById('year9-heading').innerText)">Save Changes</button>
+                                            <button class="btn btn-success" style="margin-top: 16px;" onclick="saveChanges(document.getElementById('year9-homeroom-students'))">Save Changes</button>
                                         </div>
                                     </div>
                                     <div class="card" id="year10-homerooms">

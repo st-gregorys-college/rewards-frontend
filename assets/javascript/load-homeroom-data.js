@@ -90,9 +90,19 @@ function saveChanges(homeroomStudents) {
         firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
             var updatedPoints = parseInt(snapshot.val().Points) + parseInt(element.Points)
 
+            console.log(element.StudentNumber, updatedPoints)
+
             firebase.database().ref(`Users/Students/${element.StudentNumber}`).update({
                 Points: updatedPoints
             })
+
+            // Make sure the user if receiving points
+            if (element.Points != 0) {
+                var logStudentReference = database.ref(`Logs/Students/${element.StudentNumber}`)
+                var logStaffReference = database.ref(`Logs/Staff/${getUser()}`)
+
+                writeDatabaseLog(getUser(), snapshot.val().Name, element.Points, getDate(), 'Green Stamp', element.StudentNumber, logStudentReference, logStaffReference)
+            }
         })
     })
 
