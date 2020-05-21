@@ -2,9 +2,9 @@ var yearGroupDataGlobal = []
 
 // Generate Stage Challenge Chart 
 // Done here so that the stageChart var can be accessed later.
-var ctx = document.getElementById('stageChallengeChart').getContext('2d');
+var stageChartctx = document.getElementById('stageChallengeChart').getContext('2d');
 
-var stageChart = new Chart(ctx, {
+var stageChart = new Chart(stageChartctx, {
     // The type of chart we want to create
     type: 'bar',
 
@@ -54,8 +54,8 @@ var stageChart = new Chart(ctx, {
 });
 
 // Get Data for Charts
-var ctx = document.getElementById('yearTotalsChart').getContext('2d')
-    var yearChart = new Chart(ctx, {
+var yearChartctx = document.getElementById('yearTotalsChart').getContext('2d')
+    var yearChart = new Chart(yearChartctx, {
         // The type of chart we want to create
         type: 'line',
 
@@ -228,8 +228,9 @@ function generateStageChallengeChart(){
 function switchTableAndChart(heading) {
     if (heading == "yearTotals"){
         if (document.getElementById('yearTotalsChart').style.display === 'none') {
-            getYearGroupTotals()
+            //getYearGroupTotals()
             document.getElementById('yearTotalsChart').style.display = 'flex'
+            document.getElementById('yearTotalsChart').style.width = '100%'
             document.getElementById('yearTotalsToggle').innerText = 'View Table'
             hideElement('YearGroupTotals')
         } else  {
@@ -269,9 +270,9 @@ function switchTableAndChart(heading) {
 
 }
 
-var ctx = document.getElementById('totalsChart').getContext('2d');
+var totalsChartctx = document.getElementById('totalsChart').getContext('2d');
 
-  var totalsChart = new Chart(ctx, {
+  var totalsChart = new Chart(totalsChartctx, {
       // The type of chart we want to create
       type: 'bar',
 
