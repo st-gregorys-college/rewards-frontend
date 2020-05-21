@@ -1,4 +1,6 @@
 function homeroomButtonClick(homeroomId) {
+    console.log(homeroomId)
+
     firebase.database().ref(`/Users/Students/`).orderByChild('HomeRoom').equalTo(homeroomId).once('value', snapshot => {
         var numberOfStudents = Object.keys(snapshot.val()).length
         var studentsHtml = ''
@@ -15,6 +17,13 @@ function homeroomButtonClick(homeroomId) {
         
         writeToElement(`year${yearGroup}-heading`, homeroomCode)
         showElement(`year${yearGroup}-card`)
+
+        // Clear all homerooms other than the one selected
+        for (i = 7; i < 12 + 1; i++) {
+            if (yearGroup != i) {
+                hideElement(`year${i}-homerooms`)
+            }
+        }
 
         // Load all students into html
         snapshot.forEach(student => {
@@ -107,4 +116,21 @@ function saveChanges(homeroomStudents) {
     })
 
     document.getElementById('saveChangesModalButton').click()
+}
+
+function giveAllPoints(homeroomStudents) {
+    var homeroomHtml = [homeroomStudents]
+    var numberOfStudents = homeroomHtml[0].childElementCount * 2
+
+    for (var i = 0; i < numberOfStudents; i++) {
+        var studentElement = homeroomHtml[0].childNodes[i]
+        var elementID = studentElement.id
+
+        if (elementID != undefined) {
+            var elementIndex = elementID.replace('student', '')
+            var pointsValue = document.getElementById('pointsInput' + elementIndex)
+
+            pointsValue.value = parseInt(pointsValue.value) + 1
+        }
+    }
 }
