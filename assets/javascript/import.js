@@ -56,35 +56,36 @@ function confirmParse() {
 
 function parseString(parsedString) {
     var objectsLength = parsedString.length
+    var studentData = []
     
     // Starting at 1 to exclude headings
     for (i = 1; i < objectsLength - 1; i++) { 
-      var studentData = {YearGroup: parsedString[i][0], HomeRoom: parsedString[i][1], Name: parsedString[i][2] + ' ' + parsedString[i][3].charAt(0).toUpperCase() + parsedString[i][3].slice(1).toLowerCase(), StudentNumber: parsedString[i][4]}
-      console.log(studentData.StudentNumber)
-      firebase.database().ref(`Users/Students/${studentData.StudentNumber}/`).once("value", snapshot=> {
-        if (snapshot.val() == null){
-          console.log(`Value equalled null. Student: ${studentData.StudentNumber}`)
-          firebase.database().ref(`Users/Students/${studentData.StudentNumber}/`).update({
-            YearGroup: studentData.YearGroup,
-            HomeRoom: studentData.HomeRoom,
-            Name: studentData.Name,
-            StudentNumber: studentData.StudentNumber,
+      studentData[i] = {YearGroup: parsedString[i][0], HomeRoom: parsedString[i][1], Name: parsedString[i][2] + ' ' + parsedString[i][3].charAt(0).toUpperCase() + parsedString[i][3].slice(1).toLowerCase(), StudentNumber: parsedString[i][4]}
+    }
+
+    studentData.forEach(element => {
+      console.log(element)
+
+      firebase.database().ref(`Users/Students/${element.StudentNumber}/`).once('value', snapshot => {
+        if (snapshot.val() == null) {          
+          firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
+            YearGroup: element.YearGroup,
+            HomeRoom: element.HomeRoom,
+            Name: element.Name,
+            StudentNumber: element.StudentNumber,
             Points: 0,
           })
-        } else {
-          console.log(`Value did not equal null. Student: ${studentData.StudentNumber}`)
-          firebase.database().ref(`Users/Students/${studentData.StudentNumber}/`).update({
-            YearGroup: studentData.YearGroup,
-            HomeRoom: studentData.HomeRoom,
-            Name: studentData.Name,
-            StudentNumber: studentData.StudentNumber,
+        } else {          
+          firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
+            YearGroup: element.YearGroup,
+            HomeRoom: element.HomeRoom,
+            Name: element.Name,
+            StudentNumber: element.StudentNumber,
           })
         }
       })
+    })
 
-      if (objectsLength - 2 == i) {
-        document.getElementById('incorrect-input-error').style = 'display: block; color: green; margin-bottom: 0px;'
-        document.getElementById('incorrect-input-error').innerText = 'Student homerooms have been imported successfully!'
-      }
-    }
+    document.getElementById('incorrect-input-error').style = 'display: block; color: green; margin-bottom: 0px;'
+    document.getElementById('incorrect-input-error').innerText = 'Student homerooms have been imported successfully!'
 }
