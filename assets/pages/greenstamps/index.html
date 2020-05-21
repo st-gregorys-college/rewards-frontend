@@ -131,11 +131,10 @@
                                         <div class="card-body" id="year7-card" style="display: none;">
                                             <p style="font-size: 18px; font-weight: 600;" id="year7-heading"></p>
 
-                                            <div id="year7-homeroom-students">
-                                                
-                                            </div>
-                                            <button class="btn btn-secondary" style="margin-top: 16px;" onclick="cancelHomeroomSearch()">Cancel</button>  
-                                            <button class="btn btn-success" style="margin-top: 16px;">Save Changes</button>                                                                                      
+                                            <div id="year7-homeroom-students"></div>
+
+                                            <button class="btn btn-secondary" style="margin-top: 16px;" onclick="cancelHomeroomSearch()">Cancel</button>
+                                            <button class="btn btn-success" style="margin-top: 16px;" onclick="saveChanges(document.getElementById('year7-heading').innerText)">Save Changes</button>                                                                                      
                                         </div>
                                     </div>
                                     <div class="card" id="year8-homerooms">
@@ -156,10 +155,10 @@
                                         <div class="card-body" id="year8-card" style="display: none;">
                                             <p style="font-size: 18px; font-weight: 600;" id="year8-heading"></p>
 
-                                            <div id="year8-homeroom-students">
-                                                
-                                            </div>
-                                            <button class="btn btn-success" style="margin-top: 16px;">Save Changes</button>
+                                            <div id="year8-homeroom-students"></div>
+
+                                            <button class="btn btn-secondary" style="margin-top: 16px;" onclick="cancelHomeroomSearch()">Cancel</button>
+                                            <button class="btn btn-success" style="margin-top: 16px;" onclick="saveChanges(document.getElementById('year8-heading').innerText)">Save Changes</button>
                                         </div>
                                     </div>
                                     <div class="card" id="year9-homerooms">
@@ -180,10 +179,10 @@
                                         <div class="card-body" id="year9-card" style="display: none;">
                                             <p style="font-size: 18px; font-weight: 600;" id="year9-heading"></p>
 
-                                            <div id="year9-homeroom-students">
-                                                
-                                            </div>
-                                            <button class="btn btn-success" style="margin-top: 16px;">Save Changes</button>
+                                            <div id="year9-homeroom-students"></div>
+
+                                            <button class="btn btn-secondary" style="margin-top: 16px;" onclick="cancelHomeroomSearch()">Cancel</button>
+                                            <button class="btn btn-success" style="margin-top: 16px;" onclick="saveChanges(document.getElementById('year9-heading').innerText)">Save Changes</button>
                                         </div>
                                     </div>
                                     <div class="card" id="year10-homerooms">
@@ -204,10 +203,10 @@
                                         <div class="card-body" id="year10-card" style="display: none;">
                                             <p style="font-size: 18px; font-weight: 600;" id="year10-heading"></p>
 
-                                            <div id="year10-homeroom-students">
-                                                
-                                            </div>
-                                            <button class="btn btn-success" style="margin-top: 16px;">Save Changes</button>
+                                            <div id="year10-homeroom-students"></div>
+
+                                            <button class="btn btn-secondary" style="margin-top: 16px;" onclick="cancelHomeroomSearch()">Cancel</button>
+                                            <button class="btn btn-success" style="margin-top: 16px;" onclick="saveChanges(document.getElementById('year10-homeroom-students'))">Save Changes</button>
                                         </div>
                                     </div>
                                     <div class="card" id="year11-homerooms">
@@ -228,10 +227,10 @@
                                         <div class="card-body" id="year11-card" style="display: none;">
                                             <p style="font-size: 18px; font-weight: 600;" id="year11-heading"></p>
 
-                                            <div id="year11-homeroom-students">
-                                                
-                                            </div>
-                                            <button class="btn btn-success" style="margin-top: 16px;">Save Changes</button>
+                                            <div id="year11-homeroom-students"></div>
+
+                                            <button class="btn btn-secondary" style="margin-top: 16px;" onclick="cancelHomeroomSearch()">Cancel</button>
+                                            <button class="btn btn-success" style="margin-top: 16px;" onclick="saveChanges(document.getElementById('year11-homeroom-students'))">Save Changes</button>
                                         </div>
                                     </div>
                                     <div class="card" id="year12-homerooms">
@@ -252,10 +251,10 @@
                                         <div class="card-body" id="year12-card" style="display: none;">
                                             <p style="font-size: 18px; font-weight: 600;" id="year12-heading"></p>
 
-                                            <div id="year12-homeroom-students">
-                                                
-                                            </div>
-                                            <button class="btn btn-success" style="margin-top: 16px;">Save Changes</button>
+                                            <div id="year12-homeroom-students"></div>
+
+                                            <button class="btn btn-secondary" style="margin-top: 16px;" onclick="cancelHomeroomSearch()">Cancel</button>
+                                            <button class="btn btn-success" style="margin-top: 16px;" onclick="saveChanges(document.getElementById('year12-homeroom-students'))">Save Changes</button>
                                         </div>
                                     </div>
                                 </div>                           
@@ -286,6 +285,30 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
                   <button type="button" class="btn btn-danger" data-dismiss="modal" onclick="deauthenticate()">Sign Out</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Save Changes Modal -->
+
+    <button style="display: none" id="saveChangesModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#saveChangesModal">Launch Modal</button>
+
+    <!-- Save Changes Modal -->
+    <div class="modal fade" id="saveChangesModal" tabindex="-1" role="dialog" aria-labelledby="saveChangesModalCenterTitle" aria-hidden="true" style="color: black;">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Points Updated</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <h6 id=logoutModalText>Changes to student points have been made successfully!</h6>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" onclick="cancelHomeroomSearch()">Okay</button>
                 </div>
             </div>
         </div>

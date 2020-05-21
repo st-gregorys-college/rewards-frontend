@@ -16,17 +16,10 @@ function homeroomButtonClick(homeroomId) {
         writeToElement(`year${yearGroup}-heading`, homeroomCode)
         showElement(`year${yearGroup}-card`)
 
-        // Clear all other homeroom cards
-        // for (i = 7; i < 12 + 1; i++) {
-        //     if (yearGroup != i) {
-        //         hideElement(`year${i}-homerooms`)
-        //     }
-        // }
-
         // Load all students into html
         snapshot.forEach(student => {
             studentsHtml += `
-            <div class="input-group-prepend student-item studentNameHover" studentnumber="${student.val().StudentNumber}">
+            <div class="input-group-prepend student-item studentNameHover" id="student${index}" studentnumber="${student.val().StudentNumber}">
                 <div class="studentName">${student.val().Name} (${student.val().StudentNumber})</div>
                 <div class="input-group-prepend input-group-sm points-input-group">
                     <button class="btn btn-secondary btn-sm modifier-buttons" style="border-top-right-radius: 0; border-bottom-right-radius: 0; box-shadow: none;" id="decreaseButton${index}" onclick="decreasePoints(this.id)">-</button>
@@ -60,7 +53,6 @@ function decreasePoints(elementID) {
     if (points > 0) {
         document.getElementById('pointsInput' + elementID.replace('decreaseButton', '')).value--
     }
-    
 }
 
 function increasePoints(elementID) {
@@ -74,4 +66,35 @@ function increasePoints(elementID) {
     if (points < 20) {
         document.getElementById('pointsInput' + elementID.replace('increaseButton', '')).value++
     }
+}
+
+function saveChanges(homeroomStudents) {
+    var homeroomHtml = [homeroomStudents]
+    var numberOfStudents = homeroomHtml[0].childElementCount * 2
+    var studentList = []
+
+    for (var i = 0; i < numberOfStudents; i++) {
+        var studentElement = homeroomHtml[0].childNodes[i]
+        var elementID = studentElement.id
+
+        if (elementID != undefined) {
+            var studentNumber =  studentElement.getAttribute('studentnumber')
+            var elementIndex = elementID.replace('student', '')
+            var pointsValue = document.getElementById('pointsInput' + elementIndex).value
+
+            studentList[i] = {StudentNumber: studentNumber, Points: pointsValue}
+        }
+    }
+
+    studentList.forEach(element => {
+        firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
+            var updatedPoints = parseInt(snapshot.val().Points) + parseInt(element.Points)
+
+            firebase.database().ref(`Users/Students/${element.StudentNumber}`).update({
+                Points: updatedPoints
+            })
+        })
+    })
+
+    document.getElementById('saveChangesModalButton').click()
 }
