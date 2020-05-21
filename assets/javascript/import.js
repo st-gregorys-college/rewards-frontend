@@ -50,8 +50,8 @@ function importConfirmation() {
     document.getElementById('displayModalButton').click()
 }
 
-function confirmParse() {
-    parseString(parsedString.data)
+function confirmParse(replaceData) {
+  parseString(parsedString.data)
 }
 
 function parseString(parsedString) {
@@ -59,16 +59,25 @@ function parseString(parsedString) {
     
     // Starting at 1 to disclude headings
     for (i = 1; i < objectsLength -1; i++) {
-        var studentNumber = parsedString[i][1]
-        var homeroomCode = parsedString[i][0]
+      var yearGroup = parsedString[i][0]
+      var homeroomCode = parsedString[i][1]
+      var firstName = parsedString[i][2]
+      var lastName = parsedString[i][3]
+      var studentNumber = parsedString[i][4]
 
-        firebase.database().ref(`Users/Students/${studentNumber}/`).update({
-            HomeRoom: homeroomCode
-        })
+      var fullName = firstName + ' ' + lastName.charAt(0).toUpperCase() + lastName.slice(1).toLowerCase()
 
-        if (objectsLength - 2 == i) {
-            document.getElementById('incorrect-input-error').style = 'display: block; color: green; margin-bottom: 0px;'
-            document.getElementById('incorrect-input-error').innerText = 'Student homerooms have been imported successfully!'
-        }
+      firebase.database().ref(`Users/Students/${studentNumber}/`).update({
+        YearGroup: yearGroup,
+        HomeRoom: homeroomCode,
+        Name: fullName,
+        StudentNumber: studentNumber,
+        Points: 0,
+      })
+
+      if (objectsLength - 2 == i) {
+        document.getElementById('incorrect-input-error').style = 'display: block; color: green; margin-bottom: 0px;'
+        document.getElementById('incorrect-input-error').innerText = 'Student homerooms have been imported successfully!'
+      }
     }
 }

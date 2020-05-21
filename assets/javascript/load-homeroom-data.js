@@ -13,15 +13,15 @@ function homeroomButtonClick(homeroomId) {
             hideElement(`year${i}-card`)
         }
         
-        writeToElement(`year${yearGroup}-heading`, `Homeroom - ${homeroomCode}`)
+        writeToElement(`year${yearGroup}-heading`, homeroomCode)
         showElement(`year${yearGroup}-card`)
 
         // Clear all other homeroom cards
-        for (i = 7; i < 12 + 1; i++) {
-            if (yearGroup != i) {
-                hideElement(`year${i}-homerooms`)
-            }
-        }
+        // for (i = 7; i < 12 + 1; i++) {
+        //     if (yearGroup != i) {
+        //         hideElement(`year${i}-homerooms`)
+        //     }
+        // }
 
         // Load all students into html
         snapshot.forEach(student => {
@@ -29,9 +29,9 @@ function homeroomButtonClick(homeroomId) {
             <div class="input-group-prepend student-item studentNameHover" studentnumber="${student.val().StudentNumber}">
                 <div class="studentName">${student.val().Name} (${student.val().StudentNumber})</div>
                 <div class="input-group-prepend input-group-sm points-input-group">
-                    <button class="btn btn-primary btn-sm modifier-buttons" style="border-top-right-radius: 0; border-bottom-right-radius: 0; box-shadow: none;" id="decreaseButton${index}" onclick="document.getElementById('pointsInput' + this.id.replace('decreaseButton', '')).value = parseInt(document.getElementById('pointsInput' + this.id.replace('decreaseButton', '')).value, 10) - 1">-</button>
+                    <button class="btn btn-secondary btn-sm modifier-buttons" style="border-top-right-radius: 0; border-bottom-right-radius: 0; box-shadow: none;" id="decreaseButton${index}" onclick="decreasePoints(this.id)">-</button>
                     <input type="number" class="points-input-field" style="border-radius: 0; height: 30px; outline: none;" value="0" id="pointsInput${index}">
-                    <button class="btn btn-primary btn-sm modifier-buttons" style="border-top-left-radius: 0; border-bottom-left-radius: 0; box-shadow: none;" id="increaseButton${index}" onclick="document.getElementById('pointsInput' + this.id.replace('increaseButton', '')).value = parseInt(document.getElementById('pointsInput' + this.id.replace('increaseButton', '')).value, 10) + 1">+</button>
+                    <button class="btn btn-primary btn-sm modifier-buttons" style="border-top-left-radius: 0; border-bottom-left-radius: 0; box-shadow: none;" id="increaseButton${index}" onclick="increasePoints(this.id)">+</button>
                 </div>
             </div>
             `
@@ -47,4 +47,31 @@ function homeroomButtonClick(homeroomId) {
 function cancelHomeroomSearch() {
     var currentUrl = window.location.href
     window.location.href = currentUrl
+}
+
+function decreasePoints(elementID) {
+    var points = document.getElementById('pointsInput' + elementID.replace('decreaseButton', '')).value
+
+    if (points == 1) {
+        document.getElementById(elementID).classList.remove('btn-primary')
+        document.getElementById(elementID).classList.add('btn-secondary')
+    }
+
+    if (points > 0) {
+        document.getElementById('pointsInput' + elementID.replace('decreaseButton', '')).value--
+    }
+    
+}
+
+function increasePoints(elementID) {
+    var points = document.getElementById('pointsInput' + elementID.replace('increaseButton', '')).value
+
+    if (points == 0){
+        document.getElementById(elementID.replace('in', 'de')).classList.remove('btn-secondary')
+        document.getElementById(elementID.replace('in', 'de')).classList.add('btn-primary')
+    }
+
+    if (points < 20) {
+        document.getElementById('pointsInput' + elementID.replace('increaseButton', '')).value++
+    }
 }

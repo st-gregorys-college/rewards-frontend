@@ -85,13 +85,13 @@
 
         <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px;">
             <div class="card">
-                <div class="card-header card-title">Import Homeroom Data</div>
+                <div class="card-header card-title">Import Student</div>
                 <div class="card-body">
-                    <p class="card-text">Import homeroom data from a <strong>Microsoft Excel (CSV)</strong> file. The file should include the students <strong>Student Number</strong> and <strong>Homeroom Code</strong>.</p>
+                    <p class="card-text">Import student data from a <strong>Microsoft Excel (CSV)</strong> file. The file should include the students <strong>Student Number, Year Group, Full Name</strong> and <strong>Homeroom Code</strong>.</p>
                     <div class="input-group">
                         <div class="custom-file">
                             <input type="file" class="custom-file-input" id="importFile" onchange="readFile()" accept=".csv">
-                            <label for="importFile" class="custom-file-label" style="font-weight: bold; font-size: medium;" id="fileLabel">Import Student Homerooms</label>
+                            <label for="importFile" class="custom-file-label" style="font-weight: bold; font-size: medium;" id="fileLabel">Import Student Data</label>
                         </div>
                     </div>
 
@@ -242,7 +242,7 @@
                 <div class="modal-body">Are you sure you want to continue? Clicking on <b>Import Data</b> will update all student data within the database and is <strong>not reversible</strong>.</div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="uploadCancelled()">Cancel</button>
-                        <button type="button" class="btn btn-danger"  data-dismiss="modal" onclick="confirmParse()">Import Data</button>
+                        <button type="button" class="btn btn-primary" data-dismiss="modal" onclick="confirmParse()">Update Data</button>
                     </div>
                 </div>
             </div>
