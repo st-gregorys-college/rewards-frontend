@@ -89,3 +89,66 @@ function parseString(parsedString) {
     document.getElementById('incorrect-input-error').style = 'display: block; color: green; margin-bottom: 0px;'
     document.getElementById('incorrect-input-error').innerText = 'Student homerooms have been imported successfully!'
 }
+
+function readMeritFile() {
+  const uploadFile = document.getElementById('importMeritFile').files[0]
+  var reader = new FileReader()
+  
+  document.getElementById('fileMeritLabel').innerText = uploadFile.name
+  document.getElementById('incorrect-input-error-merits').style = 'display: none;'
+
+  // Check file type
+  if (uploadFile.name.includes('.csv')) {
+    if (uploadFile) {
+      reader.readAsText(uploadFile, 'UTF-8')
+  
+      reader.onload = meritFileLoaded
+      reader.onerror = meritErrorHandler
+    }
+  }else{
+    document.getElementById('incorrect-input-error-merits').style = 'display: block; color: red; margin-bottom: 0px;'
+    document.getElementById('incorrect-input-error-merits').innerText = 'Please import a CSV file, CSV file type supported only'
+  }
+}
+
+function meritErrorHandler(event) {
+  if (event.target.error.name == 'NotReadableError') {
+    document.getElementById('incorrect-input-error-merits').style = 'display: block; color: red; margin-bottom: 0px;'
+    document.getElementById('incorrect-input-error-merits').innerText = 'File could not be read. Please make sure the file is in a .CSV format and data is in a readable format.'
+  }
+}
+
+function meritFileLoaded(event) {
+  var fileString = event.target.result
+  parsedString = Papa.parse(fileString)
+
+  parseMeritContent(parsedString)
+}
+
+function parseMeritContent(meritFile) {
+  var fileData = meritFile.data
+  var studentMerits = []
+
+  for (i = 1; i < fileData.length -1; i++) {
+    studentMerits.push(fileData[i][0])
+  }
+  
+  studentMerits.forEach(element => {
+    firebase.database().ref(`Users/Students/${element}`).once('value', snapshot => {
+      const positiveMeritWorth = 3
+      var updatedPoints = snapshot.val().Points + positiveMeritWorth
+
+      firebase.database().ref(`Users/Students/${element}`).update({
+        Points: updatedPoints
+      })
+
+      var logStudentReference = database.ref(`Logs/Students/${element}`)
+      var logStaffReference = database.ref(`Logs/Staff/${getUser()}`)
+
+      writeDatabaseLog(getUser(), snapshot.val().Name, positiveMeritWorth, getDate(), 'Positive Merit', element, logStudentReference, logStaffReference)
+    })
+  })
+
+  document.getElementById('incorrect-input-error-merits').style = 'display: block; color: green; margin-bottom: 0px;'
+  document.getElementById('incorrect-input-error-merits').innerText = 'Positive Merits have been imported successfully!'
+}

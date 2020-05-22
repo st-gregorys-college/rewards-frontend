@@ -102,6 +102,23 @@
 
         <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px;">
             <div class="card">
+                <div class="card-header card-title">Import Positive Merits</div>
+                <div class="card-body">
+                    <p class="card-text">Import positive merits from a <strong>Microsoft Excel (CSV)</strong> file. The file should include the students <strong>Student Number</strong>.</p>
+                    <div class="input-group">
+                        <div class="custom-file">
+                            <input type="file" class="custom-file-input" id="importMeritFile" onchange="readMeritFile()" accept=".csv">
+                            <label for="importMeritFile" class="custom-file-label" style="font-weight: bold; font-size: medium;" id="fileMeritLabel">Import Positive Merits</label>
+                        </div>
+                    </div>
+
+                    <p class="error" id="incorrect-input-error-merits">Undefined Error</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px;">
+            <div class="card">
                 <div class="card-header card-title">Export Data</div>
                 <div class="card-body">
                     <p class="card-text">Export data to a Microsoft Excel (CSV) file.</p>
@@ -151,7 +168,7 @@
             </div>
         </div>
 
-        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px;">
+        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px; margin-bottom: 10px;">
             <div class="card">
                 <div class="card-header card-title">Rewards Fields</div>
                 <div class="card-body">
