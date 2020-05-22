@@ -107,7 +107,7 @@ function readMeritFile() {
     }
   }else{
     document.getElementById('incorrect-input-error-merits').style = 'display: block; color: red; margin-bottom: 0px;'
-    document.getElementById('incorrect-input-error-merits').innerText = 'Please import a CSV file, CSV file type supported only'
+    document.getElementById('incorrect-input-error-merits').innerText = 'Please import a XLS file, XLS file type supported only'
   }
 }
 
@@ -130,24 +130,26 @@ function parseMeritContent(meritFile) {
   var studentMerits = []
 
   for (i = 1; i < fileData.length -1; i++) {
-    studentMerits.push(fileData[i][0])
+    studentMerits.push({StudentNumber: fileData[i][0], Date: fileData[i][1], Subject: fileData[i][7], TeacherMessage: fileData[i][10], Teacher: fileData[i][15]})
   }
+
+  console.log(studentMerits)
   
-  studentMerits.forEach(element => {
-    firebase.database().ref(`Users/Students/${element}`).once('value', snapshot => {
-      const positiveMeritWorth = 3
-      var updatedPoints = snapshot.val().Points + positiveMeritWorth
+  // studentMerits.forEach(element => {
+  //   firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
+  //     const positiveMeritWorth = 3
+  //     var updatedPoints = snapshot.val().Points + positiveMeritWorth
 
-      firebase.database().ref(`Users/Students/${element}`).update({
-        Points: updatedPoints
-      })
+  //     firebase.database().ref(`Users/Students/${element.StudentNumber}`).update({
+  //       Points: updatedPoints
+  //     })
 
-      var logStudentReference = database.ref(`Logs/Students/${element}`)
-      var logStaffReference = database.ref(`Logs/Staff/${getUser()}`)
+  //     var logStudentReference = database.ref(`Logs/Students/${element.StudentNumber}`)
+  //     var logStaffReference = database.ref(`Logs/Staff/${element.Teacher}`)
 
-      writeDatabaseLog(getUser(), snapshot.val().Name, positiveMeritWorth, getDate(), 'Positive Merit', element, logStudentReference, logStaffReference)
-    })
-  })
+  //     writeDatabaseLog(element.Teacher, snapshot.val().Name, positiveMeritWorth, element.Date, 'Positive Merit', element.StudentNumber, logStudentReference, logStaffReference)
+  //   })
+  // })
 
   document.getElementById('incorrect-input-error-merits').style = 'display: block; color: green; margin-bottom: 0px;'
   document.getElementById('incorrect-input-error-merits').innerText = 'Positive Merits have been imported successfully!'
