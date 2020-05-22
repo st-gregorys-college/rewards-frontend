@@ -60,7 +60,7 @@ function parseString(parsedString) {
     
     // Starting at 1 to exclude headings
     for (i = 1; i < objectsLength - 1; i++) { 
-      studentData[i] = {YearGroup: parsedString[i][0], HomeRoom: parsedString[i][1], Name: parsedString[i][2] + ' ' + parsedString[i][3].charAt(0).toUpperCase() + parsedString[i][3].slice(1).toLowerCase(), StudentNumber: parsedString[i][4]}
+      studentData[i] = {YearGroup: parsedString[i][0], HomeRoom: parsedString[i][1], Name: parsedString[i][2], StudentNumber: parsedString[i][4]}
     }
 
     studentData.forEach(element => {
