@@ -128,28 +128,42 @@ function meritFileLoaded(event) {
 function parseMeritContent(meritFile) {
   var fileData = meritFile.data
   var studentMerits = []
+  var currentTime = getDate()
 
   for (i = 1; i < fileData.length -1; i++) {
-    studentMerits.push({StudentNumber: fileData[i][0], Date: fileData[i][1], Subject: fileData[i][7], TeacherMessage: fileData[i][10], Teacher: fileData[i][15]})
+    studentMerits.push({StudentNumber: fileData[i][0], Date: fileData[i][1], Subject: fileData[i][8], TeacherMessage: fileData[i][12], Teacher: fileData[i][17]})
   }
 
-  console.log(studentMerits)
-  
-  // studentMerits.forEach(element => {
-  //   firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
-  //     const positiveMeritWorth = 3
-  //     var updatedPoints = snapshot.val().Points + positiveMeritWorth
+  studentMerits.forEach(element => {
+    var teacherLastName = element.Teacher.replace(`'`, '').substring(element.Teacher.indexOf(' '), element.Teacher.length).toLowerCase().replace(' ', '')
+    var teacherFirstName = element.Teacher.replace(',', '').substring(0, element.Teacher.indexOf(' ')).toLowerCase().replace(' ', '')
+    var teacherCode = teacherLastName.substring(0, 1) + teacherFirstName 
 
-  //     firebase.database().ref(`Users/Students/${element.StudentNumber}`).update({
-  //       Points: updatedPoints
-  //     })
+    //var studentEmailAddress = element.StudentNumber + '@stgregs.nsw.edu.au'
 
-  //     var logStudentReference = database.ref(`Logs/Students/${element.StudentNumber}`)
-  //     var logStaffReference = database.ref(`Logs/Staff/${element.Teacher}`)
+    firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
+      const positiveMeritWorth = 3
+      var updatedPoints = snapshot.val().Points + positiveMeritWorth
 
-  //     writeDatabaseLog(element.Teacher, snapshot.val().Name, positiveMeritWorth, element.Date, 'Positive Merit', element.StudentNumber, logStudentReference, logStaffReference)
-  //   })
-  // })
+      firebase.database().ref(`Users/Students/${element.StudentNumber}`).update({
+        Points: updatedPoints
+      })
+      
+      var logStudentReference = database.ref(`Logs/Students/${element.StudentNumber}`)
+      var logStaffReference = database.ref(`Logs/Staff/Positive_Merits/${teacherCode}`)
+
+      writeDatabaseLog(element.Teacher, snapshot.val().Name, positiveMeritWorth, element.Date, 'Positive Merit', element.StudentNumber, logStudentReference, logStaffReference)
+
+      // Log once for the staff member
+      database.ref(`Logs/Staff/${getUser()}`).push({
+          Reason: 'Green Stamps',
+          Time: getDate(),
+          Points: totalPoints,
+          Student: `Homeroom - ${homeroomCode}`,
+          StudentNumber: 'N/A',
+      })
+    })
+  })
 
   document.getElementById('incorrect-input-error-merits').style = 'display: block; color: green; margin-bottom: 0px;'
   document.getElementById('incorrect-input-error-merits').innerText = 'Positive Merits have been imported successfully!'
