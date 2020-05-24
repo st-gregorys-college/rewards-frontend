@@ -105,9 +105,9 @@ function readMeritFile() {
       reader.onload = meritFileLoaded
       reader.onerror = meritErrorHandler
     }
-  }else{
+  } else {
     document.getElementById('incorrect-input-error-merits').style = 'display: block; color: red; margin-bottom: 0px;'
-    document.getElementById('incorrect-input-error-merits').innerText = 'Please import a XLS file, XLS file type supported only'
+    document.getElementById('incorrect-input-error-merits').innerText = 'Please import a CSV file, CSV file type supported only'
   }
 }
 
