@@ -40,7 +40,7 @@ function homeroomButtonClick(homeroomId) {
         homeroomStudents.forEach(student => {
             studentsHtml += `
             <div class="input-group-prepend student-item studentNameHover" id="student${index}" studentnumber="${student.StudentNumber}">
-                <div class="studentName">${student.FirstName + ' ' + student.LastName} (${student.StudentNumber})</div>
+                <div class="studentName">${student.LastName + ' ' + student.FirstName} (${student.StudentNumber})</div>
                 <div class="input-group-prepend input-group-sm points-input-group">
                     <button class="btn btn-secondary btn-sm modifier-buttons" style="border-top-right-radius: 0; border-bottom-right-radius: 0; box-shadow: none;" id="decreaseButton${index}" onclick="decreasePoints(this.id)">-</button>
                     <input type="number" class="points-input-field" style="border-radius: 0; height: 30px; outline: none;" value="0" id="pointsInput${index}">
