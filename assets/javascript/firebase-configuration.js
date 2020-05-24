@@ -32,3 +32,5 @@ const messaging = firebase.messaging()
 const performance = firebase.performance()
 
 emailjs.init("user_1JzAnECVhUiYt2jxnIEun")
+
+console.log(jQuery.browser)

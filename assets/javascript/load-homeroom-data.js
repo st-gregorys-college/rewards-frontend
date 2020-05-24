@@ -4,8 +4,17 @@ function homeroomButtonClick(homeroomId) {
     console.log(homeroomId)
 
     firebase.database().ref(`/Users/Students/`).orderByChild('HomeRoom').equalTo(homeroomId).once('value', snapshot => {
+        var homeroomStudents = []
         var numberOfStudents = Object.keys(snapshot.val()).length
         var studentsHtml = ''
+
+        var i = 0
+        snapshot.forEach(element => {
+            homeroomStudents[i] = {FirstName: element.val().Name.substring(0, element.val().Name.indexOf(' ')), LastName: element.val().Name.substring(element.val().Name.indexOf(' '), element.val().Name.length) ,StudentNumber: element.val().StudentNumber}
+            i++
+        })
+
+        homeroomStudents.sort(sortArrayByKey('LastName'))
 
         // Get the homeroom code
         homeroomCode = snapshot.child(Object.keys(snapshot.val())[0]).val().HomeRoom
@@ -28,10 +37,10 @@ function homeroomButtonClick(homeroomId) {
         }
 
         // Load all students into html
-        snapshot.forEach(student => {
+        homeroomStudents.forEach(student => {
             studentsHtml += `
-            <div class="input-group-prepend student-item studentNameHover" id="student${index}" studentnumber="${student.val().StudentNumber}">
-                <div class="studentName">${student.val().Name} (${student.val().StudentNumber})</div>
+            <div class="input-group-prepend student-item studentNameHover" id="student${index}" studentnumber="${student.StudentNumber}">
+                <div class="studentName">${student.FirstName + ' ' + student.LastName} (${student.StudentNumber})</div>
                 <div class="input-group-prepend input-group-sm points-input-group">
                     <button class="btn btn-secondary btn-sm modifier-buttons" style="border-top-right-radius: 0; border-bottom-right-radius: 0; box-shadow: none;" id="decreaseButton${index}" onclick="decreasePoints(this.id)">-</button>
                     <input type="number" class="points-input-field" style="border-radius: 0; height: 30px; outline: none;" value="0" id="pointsInput${index}">

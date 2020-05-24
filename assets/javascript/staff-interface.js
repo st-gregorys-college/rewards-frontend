@@ -167,13 +167,19 @@ function populatePointOther() {
 function loadStudentProfile(id) {
     var studentNumber = document.getElementById(id).getAttribute('studentnumber')
 
-    firebase.database().ref(`Users/Students/${studentNumber}/`).once('value', function(snapshot) {
+    firebase.database().ref(`Users/Students/${studentNumber}/`).once('value', snapshot => {
         var modalHeader = `${snapshot.val().Name.substring(0, snapshot.val().Name.indexOf(' '))}'s Profile`
         var NameLine = `${snapshot.val().Name} (${snapshot.val().StudentNumber})`
         var Points = `<strong>Points </strong> ${snapshot.val().Points}`
         var Notifications = `<strong>Notifications </strong>${(snapshot.val().fcmToken) ? 'Enabled' : 'Disabled'}`
         var YearGroup = `<strong>Year</strong> ${snapshot.val().YearGroup}`
         var ProfilePicture = (snapshot.val().profileUrl) ? snapshot.val().profileUrl : '../assets/images/user.png'
+
+        firebase.database().ref(`Logs/Students/${studentNumber}`).once('value', snapshot => {
+            
+        })
+
+        
 
         writeToElement('profileModalLongTitle', modalHeader)
         writeToElement('profile-yeargroup', YearGroup)
