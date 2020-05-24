@@ -132,7 +132,7 @@ function saveChanges(homeroomStudents) {
     database.ref(`Logs/Staff/${getUser()}`).push({
         Reason: 'Green Stamps',
         Time: getDate(),
-        Points: totalPoints,
+        Points: 'N/A',
         Student: `Homeroom - ${homeroomCode}`,
         StudentNumber: 'N/A',
     })

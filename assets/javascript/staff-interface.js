@@ -167,28 +167,47 @@ function populatePointOther() {
 function loadStudentProfile(id) {
     var studentNumber = document.getElementById(id).getAttribute('studentnumber')
 
-    firebase.database().ref(`Users/Students/${studentNumber}/`).once('value', snapshot => {
-        var modalHeader = `${snapshot.val().Name.substring(0, snapshot.val().Name.indexOf(' '))}'s Profile`
-        var NameLine = `${snapshot.val().Name} (${snapshot.val().StudentNumber})`
-        var Points = `<strong>Points </strong> ${snapshot.val().Points}`
-        var Notifications = `<strong>Notifications </strong>${(snapshot.val().fcmToken) ? 'Enabled' : 'Disabled'}`
-        var YearGroup = `<strong>Year</strong> ${snapshot.val().YearGroup}`
-        var ProfilePicture = (snapshot.val().profileUrl) ? snapshot.val().profileUrl : '../assets/images/user.png'
-
-        firebase.database().ref(`Logs/Students/${studentNumber}`).once('value', snapshot => {
-            
+    // Make sure user is a student
+    if (studentNumber != 'N/A') {
+        firebase.database().ref(`Users/Students/${studentNumber}/`).once('value', snapshot => {
+            var modalHeader = `${snapshot.val().Name.substring(0, snapshot.val().Name.indexOf(' '))}'s Profile`
+            var NameLine = `${snapshot.val().Name} (${snapshot.val().StudentNumber})`
+            var Points = `<strong>Points </strong> ${snapshot.val().Points}`
+            var Notifications = `<strong>Notifications </strong>${(snapshot.val().fcmToken) ? 'Enabled' : 'Disabled'}`
+            var YearGroup = `<strong>Year</strong> ${snapshot.val().YearGroup}`
+            var ProfilePicture = (snapshot.val().profileUrl) ? snapshot.val().profileUrl : '../assets/images/user.png'
+    
+            firebase.database().ref(`Logs/Students/${studentNumber}`).once('value', snapshot => {
+                var greenStampTotal = 0
+                var positiveMeritTotal = 0
+                var otherTotal = 0
+    
+                // Separate points for graph
+                snapshot.forEach(logItem => {
+                    console.log(logItem.val())
+    
+                    var logReason = logItem.val().Reason
+    
+                    if (logReason == 'Positive Merit') {
+                        positiveMeritTotal += 3
+                    } else if (logReason == 'Green Stamp') {
+                        greenStampTotal++
+                    } else {
+                        otherTotal++
+                    }
+                })
+                console.log(positiveMeritTotal, greenStampTotal, otherTotal)
+            })
+    
+            writeToElement('profileModalLongTitle', modalHeader)
+            writeToElement('profile-yeargroup', YearGroup)
+            writeToElement('profile-name', NameLine)
+            writeToElement('profile-points', Points)
+            writeToElement('profile-notifications', Notifications)
+            document.getElementById('profile-picture').setAttribute('src', ProfilePicture)
         })
-
-        
-
-        writeToElement('profileModalLongTitle', modalHeader)
-        writeToElement('profile-yeargroup', YearGroup)
-        writeToElement('profile-name', NameLine)
-        writeToElement('profile-points', Points)
-        writeToElement('profile-notifications', Notifications)
-        document.getElementById('profile-picture').setAttribute('src', ProfilePicture)
         document.getElementById('profileModalButton').click()
-    })
+    }
 }
 
 function showStudentMerit(id) {
