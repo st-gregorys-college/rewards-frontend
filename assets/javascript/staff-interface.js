@@ -197,8 +197,10 @@ function loadStudentProfile(id) {
                     }
                 })
                 console.log(positiveMeritTotal, greenStampTotal, otherTotal)
+                updateProfileChart(positiveMeritTotal, greenStampTotal, otherTotal)
             })
-    
+            
+            
             writeToElement('profileModalLongTitle', modalHeader)
             writeToElement('profile-yeargroup', YearGroup)
             writeToElement('profile-name', NameLine)
@@ -206,7 +208,9 @@ function loadStudentProfile(id) {
             writeToElement('profile-notifications', Notifications)
             document.getElementById('profile-picture').setAttribute('src', ProfilePicture)
         })
+       
         document.getElementById('profileModalButton').click()
+    
     }
 }
 
@@ -268,3 +272,4 @@ function awardStudentMerit(id) {
         }
     })
 }
+

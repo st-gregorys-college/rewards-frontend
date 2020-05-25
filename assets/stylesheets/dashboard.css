@@ -203,6 +203,29 @@ select {
     white-space: nowrap;
 }
 
+#profileModal {
+    display: grid;
+    grid-template-columns: 40% 500px;
+    grid-template-rows: 100px 400px;
+}
+
+
+#profile-data {
+    grid-row: 1 / 1;
+    grid-column: 1 / 1;
+}
+
+#profileChartContainer {
+    grid-row: 2 / 2;
+    grid-column: 1 / 1;
+}
+
+#history {
+    grid-row: 1 / 2 ;
+    grid-column: 2 / 2;
+}
+
+
 @media only screen and (max-width: 550px) {
     .studentNameSelection {
         width: 78%;

@@ -30,6 +30,7 @@
 
         <!-- Chart-JS -->
         <script src="https://cdn.jsdelivr.net/npm/chart.js@2.8.0"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@0.7.0"></script>
 
         <link rel="stylesheet" href="/assets/stylesheets/global.css">
         <link rel="stylesheet" href="/assets/stylesheets/dashboard.css">
@@ -436,8 +437,8 @@
     <button style="display: none" id="profileModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#profileModal">Launch Modal</button>
 
     <!-- Profile Modal -->
-    <div class="modal fade" id="profileModal" tabindex="-1" role="dialog" aria-labelledby="profileModalCenterTitle" aria-hidden="true" style="color: black;">
-        <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal fade" id="profileModal" tabindex="-1" role="dialog" aria-labelledby="profileModalCenterTitle" aria-hidden="true" style="color: black; display: none;">
+        <div class="modal-dialog modal-dialog-centered" role="document" style="max-width:1000px">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="profileModalLongTitle"></h5>
@@ -445,15 +446,33 @@
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
-                <div class="modal-body" style="display: flex;">
-                    <div style="display: inline-block;">
-                        <img id="profile-picture" style="width: 80px; height: 80px; border-radius: 50%;"></img>
+                <div id="profileModal" class="modal-body">
+                    <div id="profile-data" style="margin-left: 12px;">
+                        <img id="profile-picture" style="width: 80px; height: 80px; border-radius: 50%; float:left; margin-right: 20px;"></img>
+                        <div>
+                            <p id="profile-name" style="font-size: 15px; margin-bottom: 2px; font-weight: 600; margin-top: -2px;"></p>
+                            <p id="profile-points" style="font-size: 13px; margin-bottom: 2px;"></p>
+                            <p id="profile-yeargroup" style="font-size: 13px; margin-bottom: 2px;"></p>
+                            <p id="profile-notifications" style="font-size: 13px; margin-bottom: 2px;"></p>
+                        </div>
+                        
                     </div>
-                    <div style="display: inline-block; margin-left: 12px;">
-                        <p id="profile-name" style="font-size: 15px; margin-bottom: 2px; font-weight: 600; margin-top: -2px;"></p>
-                        <p id="profile-points" style="font-size: 13px; margin-bottom: 2px;"></p>
-                        <p id="profile-yeargroup" style="font-size: 13px; margin-bottom: 2px;"></p>
-                        <p id="profile-notifications" style="font-size: 13px; margin-bottom: 2px;"></p>
+                    
+                    <div id="profileChartContainer">                   
+                        <canvas id="profileChart"></canvas>
+                    </div>
+
+                    
+                    <div id="history">History
+                        <p> Test Data </p>
+                        <p> Test Data </p>
+                        <p> Test Data </p>
+                        <p> Test Data </p>
+                        <p> Test Data </p>
+                        <p> Test Data </p>
+                        <p> Test Data </p>
+                
+
                     </div>
                 </div>
                 <div class="modal-footer">

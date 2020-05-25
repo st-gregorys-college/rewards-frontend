@@ -1,5 +1,14 @@
 var yearGroupDataGlobal = []
 
+// Global chart label options
+Chart.helpers.merge(Chart.defaults.global.plugins.datalabels, {
+  color: '#003300',
+   textShadowBlur: 2,
+   textShadowColor: '#FFF',
+  // textStrokeColor: '#FFF',
+  // textStrokeWidth: '10px',
+});
+
 // Generate Stage Challenge Chart 
 // Done here so that the stageChart var can be accessed later.
 var stageChartctx = document.getElementById('stageChallengeChart').getContext('2d');
@@ -41,6 +50,7 @@ var stageChart = new Chart(stageChartctx, {
             }
           }],
           yAxes: [{
+            display: false,
             gridLines: {
                 display:false
             },
@@ -49,7 +59,7 @@ var stageChart = new Chart(stageChartctx, {
               precision:0
             }   
         }]
-        }
+        },
     }
 });
 
@@ -99,10 +109,16 @@ var yearChartctx = document.getElementById('yearTotalsChart').getContext('2d')
                   precision:0
                 }     
             }]
+            },
+            plugins:{
+              datalabels: {
+                  display: false
+              }
             }
         }
   })
 
+  
 function getYearGroupTotals() {
 
   database.ref('Users/Students/').on('value', function(snapshot) {
@@ -281,12 +297,13 @@ var totalsChartctx = document.getElementById('totalsChart').getContext('2d');
           labels: ["Green Stamps", "Positive Merits", "Others"],
           datasets: [{
               label: '',
-              backgroundColor: ['rgba(123, 180, 223, 0.4)','rgba(136, 0, 36, 0.4)','rgb(238, 179, 20, 0.4)'],
-              borderColor: ['rgb(123, 180, 223)','rgba(136, 0, 36)','rgb(238, 179, 20)'],
+              backgroundColor: ['rgba(105, 224, 105, 0.4)','rgba(136, 0, 36, 0.4)','rgb(123, 180, 223, 0.4)'],
+          borderColor: ['rgb(105, 224, 105)','rgba(136, 0, 36)','rgb(123, 180, 223)'],
               pointBackgroundColor:  'rgb(238, 179, 20)',
               borderWidth: '2',
               data: [],
-          }]
+          }],
+          
       },
 
       // Configuration options go here
@@ -317,7 +334,7 @@ var totalsChartctx = document.getElementById('totalsChart').getContext('2d');
                 precision:0
               }   
           }]
-          }
+          }, 
       }
   })
 
@@ -397,4 +414,81 @@ function loadRewardsGraphData(rewardsArray) {
   totalsChart.data.datasets[0].data[2] = rewardsArray.otherPoints
   
   totalsChart.update()
+}
+
+
+// Profile chart
+var profileChartctx = document.getElementById('profileChart').getContext('2d')
+var profileChart = new Chart(profileChartctx, {
+    // The type of chart we want to create
+    type: 'doughnut',
+
+    // The data for our dataset
+    data: {
+      labels: ["Green Stamps", "Positive Merits", "Others"],
+      datasets: [{
+          label: '',
+          backgroundColor: ['rgba(105, 224, 105, 0.4)','rgba(136, 0, 36, 0.4)','rgb(123, 180, 223, 0.4)'],
+          borderColor: ['rgb(105, 224, 105)','rgba(136, 0, 36)','rgb(123, 180, 223)'],
+          pointBackgroundColor:  'rgb(238, 179, 20)',
+          borderWidth: '2',
+          data: [0,0,0],
+      }],
+  },
+
+  // Configuration options go here
+  options: {
+    
+      responsive: true,
+      maintainAspectRatio: false,
+      
+      title: {
+        display: true,
+        text: "Points Distribution"
+      },
+      legend: {
+          display: false,
+      },
+      elements: {
+          point: {
+              backgroundColor: 'rgba(126, 0, 1, 1)'
+          }
+      },
+      layout: {
+        padding:{
+          left: 20,
+          right: 50,
+          top: 50,
+          bottom: 50
+        }
+      },
+      scales: {
+        
+        xAxes: [{
+          display: false,
+          gridLines: {
+            display: false,
+          }
+        }],
+        yAxes: [{
+          display: false,
+          gridLines: {
+              display:false
+          },
+          ticks: {
+            beginAtZero: true,
+            precision:0
+          }   
+      }]
+      },
+  }
+})
+
+function updateProfileChart(greenStamps, positiveMerits, other) {
+
+  profileChart.data.datasets[0].data[0] = greenStamps
+  profileChart.data.datasets[0].data[1] = positiveMerits
+  profileChart.data.datasets[0].data[2] = other
+
+  profileChart.update()
 }

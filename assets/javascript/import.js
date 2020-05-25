@@ -148,19 +148,28 @@ function parseMeritContent(meritFile) {
       firebase.database().ref(`Users/Students/${element.StudentNumber}`).update({
         Points: updatedPoints
       })
-      
-      var logStudentReference = database.ref(`Logs/Students/${element.StudentNumber}`)
-      var logStaffReference = database.ref(`Logs/Staff/Positive_Merits/${teacherCode}`)
 
-      writeDatabaseLog(element.Teacher, snapshot.val().Name, positiveMeritWorth, element.Date, 'Positive Merit', element.StudentNumber, logStudentReference, logStaffReference)
+      // Write database logs
+      database.ref(`Logs/Students/${element.StudentNumber}`).push({
+        Reason: "Positive Merit",
+        TeacherComment: element.TeacherMessage,
+        Subject: element.Subject,
+        Time: element.Date,
+        Points: positiveMeritWorth,
+        Staff: element.Teacher,
+        StudentName: snapshot.val().Name,
+        StudentNumber: element.StudentNumber
+      })
 
-      // Log once for the staff member
-      database.ref(`Logs/Staff/${getUser()}`).push({
-          Reason: 'Green Stamps',
-          Time: getDate(),
-          Points: totalPoints,
-          Student: `Homeroom - ${homeroomCode}`,
-          StudentNumber: 'N/A',
+      database.ref(`Logs/Staff/Positive_Merits/${teacherCode}`).push({
+        Reason: "Positive Merit",
+        TeacherComment: element.TeacherMessage,
+        Subject: element.Subject,
+        Time: element.Date,
+        Points: positiveMeritWorth,
+        Staff: element.Teacher,
+        StudentName: snapshot.val().Name,
+        StudentNumber: element.StudentNumber
       })
     })
   })
