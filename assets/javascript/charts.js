@@ -3,8 +3,8 @@ var yearGroupDataGlobal = []
 // Global chart label options
 Chart.helpers.merge(Chart.defaults.global.plugins.datalabels, {
   color: '#003300',
-   textShadowBlur: 2,
-   textShadowColor: '#FFF',
+  //  textShadowBlur: 2,
+  //  textShadowColor: '#FFF',
   // textStrokeColor: '#FFF',
   // textStrokeWidth: '10px',
 });
