@@ -35,7 +35,7 @@ function getCohortTop10() {
     snapshot.forEach(function(childSnapshot) {
       
       if (childSnapshot.val().YearGroup == selectedYearGroup) {
-        yearXStudents[index] = {Name: childSnapshot.val().Name, Points: childSnapshot.val().Points, Year: childSnapshot.val().YearGroup} // Add year X students to object
+        yearXStudents[index] = {Name: childSnapshot.val().Name, Points: childSnapshot.val().Points, Year: childSnapshot.val().YearGroup, StudentNumber: childSnapshot.val().StudentNumber} // Add year X students to object
         
         index ++
       }
@@ -46,6 +46,7 @@ function getCohortTop10() {
       document.getElementById(`top10InCohort-${i}-Name`).innerText = `${i}.  ${yearXStudents[i-1].Name}`
       document.getElementById(`top10InCohort-${i}-Points`).innerText = `Points: ${yearXStudents[i-1].Points}`
       document.getElementById(`top10InCohort-${i}-Year`).innerText = "" //`Year ${yearXStudents[i-1].Year}`
+      document.getElementById(`top10InCohort-${i}-Name`).setAttribute('studentnumber', yearXStudents[i-1].StudentNumber)
     }
   })
 }

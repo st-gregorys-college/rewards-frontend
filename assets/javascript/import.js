@@ -135,9 +135,9 @@ function parseMeritContent(meritFile) {
   }
 
   studentMerits.forEach(element => {
-    var teacherLastName = element.Teacher.replace(`'`, '').substring(element.Teacher.indexOf(' '), element.Teacher.length).toLowerCase().replace(' ', '')
-    var teacherFirstName = element.Teacher.replace(',', '').substring(0, element.Teacher.indexOf(' ')).toLowerCase().replace(' ', '')
-    var teacherCode = teacherLastName.substring(0, 1) + teacherFirstName 
+    var teacherFirstName = element.Teacher.replace(`'`, '').substring(element.Teacher.indexOf(' '), element.Teacher.length).toLowerCase().replace(' ', '')
+    var teacherLastName = element.Teacher.replace(',', '').substring(0, element.Teacher.indexOf(' ')).toLowerCase().replace(' ', '')
+    var teacherCode = teacherFirstName.substring(0, 1) + teacherLastName 
 
     //var studentEmailAddress = element.StudentNumber + '@stgregs.nsw.edu.au'
 
@@ -154,9 +154,9 @@ function parseMeritContent(meritFile) {
         Reason: "Positive Merit",
         TeacherComment: element.TeacherMessage,
         Subject: element.Subject,
-        Time: element.Date,
+        Time: getDate(),
         Points: positiveMeritWorth,
-        Staff: element.Teacher,
+        Staff: teacherCode,
         StudentName: snapshot.val().Name,
         StudentNumber: element.StudentNumber
       })
@@ -165,9 +165,9 @@ function parseMeritContent(meritFile) {
         Reason: "Positive Merit",
         TeacherComment: element.TeacherMessage,
         Subject: element.Subject,
-        Time: element.Date,
+        Time: getDate(),
         Points: positiveMeritWorth,
-        Staff: element.Teacher,
+        Staff: teacherCode,
         StudentName: snapshot.val().Name,
         StudentNumber: element.StudentNumber
       })

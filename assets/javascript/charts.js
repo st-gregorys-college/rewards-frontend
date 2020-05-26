@@ -484,7 +484,7 @@ var profileChart = new Chart(profileChartctx, {
   }
 })
 
-function updateProfileChart(greenStamps, positiveMerits, other) {
+function updateProfileChart(positiveMerits, greenStamps , other) {
 
   profileChart.data.datasets[0].data[0] = greenStamps
   profileChart.data.datasets[0].data[1] = positiveMerits

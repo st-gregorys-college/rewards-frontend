@@ -181,6 +181,7 @@ function loadStudentProfile(id) {
                 var greenStampTotal = 0
                 var positiveMeritTotal = 0
                 var otherTotal = 0
+                document.getElementById('profile-points-list').innerHTML = ""
     
                 // Separate points for graph
                 snapshot.forEach(logItem => {
@@ -195,8 +196,14 @@ function loadStudentProfile(id) {
                     } else {
                         otherTotal++
                     }
+                    
+                    document.getElementById('profile-points-list').innerHTML += `
+                        <div class="col-3 truncate">${logItem.val().Staff}</div>
+                        <div class="col-2 truncate">${logItem.val().Points}</div>
+                        <div class="col-4 truncate">${logItem.val().Reason}</div>
+                        <div class="col-3 truncate">${logItem.val().Time}</div>
+                    `
                 })
-                console.log(positiveMeritTotal, greenStampTotal, otherTotal)
                 updateProfileChart(positiveMeritTotal, greenStampTotal, otherTotal)
             })
             
@@ -206,6 +213,7 @@ function loadStudentProfile(id) {
             writeToElement('profile-name', NameLine)
             writeToElement('profile-points', Points)
             writeToElement('profile-notifications', Notifications)
+            
             document.getElementById('profile-picture').setAttribute('src', ProfilePicture)
         })
        
