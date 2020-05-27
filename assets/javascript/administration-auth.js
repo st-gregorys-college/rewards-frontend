@@ -14,6 +14,7 @@ function checkUserAccessLevel() {
     var queryReference = database.ref('Users/Staff/').child(getUser())
     
     if (isUserStudent(getUser())) {
+        console.log('Authenticated as Student')
       isStudent()
     } else {
         // Check if staff member exists in database
@@ -23,10 +24,12 @@ function checkUserAccessLevel() {
                 addStaff(getUser())
 
             } else if (snapshot.child('isAdministrator').val() == false) {
+                console.log('Authenticated as Staff')
                 isStaff()
 
             } else if (snapshot.child('isAdministrator').val() == true) {
                 isAdministrator()
+                console.log('Authenticated as Administrator')
 
             } else {
                 //! Guest user - No access rights

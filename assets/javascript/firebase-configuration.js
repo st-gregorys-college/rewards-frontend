@@ -30,5 +30,24 @@ firebase.analytics()
 const database = firebase.database()
 const messaging = firebase.messaging()
 const performance = firebase.performance()
+const remoteConfig = firebase.remoteConfig()
 
+// Setup Firebase Remote Config
+remoteConfig.settings = {
+  minimumFetchIntervalMillis: 1800000,
+}
+
+// Setup default parameter values
+remoteConfig.defaultConfig =({
+  'version': ''
+})
+
+remoteConfig.fetchAndActivate().then(() => {
+  console.log('Remote Config Enabled')
+  console.log('App Version', remoteConfig.getString('version'))
+}).catch(() => {
+  console.log('Remote Config Failed to Initialise')
+})
+
+// Initialise EmailJS
 emailjs.init("user_1JzAnECVhUiYt2jxnIEun")

@@ -234,7 +234,7 @@
                 <div class="card card-points card-panel text-dark">
                     <div class="card-header card-title-text">
                         Year Totals
-                        <button id="yearTotalsToggle" onclick='switchTableAndChart("yearTotals")'>View Table</button>
+                        <button id="yearTotalsToggle" onclick='switchTableAndChart("yearTotals")' style="display: none;">View Table</button>
                     </div>
                     <div class="card-body">
 
@@ -490,6 +490,7 @@
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-analytics.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-messaging.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-performance.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-remote-config.js"></script>
 
         <script src="https://smtpjs.com/v3/smtp.js"></script>
 
@@ -514,6 +515,8 @@
         <!-- Embedded javascript code -->
         <script>
             function onLoad() {
+                resizePanels()
+
                 if (isUserStudent(getUser()) == false) {
                     for (i = 1; i < 11; i++) {
                     document.getElementById(`loadRecentPoints-${i}`).innerHTML =
@@ -574,7 +577,6 @@
                 }
 
                 checkUserAccessLevel()
-                resizePanels()
             }
 
             function resizePanels() {
