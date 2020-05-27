@@ -12,10 +12,10 @@
 
 function notificationPermission() {
     messaging.requestPermission().then(function() {
-      console.log('User notification persmission granted')
+      console.log('Push Notification Permission Granted!')
         return messaging.getToken()
     }).then(function(token) {
-      console.log(token)
+      console.log('User FCM Token:', token)
         setUserToken(token)
     }).catch(function(err) {
         console.log('Error Occured: ', err)

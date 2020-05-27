@@ -44,8 +44,7 @@ function getCohortTop10() {
 
     for (i = 1; i < 11; i ++) {
       document.getElementById(`top10InCohort-${i}-Name`).innerText = `${i}.  ${yearXStudents[i-1].Name}`
-      document.getElementById(`top10InCohort-${i}-Points`).innerText = `Points: ${yearXStudents[i-1].Points}`
-      document.getElementById(`top10InCohort-${i}-Year`).innerText = "" //`Year ${yearXStudents[i-1].Year}`
+      document.getElementById(`top10InCohort-${i}-Points`).innerText = yearXStudents[i-1].Points
       document.getElementById(`top10InCohort-${i}-Name`).setAttribute('studentnumber', yearXStudents[i-1].StudentNumber)
     }
   })
