@@ -359,9 +359,8 @@ function getRecentPoints() {
     var rewardsArray = []
 
     snapshot.forEach(function(points) {
-      if (points.val().Reason == "Green Stamp") {
+      if (points.val().Reason.substring(0,11) == "Green Stamp") {
         totalGreenStamp += points.val().Points
-
       } else if (points.val().Reason == "Positive Merit") {
         totalPositiveMerit += points.val().Points
       } else {

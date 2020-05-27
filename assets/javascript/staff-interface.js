@@ -191,8 +191,8 @@ function loadStudentProfile(id) {
     
                     if (logReason == 'Positive Merit') {
                         positiveMeritTotal += 3
-                    } else if (logReason == 'Green Stamp') {
-                        greenStampTotal++
+                    } else if (logReason.substring(0,11) == 'Green Stamp') {
+                        greenStampTotal += parseInt(logItem.val().Points)
                     } else {
                         otherTotal++
                     }

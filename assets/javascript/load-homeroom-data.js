@@ -118,12 +118,12 @@ function saveChanges(homeroomStudents) {
                 Points: updatedPoints
             })
 
-            // Make sure the user if receiving points
+            // Make sure the user is receiving points
             if (element.Points != 0) {
                 var logStudentReference = database.ref(`Logs/Students/${element.StudentNumber}`)
                 var logStaffReference = database.ref(`Logs/Staff/Green_Stamps/${getUser()}`)
 
-                writeDatabaseLog(getUser(), snapshot.val().Name, element.Points, getDate(), 'Green Stamp', element.StudentNumber, logStudentReference, logStaffReference)
+                writeDatabaseLog(getUser(), snapshot.val().Name, element.Points, getDate(), 'Green Stamp x' + element.Points, element.StudentNumber, logStudentReference, logStaffReference)
             }
         })
     })
