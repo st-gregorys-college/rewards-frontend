@@ -128,7 +128,6 @@ function meritFileLoaded(event) {
 function parseMeritContent(meritFile) {
   var fileData = meritFile.data
   var studentMerits = []
-  var currentTime = getDate()
 
   for (i = 1; i < fileData.length -1; i++) {
     studentMerits.push({StudentNumber: fileData[i][0], Date: fileData[i][1], Subject: fileData[i][8], TeacherMessage: fileData[i][12], Teacher: fileData[i][17]})
