@@ -128,9 +128,11 @@
     height: 27px;
     font-size: medium;
     float: right; 
-    background-color: white;
-    border: 1px solid black;
+    background-color: rgb(243, 243, 243);
+    border: 1px solid grey;
+    border-radius: 3px;
     outline: none;
+    box-shadow: 2px 1px 4px 1px rgb(200, 200, 200);
 }
 
 .recent-points-toggle {
@@ -203,8 +205,10 @@ select {
     white-space: nowrap;
 }
 
-#profile-points-list {
-    font-size: 13px
+#history #profile-points-list {
+    font-size: 13px;
+    margin: 0;
+
 }
 
 #profileModal {
@@ -225,10 +229,18 @@ select {
     grid-column: 1;
 }
 
+#history .row{
+    margin: 0;
+}
+
 #history {
     grid-row: 1 / 2 ;
     grid-column: 2;
-    width: 100%
+    height: 500px;
+    width: 100%;
+    overflow-y: auto;
+    margin: 0;
+
 }
 
 
@@ -259,13 +271,15 @@ select {
         grid-row: 3;
         grid-column: 1;
         width: 100%;
+        height: 100%;
+        overflow-y: hidden;
     }
 
     #history .sub-title {
         font-size: 10px
     }
 
-    #profile-points-list {
+    #profile-points-list div {
         font-size: 9px;
     }
 

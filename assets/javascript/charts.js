@@ -1,12 +1,19 @@
 var yearGroupDataGlobal = []
 
 // Global chart label options
+// https://github.com/chartjs/chartjs-plugin-datalabels
 Chart.helpers.merge(Chart.defaults.global.plugins.datalabels, {
-  color: '#003300',
-  //  textShadowBlur: 2,
-  //  textShadowColor: '#FFF',
-  // textStrokeColor: '#FFF',
-  // textStrokeWidth: '10px',
+  color: '#FFF',
+  textShadowBlur: 2,
+  textShadowColor: '#000',
+  defaultFontSize: 19,
+  textStrokeColor: 'grey',
+  textStrokeWidth: '2',
+  defaultFontSize: '40'
+  //borderWidth: 1,
+  //borderRadius: 30,
+  //borderColor: 'white',
+  //backgroundColor: 'rgba(10, 10, 10, .4)'
 });
 
 // Generate Stage Challenge Chart 
@@ -489,7 +496,7 @@ function updateProfileChart(positiveMerits, greenStamps , other) {
   profileChart.data.datasets[0].data[0] = greenStamps
   profileChart.data.datasets[0].data[1] = positiveMerits
   profileChart.data.datasets[0].data[2] = other
-  
+
   profileChart.update()
 
 }
