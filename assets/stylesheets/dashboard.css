@@ -209,24 +209,25 @@ select {
 
 #profileModal {
     display: grid;
-    grid-template-columns: 40% 60%;
+    grid-template-columns: 35% 65%;
     grid-template-rows: 100px 400px;
+    min-width: 340px;
 }
 
 
 #profile-data {
-    grid-row: 1 / 1;
-    grid-column: 1 / 1;
+    grid-row: 1;
+    grid-column: 1;
 }
 
 #profileChartContainer {
-    grid-row: 2 / 2;
-    grid-column: 1 / 1;
+    grid-row: 2;
+    grid-column: 1;
 }
 
 #history {
     grid-row: 1 / 2 ;
-    grid-column: 2 / 2;
+    grid-column: 2;
     width: 100%
 }
 
@@ -235,14 +236,46 @@ select {
     .studentNameSelection {
         width: 78%;
     }
-    .merit-button{
+    /* .merit-button{
         display: none;
+    } */
+
+    #profileModal {
+        grid-template-columns: auto;
+        grid-template-rows: auto 260px auto;
+        padding: 10px; }
+    
+    #profile-data {
+        grid-row: 1;
+        grid-column: 1;
     }
+    
+    #profileChartContainer {
+        grid-row: 2;
+        grid-column: 1;
+    }
+    
+    #history {
+        grid-row: 3;
+        grid-column: 1;
+        width: 100%;
+    }
+
+    #history .sub-title {
+        font-size: 10px
+    }
+
+    #profile-points-list {
+        font-size: 9px;
+    }
+
 }
 
 @media only screen and (max-width: 410px) {
     .profile-button {
         display: none;
     }
+
+
 }
 

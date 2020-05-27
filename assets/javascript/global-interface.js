@@ -104,7 +104,7 @@ function getSchoolTopTen() {
         showElement('schoolTopTen-subHeading')
         hideElement('last10PointsHeadings')
 
-      }else{
+      } else {
         hideElement('schoolTopTen-subHeading')
         showElement('last10PointsHeadings')
       }
@@ -124,16 +124,16 @@ function dipslayRecentTransactions(recentArray, isStudent) {
 
     showElement('last10Points-subHeading')
     hideElement('recentPoints-Loader')
-  }else{
+  } else {
     for (i = 0; i < recentArray.length -1; i++) {
       if (isStudent) {
         writeToElement(`last10Points-${i + 1}-RecordedBy`, recentArray[i].Staff)
-      }else{
+      } else {
         writeToElement(`last10Points-${i + 1}-RecordedBy`, recentArray[i].Student)
         document.getElementById(`last10Points-${i + 1}-RecordedBy`).setAttribute('studentNumber', recentArray[i].StudentNumber)
       }
   
-      writeToElement(`last10Points-${i + 1}-PointsModification`, recentArray[i].Points)
+      // writeToElement(`last10Points-${i + 1}-PointsModification`, recentArray[i].Points)
       writeToElement(`last10Points-${i + 1}-Reason`, recentArray[i].Reason)
       writeToElement(`last10Points-${i + 1}-Time`, recentArray[i].Time)
     }

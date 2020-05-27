@@ -489,6 +489,7 @@ function updateProfileChart(positiveMerits, greenStamps , other) {
   profileChart.data.datasets[0].data[0] = greenStamps
   profileChart.data.datasets[0].data[1] = positiveMerits
   profileChart.data.datasets[0].data[2] = other
-
+  
   profileChart.update()
+
 }

@@ -172,9 +172,9 @@ function loadStudentProfile(id) {
         firebase.database().ref(`Users/Students/${studentNumber}/`).once('value', snapshot => {
             var modalHeader = `${snapshot.val().Name.substring(0, snapshot.val().Name.indexOf(' '))}'s Profile`
             var NameLine = `${snapshot.val().Name} (${snapshot.val().StudentNumber})`
-            var Points = `<strong>Points </strong> ${snapshot.val().Points}`
-            var Notifications = `<strong>Notifications </strong>${(snapshot.val().fcmToken) ? 'Enabled' : 'Disabled'}`
-            var YearGroup = `<strong>Year</strong> ${snapshot.val().YearGroup}`
+            var Points = `<strong>Points: </strong> ${snapshot.val().Points}`
+            var Notifications = `<strong>Notifications: </strong>${(snapshot.val().fcmToken) ? 'Enabled' : 'Disabled'}`
+            var YearGroup = `<strong>Year: </strong> ${snapshot.val().YearGroup}`
             var ProfilePicture = (snapshot.val().profileUrl) ? snapshot.val().profileUrl : '../assets/images/user.png'
     
             firebase.database().ref(`Logs/Students/${studentNumber}`).once('value', snapshot => {
@@ -185,7 +185,7 @@ function loadStudentProfile(id) {
     
                 // Separate points for graph
                 snapshot.forEach(logItem => {
-                    console.log(logItem.val())
+                    //console.log(logItem.val())
     
                     var logReason = logItem.val().Reason
     
@@ -197,12 +197,14 @@ function loadStudentProfile(id) {
                         otherTotal++
                     }
                     
-                    document.getElementById('profile-points-list').innerHTML += `
-                        <div class="col-3 truncate">${logItem.val().Staff}</div>
-                        <div class="col-2 truncate">${logItem.val().Points}</div>
-                        <div class="col-4 truncate">${logItem.val().Reason}</div>
-                        <div class="col-3 truncate">${logItem.val().Time}</div>
+                    var existingHTML = document.getElementById('profile-points-list').innerHTML
+
+                    document.getElementById('profile-points-list').innerHTML = `
+                        <div class="col-3 truncate no-padding">${logItem.val().Staff}</div>
+                        <div class="col-4 truncate no-padding">${logItem.val().Reason}</div>
+                        <div class="col-5 truncate no-padding">${logItem.val().Time}</div>
                     `
+                    + existingHTML
                 })
                 updateProfileChart(positiveMeritTotal, greenStampTotal, otherTotal)
             })
