@@ -70,11 +70,11 @@ var stageChart = new Chart(stageChartctx, {
     }
 });
 
-// Get Data for Charts
+// Get Data for Chartsf
 var yearChartctx = document.getElementById('yearTotalsChart').getContext('2d')
     var yearChart = new Chart(yearChartctx, {
         // The type of chart we want to create
-        type: 'line',
+        type: 'bar',
 
         // The data for our dataset
         data: {
@@ -82,8 +82,9 @@ var yearChartctx = document.getElementById('yearTotalsChart').getContext('2d')
             datasets: [{
                 label: '',
                 backgroundColor: 'rgba(123, 180, 223, 0.4)',
-                borderColor: 'rgba(136, 0, 36, 1)',
+                borderColor: 'rgb(123, 180, 223)',
                 pointBackgroundColor:  'rgb(238, 179, 20)',
+                borderWidth: '2',
                 data: yearGroupDataGlobal,
             }]
         },
