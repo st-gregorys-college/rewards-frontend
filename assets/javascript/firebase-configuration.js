@@ -34,19 +34,26 @@ const remoteConfig = firebase.remoteConfig()
 
 // Setup Firebase Remote Config
 remoteConfig.settings = {
-  minimumFetchIntervalMillis: 1800000,
+  minimumFetchIntervalMillis: 60000,
 }
 
 // Setup default parameter values
-remoteConfig.defaultConfig =({
+remoteConfig.defaultConfig = ({
   'version': ''
 })
 
 remoteConfig.fetchAndActivate().then(() => {
   console.log('Remote Config Enabled')
-  console.log('App Version', remoteConfig.getString('version'))
-}).catch(() => {
+
+  var appVersion = remoteConfig.getString('version')
+  console.log('App Version', appVersion)
+
+  if (document.title == 'St Greg\'s Rewards - Dashboard') {
+    document.getElementById('footer').innerHTML = `<span>Version ${appVersion}. Developed by <span title="Part-Time Student">Cooper Beltrami</span> and <span title="The Boss">Robert Bisset</span>.</span>`
+  }
+}).catch((error) => {
   console.log('Remote Config Failed to Initialise')
+  console.log('Error: ', error)
 })
 
 // Initialise EmailJS
