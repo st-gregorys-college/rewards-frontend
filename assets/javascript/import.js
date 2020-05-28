@@ -26,7 +26,7 @@ function readFile() {
       reader.onload = fileLoaded
       reader.onerror = errorHandler
     }
-  }else{
+  } else {
     document.getElementById('incorrect-input-error').style = 'display: block; color: red; margin-bottom: 0px;'
     document.getElementById('incorrect-input-error').innerText = 'Please import a CSV file, CSV file type supported only'
   }
@@ -121,13 +121,22 @@ function meritErrorHandler(event) {
 function meritFileLoaded(event) {
   var fileString = event.target.result
   parsedString = Papa.parse(fileString)
+  var numberOfMerits = (parsedString.data.length - 1)
+  var recordsWording = 'records'
+  if (numberOfMerits == 1) {
+    recordsWording = 'record'
+  }
 
-  parseMeritContent(parsedString)
+  document.getElementById('positiveMeritsModalDescription').innerText = `${numberOfMerits} ${recordsWording} will be processed.`
+  document.getElementById('postiveMeritsModalButton').click()
 }
 
-function parseMeritContent(meritFile) {
+function parseMeritContent(meritFile, sendEmail) {
   var fileData = meritFile.data
   var studentMerits = []
+
+
+
 
   for (i = 1; i < fileData.length -1; i++) {
     studentMerits.push({StudentNumber: fileData[i][0], Date: fileData[i][1], Subject: fileData[i][8], TeacherMessage: fileData[i][12], Teacher: fileData[i][17]})
@@ -157,7 +166,8 @@ function parseMeritContent(meritFile) {
         Points: positiveMeritWorth,
         Staff: teacherCode,
         StudentName: snapshot.val().Name,
-        StudentNumber: element.StudentNumber
+        StudentNumber: element.StudentNumber,
+        Emailed: sendEmail
       })
 
       database.ref(`Logs/Staff/Positive_Merits/${teacherCode}`).push({
@@ -168,7 +178,8 @@ function parseMeritContent(meritFile) {
         Points: positiveMeritWorth,
         Staff: teacherCode,
         StudentName: snapshot.val().Name,
-        StudentNumber: element.StudentNumber
+        StudentNumber: element.StudentNumber,
+        Emailed: sendEmail
       })
     })
   })
