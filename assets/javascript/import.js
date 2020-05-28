@@ -122,12 +122,12 @@ function meritFileLoaded(event) {
   var fileString = event.target.result
   parsedString = Papa.parse(fileString)
   var numberOfMerits = (parsedString.data.length - 1)
-  var recordsWording = 'records'
+  var meritWording = 'merits'
   if (numberOfMerits == 1) {
-    recordsWording = 'record'
+    meritWording = 'merit'
   }
 
-  document.getElementById('positiveMeritsModalDescription').innerText = `${numberOfMerits} ${recordsWording} will be processed.`
+  document.getElementById('positiveMeritsModalDescription').innerText = `${numberOfMerits} ${meritWording} will be processed.`
   document.getElementById('postiveMeritsModalButton').click()
 }
 
