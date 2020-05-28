@@ -54,8 +54,8 @@ firebase.auth().onAuthStateChanged(function(user) {
                                         if (error) {
                                             console.log(error)
                                         } else {
-                                            setLocalStorageItem('microsoftToken', 'null')
-                                            setLocalStorageItem('profilePicture', modifiedImageUrl)
+                                            setLocalStorageItem('microsoftToken', null)
+                                            setLocalStorageItem('profilePicture', profilePictureUrl)
                                             document.location.href = '../../../'
                                         }
                                     })
