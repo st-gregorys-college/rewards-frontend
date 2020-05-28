@@ -42,14 +42,14 @@ firebase.auth().onAuthStateChanged(function(user) {
                                 snapshot.ref.getDownloadURL().then(downloadUrl => {
                                     profilePictureUrl = downloadUrl
         
-                                    const suffix = '_80x80'
-                                    var imageUrl = profilePictureUrl
-                                    var position = imageUrl.indexOf(getUser()) + getUser().length
+                                    // const suffix = '_80x80'
+                                    // var imageUrl = profilePictureUrl
+                                    // var position = imageUrl.indexOf(getUser()) + getUser().length
 
-                                    var modifiedImageUrl = [imageUrl.slice(0, position), suffix, imageUrl.slice(position)].join('')
+                                    // var modifiedImageUrl = [imageUrl.slice(0, position), suffix, imageUrl.slice(position)].join('')
 
                                     firebase.database().ref(`Users/Students/${getUser()}/`).update({
-                                        profileUrl: modifiedImageUrl
+                                        profileUrl: profilePictureUrl
                                     }).then(error => {
                                         if (error) {
                                             console.log(error)
@@ -68,14 +68,14 @@ firebase.auth().onAuthStateChanged(function(user) {
                                 snapshot.ref.getDownloadURL().then(downloadUrl => {
                                     profilePictureUrl = downloadUrl
 
-                                    const suffix = '_80x80'
-                                    var imageUrl = profilePictureUrl
-                                    var position = imageUrl.indexOf(getUser()) + getUser().length
+                                    // const suffix = '_80x80'
+                                    // var imageUrl = profilePictureUrl
+                                    // var position = imageUrl.indexOf(getUser()) + getUser().length
 
-                                    var modifiedImageUrl = [imageUrl.slice(0, position), suffix, imageUrl.slice(position)].join('')
+                                    // var modifiedImageUrl = [imageUrl.slice(0, position), suffix, imageUrl.slice(position)].join('')
         
                                     firebase.database().ref(`Users/Staff/${getUser()}/`).update({
-                                        profileUrl: modifiedImageUrl
+                                        profileUrl: profilePictureUrl
                                     }).then(error => {
                                         if (error) {
                                             console.log(error)
