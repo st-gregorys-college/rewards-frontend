@@ -54,6 +54,8 @@ function isStudent() {
     notificationPermission()
     changeStageChallengeDropdown()
     enableTotalsButton()
+    
+    document.getElementById('dev-mode').style = "grid-column: 1 / 3; margin-bottom: 0; display: block;"
 }
 
 function isStaff() {
