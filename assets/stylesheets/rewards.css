@@ -6,13 +6,9 @@
     box-shadow: 0 0 7px #555;
   }
 
-  .rewards-card-title {
-    height: 48px
-  }
-
   .wrapper {
     display: grid;
-    grid-template-columns: repeat(auto-fill, 200px);
+    grid-template-columns: repeat(auto-fill, 400px);
     grid-auto-rows: 200px;
     gap: 10px;
     margin:18px;
@@ -20,4 +16,10 @@
 
   .btn-redeem{
     display: none;
+  }
+
+  .rewards-images {
+    float: right;
+    width: auto;
+    height: 100px;
   }
