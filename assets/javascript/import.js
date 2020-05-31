@@ -150,7 +150,6 @@ function parseMeritContent(meritFile, sendEmail) {
     //var studentEmailAddress = element.StudentNumber + '@stgregs.nsw.edu.au'
 
     firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
-      const positiveMeritWorth = 1
       var updatedPoints = snapshot.val().Points + positiveMeritWorth
 
       firebase.database().ref(`Users/Students/${element.StudentNumber}`).update({

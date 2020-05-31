@@ -12,3 +12,9 @@
 
 var localStorage = window.localStorage
 var allStudentsData = []
+
+var positiveMeritWorth = 0
+
+firebase.database().ref('Items/PositiveMerit/Value').on('value', snapshot => {
+    positiveMeritWorth = parseInt(snapshot.val())
+})
