@@ -140,24 +140,7 @@
 
                     <div class="input-group mb-3">
                         <div class="input-group-prepend">
-                            <div class="dropdown query-selector">
-                                <button class="btn btn-secondary dropdown-toggle" type="button" id="dataTypeDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                  Data Type
-                                </button>
-                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                  <a class="dropdown-item" onclick="dataTypeDropdown('Points')">Points</a>
-                                  <a class="dropdown-item" onclick="dataTypeDropdown('Reasons')">Reasons</a>
-                                </div>
-                            </div>
-
-                            <div class="dropdown query-selector" id="reason-dropdown" style="display: none;">
-                                <button class="btn btn-secondary dropdown-toggle" type="button" id="reasonDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                   Reasons
-                                </button>
-                                <div class="dropdown-menu" id="reason-dropdown-list" aria-labelledby="dropdownMenuButton"></div>
-                            </div>
-    
-                            <div class="dropdown query-selector" id="operator-dropdown" style="display: none;">
+                            <div class="dropdown query-selector" id="operator-dropdown">
                                 <button class="btn btn-secondary dropdown-toggle" type="button" id="operatorDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                    Operator
                                 </button>
@@ -168,7 +151,7 @@
                                 </div>
                             </div>
     
-                            <input type="number" class="form-control query-selector" id="valueInput" placeholder="Value" style="display: none;">
+                            <input type="number" class="form-control query-selector" id="valueInput" placeholder="Value">
                         </div>
                         <button class="btn btn-primary" style="border-radius: 4px;" onclick="queryStudents()">Query</button>
                     </div>
@@ -193,6 +176,8 @@
                         <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="makeUserAdministrator(true)">Add Admin</button>
                         <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="makeUserAdministrator(false)">Remove Admin</button>
                     </div>
+
+                    <div id="administrator-list"></div>
 
                     <p style="display: none" id="make-admin-error">Undefined Error</p>
                 </div>
