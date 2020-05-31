@@ -57,10 +57,12 @@ function addPoints() {
 function addReasons() {
     var reason = document.getElementById('reasonsField').value
 
-    if (reason != null) {
+    if (reason != "") {
         database.ref('/Items/Reasons/').push(reason)
         database.getElementById('reasonsField').value = ""
         showElement('reasons-error')
+    } else {
+        alert('Please enter a valid reason!')
     }
 }
 
