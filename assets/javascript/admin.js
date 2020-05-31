@@ -50,7 +50,8 @@ function addReasons() {
     if (reason != "") {
         database.ref('/Items/Reasons/').push(reason)
         document.getElementById('reasonsField').value = ""
-        showElement('reasons-error')
+        document.getElementById('reasons-error').style = 'display: block; color: green; font-size: 12px; margin-bottom: 10px;'
+        document.getElementById('reasons-error').innerText = 'Added reason: ' + reason
     } else {
         alert('Please enter a valid reason!')
     }
@@ -58,6 +59,19 @@ function addReasons() {
 
 function removeReason(itemIndex) {
     firebase.database().ref(`Items/Reasons/${itemIndex}/`).remove()
+}
+
+function updatePositiveMeritValue() {
+    var newValue = parseInt(document.getElementById('positiveMeritField').value)
+
+    if (newValue != "") {
+        firebase.database().ref('Items/PositiveMerit/').update({
+            Value: newValue
+        })
+
+        document.getElementById('positive-merit-error').style = 'display: block; color: green; font-size: 12px; margin-bottom: 0px;'
+        document.getElementById('positive-merit-error').innerText = "Updated positive merit value to: " + newValue
+    }
 }
 
 function removePoint(itemIndex, itemText) {
