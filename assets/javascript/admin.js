@@ -1,6 +1,20 @@
 function runLoad() {
     getPoints()
     getRewards()
+    getAllStudents()
+}
+
+var allStudents = []
+
+function getAllStudents() {
+    var index = 0
+    
+    database.ref('Users/Students/').on('value', snapshot => {
+        snapshot.forEach(student => {
+            allStudents[index] = {Points: student.val().Points, Name: student.val().Name, StudentNumber: student.val().StudentNumber, YearGroup: student.val().YearGroup}
+            index++
+        })
+    })
 }
 
 function getPoints() {
@@ -23,12 +37,15 @@ function getRewards() {
     database.ref('/Items/Reasons').on('value', function(snapshot) {
         var index = 1
         var reasonsHTML = ''
+        var reasonDropdownHTML = ''
 
         snapshot.forEach(function(childSnapshot) {
             reasonsHTML += `<div class="alert alert-primary points-fields list-item" onclick="removeReason('${childSnapshot.key}')">${index}. <strong>${childSnapshot.val()}</strong></div>`
+            reasonDropdownHTML += `<a class="dropdown-item" onclick="reasonDropdown('${childSnapshot.val()}')">${childSnapshot.val()}</a>`
             index++
         })
 
+        document.getElementById(`reason-dropdown-list`).innerHTML = reasonDropdownHTML
         document.getElementById(`reasonsList`).innerHTML = reasonsHTML
         document.getElementById('reasons-loader').style = 'display: none'
     })
@@ -145,5 +162,101 @@ function exportData(type) {
         document.body.appendChild(link); // Required for FF
         link.click();
     })
+}
+
+var pointsSelected = false
+var operator = ''
+
+function dataTypeDropdown(itemText) {
+    document.getElementById('dataTypeDropdown').innerHTML = `Data Type: <strong>${itemText}</strong>`
+
+    if (itemText == "Reasons") {
+        document.getElementById('reason-dropdown').style = 'display: block;'
+        document.getElementById('operator-dropdown').style = 'display: none;'
+        document.getElementById('valueInput').style = 'display: none'
+
+        pointsSelected = false
+    } else {
+        document.getElementById('reason-dropdown').style = 'display: none;'
+        document.getElementById('operator-dropdown').style = 'display: block;'
+        document.getElementById('valueInput').style = 'display: block'
+
+        pointsSelected = true
+    }
+}
+
+function reasonDropdown(itemText) {
+    document.getElementById('reasonDropdown').innerHTML = `Reason: <strong>${itemText}</strong>`
+}
+
+function operatorDropdown(itemText) {
+    document.getElementById('operatorDropdown').innerHTML = `Operator: <strong>${itemText}</strong>`
     
+    operator = itemText
+}
+
+function queryStudents() {
+    var inputValue = document.getElementById('valueInput').value
+    var queryStudents = []
+    var index = 0
+    var queryHTML = ''
+
+    if (inputValue != '') {
+        if (pointsSelected = true) {
+            if (operator == "Greater than") {
+                allStudents.forEach(student => {
+                    if (student.Points > inputValue) {
+                        var firstName = student.Name.substring(0, student.Name.indexOf(' '))
+                        var lastName = student.Name.substring(student.Name.indexOf(' '), student.Name.length)
+
+                        queryStudents[index] = {Points: student.Points, FirstName: firstName, LastName: lastName, StudentNumber: student.StudentNumber, YearGroup: student.YearGroup}
+                        index++
+                    }
+                })
+
+                // Sort students via their last name
+                queryStudents.sort(sortArrayByKey("LastName"))
+
+                queryStudents.forEach(student => {
+                    queryHTML += `<div class="alert alert-primary" style="font-size: 14px"><strong>${student.LastName} ${student.FirstName}</strong> (${student.StudentNumber}) - Year ${student.YearGroup} - Points ${student.Points}</div>`
+                })
+            } else if (operator == "Less than") {
+                allStudents.forEach(student => {
+                    if (student.Points < inputValue) {
+                        var firstName = student.Name.substring(0, student.Name.indexOf(' '))
+                        var lastName = student.Name.substring(student.Name.indexOf(' '), student.Name.length)
+
+                        queryStudents[index] = {Points: student.Points, FirstName: firstName, LastName: lastName, StudentNumber: student.StudentNumber, YearGroup: student.YearGroup}
+                        index++
+                    }
+                })
+
+                // Sort students via their last name
+                queryStudents.sort(sortArrayByKey("LastName"))
+
+                queryStudents.forEach(student => {
+                    queryHTML += `<div class="alert alert-primary" style="font-size: 14px"><strong>${student.LastName} ${student.FirstName}</strong> (${student.StudentNumber}) - Year ${student.YearGroup} - Points ${student.Points}</div>`
+                })
+            } else if (operator == "Equal to") {
+                allStudents.forEach(student => {
+                    if (student.Points == inputValue) {
+                        var firstName = student.Name.substring(0, student.Name.indexOf(' '))
+                        var lastName = student.Name.substring(student.Name.indexOf(' '), student.Name.length)
+
+                        queryStudents[index] = {Points: student.Points, FirstName: firstName, LastName: lastName, StudentNumber: student.StudentNumber, YearGroup: student.YearGroup}
+                        index++
+                    }
+                })
+
+                // Sort students via their last name
+                queryStudents.sort(sortArrayByKey("LastName"))
+
+                queryStudents.forEach(student => {
+                    queryHTML += `<div class="alert alert-primary" style="font-size: 14px"><strong>${student.LastName} ${student.FirstName}</strong> (${student.StudentNumber}) - Year ${student.YearGroup} - Points ${student.Points}</div>`
+                })
+            }
+
+            document.getElementById('student-query-list').innerHTML = queryHTML
+        }
+    }
 }

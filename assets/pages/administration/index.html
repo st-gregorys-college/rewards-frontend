@@ -134,15 +134,82 @@
 
         <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px; margin-bottom: 10px;">
             <div class="card card-panel">
+                <div class="card-header card-title">Student Query</div>
+                <div class="card-body">
+                    <p class="card-text">Returns a list of students based on a set of specified criteria.</p>
+
+                    <div class="input-group mb-3">
+                        <div class="input-group-prepend">
+                            <div class="dropdown query-selector">
+                                <button class="btn btn-secondary dropdown-toggle" type="button" id="dataTypeDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                  Data Type
+                                </button>
+                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                  <a class="dropdown-item" onclick="dataTypeDropdown('Points')">Points</a>
+                                  <a class="dropdown-item" onclick="dataTypeDropdown('Reasons')">Reasons</a>
+                                </div>
+                            </div>
+
+                            <div class="dropdown query-selector" id="reason-dropdown" style="display: none;">
+                                <button class="btn btn-secondary dropdown-toggle" type="button" id="reasonDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                   Reasons
+                                </button>
+                                <div class="dropdown-menu" id="reason-dropdown-list" aria-labelledby="dropdownMenuButton"></div>
+                            </div>
+    
+                            <div class="dropdown query-selector" id="operator-dropdown" style="display: none;">
+                                <button class="btn btn-secondary dropdown-toggle" type="button" id="operatorDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                   Operator
+                                </button>
+                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                  <a class="dropdown-item" onclick="operatorDropdown('Greater than')">Greater than</a>
+                                  <a class="dropdown-item" onclick="operatorDropdown('Less than')">Less than</a>
+                                  <a class="dropdown-item" onclick="operatorDropdown('Equal to')">Equal to</a>
+                                </div>
+                            </div>
+    
+                            <input type="number" class="form-control query-selector" id="valueInput" placeholder="Value" style="display: none;">
+                        </div>
+                        <button class="btn btn-primary" style="border-radius: 4px;" onclick="queryStudents()">Query</button>
+                    </div>
+                    
+                    <div id="student-query-list" style="max-height: 500px; overflow-y: scroll; overflow-x: hidden;"></div>
+
+                    <p class="error" id="student-query-error">Undefined Error</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px; margin-bottom: 10px;">
+            <div class="card card-panel">
+                <div class="card-header card-title">Administrator Access</div>
+                <div class="card-body">
+                    <p class="card-text">Change a user's access level. This setting can only be applied to staff.</p>
+
+                    <div class="input-group mb-3">
+                        <div class="input-group-prepend">
+                            <input type="text" class="form-control" placeholder="Username" id="userInputField" style="border-radius: 4px;">
+                        </div>
+                        <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="makeUserAdministrator(true)">Add Admin</button>
+                        <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="makeUserAdministrator(false)">Remove Admin</button>
+                    </div>
+
+                    <p style="display: none" id="make-admin-error">Undefined Error</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px; margin-bottom: 10px;">
+            <div class="card card-panel">
                 <div class="card-header card-title">Positive Merits</div>
                 <div class="card-body">
                     <p class="card-text">Specify a value of a single positive merit</p>
 
                     <div class="input-group mb-3">
                         <div class="input-group-prepend">
-                            <button class="btn btn-primary" style="margin-right: 14px; border-radius: 4px;" onclick="updatePositiveMeritValue()">Update</button>
+                            <input type="text" class="form-control" placeholder="Positive Merit Value" id="positiveMeritField" style="border-radius: 4px;">
                         </div>
-                        <input type="text" class="form-control" placeholder="Positive Merit Value" id="positiveMeritField" style="border-radius: 4px;">
+                        <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="updatePositiveMeritValue()">Update</button>
                     </div>
 
                     <p style="display: none" id="positive-merit-error">Undefined Error</p>
@@ -194,9 +261,9 @@
 
                     <div class="input-group mb-3">
                         <div class="input-group-prepend">
-                            <button class="btn btn-primary" style="margin-right: 14px; border-radius: 4px;" onclick="addReasons()">Add</button>
+                            <input type="text" class="form-control" placeholder="Reward Name" id="reasonsField" style="border-radius: 4px;">
                         </div>
-                        <input type="text" class="form-control" placeholder="Rewards dropdown options" id="reasonsField" style="border-radius: 4px;">
+                        <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="addReasons()">Add</button>
                     </div>
 
                     <p class="error message-green" style="color: green;" id="reasons-error">Successfully added reason dropdown item</p>
