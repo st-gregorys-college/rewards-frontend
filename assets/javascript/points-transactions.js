@@ -1,3 +1,15 @@
+//!  ------------------------------------------------------------------------------------------
+//!
+//!  point-transactions.js
+//!  St Gregory's College Rewards Web Application
+//!
+//!  Developed by Cooper Beltrami and Robert Bisset
+//!  Copyright (c) 2020 Cooper Beltrami & Robert Bisset All Rights Reserved.
+//!
+//!  This code is licenced between Cooper Beltrami, Robert Bisset and St Gregory's College
+//!
+//!  ------------------------------------------------------------------------------------------
+
 function updateStudentData(elementId) {
   var studentNumber = studentData[elementId][1]
   var studentName = studentData[elementId][0]
@@ -11,15 +23,6 @@ function updateStudentData(elementId) {
   var databaseReference = database.ref('Users/Students/').child(studentNumber)
   var logStudentReference = database.ref('Logs/Students').child(studentNumber)
   var logStaffReference = database.ref('Logs/Staff/').child(staff)
-
-  // Determine where to get the point input from
-  // if (document.getElementById(`coinDropDown${elementId}`).innerText == 'Other') {
-  //   // Custom point input
-  //   points = parseInt(document.getElementById(`coinInput${elementId}`).value)
-  // } else {
-  //   // Dropdown point input
-  //   points = parseInt(document.getElementById('coinDropDown' + elementId).innerText.replace('Points: +', ''))
-  // }
 
   // Determine where to get the reason input from
   if (document.getElementById(`reasonDropDown${elementId}`).innerText == 'Other') {

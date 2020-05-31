@@ -204,6 +204,7 @@ function queryStudents() {
         if (operator == "Greater than") {
             allStudents.forEach(student => {
                 if (student.Points > inputValue) {
+                    console.log(student.Points)
                     var firstName = student.Name.substring(0, student.Name.indexOf(' '))
                     var lastName = student.Name.substring(student.Name.indexOf(' '), student.Name.length)
 
@@ -274,4 +275,22 @@ function addAdministrator() {
 
         document.getElementById('userInputField').value = ""
     }
+}
+
+function syncProfilePictures() {
+    allStudents.forEach(student => {
+        var studentNumber = student.StudentNumber
+
+        try {
+            firebase.storage().ref(`student-profile-pictures/${studentNumber}.jpg`).getDownloadURL().then(url => {
+                console.log(url)
+    
+                firebase.database().ref(`Users/Students/${studentNumber}/`).update({
+                    profileUrl: url
+                })
+            })
+        } catch {
+            console.log('Profile picture does not exist!')
+        }
+    })
 }

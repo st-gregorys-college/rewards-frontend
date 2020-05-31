@@ -138,10 +138,12 @@ function writeDatabaseLog(staff, student, points, time, reason, studentnumber, s
 
 function updatePoints(databaseReference, points, isQrRequest) {
     databaseReference.once('value', function(snapshot) {
-        var updatedPoints = parseInt(snapshot.child('Points').val(), 10) + parseInt(points)
+        var updatedPoints = parseInt(snapshot.val().Points) + parseInt(points)
+        var updatedTotalPoints = parseInt(snapshot.val().TotalPoints) + parseInt(points)
 
         databaseReference.update({
-            Points: updatedPoints
+            Points: updatedPoints,
+            TotalPoints: updatedTotalPoints
         }, function(error) {
             if (error == null) {
               document.getElementById('displayModalButton').click()

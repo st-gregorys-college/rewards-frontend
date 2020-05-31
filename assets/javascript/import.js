@@ -1,10 +1,14 @@
-//
-//  upload.js
-//  St Gregory's College Wellbeing Application
-//
-//  Created by Cooper Beltrami on 09/02/2020
-//  Copyright (c) 2020 Cooper Beltrami All Rights Reserved.
-//
+//!  ------------------------------------------------------------------------------------------
+//!
+//!  import.js
+//!  St Gregory's College Rewards Web Application
+//!
+//!  Developed by Cooper Beltrami and Robert Bisset
+//!  Copyright (c) 2020 Cooper Beltrami & Robert Bisset All Rights Reserved.
+//!
+//!  This code is licenced between Cooper Beltrami, Robert Bisset and St Gregory's College
+//!
+//!  ------------------------------------------------------------------------------------------
 
 function uploadCancelled() {
   // Refresh page in case user wants to try again
@@ -74,6 +78,7 @@ function parseString(parsedString) {
             Name: element.Name,
             StudentNumber: element.StudentNumber,
             Points: 0,
+            TotalPoints: 0,
           })
         } else {          
           firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
@@ -146,9 +151,11 @@ function parseMeritContent(meritFile, sendEmail) {
 
     firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
       var updatedPoints = snapshot.val().Points + positiveMeritWorth
+      var updatedTotalPoints = snapshot.val().TotalPoints + positiveMeritWorth
 
       firebase.database().ref(`Users/Students/${element.StudentNumber}`).update({
-        Points: updatedPoints
+        Points: updatedPoints,
+        TotalPoints: updatedTotalPoints
       })
 
       // Write database logs
@@ -164,7 +171,7 @@ function parseMeritContent(meritFile, sendEmail) {
         Emailed: sendEmail
       })
 
-      database.ref(`Logs/Staff/Positive_Merits/${teacherCode}`).push({
+      database.ref(`Logs/Positive_Merits/${teacherCode}`).push({
         Reason: "Positive Merit",
         TeacherComment: element.TeacherMessage,
         Subject: element.Subject,

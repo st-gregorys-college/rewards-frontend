@@ -28,6 +28,7 @@ firebase.analytics()
 
 // Initialise Firebase SDK Services
 const database = firebase.database()
+const storage = firebase.storage()
 const messaging = firebase.messaging()
 const performance = firebase.performance()
 const remoteConfig = firebase.remoteConfig()

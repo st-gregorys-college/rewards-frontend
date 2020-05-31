@@ -119,6 +119,19 @@
 
         <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px;">
             <div class="card card-panel">
+                <div class="card-header card-title">Sync Student Profile Pictures</div>
+                <div class="card-body">
+                    <p class="card-text">Add the student's profile picture URL to their database record. <strong>Only to be used when profile pictures are updated or re-imported!</strong></p>
+
+                    <button class="btn btn-danger" onclick="syncProfilePictures()">Sync Profile Pictures</button>
+
+                    <p class="error" id="sync-profile-pictures-error">Undefined Error</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px;">
+            <div class="card card-panel">
                 <div class="card-header card-title">Export Data</div>
                 <div class="card-body">
                     <p class="card-text">Export data to a Microsoft Excel (CSV) file.</p>
@@ -339,8 +352,8 @@
                  </div>
                      <div class="modal-footer">
                          <button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="uploadCancelled()">Cancel</button>
-                         <button type="button" class="btn btn-primary" data-dismiss="modal" onclick="parseMeritContent(parsedString, false)">Import</button>
-                         <button type="button" class="btn btn-primary" data-dismiss="modal" onclick="parseMeritContent(parsedString, true)">Import & Email</button>
+                         <button type="button" class="btn btn-primary" data-dismiss="modal" onclick="parseMeritContent(parsedString, false)">Import Data</button>
+                         <button type="button" class="btn btn-danger" data-dismiss="modal" onclick="parseMeritContent(parsedString, true)">Import & Email</button>
                      </div>
                  </div>
              </div>
@@ -356,7 +369,7 @@
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-messaging.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-performance.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-remote-config.js"></script>
-
+        <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-storage.js"></script>
 
         <!-- Local scripts -->
         <script src="/assets/javascript/firebase-configuration.js"></script>

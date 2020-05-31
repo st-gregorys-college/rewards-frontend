@@ -1,3 +1,15 @@
+//!  ------------------------------------------------------------------------------------------
+//!
+//!  rewards.js
+//!  St Gregory's College Rewards Web Application
+//!
+//!  Developed by Cooper Beltrami and Robert Bisset
+//!  Copyright (c) 2020 Cooper Beltrami & Robert Bisset All Rights Reserved.
+//!
+//!  This code is licenced between Cooper Beltrami, Robert Bisset and St Gregory's College
+//!
+//!  ------------------------------------------------------------------------------------------
+
 var selectedReward
 var selectedRewardPoints
 
@@ -55,14 +67,12 @@ function redeemRewardConfirmed() {
             <a href="rewards.stgregs.nsw.edu.au">St Greg's Rewards</a>`
         }).then(
           console.log('Email sent!')
-        );
+        )
     
-        // Take away the points from the user
-        var databaseRef = database.ref('Users/Students/').child(getUser(false))
-        
-        databaseRef.once('value', function(snapshot) {
+        // Update user points - take away user 
+        firebase.database().ref(`Users/Students/${getUser()}`).once('value', snapshot => {
             newPointsValue = snapshot.val().Points - selectedRewardPoints
-            databaseRef.update({
+            firebase.database().ref(`Users/Students/${getUser()}`).update({
                 Points: newPointsValue
             })
         })
