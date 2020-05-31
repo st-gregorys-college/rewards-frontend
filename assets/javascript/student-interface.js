@@ -1,3 +1,15 @@
+//!  ------------------------------------------------------------------------------------------
+//!
+//!  student-interface.js
+//!  St Gregory's College Rewards Web Application
+//!
+//!  Developed by Cooper Beltrami and Robert Bisset
+//!  Copyright (c) 2020 Cooper Beltrami & Robert Bisset All Rights Reserved.
+//!
+//!  This code is licenced between Cooper Beltrami, Robert Bisset and St Gregory's College
+//!
+//!  ------------------------------------------------------------------------------------------
+
 function loadStudentInterface() {
     hideElement('searchInterface')
 }
@@ -63,4 +75,30 @@ function filterRecentPoints() {
     document.getElementById('recent-points-button').innerText = 'View Filtered'
     filtered = false
   }
+}
+
+function enableTotalsButton() {
+  firebase.database().ref(`Users/Students/${getUser()}/Points`).on('value', snapshot => {
+      if (snapshot.val() == 0) {
+          console.log('No Points')
+          document.getElementById('recent-points-button').style = "display: none; outline: none;"
+      } else {
+          document.getElementById('recent-points-button').style = "display: block; outline: none;"
+      }
+  })
+}
+
+function changeStageChallengeDropdown() {
+  database.ref('Users/Students/').child(getUser()).once('value', function(snapshot) {
+      var yearGroup = snapshot.val().YearGroup
+      var dropdown = document.getElementById('stageSelection')
+
+      if (yearGroup == 12 || yearGroup == 11) {
+          dropdown.value = "6"
+      } else if (yearGroup == 10 || yearGroup == 9) {
+          dropdown.value = "5"
+      } else if (yearGroup == 8 || yearGroup == 7) {
+          dropdown.value = "4"
+      }
+  })
 }

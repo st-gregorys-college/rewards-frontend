@@ -1,10 +1,14 @@
-//
-//  upload.js
-//  St Gregory's College Wellbeing Application
-//
-//  Created by Cooper Beltrami on 09/02/2020
-//  Copyright (c) 2020 Cooper Beltrami All Rights Reserved.
-//
+//!  ------------------------------------------------------------------------------------------
+//!
+//!  import.js
+//!  St Gregory's College Rewards Web Application
+//!
+//!  Developed by Cooper Beltrami and Robert Bisset
+//!  Copyright (c) 2020 Cooper Beltrami & Robert Bisset All Rights Reserved.
+//!
+//!  This code is licenced between Cooper Beltrami, Robert Bisset and St Gregory's College
+//!
+//!  ------------------------------------------------------------------------------------------
 
 function uploadCancelled() {
   // Refresh page in case user wants to try again
@@ -74,6 +78,7 @@ function parseString(parsedString) {
             Name: element.Name,
             StudentNumber: element.StudentNumber,
             Points: 0,
+            TotalPoints: 0,
           })
         } else {          
           firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
@@ -135,9 +140,6 @@ function parseMeritContent(meritFile, sendEmail) {
   var fileData = meritFile.data
   var studentMerits = []
 
-
-
-
   for (i = 1; i < fileData.length -1; i++) {
     studentMerits.push({StudentNumber: fileData[i][0], Date: fileData[i][1], Subject: fileData[i][8], TeacherMessage: fileData[i][12], Teacher: fileData[i][17]})
   }
@@ -145,16 +147,15 @@ function parseMeritContent(meritFile, sendEmail) {
   studentMerits.forEach(element => {
     var teacherFirstName = element.Teacher.replace(`'`, '').substring(element.Teacher.indexOf(' '), element.Teacher.length).toLowerCase().replace(' ', '')
     var teacherLastName = element.Teacher.replace(',', '').substring(0, element.Teacher.indexOf(' ')).toLowerCase().replace(' ', '')
-    var teacherCode = teacherFirstName.substring(0, 1) + teacherLastName 
-
-    //var studentEmailAddress = element.StudentNumber + '@stgregs.nsw.edu.au'
+    var teacherCode = teacherFirstName.substring(0, 1) + teacherLastName
 
     firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
-      const positiveMeritWorth = 1
       var updatedPoints = snapshot.val().Points + positiveMeritWorth
+      var updatedTotalPoints = snapshot.val().TotalPoints + positiveMeritWorth
 
       firebase.database().ref(`Users/Students/${element.StudentNumber}`).update({
-        Points: updatedPoints
+        Points: updatedPoints,
+        TotalPoints: updatedTotalPoints
       })
 
       // Write database logs
@@ -170,7 +171,7 @@ function parseMeritContent(meritFile, sendEmail) {
         Emailed: sendEmail
       })
 
-      database.ref(`Logs/Staff/Positive_Merits/${teacherCode}`).push({
+      database.ref(`Logs/Positive_Merits/${teacherCode}`).push({
         Reason: "Positive Merit",
         TeacherComment: element.TeacherMessage,
         Subject: element.Subject,

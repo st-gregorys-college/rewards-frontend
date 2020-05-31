@@ -138,10 +138,12 @@ function writeDatabaseLog(staff, student, points, time, reason, studentnumber, s
 
 function updatePoints(databaseReference, points, isQrRequest) {
     databaseReference.once('value', function(snapshot) {
-        var updatedPoints = parseInt(snapshot.child('Points').val(), 10) + parseInt(points)
+        var updatedPoints = parseInt(snapshot.val().Points) + parseInt(points)
+        var updatedTotalPoints = parseInt(snapshot.val().TotalPoints) + parseInt(points)
 
         databaseReference.update({
-            Points: updatedPoints
+            Points: updatedPoints,
+            TotalPoints: updatedTotalPoints
         }, function(error) {
             if (error == null) {
               document.getElementById('displayModalButton').click()
@@ -166,20 +168,17 @@ function refreshAfterAddingPoints() {
 
 function addStaff(user) {
     var queryReference = database.ref('Users/Staff/' + getUser().toLowerCase())
-    var userId = getLocalStorageItem('userId')
 
     // Check user type
-    if (user == 'bvetrano' || user == 'pputland' || user == 'rbisset' || user == 'administrator') {
+    if (user == 'administrator') {
         // Create database node
         queryReference.update({
-          isAdministrator: true,
-          userId: userId
+          isAdministrator: true
       })
     }else{
       // Create database node
       queryReference.update({
-        isAdministrator: false,
-        userId: userId
+        isAdministrator: false
       })
     }
 

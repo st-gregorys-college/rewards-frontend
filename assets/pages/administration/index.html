@@ -84,7 +84,7 @@
         </div>
 
         <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px;">
-            <div class="card">
+            <div class="card card-panel">
                 <div class="card-header card-title">Import Student</div>
                 <div class="card-body">
                     <p class="card-text">Import student data from a <strong>Microsoft Excel (CSV)</strong> file. The file should include the students <strong>Student Number, Year Group, Full Name</strong> and <strong>Homeroom Code</strong>.</p>
@@ -101,7 +101,7 @@
         </div>
 
         <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px;">
-            <div class="card">
+            <div class="card card-panel">
                 <div class="card-header card-title">Import Positive Merits</div>
                 <div class="card-body">
                     <p class="card-text">Import positive merits from a <strong>Microsoft Excel (CSV)</strong> file. The file should include the students <strong>Student Number, Date, Subject, Description </strong> and <strong>Teacher</strong>.</p>
@@ -118,7 +118,20 @@
         </div>
 
         <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px;">
-            <div class="card">
+            <div class="card card-panel">
+                <div class="card-header card-title">Sync Student Profile Pictures</div>
+                <div class="card-body">
+                    <p class="card-text">Add the student's profile picture URL to their database record. <strong>Only to be used when profile pictures are updated or re-imported!</strong></p>
+
+                    <button class="btn btn-danger" onclick="syncProfilePictures()">Sync Profile Pictures</button>
+
+                    <p class="error" id="sync-profile-pictures-error">Undefined Error</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px;">
+            <div class="card card-panel">
                 <div class="card-header card-title">Export Data</div>
                 <div class="card-body">
                     <p class="card-text">Export data to a Microsoft Excel (CSV) file.</p>
@@ -132,8 +145,78 @@
             </div>
         </div>
 
+        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px; margin-bottom: 10px;">
+            <div class="card card-panel">
+                <div class="card-header card-title">Student Query</div>
+                <div class="card-body">
+                    <p class="card-text">Returns a list of students based on a set of specified criteria.</p>
+
+                    <div class="input-group mb-3">
+                        <div class="input-group-prepend">
+                            <div class="dropdown query-selector" id="operator-dropdown">
+                                <button class="btn btn-secondary dropdown-toggle" type="button" id="operatorDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                   Operator
+                                </button>
+                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                  <a class="dropdown-item" onclick="operatorDropdown('Greater than')">Greater than</a>
+                                  <a class="dropdown-item" onclick="operatorDropdown('Less than')">Less than</a>
+                                  <a class="dropdown-item" onclick="operatorDropdown('Equal to')">Equal to</a>
+                                </div>
+                            </div>
+    
+                            <input type="number" class="form-control query-selector" id="valueInput" placeholder="Value">
+                        </div>
+                        <button class="btn btn-primary" style="border-radius: 4px;" onclick="queryStudents()">Query</button>
+                    </div>
+                    
+                    <div id="student-query-list" style="max-height: 500px; overflow-y: scroll; overflow-x: hidden;"></div>
+
+                    <p class="error" id="student-query-error">Undefined Error</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px; margin-bottom: 10px;">
+            <div class="card card-panel">
+                <div class="card-header card-title">Administrator Access</div>
+                <div class="card-body">
+                    <p class="card-text">Change a user's access level. This setting can only be applied to staff.</p>
+
+                    <div class="input-group mb-3">
+                        <div class="input-group-prepend">
+                            <input type="text" class="form-control" placeholder="Username" id="userInputField" style="border-radius: 4px;">
+                        </div>
+                        <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="addAdministrator()">Add Admin</button>
+                    </div>
+                    <div class="loader-small" id="administrator-loader"></div>
+
+                    <div id="administrator-list"></div>
+
+                    <p style="display: none" id="administrator-access-error">Undefined Error</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px; margin-bottom: 10px;">
+            <div class="card card-panel">
+                <div class="card-header card-title">Positive Merits</div>
+                <div class="card-body">
+                    <p class="card-text">Specify a value of a single positive merit</p>
+
+                    <div class="input-group mb-3">
+                        <div class="input-group-prepend">
+                            <input type="text" class="form-control" placeholder="Positive Merit Value" id="positiveMeritField" style="border-radius: 4px;">
+                        </div>
+                        <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="updatePositiveMeritValue()">Update</button>
+                    </div>
+
+                    <p style="display: none" id="positive-merit-error">Undefined Error</p>
+                </div>
+            </div>
+        </div>
+
         <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px; display: none;">
-            <div class="card">
+            <div class="card card-panel">
                 <div class="card-header card-title">Points Fields</div>
                 <div class="card-body">
                     <p class="card-text">Add or remove points selection dropdown fields.</p>
@@ -169,43 +252,29 @@
         </div>
 
         <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px; margin-bottom: 10px;">
-            <div class="card">
+            <div class="card card-panel">
                 <div class="card-header card-title">Rewards Fields</div>
                 <div class="card-body">
                     <p class="card-text">Add or remove rewards selection dropdown fields.</p>
 
                     <div class="input-group mb-3">
                         <div class="input-group-prepend">
-                            <button class="btn btn-primary" style="margin-right: 14px; border-radius: 4px;" onclick="addReasons()">Add</button>
+                            <input type="text" class="form-control" placeholder="Reward Name" id="reasonsField" style="border-radius: 4px;">
                         </div>
-                        <input type="text" class="form-control" placeholder="Rewards dropdown options" id="reasonsField" style="border-radius: 4px;">
+                        <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="addReasons()">Add</button>
                     </div>
 
-                    <p class="error message-green" id="reasons-error">Successfully added reason dropdown item</p>
+                    <p class="error message-green" style="color: green;" id="reasons-error">Successfully added reason dropdown item</p>
 
                     <div class="loader-small" id="reasons-loader"></div>
 
-                    <div id="reasonsList-1"></div>
-                    <div id="reasonsList-2"></div>
-                    <div id="reasonsList-3"></div>
-                    <div id="reasonsList-4"></div>
-                    <div id="reasonsList-5"></div>
-                    <div id="reasonsList-6"></div>
-                    <div id="reasonsList-7"></div>
-                    <div id="reasonsList-8"></div>
-                    <div id="reasonsList-9"></div>
-                    <div id="reasonsList-10"></div>
-                    <div id="reasonsList-11"></div>
-                    <div id="reasonsList-12"></div>
-                    <div id="reasonsList-13"></div>
-                    <div id="reasonsList-14"></div>
-                    <div id="reasonsList-15"></div>
+                    <div id="reasonsList"></div>
                 </div>
             </div>
         </div>
 
         <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px; margin-bottom: 10px; display: none;">
-            <div class="card">
+            <div class="card card-panel">
                 <div class="card-header card-title">Caught Errors</div>
                 <div class="card-body">
                     <p class="card-text">Export error data to a Microsoft Excel (CSV) file. </br>The file will be formatted in the following manner: <strong>StudentNumber, FirstName, LastName, YearGroup, Points.</strong></p>
@@ -283,8 +352,8 @@
                  </div>
                      <div class="modal-footer">
                          <button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="uploadCancelled()">Cancel</button>
-                         <button type="button" class="btn btn-primary" data-dismiss="modal" onclick="parseMeritContent(parsedString, false)">Import</button>
-                         <button type="button" class="btn btn-primary" data-dismiss="modal" onclick="parseMeritContent(parsedString, true)">Import & Email</button>
+                         <button type="button" class="btn btn-primary" data-dismiss="modal" onclick="parseMeritContent(parsedString, false)">Import Data</button>
+                         <button type="button" class="btn btn-danger" data-dismiss="modal" onclick="parseMeritContent(parsedString, true)">Import & Email</button>
                      </div>
                  </div>
              </div>
@@ -300,7 +369,7 @@
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-messaging.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-performance.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-remote-config.js"></script>
-
+        <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-storage.js"></script>
 
         <!-- Local scripts -->
         <script src="/assets/javascript/firebase-configuration.js"></script>

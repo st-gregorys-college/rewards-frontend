@@ -90,7 +90,6 @@
             <div class="bar bar2"></div>
         </div>
 
-
         <div class="wrapper student-interface">
         <!-- Student search interface -->
             <div class="container-fluid search-interface" style="grid-column: 1 / 3">
@@ -150,10 +149,10 @@
                         <!-- Sub headings -->
                         <div class="recent-points-subheadings" id="recentPoints-Headings" style="display: none;">
                             <div class="row last-ten-points-headings">
-                                <div class="col-4 sub-title truncate">Name</div>
+                                <div class="col-3 sub-title truncate">Name</div>
                                 <!-- <div class="col-2 sub-title truncate">Points</div> -->
-                                <div class="col-4 sub-title truncate">Reason</div>
-                                <div class="col-4 sub-title truncate">Time</div>
+                                <div class="col-6 sub-title truncate">Reason</div>
+                                <div class="col-3 sub-title truncate">Time</div>
                             </div>
                         </div>
 
@@ -442,7 +441,16 @@
                 </div>
                 <div id="profileModal" class="modal-body">
                     <div id="profile-data">
-                        <img id="profile-picture" style="width: 80px; height: 80px; border-radius: 50%; float:left; margin-right: 20px;"></img>
+                        <img id="profile-picture" class="profile-image"></img>
+
+                        <svg width="0" height="0">
+                            <defs>
+                              <clipPath id="profileClip" style="margin-top: -100px;">
+                                <circle id="profileImageClip"r="45" cy="50" cx="45" />
+                              </clipPath>
+                            </defs>
+                          </svg>
+
                         <div>
                             <p id="profile-name" style="font-size: 15px; margin-bottom: 2px; font-weight: 600; margin-top: -2px;"></p>
                             <p id="profile-points" style="font-size: 13px; margin-bottom: 2px;"></p>
@@ -485,6 +493,7 @@
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-messaging.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-performance.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-remote-config.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-storage.js"></script>
 
         <script src="https://smtpjs.com/v3/smtp.js"></script>
 
@@ -492,8 +501,6 @@
         <script src="/assets/javascript/firebase-configuration.js"></script>
         <script src="/assets/javascript/dashboard-auth-redirection.js"></script>
         <script src="/assets/javascript/dashboard-auth.js"></script>
-        <script src="/assets/javascript/dynamic-points.js"></script>
-        <script src="/assets/javascript/dynamic-points.js"></script>
         <script src="/assets/javascript/global-interface.js"></script>
         <script src="/assets/javascript/global-methods.js"></script>
         <script src="/assets/javascript/globals.js"></script>
@@ -519,9 +526,9 @@
                     `
                     <div id="last10PointsUI-${i}">
                         <div id="last10Points-${i}" class="topTen row">
-                            <div id="last10Points-${i}-RecordedBy" class="col-4 truncate studentNameHover" onClick="loadStudentProfile('last10Points-${i}-RecordedBy')"></div>
-                            <div id="last10Points-${i}-Reason" class="col-4 truncate"></div>
-                            <div id="last10Points-${i}-Time" class="col-4 truncate"></div>
+                            <div id="last10Points-${i}-RecordedBy" class="col-3 truncate studentNameHover" onClick="loadStudentProfile('last10Points-${i}-RecordedBy')"></div>
+                            <div id="last10Points-${i}-Reason" class="col-6 truncate"></div>
+                            <div id="last10Points-${i}-Time" class="col-3 truncate"></div>
                         </>
                     </div>
                     `
@@ -548,8 +555,7 @@
                     <div id="last10PointsUI-${i}">
                         <div id="last10Points-${i}" class="topTen row">
                             <div id="last10Points-${i}-RecordedBy" class="col-3 truncate"></div>
-                            <div id="last10Points-${i}-PointsModification" class="col-2 truncate"></div>
-                            <div id="last10Points-${i}-Reason" class="col-4 truncate"></div>
+                            <div id="last10Points-${i}-Reason" class="col-6 truncate"></div>
                             <div id="last10Points-${i}-Time" class="col-3 truncate"></div>
                         </>
                     </div>

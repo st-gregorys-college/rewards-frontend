@@ -11,23 +11,21 @@
 //!  ------------------------------------------------------------------------------------------
 
 function checkUserAccessLevel() {
-    var queryReference = database.ref('Users/Staff/').child(getUser())
-    
     if (isUserStudent(getUser())) {
         console.log('Authenticated as Student')
       isStudent()
     } else {
         // Check if staff member exists in database
-        queryReference.once('value', function(snapshot) {
-            if (snapshot.val() == null) {
+        firebase.database().ref(`Users/Staff/${getUser()}`).on('value', user => {
+            if (user.val() == null) {
                 // Staff member doesn't exist yet
                 addStaff(getUser())
 
-            } else if (snapshot.child('isAdministrator').val() == false) {
+            } else if (user.val().isAdministrator == false) {
                 console.log('Authenticated as Staff')
                 isStaff()
 
-            } else if (snapshot.child('isAdministrator').val() == true) {
+            } else if (user.val().isAdministrator  == true) {
                 isAdministrator()
                 console.log('Authenticated as Administrator')
 

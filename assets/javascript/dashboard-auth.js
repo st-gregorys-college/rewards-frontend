@@ -11,23 +11,20 @@
 //!  ------------------------------------------------------------------------------------------
 
 function checkUserAccessLevel() {
-    var queryReference = database.ref('Users/Staff/').child(getUser())
-    
     if (isUserStudent(getUser())) {
       isStudent()
       console.log('Authenticated as Student')
     } else {
         // Check if staff member exists in database
-        queryReference.once('value', function(snapshot) {
-            if (snapshot.val() == null) {
+        firebase.database().ref(`Users/Staff/${getUser()}`).on('value', user => {
+            if (user.val() == null) {
                 // Staff member doesn't exist yet
                 addStaff(getUser())
-
-            } else if (snapshot.child('isAdministrator').val() == false) {
+            } else if (user.val().isAdministrator == false) {
                 console.log('Authenticated as Staff')
                 isStaff()
 
-            } else if (snapshot.child('isAdministrator').val() == true) {
+            } else if (user.val().isAdministrator == true) {
                 isAdministrator()
                 console.log('Authenticated as Administrator')
 
@@ -38,7 +35,7 @@ function checkUserAccessLevel() {
         })
     }
     
-    // Functions to be called at runtime
+    // Function called at runtime for all users
     loadAvatar()
     getDate()
     getRecentPoints()
@@ -69,30 +66,4 @@ function isAdministrator() {
     loadDropdownItems()
     showAdminLink()
     showStaffLink()
-}
-
-function enableTotalsButton() {
-    firebase.database().ref(`Users/Students/${getUser()}/Points`).on('value', snapshot => {
-        if (snapshot.val() == 0) {
-            console.log('No Points')
-            document.getElementById('recent-points-button').style = "display: none; outline: none;"
-        } else {
-            document.getElementById('recent-points-button').style = "display: block; outline: none;"
-        }
-    })
-}
-
-function changeStageChallengeDropdown() {
-    database.ref('Users/Students/').child(getUser()).once('value', function(snapshot) {
-        var yearGroup = snapshot.val().YearGroup
-        var dropdown = document.getElementById('stageSelection')
-
-        if (yearGroup == 12 || yearGroup == 11) {
-            dropdown.value = "6"
-        } else if (yearGroup == 10 || yearGroup == 9) {
-            dropdown.value = "5"
-        } else if (yearGroup == 8 || yearGroup == 7) {
-            dropdown.value = "4"
-        }
-    })
 }

@@ -1,3 +1,15 @@
+//!  ------------------------------------------------------------------------------------------
+//!
+//!  charts.js
+//!  St Gregory's College Rewards Web Application
+//!
+//!  Developed by Cooper Beltrami and Robert Bisset
+//!  Copyright (c) 2020 Cooper Beltrami & Robert Bisset All Rights Reserved.
+//!
+//!  This code is licenced between Cooper Beltrami, Robert Bisset and St Gregory's College
+//!
+//!  ------------------------------------------------------------------------------------------
+
 var yearGroupDataGlobal = []
 
 // Global chart label options
@@ -360,9 +372,9 @@ function getRecentPoints() {
 
     snapshot.forEach(function(points) {
       if (points.val().Reason.substring(0,11) == "Green Stamp") {
-        totalGreenStamp += points.val().Points
+        totalGreenStamp += parseInt(points.val().Points)
       } else if (points.val().Reason == "Positive Merit") {
-        totalPositiveMerit += points.val().Points
+        totalPositiveMerit += parseInt(points.val().Points)
       } else {
         totalOther += points.val().Points
       }

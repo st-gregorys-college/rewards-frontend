@@ -1,17 +1,40 @@
 function runLoad() {
     getPoints()
     getRewards()
+    getAllStudents()
+    getAllStaff()
 }
 
-function clearLists() {
-    for (i = 1; i < 15; i++) {
-        document.getElementById(`pointsList-${i}`).style = 'display: none'
-        document.getElementById(`reasonsList-${i}`).style = 'display: none'
-    }
+var allStudents = []
+var allStaff = []
+
+function getAllStudents() {
+    var index = 0
+    
+    database.ref('Users/Students/').on('value', snapshot => {
+        snapshot.forEach(student => {
+            allStudents[index] = {Points: student.val().Points, Name: student.val().Name, StudentNumber: student.val().StudentNumber, YearGroup: student.val().YearGroup}
+            index++
+        })
+    })
+}
+
+function getAllStaff() {
+    database.ref('Users/Staff').on('value', snapshot => {
+        var adminHTML = ''
+        
+        snapshot.forEach(staff => {
+            if (staff.val().isAdministrator) {
+                adminHTML += `<div class="alert alert-primary points-fields list-item" onclick="removeAdministrator('${staff.key}')"><strong>${staff.key}</strong></div>`
+            }
+        })
+        
+        hideElement('administrator-loader')
+        document.getElementById('administrator-list').innerHTML = adminHTML
+    })
 }
 
 function getPoints() {
-    clearLists()
 
     database.ref('/Items/Points').on('value', function(snapshot) {
         var index = 1
@@ -28,18 +51,16 @@ function getPoints() {
 }
 
 function getRewards() {
-    clearLists()
-
     database.ref('/Items/Reasons').on('value', function(snapshot) {
         var index = 1
+        var reasonsHTML = ''
 
         snapshot.forEach(function(childSnapshot) {
-            document.getElementById(`reasonsList-${index}`).innerHTML = `<div class="alert alert-primary points-fields list-item" onclick="removePoint(${index}, '${childSnapshot.val()}')">${index}. <strong>${childSnapshot.val()}</strong></div>`
-            document.getElementById(`reasonsList-${index}`).style = 'display: block'
-
+            reasonsHTML += `<div class="alert alert-primary points-fields list-item" onclick="removeReason('${childSnapshot.key}')">${index}. <strong>${childSnapshot.val()}</strong></div>`
             index++
         })
 
+        document.getElementById(`reasonsList`).innerHTML = reasonsHTML
         document.getElementById('reasons-loader').style = 'display: none'
     })
 }
@@ -57,15 +78,31 @@ function addPoints() {
 function addReasons() {
     var reason = document.getElementById('reasonsField').value
 
-    if (reason != null) {
+    if (reason != "") {
         database.ref('/Items/Reasons/').push(reason)
-        database.getElementById('reasonsField').value = ""
-        showElement('reasons-error')
+        document.getElementById('reasonsField').value = ""
+        document.getElementById('reasons-error').style = 'display: block; color: green; font-size: 12px; margin-bottom: 10px;'
+        document.getElementById('reasons-error').innerText = 'Added reason: ' + reason
+    } else {
+        alert('Please enter a valid reason!')
     }
 }
 
-function removeReason(itemIndex, itemText) {
-    console.log(`Reason to remove at ${itemIndex} with content ${itemText}`)
+function removeReason(itemIndex) {
+    firebase.database().ref(`Items/Reasons/${itemIndex}/`).remove()
+}
+
+function updatePositiveMeritValue() {
+    var newValue = parseInt(document.getElementById('positiveMeritField').value)
+
+    if (newValue != "") {
+        firebase.database().ref('Items/PositiveMerit/').update({
+            Value: newValue
+        })
+
+        document.getElementById('positive-merit-error').style = 'display: block; color: green; font-size: 12px; margin-bottom: 0px;'
+        document.getElementById('positive-merit-error').innerText = "Updated positive merit value to: " + newValue
+    }
 }
 
 function removePoint(itemIndex, itemText) {
@@ -139,5 +176,121 @@ function exportData(type) {
         document.body.appendChild(link); // Required for FF
         link.click();
     })
+}
+
+var operator = ''
+
+function dataTypeDropdown(itemText) {
+    document.getElementById('dataTypeDropdown').innerHTML = `Data Type: <strong>${itemText}</strong>`
+
+    document.getElementById('reason-dropdown').style = 'display: none;'
+    document.getElementById('operator-dropdown').style = 'display: block;'
+    document.getElementById('valueInput').style = 'display: block'
+}
+
+function operatorDropdown(itemText) {
+    document.getElementById('operatorDropdown').innerHTML = `Operator: <strong>${itemText}</strong>`
     
+    operator = itemText
+}
+
+function queryStudents() {
+    var inputValue = document.getElementById('valueInput').value
+    var queryStudents = []
+    var index = 0
+    var queryHTML = ''
+
+    if (inputValue != '') {
+        if (operator == "Greater than") {
+            allStudents.forEach(student => {
+                if (student.Points > inputValue) {
+                    console.log(student.Points)
+                    var firstName = student.Name.substring(0, student.Name.indexOf(' '))
+                    var lastName = student.Name.substring(student.Name.indexOf(' '), student.Name.length)
+
+                    queryStudents[index] = {Points: student.Points, FirstName: firstName, LastName: lastName, StudentNumber: student.StudentNumber, YearGroup: student.YearGroup}
+                    index++
+                }
+            })
+
+            // Sort students via their last name
+            queryStudents.sort(sortArrayByKey("LastName"))
+
+            queryStudents.forEach(student => {
+                queryHTML += `<div class="alert alert-primary" style="font-size: 14px"><strong>${student.LastName} ${student.FirstName}</strong> (${student.StudentNumber}) - Year ${student.YearGroup} - Points ${student.Points}</div>`
+            })
+        } else if (operator == "Less than") {
+            allStudents.forEach(student => {
+                if (student.Points < inputValue) {
+                    var firstName = student.Name.substring(0, student.Name.indexOf(' '))
+                    var lastName = student.Name.substring(student.Name.indexOf(' '), student.Name.length)
+
+                    queryStudents[index] = {Points: student.Points, FirstName: firstName, LastName: lastName, StudentNumber: student.StudentNumber, YearGroup: student.YearGroup}
+                    index++
+                }
+            })
+
+            // Sort students via their last name
+            queryStudents.sort(sortArrayByKey("LastName"))
+
+            queryStudents.forEach(student => {
+                queryHTML += `<div class="alert alert-primary" style="font-size: 14px"><strong>${student.LastName} ${student.FirstName}</strong> (${student.StudentNumber}) - Year ${student.YearGroup} - Points ${student.Points}</div>`
+            })
+        } else if (operator == "Equal to") {
+            allStudents.forEach(student => {
+                if (student.Points == inputValue) {
+                    var firstName = student.Name.substring(0, student.Name.indexOf(' '))
+                    var lastName = student.Name.substring(student.Name.indexOf(' '), student.Name.length)
+
+                    queryStudents[index] = {Points: student.Points, FirstName: firstName, LastName: lastName, StudentNumber: student.StudentNumber, YearGroup: student.YearGroup}
+                    index++
+                }
+            })
+
+            // Sort students via their last name
+            queryStudents.sort(sortArrayByKey("LastName"))
+
+            queryStudents.forEach(student => {
+                queryHTML += `<div class="alert alert-primary" style="font-size: 14px"><strong>${student.LastName} ${student.FirstName}</strong> (${student.StudentNumber}) - Year ${student.YearGroup} - Points ${student.Points}</div>`
+            })
+        }
+
+        document.getElementById('student-query-list').innerHTML = queryHTML
+    }
+}
+
+function removeAdministrator(username) {
+    firebase.database().ref(`Users/Staff/${username}`).update({
+        isAdministrator: false
+    })
+}
+
+function addAdministrator() {
+    var username = document.getElementById('userInputField').value
+
+    if (username != '') {
+        firebase.database().ref(`Users/Staff/${username}`).update({
+            isAdministrator: true
+        })
+
+        document.getElementById('userInputField').value = ""
+    }
+}
+
+function syncProfilePictures() {
+    allStudents.forEach(student => {
+        var studentNumber = student.StudentNumber
+
+        try {
+            firebase.storage().ref(`student-profile-pictures/${studentNumber}.jpg`).getDownloadURL().then(url => {
+                console.log(url)
+    
+                firebase.database().ref(`Users/Students/${studentNumber}/`).update({
+                    profileUrl: url
+                })
+            })
+        } catch {
+            console.log('Profile picture does not exist!')
+        }
+    })
 }

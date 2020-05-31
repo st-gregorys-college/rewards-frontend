@@ -1,3 +1,15 @@
+//!  ------------------------------------------------------------------------------------------
+//!
+//!  staff-interface.js
+//!  St Gregory's College Rewards Web Application
+//!
+//!  Developed by Cooper Beltrami and Robert Bisset
+//!  Copyright (c) 2020 Cooper Beltrami & Robert Bisset All Rights Reserved.
+//!
+//!  This code is licenced between Cooper Beltrami, Robert Bisset and St Gregory's College
+//!
+//!  ------------------------------------------------------------------------------------------
+
 function loadStaffInterface() {
     loadSearchInterface()
 }
@@ -190,7 +202,7 @@ function loadStudentProfile(id) {
                     var logReason = logItem.val().Reason
     
                     if (logReason == 'Positive Merit') {
-                        positiveMeritTotal += 3
+                        positiveMeritTotal += positiveMeritWorth
                     } else if (logReason.substring(0,11) == 'Green Stamp') {
                         greenStampTotal += parseInt(logItem.val().Points)
                     } else {
@@ -202,13 +214,12 @@ function loadStudentProfile(id) {
                     document.getElementById('profile-points-list').innerHTML = `
                         <div class="col-3 truncate no-padding">${logItem.val().Staff}</div>
                         <div class="col-4 truncate no-padding">${logItem.val().Reason}</div>
-                        <div class="col-5 truncate no-padding">${logItem.val().Time}</div>
+                        <div class="col-5 truncate no-padding">${logItem.val().Time.substring(0, 24)}</div>
                     `
                     + existingHTML
                 })
                 updateProfileChart(positiveMeritTotal, greenStampTotal, otherTotal)
             })
-            
             
             writeToElement('profileModalLongTitle', modalHeader)
             writeToElement('profile-yeargroup', YearGroup)

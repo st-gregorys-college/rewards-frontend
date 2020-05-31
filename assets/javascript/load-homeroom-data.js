@@ -1,3 +1,15 @@
+//!  ------------------------------------------------------------------------------------------
+//!
+//!  load-homeroom-data.js
+//!  St Gregory's College Rewards Web Application
+//!
+//!  Developed by Cooper Beltrami and Robert Bisset
+//!  Copyright (c) 2020 Cooper Beltrami & Robert Bisset All Rights Reserved.
+//!
+//!  This code is licenced between Cooper Beltrami, Robert Bisset and St Gregory's College
+//!
+//!  ------------------------------------------------------------------------------------------
+
 var homeroomCode = ''
 
 function homeroomButtonClick(homeroomId) {
@@ -43,7 +55,7 @@ function homeroomButtonClick(homeroomId) {
                 <div class="studentName">${student.LastName + ' ' + student.FirstName} (${student.StudentNumber})</div>
                 <div class="input-group-prepend input-group-sm points-input-group">
                     <button class="btn btn-secondary btn-sm modifier-buttons" style="border-top-right-radius: 0; border-bottom-right-radius: 0; box-shadow: none;" id="decreaseButton${index}" onclick="decreasePoints(this.id)">-</button>
-                    <input type="number" class="points-input-field" style="border-radius: 0; height: 30px; outline: none;" value="0" id="pointsInput${index}">
+                    <input type="number" class="points-input-field" style="border-radius: 0; height: 30px; outline: none;" disabled value="0" id="pointsInput${index}">
                     <button class="btn btn-primary btn-sm modifier-buttons" style="border-top-left-radius: 0; border-bottom-left-radius: 0; box-shadow: none;" id="increaseButton${index}" onclick="increasePoints(this.id)">+</button>
                 </div>
             </div>
@@ -92,7 +104,6 @@ function saveChanges(homeroomStudents) {
     var homeroomHtml = [homeroomStudents]
     var numberOfStudents = homeroomHtml[0].childElementCount * 2
     var studentList = []
-    var totalPoints = 0
 
     for (var i = 0; i < numberOfStudents; i++) {
         var studentElement = homeroomHtml[0].childNodes[i]
@@ -110,18 +121,17 @@ function saveChanges(homeroomStudents) {
     studentList.forEach(element => {
         firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
             var updatedPoints = parseInt(snapshot.val().Points) + parseInt(element.Points)
-            totalPoints + element.Points
-
-            console.log(element.StudentNumber, updatedPoints)
+            var updatedTotalPoints = parseInt(snapshot.val().TotalPoints) + parseInt(element.Points)
 
             firebase.database().ref(`Users/Students/${element.StudentNumber}`).update({
-                Points: updatedPoints
+                Points: updatedPoints,
+                TotalPoints: updatedTotalPoints
             })
 
             // Make sure the user is receiving points
             if (element.Points != 0) {
                 var logStudentReference = database.ref(`Logs/Students/${element.StudentNumber}`)
-                var logStaffReference = database.ref(`Logs/Staff/Green_Stamps/${getUser()}`)
+                var logStaffReference = database.ref(`Logs/Green_Stamps/${getUser()}`)
 
                 writeDatabaseLog(getUser(), snapshot.val().Name, element.Points, getDate(), 'Green Stamp x' + element.Points, element.StudentNumber, logStudentReference, logStaffReference)
             }
