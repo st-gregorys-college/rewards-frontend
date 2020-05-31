@@ -2,9 +2,11 @@ function runLoad() {
     getPoints()
     getRewards()
     getAllStudents()
+    getAllStaff()
 }
 
 var allStudents = []
+var allStaff = []
 
 function getAllStudents() {
     var index = 0
@@ -14,6 +16,21 @@ function getAllStudents() {
             allStudents[index] = {Points: student.val().Points, Name: student.val().Name, StudentNumber: student.val().StudentNumber, YearGroup: student.val().YearGroup}
             index++
         })
+    })
+}
+
+function getAllStaff() {
+    database.ref('Users/Staff').on('value', snapshot => {
+        var adminHTML = ''
+        
+        snapshot.forEach(staff => {
+            if (staff.val().isAdministrator) {
+                adminHTML += `<div class="alert alert-primary points-fields list-item" onclick="removeAdministrator('${staff.key}')"><strong>${staff.key}</strong></div>`
+            }
+        })
+        
+        hideElement('administrator-loader')
+        document.getElementById('administrator-list').innerHTML = adminHTML
     })
 }
 
@@ -42,7 +59,7 @@ function getRewards() {
             reasonsHTML += `<div class="alert alert-primary points-fields list-item" onclick="removeReason('${childSnapshot.key}')">${index}. <strong>${childSnapshot.val()}</strong></div>`
             index++
         })
-        
+
         document.getElementById(`reasonsList`).innerHTML = reasonsHTML
         document.getElementById('reasons-loader').style = 'display: none'
     })
@@ -238,5 +255,23 @@ function queryStudents() {
         }
 
         document.getElementById('student-query-list').innerHTML = queryHTML
+    }
+}
+
+function removeAdministrator(username) {
+    firebase.database().ref(`Users/Staff/${username}`).update({
+        isAdministrator: false
+    })
+}
+
+function addAdministrator() {
+    var username = document.getElementById('userInputField').value
+
+    if (username != '') {
+        firebase.database().ref(`Users/Staff/${username}`).update({
+            isAdministrator: true
+        })
+
+        document.getElementById('userInputField').value = ""
     }
 }

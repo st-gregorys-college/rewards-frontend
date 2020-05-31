@@ -173,13 +173,13 @@
                         <div class="input-group-prepend">
                             <input type="text" class="form-control" placeholder="Username" id="userInputField" style="border-radius: 4px;">
                         </div>
-                        <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="makeUserAdministrator(true)">Add Admin</button>
-                        <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="makeUserAdministrator(false)">Remove Admin</button>
+                        <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="addAdministrator()">Add Admin</button>
                     </div>
+                    <div class="loader-small" id="administrator-loader"></div>
 
                     <div id="administrator-list"></div>
 
-                    <p style="display: none" id="make-admin-error">Undefined Error</p>
+                    <p style="display: none" id="administrator-access-error">Undefined Error</p>
                 </div>
             </div>
         </div>

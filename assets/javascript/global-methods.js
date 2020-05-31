@@ -166,20 +166,17 @@ function refreshAfterAddingPoints() {
 
 function addStaff(user) {
     var queryReference = database.ref('Users/Staff/' + getUser().toLowerCase())
-    var userId = getLocalStorageItem('userId')
 
     // Check user type
-    if (user == 'bvetrano' || user == 'pputland' || user == 'rbisset' || user == 'administrator') {
+    if (user == 'administrator') {
         // Create database node
         queryReference.update({
-          isAdministrator: true,
-          userId: userId
+          isAdministrator: true
       })
     }else{
       // Create database node
       queryReference.update({
-        isAdministrator: false,
-        userId: userId
+        isAdministrator: false
       })
     }
 
