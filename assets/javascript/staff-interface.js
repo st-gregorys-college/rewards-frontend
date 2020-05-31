@@ -227,13 +227,7 @@ function loadStudentProfile(id) {
             writeToElement('profile-points', Points)
             writeToElement('profile-notifications', Notifications)
             
-            var img = new Image()
-            img.onload = function() {
-                document.getElementById('profile-picture').setAttribute('cx', this.width / 2)
-                document.getElementById('profile-picture').setAttribute('cy', this.height / 2)
-                document.getElementById('profile-picture').setAttribute('src', this.src)
-            }
-            img.src = ProfilePicture
+            document.getElementById('profile-picture').setAttribute('src', ProfilePicture)
         })
        
         document.getElementById('profileModalButton').click()
