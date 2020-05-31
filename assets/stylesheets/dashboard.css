@@ -289,7 +289,11 @@ select {
     .profile-button {
         display: none;
     }
-
-
 }
 
+.profile-image {
+    width: 90px;
+    float:left;
+    margin-right: 20px;
+    clip-path: url(#profileClip);
+}

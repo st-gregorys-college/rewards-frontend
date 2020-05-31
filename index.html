@@ -441,7 +441,16 @@
                 </div>
                 <div id="profileModal" class="modal-body">
                     <div id="profile-data">
-                        <img id="profile-picture" style="width: 80px; height: 80px; border-radius: 50%; float:left; margin-right: 20px;"></img>
+                        <img id="profile-picture" class="profile-image"></img>
+
+                        <svg width="0" height="0">
+                            <defs>
+                              <clipPath id="profileClip">
+                                <circle id="profileImageClip" r="50" />
+                              </clipPath>
+                            </defs>
+                          </svg>
+
                         <div>
                             <p id="profile-name" style="font-size: 15px; margin-bottom: 2px; font-weight: 600; margin-top: -2px;"></p>
                             <p id="profile-points" style="font-size: 13px; margin-bottom: 2px;"></p>
