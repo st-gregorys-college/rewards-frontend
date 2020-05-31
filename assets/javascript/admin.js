@@ -3,15 +3,7 @@ function runLoad() {
     getRewards()
 }
 
-function clearLists() {
-    for (i = 1; i < 15; i++) {
-        document.getElementById(`pointsList-${i}`).style = 'display: none'
-        document.getElementById(`reasonsList-${i}`).style = 'display: none'
-    }
-}
-
 function getPoints() {
-    clearLists()
 
     database.ref('/Items/Points').on('value', function(snapshot) {
         var index = 1
@@ -28,18 +20,16 @@ function getPoints() {
 }
 
 function getRewards() {
-    clearLists()
-
     database.ref('/Items/Reasons').on('value', function(snapshot) {
         var index = 1
+        var reasonsHTML = ''
 
         snapshot.forEach(function(childSnapshot) {
-            document.getElementById(`reasonsList-${index}`).innerHTML = `<div class="alert alert-primary points-fields list-item" onclick="removePoint(${index}, '${childSnapshot.val()}')">${index}. <strong>${childSnapshot.val()}</strong></div>`
-            document.getElementById(`reasonsList-${index}`).style = 'display: block'
-
+            reasonsHTML += `<div class="alert alert-primary points-fields list-item" onclick="removeReason('${childSnapshot.key}')">${index}. <strong>${childSnapshot.val()}</strong></div>`
             index++
         })
 
+        document.getElementById(`reasonsList`).innerHTML = reasonsHTML
         document.getElementById('reasons-loader').style = 'display: none'
     })
 }
@@ -59,15 +49,15 @@ function addReasons() {
 
     if (reason != "") {
         database.ref('/Items/Reasons/').push(reason)
-        database.getElementById('reasonsField').value = ""
+        document.getElementById('reasonsField').value = ""
         showElement('reasons-error')
     } else {
         alert('Please enter a valid reason!')
     }
 }
 
-function removeReason(itemIndex, itemText) {
-    console.log(`Reason to remove at ${itemIndex} with content ${itemText}`)
+function removeReason(itemIndex) {
+    firebase.database().ref(`Items/Reasons/${itemIndex}/`).remove()
 }
 
 function removePoint(itemIndex, itemText) {
