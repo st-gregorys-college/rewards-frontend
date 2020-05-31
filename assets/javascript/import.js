@@ -135,9 +135,6 @@ function parseMeritContent(meritFile, sendEmail) {
   var fileData = meritFile.data
   var studentMerits = []
 
-
-
-
   for (i = 1; i < fileData.length -1; i++) {
     studentMerits.push({StudentNumber: fileData[i][0], Date: fileData[i][1], Subject: fileData[i][8], TeacherMessage: fileData[i][12], Teacher: fileData[i][17]})
   }
@@ -145,9 +142,7 @@ function parseMeritContent(meritFile, sendEmail) {
   studentMerits.forEach(element => {
     var teacherFirstName = element.Teacher.replace(`'`, '').substring(element.Teacher.indexOf(' '), element.Teacher.length).toLowerCase().replace(' ', '')
     var teacherLastName = element.Teacher.replace(',', '').substring(0, element.Teacher.indexOf(' ')).toLowerCase().replace(' ', '')
-    var teacherCode = teacherFirstName.substring(0, 1) + teacherLastName 
-
-    //var studentEmailAddress = element.StudentNumber + '@stgregs.nsw.edu.au'
+    var teacherCode = teacherFirstName.substring(0, 1) + teacherLastName
 
     firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
       var updatedPoints = snapshot.val().Points + positiveMeritWorth
