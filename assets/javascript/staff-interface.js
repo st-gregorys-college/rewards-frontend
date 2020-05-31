@@ -202,7 +202,7 @@ function loadStudentProfile(id) {
                     document.getElementById('profile-points-list').innerHTML = `
                         <div class="col-3 truncate no-padding">${logItem.val().Staff}</div>
                         <div class="col-4 truncate no-padding">${logItem.val().Reason}</div>
-                        <div class="col-5 truncate no-padding">${logItem.val().Time}</div>
+                        <div class="col-5 truncate no-padding">${logItem.val().Time.substring(0, 24)}</div>
                     `
                     + existingHTML
                 })
