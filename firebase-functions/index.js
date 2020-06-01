@@ -120,14 +120,31 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
     var totalPoints = parseInt(snapshot.after.val().TotalPoints)
     var yearGroup = parseInt(snapshot.after.val().YearGroup)
 
-    var studentEmailContent = ''
     var meritType = ''
 
     // Fits the merit award category
-    if (totalPoints == 25 || totalPoints == 50 || totalPoints == 75) {
-        firebase.database.ref(`Users/Year_Coordinators/Year_${yearGroup}`).once('value', snapshot => {
+    if (totalPoints > 25) {
+        admin.database().ref(`Users/Year_Coordinators/Year_${yearGroup}`).once('value', snapshot => {
             var yearCoordinatorUsername = snapshot.val()
             var yearCoordinatorEmail = yearCoordinatorUsername + '@stgregs.nsw.edu.au'
+
+            var points = 0
+            var meritSelected = false
+
+            // Check if the student reaches a merit target
+            if (totalPoints >= 75 && meritSelected == false) {
+                meritType = 'Merit Medallion'
+                points = 75
+                meritSelected = true
+            } else if (totalPoints >= 50 && meritSelected == false) {
+                meritType = 'Merit Award'
+                points = 50
+                meritSelected = true
+            } else if (totalPoints >= 25 && meritSelected == false) {
+                meritType = 'Diary Award'
+                points = 25
+                meritSelected = true
+            }
 
             var studentMailOptions = {
                 from: 'St Greg\'s Rewards <rewards@stgregs.nsw.edu.au>',
@@ -136,32 +153,21 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
                 subject: meritType,
                 html: `Dear ${firstName},
                 </br>
-                Congratulations, you have earned a ${meritType} for accumulating a total of ${totalPoints} points!
+                </br>
+                Congratulations, you have earned a ${meritType} for accumulating a total of ${points} points!
                 </br>
                 </br>
                 Regards,
+                </br>
                 <a href="https://rewards.stgregs.nsw.edu.au">St Greg's Rewards</a>`
-            }
-        
-            // Check if the student reaches a merit target
-            if (totalPoints == 25) {
-                meritType = 'Diary Award'
-            }
-        
-            if (totalPoints == 50) {
-                meritType = 'Merit Award'
-            }
-        
-            if (totalPoints == 75) {
-                meritType = 'Merit Medallion'
             }
 
             // Send email
-            return transporter.sendMail(mailOptions, (error, info) => {
+           return transporter.sendMail(studentMailOptions, (error, info) => {
                 if (error) {
                     console.log(error.toString())
                 } else {
-                    console.log('Mail Sent!')
+                    console.log('Mail Sent!' + info)
                 }
             })
         })
