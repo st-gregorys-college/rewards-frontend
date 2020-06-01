@@ -440,31 +440,29 @@
                     </button>
                 </div>
                 <div id="profileModal" class="modal-body">
-                    <div id="profile-data">
                         <img id="profile-picture" class="profile-image"></img>
 
                         <svg width="0" height="0">
                             <defs>
-                              <clipPath id="profileClip" style="margin-top: -100px;">
-                                <circle id="profileImageClip"r="45" cy="50" cx="45" />
+                              <clipPath id="profileClip" style="">
+                                <circle id="profileImageClip" r="45" cy="45" cx="45" />
                               </clipPath>
                             </defs>
                           </svg>
 
-                        <div>
+                        <div id="profile-data">
                             <p id="profile-name" style="font-size: 15px; margin-bottom: 2px; font-weight: 600; margin-top: -2px;"></p>
                             <p id="profile-points" style="font-size: 13px; margin-bottom: 2px;"></p>
                             <p id="profile-yeargroup" style="font-size: 13px; margin-bottom: 2px;"></p>
                             <p id="profile-notifications" style="font-size: 13px; margin-bottom: 2px;"></p>
                         </div>
                         
-                    </div>
                     
                     <div id="profileChartContainer">                   
                         <canvas id="profileChart"></canvas>
                     </div>
 
-                    <div id="history" style="">
+                    <div id="history">
                         <div class="row">
                             <div class="col-3 sub-title truncate no-padding">Staff Member</div>
                             <div class="col-4 sub-title truncate no-padding">Reason</div>
