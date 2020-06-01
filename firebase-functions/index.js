@@ -1,6 +1,7 @@
 const functions = require('firebase-functions')
 const admin = require('firebase-admin')
 const nodemailer = require('nodemailer')
+const { firebaseConfig } = require('firebase-functions')
 
 admin.initializeApp()
 
@@ -34,6 +35,7 @@ exports.sendWebNotifications = functions.database.ref('Logs/Students/{studentId}
             notificationBody = `You received a Positive Merit from ${receivedBy}. You now have ${pointsTotal} points. Keep up the amazing work!`
         }
 
+        // Check if the user has an FCM token
         if (fcmToken != null) {
             // Make grammer changes
             if (pointsMod == 1) {
@@ -79,6 +81,7 @@ exports.positiveMeritEmails = functions.database.ref('Logs/Students/{studentId}/
             Subject = "Not Recorded"
         }
 
+        // Create email template
         const mailOptions = {
             from: 'St Greg\'s Rewards <rewards@stgregs.nsw.edu.au>',
             to: StudentNumber + '@stgregs.nsw.edu.au',
@@ -89,13 +92,14 @@ exports.positiveMeritEmails = functions.database.ref('Logs/Students/{studentId}/
             </br></br>
             Teacher's comment:
             </br>
-            ${TeacherComment}
+            </strong>${TeacherComment}</strong>
             </br>
             </br>
             Regards,</br>
             <a href="rewards.stgregs.nsw.edu.au">St Greg's Rewards</a>`
         }
 
+        // Send email
         return transporter.sendMail(mailOptions, (error, info) => {
             if (error) {
                 console.log(error.toString())
@@ -106,8 +110,60 @@ exports.positiveMeritEmails = functions.database.ref('Logs/Students/{studentId}/
     }
 })
 
-exports.sendMeritNotifications = functions.database.ref('Users/Students/{studentId}/TotalPoints').onUpdate((snapshot, context) => {
+exports.sendMeritNotifications = functions.database.ref('Users/Students/{studentId}/').onUpdate((snapshot, context) => {
     var studentID = context.params.studentId
+    var studentEmail = studentID + '@stgregs.nsw.edu.au'
 
-    var 
+    var studentName = snapshot.after.val().Name
+    var firstName = studentName.substring(0, studentName.indexOf(' '))
+
+    var totalPoints = parseInt(snapshot.after.val().TotalPoints)
+    var yearGroup = parseInt(snapshot.after.val().YearGroup)
+
+    var studentEmailContent = ''
+    var meritType = ''
+
+    // Fits the merit award category
+    if (totalPoints == 25 || totalPoints == 50 || totalPoints == 75) {
+        firebase.database.ref(`Users/Year_Coordinators/Year_${yearGroup}`).once('value', snapshot => {
+            var yearCoordinatorUsername = snapshot.val()
+            var yearCoordinatorEmail = yearCoordinatorUsername + '@stgregs.nsw.edu.au'
+
+            var studentMailOptions = {
+                from: 'St Greg\'s Rewards <rewards@stgregs.nsw.edu.au>',
+                to: studentEmail,
+                cc: yearCoordinatorEmail,
+                subject: meritType,
+                html: `Dear ${firstName},
+                </br>
+                Congratulations, you have earned a ${meritType} for accumulating a total of ${totalPoints} points!
+                </br>
+                </br>
+                Regards,
+                <a href="https://rewards.stgregs.nsw.edu.au">St Greg's Rewards</a>`
+            }
+        
+            // Check if the student reaches a merit target
+            if (totalPoints == 25) {
+                meritType = 'Diary Award'
+            }
+        
+            if (totalPoints == 50) {
+                meritType = 'Merit Award'
+            }
+        
+            if (totalPoints == 75) {
+                meritType = 'Merit Medallion'
+            }
+
+            // Send email
+            return transporter.sendMail(mailOptions, (error, info) => {
+                if (error) {
+                    console.log(error.toString())
+                } else {
+                    console.log('Mail Sent!')
+                }
+            })
+        })
+    }
 })
