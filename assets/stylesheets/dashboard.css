@@ -218,7 +218,6 @@ select {
     min-width: 340px;
 }
 
-
 #profile-data {
     grid-row: 1;
     grid-column: 2;
@@ -232,10 +231,24 @@ select {
     grid-column: 1 / 3;
 }
 
-#profile-picture {
+#profile-picture-container {
     grid-row: 1;
     grid-column: 1;
+    width: 90px;
+    height: 90px;
+    text-align: center;
+    align-content: center;
+    align-items: center;
+    border-radius: 50%;
+    -moz-border-radius: 50%;
+    -webkit-border-radius: 50%;
+    overflow: hidden;
 }
+#profile-picture {
+    /* max-height: 100%; */
+    max-width: 90px;
+    margin-top: -10;
+ }
 
 #history .row{
     margin: 0;
@@ -250,6 +263,7 @@ select {
     margin: 0;
 
 }
+
 
 
 @media only screen and (max-width: 550px) {
@@ -299,10 +313,10 @@ select {
     }
 }
 
-.profile-image {
+/* #profile-picture {
     width: 90px;
     min-height: 90px;
     float:left;
     margin-right: 20px;
     clip-path: url(#profileClip);
-}
+} */
