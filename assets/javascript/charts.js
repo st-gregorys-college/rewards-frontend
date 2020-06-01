@@ -82,7 +82,7 @@ var stageChart = new Chart(stageChartctx, {
     }
 });
 
-// Get Data for Chartsf
+// Get Data for Charts
 var yearChartctx = document.getElementById('yearTotalsChart').getContext('2d')
     var yearChart = new Chart(yearChartctx, {
         // The type of chart we want to create
