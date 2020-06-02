@@ -37,7 +37,7 @@ exports.sendWebNotifications = functions.database.ref('Logs/Students/{studentId}
 
         // Check if the user has an FCM token
         if (fcmToken != null) {
-            // Make grammer changes
+            // Make grammar changes
             if (pointsMod == 1) {
                 notificationBody.replace('points', 'point')
             }
@@ -110,7 +110,35 @@ exports.positiveMeritEmails = functions.database.ref('Logs/Students/{studentId}/
     }
 })
 
-exports.sendMeritNotifications = functions.database.ref('Users/Students/{studentId}/').onUpdate((snapshot, context) => {
+exports.sendMeritNotifications = functions.database.ref('Users/Students/{studentId}/TotalPoints').onUpdate((snapshot, context) => {
+
+    // Get another snapshot of the user to get access their profile
+    // Check meritPoints is >25 50 or 75 and what CurrentMerit is - 0 for none, 1 for Blue Award, 2 for White Award, 3 for Maroon Award.
+    // If meritPoints is >= 25 and currentMerit is 2 - give them a blue.
+    // If meritPoints is >= 50 but <= 75 and currentMerit is 1 - give them a blue.
+    // If meritPoints is >= 130 and currentMerit is <= 2 - give them a blue and reset currentMerit to 0 and meritPoints = meritPoints - 75
+
+    numberOfMeritToGiveOut = Math.floor(snapshot.after.val().TotalPoints - snapshot.after.val().MeritPoints / 25)
+  
+    if (numberOfMeritToGiveOut > 0) {
+        // We need to give out some merits.
+        // Check what last merit given was and give out meritPointsDivision amount of merits
+        var lastMeritAwardGiven
+        if ((snapshot.after.val().numberOfMeritAwardsGiven % 3) == 0) lastMeritAwardGiven = "Blue Merit"
+        if ((snapshot.after.val().numberOfMeritAwardsGiven % 3) == 0) lastMeritAwardGiven = "White Merit"
+        if ((snapshot.after.val().numberOfMeritAwardsGiven % 3) == 0) lastMeritAwardGiven = "Maroon Merit"
+
+        
+
+
+        // Update totals
+        snapshot.after.val().numberOfMeritAwardsGiven += numberOfMeritToGiveOut
+        snapshot.after.val().meritPoints += numberOfMeritToGiveOut * 25
+
+        // Send email out below
+    }
+
+
     var studentID = context.params.studentId
     var studentEmail = studentID + '@stgregs.nsw.edu.au'
 

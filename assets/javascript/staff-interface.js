@@ -294,15 +294,3 @@ function awardStudentMerit(id) {
         }
     })
 }
-
-function resizePic() {
-    var profileHeight = document.getElementById('profile-picture').clientHeight
-            var profilePictureContainer = document.getElementById('profile-picture-container').clientHeight
-
-            console.log(profilePictureContainer)
-            console.log(profileHeight)
-
-            if (profileHeight > profilePictureContainer) {
-                document.getElementById('profile-picture').style.marginTop = "10px"
-            }
-}
