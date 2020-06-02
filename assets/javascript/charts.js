@@ -96,7 +96,7 @@ var yearChartctx = document.getElementById('yearTotalsChart').getContext('2d')
                 backgroundColor: 'rgba(123, 180, 223, 0.4)',
                 borderColor: 'rgb(130, 0, 36)',
                 pointBackgroundColor:  'rgb(238, 179, 20)',
-                borderWidth: '3',
+                borderWidth: '2',
                 data: yearGroupDataGlobal,
             }]
         },

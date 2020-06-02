@@ -205,6 +205,13 @@ select {
     white-space: nowrap;
 }
 
+.button-box-shadow {
+    border-radius: 3px; 
+    border: 1px solid rgb(169, 169, 169);
+    outline: none; 
+    box-shadow: 2px 1px 4px 1px rgb(200,200,200);
+}
+
 #history #profile-points-list {
     font-size: 13px;
     margin: 0;
@@ -247,7 +254,7 @@ select {
 #profile-picture {
     /* max-height: 100%; */
     max-width: 90px;
-    margin-top: -10;
+    margin-top: -10px;
  }
 
 #history .row{
@@ -312,11 +319,3 @@ select {
         display: none;
     }
 }
-
-/* #profile-picture {
-    width: 90px;
-    min-height: 90px;
-    float:left;
-    margin-right: 20px;
-    clip-path: url(#profileClip);
-} */

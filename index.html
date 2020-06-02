@@ -135,7 +135,7 @@
                 <div class="card text-dark card-points card-panel" id="recent-points-panel">
                     <div class="card-header card-title-text">
                         <span style="font-size: 18px;" id="recent-points-header">Recent</span>
-                        <button class="recent-points-toggle" style="outline: none; display: none" onclick="switchTableAndChart('totalPoints')" id="recent-points-button">View Totals</button>
+                        <button class="recent-points-toggle button-box-shadow" style="display: none;" onclick="switchTableAndChart('totalPoints')" id="recent-points-button">View Totals</button>
                     </div>
                     <div class="card-body" id="show-recent-points">
                         <p class="card-text" id="last10Points-subHeading" style="display: none"></p>
@@ -151,8 +151,8 @@
                             <div class="row last-ten-points-headings">
                                 <div class="col-3 sub-title truncate">Name</div>
                                 <!-- <div class="col-2 sub-title truncate">Points</div> -->
-                                <div class="col-6 sub-title truncate">Reason</div>
-                                <div class="col-3 sub-title truncate">Time</div>
+                                <div class="col-5 sub-title truncate">Reason</div>
+                                <div class="col-4 sub-title truncate">Time</div>
                             </div>
                         </div>
 
@@ -183,7 +183,7 @@
                                 Top Ten
                                 <!-- Dropdown selection -->
                                 <div class="cohort-selection-dropdown" id="cohortSelectionDropdown">
-                                    <select id="cohortSelection" onchange="populateTopTen()" style="border-radius: 3px; outline: none;box-shadow: 2px 1px 4px 1px rgb(200,200,200);">
+                                    <select id="cohortSelection" class="button-box-shadow" onchange="populateTopTen()"">
                                         <option value="All">All Students</option>
                                         <option value="7">Year 7</option>
                                         <option value="8">Year 8</option>
@@ -233,7 +233,7 @@
                 <div class="card card-points card-panel text-dark">
                     <div class="card-header card-title-text">
                         Year Totals
-                        <button id="yearTotalsToggle" onclick='switchTableAndChart("yearTotals")' style="display: none;">View Table</button>
+                        <button id="yearTotalsToggle" class="button-box-shadow" onclick='switchTableAndChart("yearTotals")' style="display: none;">View Table</button>
                     </div>
                     <div class="card-body">
 
@@ -277,7 +277,7 @@
                     <div class="card-header card-title-text">
                         Stage Challenge
                         <div id="yearChallengeDropdown" class="year-challenge-dropdown">
-                            <select id="stageSelection" onchange="generateStageChallengeChart()" style="border-radius: 3px; outline: none;box-shadow: 2px 1px 4px 1px rgb(200,200,200);">
+                            <select id="stageSelection" class="button-box-shadow" onchange="generateStageChallengeChart()">
                                 <option value="4">Stage 4</option>
                                 <option value="5">Stage 5</option>
                                 <option value="6" selected>Stage 6</option>
@@ -443,13 +443,6 @@
                     <div id="profile-picture-container">
                         <img id="profile-picture"></img>
                     </div>
-                        <!-- <svg width="100" height="1000">
-                            <defs>
-                              <clipPath id="profileClip">
-                                <circle id="profileImageClip" r="45" cy="45" cx="45" stroke="black" stroke-width="2" />
-                              </clipPath>
-                            </defs>
-                          </svg> -->
 
                         <div id="profile-data">
                             <p id="profile-name" style="font-size: 15px; margin-bottom: 2px; font-weight: 600; margin-top: -2px;"></p>
@@ -476,7 +469,6 @@
                     
                 </div>
                 <div class="modal-footer">
-                    <button onclick="resizePic()">Resize</button>
                     <button type="button" class="btn btn-primary" data-dismiss="modal">Okay</button>
                 </div>
             </div>
@@ -527,8 +519,8 @@
                     <div id="last10PointsUI-${i}">
                         <div id="last10Points-${i}" class="topTen row">
                             <div id="last10Points-${i}-RecordedBy" class="col-3 truncate studentNameHover" onClick="loadStudentProfile('last10Points-${i}-RecordedBy')"></div>
-                            <div id="last10Points-${i}-Reason" class="col-6 truncate"></div>
-                            <div id="last10Points-${i}-Time" class="col-3 truncate"></div>
+                            <div id="last10Points-${i}-Reason" class="col-5 truncate"></div>
+                            <div id="last10Points-${i}-Time" class="col-4 truncate"></div>
                         </>
                     </div>
                     `

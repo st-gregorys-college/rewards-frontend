@@ -37,7 +37,7 @@ exports.sendWebNotifications = functions.database.ref('Logs/Students/{studentId}
 
         // Check if the user has an FCM token
         if (fcmToken != null) {
-            // Make grammer changes
+            // Make grammar changes
             if (pointsMod == 1) {
                 notificationBody.replace('points', 'point')
             }
@@ -110,7 +110,79 @@ exports.positiveMeritEmails = functions.database.ref('Logs/Students/{studentId}/
     }
 })
 
-exports.sendMeritNotifications = functions.database.ref('Users/Students/{studentId}/').onUpdate((snapshot, context) => {
+exports.sendMeritNotifications = functions.database.ref('Users/Students/{studentId}/TotalPoints').onUpdate((snapshot, context) => {
+
+    // Get another snapshot of the user to get access their profile
+    // Check meritPoints is >25 50 or 75 and what CurrentMerit is - 0 for none, 1 for Blue Award, 2 for White Award, 3 for Maroon Award.
+    // If meritPoints is >= 25 and currentMerit is 2 - give them a blue.
+    // If meritPoints is >= 50 but <= 75 and currentMerit is 1 - give them a blue.
+    // If meritPoints is >= 130 and currentMerit is <= 2 - give them a blue and reset currentMerit to 0 and meritPoints = meritPoints - 75
+
+    // THIS ALL NEEDS TO BE WRAPPED IN ANOTHER SNAPSHOT
+
+    numberOfMeritsToGiveOut = Math.floor(snapshot.after.val().TotalPoints - snapshot.after.val().MeritPoints / 25)
+    
+
+
+    if (numberOfMeritsToGiveOut > 0) {
+        // We need to give out some merits.
+        // Check what last merit given was and give out meritPointsDivision amount of merits
+        meritsToGiveOut = []
+        var lastMeritAwardGiven
+        if ((snapshot.after.val().numberOfMeritAwardsGiven % 3) == 0) lastMeritAwardGiven = "Blue Merit"
+        if ((snapshot.after.val().numberOfMeritAwardsGiven % 3) == 0) lastMeritAwardGiven = "White Merit"
+        if ((snapshot.after.val().numberOfMeritAwardsGiven % 3) == 0) lastMeritAwardGiven = "Maroon Merit"
+
+        // Figure out how many we need to give out and of what type.
+        for (i = 0; i <= numberOfMeritsToGiveOut; i++) {
+            if (lastMeritAwardGiven == "Blue Merit") {
+                meritsToGiveOut.push("White Merit")
+                lastMeritAwardGiven = "White Merit"
+            } else if (lastMeritAwardGiven == "White Merit"){
+                meritsToGiveOut.push("Maroon Merit")
+                lastMeritAwardGiven == "Maroon Merit"
+            } else if (lastMeritAwardGiven == "Maroon Merit"){
+                meritsToGiveOut.push("White Merit")
+                lastMeritAwardGiven == "White Merit"
+            };
+        }
+
+        // Update totals
+        snapshot.after.val().numberOfMeritAwardsGiven += numberOfMeritToGiveOut
+        snapshot.after.val().meritPoints += numberOfMeritToGiveOut * 25
+
+        // Use meritsToGiveOut array and send an email one email with a list of merits earned.
+        var studentMailOptions = {
+            from: 'St Greg\'s Rewards <rewards@stgregs.nsw.edu.au>',
+            to: studentEmail,
+            cc: yearCoordinatorEmail,
+            subject: meritType,
+            html: `Dear ${firstName},
+            </br>
+            </br>
+            Congratulations, you have earned the following merit awards:</br>
+            ${meritsToGiveOut}. 
+            </br>
+            </br>
+            Regards,
+            </br>
+            <a href="https://rewards.stgregs.nsw.edu.au">St Greg's Rewards</a>`
+        }
+
+        //  // Send the email
+        //  return transporter.sendMail(studentMailOptions, (error, info) => {
+        //     if (error) {
+        //         console.log(error.toString())
+        //     } else {
+        //         console.log('Mail Sent!' + info)
+        //     }
+        // })
+        
+        
+        
+    }
+
+
     var studentID = context.params.studentId
     var studentEmail = studentID + '@stgregs.nsw.edu.au'
 
