@@ -118,8 +118,12 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
     // If meritPoints is >= 50 but <= 75 and currentMerit is 1 - give them a blue.
     // If meritPoints is >= 130 and currentMerit is <= 2 - give them a blue and reset currentMerit to 0 and meritPoints = meritPoints - 75
 
+    // THIS ALL NEEDS TO BE WRAPPED IN ANOTHER SNAPSHOT
+
     numberOfMeritsToGiveOut = Math.floor(snapshot.after.val().TotalPoints - snapshot.after.val().MeritPoints / 25)
-  
+    
+
+
     if (numberOfMeritsToGiveOut > 0) {
         // We need to give out some merits.
         // Check what last merit given was and give out meritPointsDivision amount of merits
@@ -143,6 +147,10 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
             };
         }
 
+        // Update totals
+        snapshot.after.val().numberOfMeritAwardsGiven += numberOfMeritToGiveOut
+        snapshot.after.val().meritPoints += numberOfMeritToGiveOut * 25
+
         // Use meritsToGiveOut array and send an email one email with a list of merits earned.
         var studentMailOptions = {
             from: 'St Greg\'s Rewards <rewards@stgregs.nsw.edu.au>',
@@ -161,18 +169,17 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
             <a href="https://rewards.stgregs.nsw.edu.au">St Greg's Rewards</a>`
         }
 
-         // Send the email
-         return transporter.sendMail(studentMailOptions, (error, info) => {
-            if (error) {
-                console.log(error.toString())
-            } else {
-                console.log('Mail Sent!' + info)
-            }
-        })
+        //  // Send the email
+        //  return transporter.sendMail(studentMailOptions, (error, info) => {
+        //     if (error) {
+        //         console.log(error.toString())
+        //     } else {
+        //         console.log('Mail Sent!' + info)
+        //     }
+        // })
         
-        // Update totals
-        snapshot.after.val().numberOfMeritAwardsGiven += numberOfMeritToGiveOut
-        snapshot.after.val().meritPoints += numberOfMeritToGiveOut * 25
+        
+        
     }
 
 
