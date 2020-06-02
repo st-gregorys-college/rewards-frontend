@@ -122,10 +122,12 @@ function saveChanges(homeroomStudents) {
         firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
             var updatedPoints = parseInt(snapshot.val().Points) + parseInt(element.Points)
             var updatedTotalPoints = parseInt(snapshot.val().TotalPoints) + parseInt(element.Points)
+            var updatedMeritPoints = parseInt(snapshot.val().MeritPoints) + parseInt(element.Points)
 
             firebase.database().ref(`Users/Students/${element.StudentNumber}`).update({
                 Points: updatedPoints,
-                TotalPoints: updatedTotalPoints
+                TotalPoints: updatedTotalPoints,
+                MeritPoints: updatedMeritPoints
             })
 
             // Make sure the user is receiving points

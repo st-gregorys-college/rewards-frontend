@@ -140,10 +140,12 @@ function updatePoints(databaseReference, points, isQrRequest) {
     databaseReference.once('value', function(snapshot) {
         var updatedPoints = parseInt(snapshot.val().Points) + parseInt(points)
         var updatedTotalPoints = parseInt(snapshot.val().TotalPoints) + parseInt(points)
+        var updatedMeritPoints = parseInt(snapshot.val().MeritPoints) + parseInt(points)
 
         databaseReference.update({
             Points: updatedPoints,
-            TotalPoints: updatedTotalPoints
+            TotalPoints: updatedTotalPoints,
+            MeritPoints: updatedMeritPoints,
         }, function(error) {
             if (error == null) {
               document.getElementById('displayModalButton').click()
