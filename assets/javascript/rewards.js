@@ -10,6 +10,8 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
+const { getDefaultSettings } = require("http2");
+
 var selectedReward
 var selectedRewardPoints
 
@@ -51,50 +53,30 @@ function redeemReward(rewardsPoints, reward) {
 }
 
 function redeemRewardConfirmed() {
-    try {
-        Email.send({
-            SecureToken : "1de1347d-5eef-4a20-a462-d02f14d25f51",
-            To : 'bvetrano@stgregs.nsw.edu.au',
-            From : "rewards@stgregs.nsw.edu.au",
-            Subject : `${getUserName()} has redeemed a reward!`,
-            Body : `Hi Mr Vetrano,</br>
-            </br>
-            <strong>${getUserName()} (${getUser()})</strong> has redeemed the reward <strong>${selectedReward}</strong>.</br></br>
-            Let them know when you have actioned their request. </br>
-            <a href="mailto:${getUser()}@stgregs.nsw.edu.au">${getUser()}@stgregs.nsw.edu.au</a></br>
-            </br>
-            St Greg's Rewards</br>
-            <a href="rewards.stgregs.nsw.edu.au">St Greg's Rewards</a>`
-        }).then(
-          console.log('Email sent!')
-        )
-    
-        // Update user points - take away user 
-        firebase.database().ref(`Users/Students/${getUser()}`).once('value', snapshot => {
-            newPointsValue = snapshot.val().Points - selectedRewardPoints
-            firebase.database().ref(`Users/Students/${getUser()}`).update({
-                Points: newPointsValue
-            })
+    // Update user points - take away user points
+    firebase.database().ref(`Users/Students/${getUser()}`).once('value', snapshot => {
+        newPointsValue = snapshot.val().Points - selectedRewardPoints
+        firebase.database().ref(`Users/Students/${getUser()}`).update({
+            Points: newPointsValue
         })
+    })
 
-        document.getElementById('successAlert').style.display = "block"
+    firebase.database().ref(`Logs/Redeemed_Rewards/${getUser()}`).push({
+        Time: getDate(),
+        Name: getUserName(),
+        Reward: selectedReward 
+    })
 
-    } catch (error) {
-        document.getElementById('failureAlert').style.display = "block"
-        console.log(error)
-    }
+    document.getElementById('successAlert').style.display = "block"
 }
 
-var storageRef = firebase.storage().ref()
-storageRef.child('rewards-images/headphones.png').getDownloadURL().then(function(url) {
+firebase.storage().ref().child('rewards-images/headphones.png').getDownloadURL().then(function(url) {
     // Or inserted into an <img> element:
     var img = document.getElementById('reward-headphones');
     img.setAttribute('src', url)
   }).catch(function(error) {
     // Handle any errors
-});
-
-
+})
 
 // var field = document.getElementById('reward-headphones')
 // field.src = url

@@ -1,7 +1,6 @@
 const functions = require('firebase-functions')
 const admin = require('firebase-admin')
 const nodemailer = require('nodemailer')
-const { firebaseConfig } = require('firebase-functions')
 
 admin.initializeApp()
 
@@ -178,6 +177,37 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
                     console.log('Mail Sent!' + info)
                 }
             })
+        }
+    })
+})
+
+exports.sendRewardNotifications = functions.database.ref('Logs/Redeemed_Rewards/{studentId}/').onUpdate((snapshot, context) => {
+    var studentID = context.params.studentId
+
+    var studentName = snapshot.after.val().Name
+    var selectedReward = snapshot.after.val().Reward
+    var firstName = studentName.substring(0, studentName.indexOf(' '))
+
+    var mailOptions = {
+        from: 'St Greg\'s Rewards <rewards@stgregs.nsw.edu.au>',
+        to: 'bvetrano@stgregs.nsw.edu.au',
+        subject: `${firstName} has redeemed a reward!`,
+        html: `Hi Mr Vetrano,</br>
+        </br>
+        <strong>${studentName} (${studentID})</strong> has redeemed the reward <strong>${selectedReward}</strong>.</br></br>
+        Let them know when you have actioned their request. </br>
+        <a href="mailto:${studentID}@stgregs.nsw.edu.au">${studentID}@stgregs.nsw.edu.au</a></br>
+        </br>
+        </br>
+        St Greg's Rewards</br>
+        <a href="rewards.stgregs.nsw.edu.au">St Greg's Rewards</a>`
+    }
+
+    return transporter.sendMail(mailOptions, (error, info) => {
+        if (error) {
+            console.log(error.toString())
+        } else {
+            console.log('Mail Sent!' + info)
         }
     })
 })
