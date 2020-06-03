@@ -143,7 +143,7 @@ function updatePoints(databaseReference, points, isQrRequest) {
 
         databaseReference.update({
             Points: updatedPoints,
-            TotalPoints: updatedTotalPoints
+            TotalPoints: updatedTotalPoints,
         }, function(error) {
             if (error == null) {
               document.getElementById('displayModalButton').click()

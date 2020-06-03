@@ -125,7 +125,7 @@ function saveChanges(homeroomStudents) {
 
             firebase.database().ref(`Users/Students/${element.StudentNumber}`).update({
                 Points: updatedPoints,
-                TotalPoints: updatedTotalPoints
+                TotalPoints: updatedTotalPoints,
             })
 
             // Make sure the user is receiving points
