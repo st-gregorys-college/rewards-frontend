@@ -110,16 +110,17 @@ exports.positiveMeritEmails = functions.database.ref('Logs/Students/{studentId}/
     }
 })
 
-    // CAN WE ADD A SNAPSHOT TO GET THE YEAR COORDINATOR
-
 exports.sendMeritNotifications = functions.database.ref('Users/Students/{studentId}/TotalPoints').onUpdate((snapshot, context) => {
 
-    
+    // FOR COOPER TO DO - TAKE ANOTHER SNAPSHOT HERE AND NEST EVERYTHING BELOW IN IT
+
     var numberOfMeritsToGiveOut = Math.floor(snapshot.after.val().TotalPoints - snapshot.after.val().MeritPoints / 25)
-    var studentID = context.params.studentId
+    var studentID = context.params.studentId    
 
     var totalAwards =  snapshot.after.val().TotalAwards
     var meritPoints = snapshot.after.val().MeritPoints
+
+    var yearCoordinatorEmail = `year${snapshot.after.val().YearGroup}coordinator@stgregs.nsw.edu.au`
 
     if (numberOfMeritsToGiveOut > 0) {
         // We need to give out some merits.
@@ -127,9 +128,9 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
         var meritsToGiveOut = []
         var lastMeritAwardGiven
 
-        if ((snapshot.after.val().TotalAwards % 3) == 0) lastMeritAwardGiven = "Maroon Merit"
-        if ((snapshot.after.val().TotalAwards % 3) == 1) lastMeritAwardGiven = "Blue Merit"
-        if ((snapshot.after.val().TotalAwards % 3) == 2) lastMeritAwardGiven = "White Merit"
+        if ((totalAwards % 3) == 0) lastMeritAwardGiven = "Maroon Merit"
+        if ((totalAwards % 3) == 1) lastMeritAwardGiven = "Blue Merit"
+        if ((totalAwards % 3) == 2) lastMeritAwardGiven = "White Merit"
 
         // Figure out how many we need to give out and of what type.
         for (i = 0; i <= numberOfMeritsToGiveOut; i++) {
