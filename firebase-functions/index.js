@@ -111,120 +111,58 @@ exports.positiveMeritEmails = functions.database.ref('Logs/Students/{studentId}/
 })
 
 exports.sendMeritNotifications = functions.database.ref('Users/Students/{studentId}/TotalPoints').onUpdate((snapshot, context) => {
-
-    // FOR COOPER TO DO - TAKE ANOTHER SNAPSHOT HERE AND NEST EVERYTHING BELOW IN IT
-
-    var numberOfMeritsToGiveOut = Math.floor(snapshot.after.val().TotalPoints - snapshot.after.val().MeritPoints / 25)
-    var studentID = context.params.studentId    
-
-    var totalAwards =  snapshot.after.val().TotalAwards
-    var meritPoints = snapshot.after.val().MeritPoints
-
-    var yearCoordinatorEmail = `year${snapshot.after.val().YearGroup}coordinator@stgregs.nsw.edu.au`
-
-    if (numberOfMeritsToGiveOut > 0) {
-        // We need to give out some merits.
-        // Check what last merit given was and give out "numberOfMeritsToGiveOut" amount of merits
-        var meritsToGiveOut = []
-        var lastMeritAwardGiven
-
-        if ((totalAwards % 3) == 0) lastMeritAwardGiven = "Maroon Merit"
-        if ((totalAwards % 3) == 1) lastMeritAwardGiven = "Blue Merit"
-        if ((totalAwards % 3) == 2) lastMeritAwardGiven = "White Merit"
-
-        // Figure out how many we need to give out and of what type.
-        for (i = 0; i <= numberOfMeritsToGiveOut; i++) {
-            if (lastMeritAwardGiven == "Blue Merit") {
-                meritsToGiveOut.push("White Merit")
-                lastMeritAwardGiven = "White Merit"
-            } else if (lastMeritAwardGiven == "White Merit") {
-                meritsToGiveOut.push("Maroon Merit")
-                lastMeritAwardGiven == "Maroon Merit"
-            } else if (lastMeritAwardGiven == "Maroon Merit") {
-                meritsToGiveOut.push("Blue Merit")
-                lastMeritAwardGiven == "Blue Merit"
-            }
-        }
-
-        // Update totals
-        admin.database().ref(`Users/Students/${studentID}/`).update({
-            TotalAwards: totalAwards += numberOfMeritsToGiveOut,
-            MeritPoints: meritPoints += numberOfMeritsToGiveOut * 25
-        })
-
-        // Use meritsToGiveOut array and send an email one email with a list of merits earned.
-        var mailOptions = {
-            from: 'St Greg\'s Rewards <rewards@stgregs.nsw.edu.au>',
-            to: `${studentID}@stgregs.nsw.edu.au`,
-            cc: yearCoordinatorEmail,
-            subject: meritType,
-            html: `Dear ${firstName},
-            </br>
-            </br>
-            Congratulations, you have earned the following merit awards:</br>
-            ${meritsToGiveOut}. 
-            </br>
-            </br>
-            Regards,
-            </br>
-            <a href="https://rewards.stgregs.nsw.edu.au">St Greg's Rewards</a>`
-        }
-
-         // Send the email
-         return transporter.sendMail(mailOptions, (error, info) => {
-            if (error) {
-                console.log(error.toString())
-            } else {
-                console.log('Mail Sent!' + info)
-            }
-        })
-    }
-
-
     var studentID = context.params.studentId
-    var studentEmail = studentID + '@stgregs.nsw.edu.au'
+    var totalPoints = snapshot.after.val()
 
-    var studentName = snapshot.after.val().Name
-    var firstName = studentName.substring(0, studentName.indexOf(' '))
+    admin.database().ref(`Users/Students/${studentID}`).once('value', user => {
+        var totalAwards =  user.val().TotalAwards
+        var meritPoints = user.val().MeritPoints
+        var yearGroup = user.val().YearGroup
 
-    var totalPoints = parseInt(snapshot.after.val().TotalPoints)
-    var yearGroup = parseInt(snapshot.after.val().YearGroup)
+        var numberOfMeritsToGiveOut = Math.floor(totalPoints - meritPoints / 25)
+        var yearCoordinatorEmail = `year${yearGroup}coordinator@stgregs.nsw.edu.au`
 
-    var meritType = ''
+        if (numberOfMeritsToGiveOut > 0) {
+            // We need to give out some merits
+            // check what last merit given was and give out "numberOfMeritsToGiveOut" amount of merits
+            var meritsToGiveOut = []
+            var lastMeritAwardGiven
 
-    // Fits the merit award category
-    if (totalPoints > 25) {
-        admin.database().ref(`Users/Year_Coordinators/Year_${yearGroup}`).once('value', snapshot => {
-            var yearCoordinatorUsername = snapshot.val()
-            var yearCoordinatorEmail = yearCoordinatorUsername + '@stgregs.nsw.edu.au'
+            if ((totalAwards % 3) == 0) lastMeritAwardGiven = "Maroon Merit"
+            if ((totalAwards % 3) == 1) lastMeritAwardGiven = "Blue Merit"
+            if ((totalAwards % 3) == 2) lastMeritAwardGiven = "White Merit"
 
-            var points = 0
-            var meritSelected = false
-
-            // Check if the student reaches a merit target
-            if (totalPoints >= 75 && meritSelected == false) {
-                meritType = 'Merit Medallion'
-                points = 75
-                meritSelected = true
-            } else if (totalPoints >= 50 && meritSelected == false) {
-                meritType = 'Merit Award'
-                points = 50
-                meritSelected = true
-            } else if (totalPoints >= 25 && meritSelected == false) {
-                meritType = 'Diary Award'
-                points = 25
-                meritSelected = true
+            // Figure out how many we need to give out and of what type.
+            for (i = 0; i <= numberOfMeritsToGiveOut; i++) {
+                if (lastMeritAwardGiven == "Blue Merit") {
+                    meritsToGiveOut.push("White Merit")
+                    lastMeritAwardGiven = "White Merit"
+                } else if (lastMeritAwardGiven == "White Merit") {
+                    meritsToGiveOut.push("Maroon Merit")
+                    lastMeritAwardGiven == "Maroon Merit"
+                } else if (lastMeritAwardGiven == "Maroon Merit") {
+                    meritsToGiveOut.push("Blue Merit")
+                    lastMeritAwardGiven == "Blue Merit"
+                }
             }
 
-            var studentMailOptions = {
+            // Update totals
+            admin.database().ref(`Users/Students/${studentID}/`).update({
+                TotalAwards: totalAwards += numberOfMeritsToGiveOut,
+                MeritPoints: meritPoints += numberOfMeritsToGiveOut * 25
+            })
+
+            // Use meritsToGiveOut array and send an email one email with a list of merits earned.
+            var mailOptions = {
                 from: 'St Greg\'s Rewards <rewards@stgregs.nsw.edu.au>',
-                to: studentEmail,
+                to: `${studentID}@stgregs.nsw.edu.au`,
                 cc: yearCoordinatorEmail,
                 subject: meritType,
                 html: `Dear ${firstName},
                 </br>
                 </br>
-                Congratulations, you have earned a ${meritType} for accumulating a total of ${points} points!
+                Congratulations, you have earned the following merit awards:</br>
+                ${meritsToGiveOut}. 
                 </br>
                 </br>
                 Regards,
@@ -232,14 +170,14 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
                 <a href="https://rewards.stgregs.nsw.edu.au">St Greg's Rewards</a>`
             }
 
-            // Send email
-           return transporter.sendMail(studentMailOptions, (error, info) => {
+            // Send the email
+            return transporter.sendMail(mailOptions, (error, info) => {
                 if (error) {
                     console.log(error.toString())
                 } else {
                     console.log('Mail Sent!' + info)
                 }
             })
-        })
-    }
+        }
+    })
 })
