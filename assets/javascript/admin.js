@@ -109,6 +109,7 @@ function removePoint(itemIndex, itemText) {
     console.log(`Point to remove at ${itemIndex} with content ${itemText}`)
 }
 
+// Export database nodes to CSV file
 function exportData(type) {
     console.log(`Exporting ${type} data.`)
     var path = `/Users/${type}`
@@ -122,11 +123,9 @@ function exportData(type) {
         var index = 0
 
         if (type == "Students") {
-            csvContent += ["StudentName","Points","StudentNumber","Year","FCM Token","\r\n"]               
+            csvContent += ["Homeroom","Name","Current Points","Student Number","Total Points", "Year Group", "FCM Token", "Profile Picture", "\r\n"]               
         } else if (type == "Staff") {
-            csvContent += ["StaffName","isAdministrator","UID","\r\n"]
-        } else if (type == "Logs") {
-
+            csvContent += ["Staff Name","Administrator", "User ID", "\r\n"]
         }
 
         // Convert objects to an array
@@ -135,7 +134,7 @@ function exportData(type) {
                 csvContent += (Object.values(childSnapshot.val()) + ",\r\n")
             } else if (type == "Staff") {
                 csvContent += (Object.keys(snapshot.val())[index] + "," + Object.values(childSnapshot.val()) + ",\r\n")
-            } else if (type == "Logs") {                
+            } else if (type == "Logs") {
                 var ii = 0
                 childSnapshot.forEach(function(users) {
                     // Format:
@@ -176,6 +175,7 @@ function exportData(type) {
         document.body.appendChild(link); // Required for FF
         link.click();
     })
+    
 }
 
 var operator = ''

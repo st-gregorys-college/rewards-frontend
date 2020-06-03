@@ -54,8 +54,6 @@ function updateStudentData(elementId) {
     document.getElementById(`reasonField${elementId}`).style.borderColor = "red"
   }
 
-
-
   if (!error) {
     writeDatabaseLog(staff, studentName, points, time, reason, studentNumber, logStudentReference, logStaffReference)
     writeToModal(studentNumber, points, studentYear, studentName)
