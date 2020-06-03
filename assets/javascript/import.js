@@ -80,7 +80,7 @@ function parseString(parsedString) {
             Points: 0,
             TotalPoints: 0,
             MeritPoints: 0,
-            CurrentMerit: 0
+            TotalAwards: 0
           })
         } else {          
           firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
@@ -154,12 +154,10 @@ function parseMeritContent(meritFile, sendEmail) {
     firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
       var updatedPoints = snapshot.val().Points + positiveMeritWorth
       var updatedTotalPoints = snapshot.val().TotalPoints + positiveMeritWorth
-      var updatedMeritPoints = snapshot.val().MeritPoints + positiveMeritWorth
 
       firebase.database().ref(`Users/Students/${element.StudentNumber}`).update({
         Points: updatedPoints,
         TotalPoints: updatedTotalPoints,
-        MeritPoints: updatedMeritPoints
       })
 
       // Write database logs
