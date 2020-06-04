@@ -49,8 +49,11 @@
                     <li class="nav-item">
                         <a class="nav-link" href="/">Home</a>
                     </li>
-                    <li class="nav-item admin-link" id="staff-link">
+                    <li class="nav-item" id="staff-link">
                         <a class="nav-link" href="/assets/pages/greenstamps/">Green Stamps</a>
+                    </li>
+                    <li class="nav-item" id="yearcoordinator-link">
+                        <a class="nav-link" href="/assets/pages/yearcoordinator/">Year Coordinators</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="/assets/pages/rewards/">Rewards</a>
@@ -193,6 +196,27 @@
                     <div id="administrator-list"></div>
 
                     <p style="display: none" id="administrator-access-error">Undefined Error</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px; margin-bottom: 10px;">
+            <div class="card card-panel">
+                <div class="card-header card-title">Year Coordinator Access</div>
+                <div class="card-body">
+                    <p class="card-text">Give a staff member year coordinator access. This setting can only be applied to staff.</p>
+
+                    <div class="input-group mb-3">
+                        <div class="input-group-prepend">
+                            <input type="text" class="form-control" placeholder="Username" id="yearcoordinatorInputField" style="border-radius: 4px;">
+                        </div>
+                        <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="addYearCoordinator()">Add Year Coordinator</button>
+                    </div>
+                    <div class="loader-small" id="yearcoordinator-loader"></div>
+
+                    <div id="yearcoordinator-list"></div>
+
+                    <p style="display: none" id="yearcoordinator-access-error">Undefined Error</p>
                 </div>
             </div>
         </div>

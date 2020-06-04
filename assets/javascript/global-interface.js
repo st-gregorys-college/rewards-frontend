@@ -62,6 +62,7 @@ function loadAvatar() {
 
 function showAdminLink() {
     showElement(`admin-link`)
+    showElement('yearcoordinator-link')
 }
 
 function showStaffLink() {

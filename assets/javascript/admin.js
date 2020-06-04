@@ -277,6 +277,14 @@ function addAdministrator() {
     }
 }
 
+function addYearCoordinator() {
+    var username = document.getElementById('yearcoordinatorInputField').value
+
+    if (username != '') {
+        firebase.database().ref(`Users/Staff/${username}`)
+    } 
+}
+
 function syncProfilePictures() {
     allStudents.forEach(student => {
         var studentNumber = student.StudentNumber

@@ -21,6 +21,12 @@ function checkUserAccessLevel() {
                 // Staff member doesn't exist yet
                 addStaff(getUser())
             } else if (user.val().isAdministrator == false) {
+                if (user.val().YearCoordinator != null) {
+                    isYearCoordinator(user.val().YearCoordinator)
+                } else {
+                    hideElement('yearcoordinator-link')
+                }
+
                 console.log('Authenticated as Staff')
                 isStaff()
 
@@ -66,4 +72,8 @@ function isAdministrator() {
     loadDropdownItems()
     showAdminLink()
     showStaffLink()
+}
+
+function isYearCoordinator() {
+    showElement('yearcoordinator-link')
 }

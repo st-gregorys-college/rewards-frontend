@@ -10,8 +10,6 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
-const { getDefaultSettings } = require("http2");
-
 var selectedReward
 var selectedRewardPoints
 
