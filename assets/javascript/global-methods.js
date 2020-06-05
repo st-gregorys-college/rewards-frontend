@@ -173,7 +173,8 @@ function addStaff(user) {
     if (user == 'administrator') {
         // Create database node
         queryReference.update({
-          isAdministrator: true
+          isAdministrator: true,
+          YearCoordinator: 'All'
       })
     }else{
       // Create database node
