@@ -114,6 +114,9 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
     var totalPoints = snapshot.after.val()
 
     admin.database().ref(`Users/Students/${studentID}`).once('value', user => {
+        var studentName = snapshot.after.val().Name
+        var firstName = studentName.substring(0, studentName.indexOf(' '))
+
         var totalAwards =  user.val().TotalAwards
         var meritPoints = user.val().MeritPoints
         var yearGroup = user.val().YearGroup
@@ -151,7 +154,22 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
                 MeritPoints: meritPoints += numberOfMeritsToGiveOut * 25
             })
 
+            // Log the merit so we can make a list of merits to action for Year Coordinators
+            meritsToGiveOut.forEach(merit => {
+                admin.database().ref(`Logs/Merits/${studentID}/`).push({
+                    Name: studentName,
+                    Merit: merit,
+                    Time: getDate(), // check this works
+                    Actioned: false,
+                })
+            })
+
             // Use meritsToGiveOut array and send an email one email with a list of merits earned.
+            var meritText
+            meritsToGiveOut.forEach(merit => {
+                meritText += ` - ${merit}</br>`
+            })
+            
             var mailOptions = {
                 from: 'St Greg\'s Rewards <rewards@stgregs.nsw.edu.au>',
                 to: `${studentID}@stgregs.nsw.edu.au`,
@@ -161,8 +179,7 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
                 </br>
                 </br>
                 Congratulations, you have earned the following merit awards:</br>
-                ${meritsToGiveOut}. 
-                </br>
+                ${meritText}.
                 </br>
                 Regards,
                 </br>
