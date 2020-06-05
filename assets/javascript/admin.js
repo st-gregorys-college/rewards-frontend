@@ -267,9 +267,13 @@ function queryStudents() {
 }
 
 function removeAdministrator(username) {
-    firebase.database().ref(`Users/Staff/${username}`).update({
+    if (username != "administrator") {
+        firebase.database().ref(`Users/Staff/${username}`).update({
         isAdministrator: false
     })
+    } else {
+        alert('You cannot remove the local admin from administrator group.')
+    }
 }
 
 function addAdministrator() {
@@ -285,7 +289,11 @@ function addAdministrator() {
 }
 
 function removeYearCoordinator(username) {
-    firebase.database().ref(`Users/Staff/${username}/YearCoordinator`).remove()
+    if (username != 'administrator') {
+        firebase.database().ref(`Users/Staff/${username}/YearCoordinator`).remove()
+    } else {
+        alert('You cannot remove the local admin the year coordinator group.')
+    }    
 }
 
 function addYearCoordinator() {

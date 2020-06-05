@@ -54,10 +54,10 @@ function isStaff() {
 }
 
 function isYearCoordinator(yearGroup) {
-    if ('administrator') {
-        console.log('Administrator user does not have a specific year group')
+    if ('All') {
+        getYearGroup(yearGroup)
     } else {
-        console.log(yearGroup)
+        getYearGroup(yearGroup)
     }
 }
 
