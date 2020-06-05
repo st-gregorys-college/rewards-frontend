@@ -30,7 +30,7 @@ function getAllStaff() {
             }
 
             if (staff.val().YearCoordinator != null || staff.val().YearCoordinator == 'All') {
-                yearCoHTML += `<div class="alert alert-primary points-fields list-item" onclick="removeYearCoordinator('${staff.key}')"><strong>${staff.key}</strong></div>`
+                yearCoHTML += `<div class="alert alert-primary points-fields list-item" onclick="removeYearCoordinator('${staff.key}')"><strong>${staff.key}</strong> (${(staff.val().YearCoordinator == 'All') ? 'All Year Groups' : `Year ${staff.val().YearCoordinator}`})</div>`
             }
         })
         
@@ -42,7 +42,6 @@ function getAllStaff() {
 }
 
 function getPoints() {
-
     database.ref('/Items/Points').on('value', function(snapshot) {
         var index = 1
 
