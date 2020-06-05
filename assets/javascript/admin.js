@@ -22,15 +22,22 @@ function getAllStudents() {
 function getAllStaff() {
     database.ref('Users/Staff').on('value', snapshot => {
         var adminHTML = ''
+        var yearCoHTML = ''
         
         snapshot.forEach(staff => {
             if (staff.val().isAdministrator) {
                 adminHTML += `<div class="alert alert-primary points-fields list-item" onclick="removeAdministrator('${staff.key}')"><strong>${staff.key}</strong></div>`
             }
+
+            if (staff.val().YearCoordinator != null || staff.val().YearCoordinator == 'All') {
+                yearCoHTML += `<div class="alert alert-primary points-fields list-item" onclick="removeYearCoordinator('${staff.key}')"><strong>${staff.key}</strong></div>`
+            }
         })
         
         hideElement('administrator-loader')
+        hideElement('yearcoordinator-loader')
         document.getElementById('administrator-list').innerHTML = adminHTML
+        document.getElementById('yearcoordinator-list').innerHTML = yearCoHTML
     })
 }
 
@@ -277,12 +284,22 @@ function addAdministrator() {
     }
 }
 
+function removeYearCoordinator(username) {
+    firebase.database().ref(`Users/Staff/${username}/YearCoordinator`).remove()
+}
+
 function addYearCoordinator() {
     var username = document.getElementById('yearcoordinatorInputField').value
+    var yearGroup = document.getElementById('yearGroupInputField').value
 
-    if (username != '') {
-        firebase.database().ref(`Users/Staff/${username}`)
+    if (username != '' && yearGroup != '') {
+        firebase.database().ref(`Users/Staff/${username}`).update({
+            YearCoordinator: yearGroup
+        })
     } 
+
+    document.getElementById('yearcoordinatorInputField').value = ''
+    document.getElementById('yearGroupInputField').value = ''
 }
 
 function syncProfilePictures() {
