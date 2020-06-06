@@ -36,6 +36,7 @@
         <link rel="stylesheet" href="/assets/stylesheets/dashboard.css">
 
         <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/emailjs-com@2.3.2/dist/email.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gridstack@1.1.1/dist/gridstack.all.js"></script>
         <script type="text/javascript" src="/assets/frameworks/qr-scanner/qr.js"></script>
     </head>
      
@@ -602,7 +603,6 @@
                     document.getElementById('qrcode-Loader').style = "display: block; margin-top: 0px;"
 
                     // If user is not a student (must be staff or administrator)
-                    console.log(isUserStudent(getUser()))
                     if (isUserStudent(getUser()) == false) {
                         qrCodeScanner()
                     }
