@@ -11,6 +11,8 @@
 //!  ------------------------------------------------------------------------------------------
 
 function checkUserAccessLevel() {
+    resizePanels()
+    
     if (isUserStudent(getUser())) {
       isStudent()
       console.log('Authenticated as Student')
@@ -50,7 +52,6 @@ function checkUserAccessLevel() {
     populateTopTen()
     getYearGroupTotals()
     stageChallenge()
-    resizePanels()
 }
 
 function isStudent() {
