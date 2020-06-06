@@ -16,10 +16,7 @@
 */
 
 .wrapper {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, 49.5%);
-    gap: 10px;
-    margin:10px;
+    margin: 10px;
 }
 
 .search-interface {
@@ -63,7 +60,7 @@
 }
 
 .card-points {
-    height: 430px;
+    height: 460px;
 }
 
 .loader {
