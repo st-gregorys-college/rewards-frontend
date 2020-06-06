@@ -597,15 +597,23 @@
                 }
 
                 if (windowWidth <= 450) {
-                    document.getElementById('qr-reader').style = "display: block;"
+                    showElement('qr-reader')
                     document.getElementById('search-title').innerText = 'QR Scan'
                     document.getElementById('search-description').innerText = 'Scan the QR code located on the back of a students ID card.'
                     document.getElementById('search-input').style = "display: none;"
+                    document.getElementById('qrcode-Loader').style = "display: block; margin-top: 0px;"
+
+                    // If user is not a student (must be staff or administrator)
+                    console.log(isUserStudent(getUser()))
+                    if (isUserStudent(getUser()) == false) {
+                        qrCodeScanner()
+                    }
                 } else {
-                    document.getElementById('qr-reader').style = "display: none;"
+                    hideElement('qr-reader')
                     document.getElementById('search-title').innerText = 'Search'
                     document.getElementById('search-description').innerText = 'Search for a student using their first name, last name or student number.'
                     document.getElementById('search-input').style = "display: block;"
+                    hideElement('qrcode-Loader')
                 }
             }
         </script>

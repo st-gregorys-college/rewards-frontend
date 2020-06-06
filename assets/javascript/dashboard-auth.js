@@ -64,7 +64,6 @@ function isStaff() {
     getStudentFromUrl(window.location.href)
     loadDropdownItems()
     showStaffLink()
-    qrCodeScanner()
 }
 
 function isAdministrator() {
@@ -73,7 +72,6 @@ function isAdministrator() {
     loadDropdownItems()
     showAdminLink()
     showStaffLink()
-    qrCodeScanner()
 }
 
 function isYearCoordinator() {
