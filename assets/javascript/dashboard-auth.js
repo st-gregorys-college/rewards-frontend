@@ -50,6 +50,7 @@ function checkUserAccessLevel() {
     populateTopTen()
     getYearGroupTotals()
     stageChallenge()
+    resizePanels()
 }
 
 function isStudent() {

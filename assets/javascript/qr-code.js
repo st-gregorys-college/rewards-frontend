@@ -78,7 +78,11 @@ function qrCodeScanner() {
     // This method will trigger user permissions
     Html5Qrcode.getCameras().then(devices => {
     if (devices && devices.length) {
-      var cameraId = devices[0].id;
+        var cameraId = devices[0].id
+
+        if (devices.length == 2) {
+            cameraId = devices[1].id
+        }
       
         // Create instance of the object.
         const html5QrCode = new Html5Qrcode("qr-reader")
