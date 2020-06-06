@@ -589,21 +589,28 @@
                 var grid = GridStack.init()
 
                 // Grid load
-                var gridItem1Position = getLocalStorageItem('gridItem1Position')
-                document.getElementById('gridItem1').setAttribute('data-gs-x', gridItem1Position.substring(0, gridItem1Position.indexOf(',')))
-                document.getElementById('gridItem1').setAttribute('data-gs-y', gridItem1Position.substring(gridItem1Position.indexOf(',') + 1, gridItem1Position.length))
+                // Make sure on first load that it creates a layout
+                
+                try {
+                    var gridItem1Position = getLocalStorageItem('gridItem1Position')
+                    document.getElementById('gridItem1').setAttribute('data-gs-x', gridItem1Position.substring(0, gridItem1Position.indexOf(',')))
+                    document.getElementById('gridItem1').setAttribute('data-gs-y', gridItem1Position.substring(gridItem1Position.indexOf(',') + 1, gridItem1Position.length))
 
-                var gridItem2Position = getLocalStorageItem('gridItem2Position')
-                document.getElementById('gridItem2').setAttribute('data-gs-x', gridItem2Position.substring(0, gridItem2Position.indexOf(',')))
-                document.getElementById('gridItem2').setAttribute('data-gs-y', gridItem2Position.substring(gridItem2Position.indexOf(',') + 1, gridItem2Position.length))
+                    var gridItem2Position = getLocalStorageItem('gridItem2Position')
+                    document.getElementById('gridItem2').setAttribute('data-gs-x', gridItem2Position.substring(0, gridItem2Position.indexOf(',')))
+                    document.getElementById('gridItem2').setAttribute('data-gs-y', gridItem2Position.substring(gridItem2Position.indexOf(',') + 1, gridItem2Position.length))
 
-                var gridItem3Position = getLocalStorageItem('gridItem3Position')
-                document.getElementById('gridItem3').setAttribute('data-gs-x', gridItem3Position.substring(0, gridItem3Position.indexOf(',')))
-                document.getElementById('gridItem3').setAttribute('data-gs-y', gridItem3Position.substring(gridItem3Position.indexOf(',') + 1, gridItem3Position.length))
+                    var gridItem3Position = getLocalStorageItem('gridItem3Position')
+                    document.getElementById('gridItem3').setAttribute('data-gs-x', gridItem3Position.substring(0, gridItem3Position.indexOf(',')))
+                    document.getElementById('gridItem3').setAttribute('data-gs-y', gridItem3Position.substring(gridItem3Position.indexOf(',') + 1, gridItem3Position.length))
 
-                var gridItem4Position = getLocalStorageItem('gridItem4Position')
-                document.getElementById('gridItem4').setAttribute('data-gs-x', gridItem4Position.substring(0, gridItem4Position.indexOf(',')))
-                document.getElementById('gridItem4').setAttribute('data-gs-y', gridItem4Position.substring(gridItem4Position.indexOf(',') + 1, gridItem4Position.length))
+                    var gridItem4Position = getLocalStorageItem('gridItem4Position')
+                    document.getElementById('gridItem4').setAttribute('data-gs-x', gridItem4Position.substring(0, gridItem4Position.indexOf(',')))
+                    document.getElementById('gridItem4').setAttribute('data-gs-y', gridItem4Position.substring(gridItem4Position.indexOf(',') + 1, gridItem4Position.length))
+                } catch {
+                    
+                }
+                
 
                 // Update grid position
                 grid.commit()
