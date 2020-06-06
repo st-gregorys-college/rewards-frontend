@@ -87,7 +87,7 @@ function qrCodeScanner() {
         cameraId,     // retreived in the previous step.
         {
             fps: 10,    // sets the framerate to 10 frame per second
-            qrbox: 180  // sets only 250 X 250 region of viewfinder to
+            qrbox: 200  // sets only 250 X 250 region of viewfinder to
                         // scannable, rest shaded.
         },
         qrCodeMessage => {
