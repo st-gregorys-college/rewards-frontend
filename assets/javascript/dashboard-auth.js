@@ -61,17 +61,19 @@ function isStudent() {
 
 function isStaff() {
     loadStaffInterface()
-    getStudentFromUrl()
+    getStudentFromUrl(window.location.href)
     loadDropdownItems()
     showStaffLink()
+    qrCodeScanner()
 }
 
 function isAdministrator() {
     loadAdministratorInterface()
-    getStudentFromUrl()
+    getStudentFromUrl(window.location.href)
     loadDropdownItems()
     showAdminLink()
     showStaffLink()
+    qrCodeScanner()
 }
 
 function isYearCoordinator() {

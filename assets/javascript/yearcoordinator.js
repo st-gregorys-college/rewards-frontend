@@ -10,122 +10,19 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
-var stageChartctx = document.getElementById('collectivePointsDistributionChart').getContext('2d');
-
-var stageChart = new Chart(stageChartctx, {
-    // The type of chart we want to create
-    type: 'line',
-
-    // The data for our dataset
-    data: {
-        labels: ["Green Stamps", "Positive Merits", "Other"],
-        datasets: [{
-            label: 'Year 7',
-            borderColor: 'rgb(130,0,36)',
-            pointBackgroundColor:  'rgb(238, 179, 20)',
-            borderWidth: '2',
-            data: [10, 12, 22]
-        },
-        {
-            label: 'Year 8',
-            backgroundColor: 'rgba(123, 180, 223, 0.6)',
-            borderColor: 'rgb(130,0,36)',
-            pointBackgroundColor:  'rgb(238, 179, 20)',
-            borderWidth: '2',
-            data: [1, 2, 3]
-        },
-        {
-            label: 'Year 9',
-            backgroundColor: 'rgba(123, 180, 223, 0.6)',
-            borderColor: 'rgb(130,0,36)',
-            pointBackgroundColor:  'rgb(238, 179, 20)',
-            borderWidth: '2',
-            data: [18, 20, 12]
-        },
-        {
-            label: 'Year 10',
-            backgroundColor: 'rgba(123, 180, 223, 0.6)',
-            borderColor: 'rgb(130,0,36)',
-            pointBackgroundColor:  'rgb(238, 179, 20)',
-            borderWidth: '2',
-            data: [1, 2, 3]
-        },
-        {
-            label: 'Year 11',
-            backgroundColor: 'rgba(123, 180, 223, 0.6)',
-            borderColor: 'rgb(130,0,36)',
-            pointBackgroundColor:  'rgb(238, 179, 20)',
-            borderWidth: '2',
-            data: [1, 2, 3]
-        },
-        {
-            label: 'Year 12',
-            backgroundColor: 'rgba(123, 180, 223, 0.6)',
-            borderColor: 'rgb(130,0,36)',
-            pointBackgroundColor:  'rgb(238, 179, 20)',
-            borderWidth: '2',
-            data: [1, 2, 3]
-        }]
-    },
-
-    // Configuration options go here
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        
-        legend: {
-            display: false,
-        },
-        elements: {
-            point: {
-                backgroundColor: 'rgba(126, 0, 1, 1)'
-            }
-        },
-        scales: {
-          xAxes: [{
-            gridLines: {
-              display: false,
-            }
-          }],
-          yAxes: [{
-            display: false,
-            gridLines: {
-                display:false
-            },
-            ticks: {
-              beginAtZero: true,
-              precision:0
-            }   
-        }]
-        },
-    }
-})
-
 var yearGroupStudents = []
+var allYearGroupStudents = []
 
 function getYearGroup(yearGroup) {
-    if (yearGroup == 'All') {
-        // User is an administrator
-        firebase.database().ref('Users/Students/').on('value', snapshot => {
-            yearGroupStudents = []
+    // Get all students
+    firebase.database().ref(`Users/Students/`).on('value', snapshot => {
+        allYearGroupStudents = snapshot.val()
+    })
 
-            snapshot.forEach(student => {
-                yearGroupStudents.push(student.val())
-            })
-        })
-    } else {
-        firebase.database().ref('Users/Students/').orderByChild('YearGroup').equalTo(yearGroup).once('value', snapshot => {
-            yearGroupStudents = []
-            
-            snapshot.forEach(student => {
-                yearGroupStudents.push(student.val())
-            })
-        })
-    }
-
-    // Show collective points distribution chart
-    showElement('collectivePointsDistributionChart')
-    hideElement('collectivePointDistribution-Loader')
+    // Get specific yearGroup
+    firebase.database().ref('Users/Students').orderByChild('YearGroup').equalTo(yearGroup).on('value', snapshot => {
+        yearGroupStudents = snapshot.val()
+    })
 }
 
 var operator = ''

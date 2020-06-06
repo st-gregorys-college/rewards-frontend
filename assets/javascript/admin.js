@@ -99,11 +99,10 @@ function removeReason(itemIndex) {
 }
 
 function updatePositiveMeritValue() {
-    var newValue = parseInt(document.getElementById('positiveMeritField').value)
-
+    var newValue = document.getElementById('positiveMeritField').value
     if (newValue != "") {
         firebase.database().ref('Items/PositiveMerit/').update({
-            Value: newValue
+            Value: parseInt(newValue)
         })
 
         document.getElementById('positive-merit-error').style = 'display: block; color: green; font-size: 12px; margin-bottom: 0px;'

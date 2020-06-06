@@ -10,24 +10,30 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
-function getStudentFromUrl() {
-    let url = window.location.href // get url
+var currentQR = ''
 
-    if (url.includes('/?=')) {
-        let studentNumber = url.substring(url.length - 5, url.length) // get student number from url
+function getStudentFromUrl(qrData) {
+    if (currentQR != qrData) {
+        console.log(qrData)
 
-        // make sure the student exists in the database
-        database.ref('Users/Students/').child(studentNumber).once('value', function(snapshot) {
-            if (snapshot.val() != null){
-                var studentName = snapshot.child('Name').val()
-                var studentYear = snapshot.child('YearGroup').val()
+        if (qrData.includes('/?=')) {
+            let studentNumber = qrData.substring(qrData.length - 5, qrData.length) // get student number from url
 
-                writeToModal(studentNumber, 1, studentYear, studentName)
-                qrWriteToDatabase(studentNumber, studentName, studentYear)
-            } else {
-                throw("Student not found in database. Snapshot = null")
-            }
-        })
+            // make sure the student exists in the database
+            database.ref('Users/Students/').child(studentNumber).once('value', function(snapshot) {
+                if (snapshot.val() != null){
+                    var studentName = snapshot.child('Name').val()
+                    var studentYear = snapshot.child('YearGroup').val()
+
+                    writeToModal(studentNumber, 1, studentYear, studentName)
+                    qrWriteToDatabase(studentNumber, studentName, studentYear)
+                } else {
+                    alert('Student doesn\'t exist')
+                }
+            })
+        }
+
+        currentQR = qrData
     }
 }
 
@@ -67,4 +73,39 @@ function qrWriteToDatabase(studentNumber, studentName, yearGroup) {
 
     writeDatabaseLog(staff, studentName, points, time, reasons, studentNumber, logStudentReference, logStaffReference)
     updatePoints(databaseReference, points, true)
+}
+function qrCodeScanner() {
+    // This method will trigger user permissions
+    Html5Qrcode.getCameras().then(devices => {
+    if (devices && devices.length) {
+      var cameraId = devices[0].id;
+      
+        // Create instance of the object.
+        const html5QrCode = new Html5Qrcode("qr-reader")
+
+        html5QrCode.start(
+        cameraId,     // retreived in the previous step.
+        {
+            fps: 10,    // sets the framerate to 10 frame per second
+            qrbox: 180  // sets only 250 X 250 region of viewfinder to
+                        // scannable, rest shaded.
+        },
+        qrCodeMessage => {
+            // Do something if the code was read
+                // The code is not the same as the previous
+            getStudentFromUrl(qrCodeMessage)
+            document.getElementById('qr-reader').remove()
+        },
+        errorMessage => {
+            // QR code not in line of sight of camera
+            hideElement('qrcode-Loader')
+        })
+        .catch(err => {
+            // Start failed, handle it. For example,
+            console.log(`Unable to start scanning, error: ${err}`)
+        })
+    }
+  }).catch(err => {
+    // handle err
+  })
 }

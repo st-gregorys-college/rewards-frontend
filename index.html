@@ -36,6 +36,7 @@
         <link rel="stylesheet" href="/assets/stylesheets/dashboard.css">
 
         <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/emailjs-com@2.3.2/dist/email.min.js"></script>
+        <script type="text/javascript" src="/assets/frameworks/qr-scanner/qr.js"></script>
     </head>
      
     <body onload="onLoad()" onresize="resizePanels()">
@@ -101,11 +102,11 @@
                         <div class="col no-padding">
                             <div class="card card-panel">
                                 <div class="card-header">
-                                    <span class="card-title-text">Search</span>
-                                    <p class="card-text" style="margin-top: 6px;">Search for a student using their first name, last name or student number</p>
+                                    <span class="card-title-text" id="search-title">Search</span>
+                                    <p class="card-text" id="search-description" style="margin-top: 6px;">Search for a student using their first name, last name or student number</p>
                                 </div>
                                 <div class="card-body" id="cardPanel">                                
-                                    <div class="form-row align-items-center">
+                                    <div class="form-row align-items-center" id="search-input">
                                         <div class="col">
                                             <div class="input-group">
                                                 <input type="text" class="form-control student-search-input" id="inputField" maxlength="30" oninput="searchStudentData()" placeholder="Student">
@@ -122,7 +123,13 @@
                                         <div id="student-dropdown-3"></div>
                                         <div id="student-dropdown-4"></div>
                                     </div>
-                                </div>                           
+
+                                    <!-- Inbuilt QR Code Scanner -->
+                                    <div>
+                                        <div class="loader" id="qrcode-Loader" style="margin-top: 0px;"></div>
+                                        <div id="qr-reader" style="display: none;"></div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -587,6 +594,18 @@
                     document.getElementById('recent-points-resize').style = ""
                     document.getElementById('year-challenge-panel').style = ""
                     document.getElementById('school-top-ten-panel').style = ""
+                }
+
+                if (windowWidth <= 450) {
+                    document.getElementById('qr-reader').style = "display: block;"
+                    document.getElementById('search-title').innerText = 'QR Scan'
+                    document.getElementById('search-description').innerText = 'Scan the QR code located on the back of a students ID card.'
+                    document.getElementById('search-input').style = "display: none;"
+                } else {
+                    document.getElementById('qr-reader').style = "display: none;"
+                    document.getElementById('search-title').innerText = 'Search'
+                    document.getElementById('search-description').innerText = 'Search for a student using their first name, last name or student number.'
+                    document.getElementById('search-input').style = "display: block;"
                 }
             }
         </script>
