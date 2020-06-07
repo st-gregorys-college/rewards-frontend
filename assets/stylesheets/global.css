@@ -422,9 +422,14 @@ body {
     font-weight: 600;
   }
 
-  .card-panel {
+.card-panel {
     box-shadow: 0px 2px 10px grey;
     background-color: rgba(255, 255, 255, 0.75);
+}
+
+.grid-item {
+  border-radius: 5px;
+  box-shadow: 0px 2px 10px grey;
 }
 
 .card-title {
@@ -452,4 +457,8 @@ body {
 .footer, span {
   padding-top: 10px;
   font-size: 14px;
+}
+
+.grid-stack {
+  margin-top: 10px;
 }

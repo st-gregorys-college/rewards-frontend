@@ -11,8 +11,6 @@
 //!  ------------------------------------------------------------------------------------------
 
 function checkUserAccessLevel() {
-    resizePanels()
-    
     if (isUserStudent(getUser())) {
       isStudent()
       console.log('Authenticated as Student')
@@ -44,6 +42,7 @@ function checkUserAccessLevel() {
     }
     
     // Function called at runtime for all users
+    //resizePanels()
     loadAvatar()
     getDate()
     getRecentPoints()
