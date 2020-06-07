@@ -56,9 +56,9 @@ function checkUserAccessLevel() {
 
 function isStudent() {
     loadStudentInterface()
-    notificationPermission()
     changeStageChallengeDropdown()
     enableTotalsButton()
+    enableNotifications()
 }
 
 function isStaff() {
@@ -78,4 +78,89 @@ function isAdministrator() {
 
 function isYearCoordinator() {
     showElement('yearcoordinator-link')
+}
+
+function onLoad() {
+    if (isUserStudent(getUser()) == false) {
+        for (i = 1; i < 11; i++) {
+        document.getElementById(`loadRecentPoints-${i}`).innerHTML =
+
+        // HTML Code
+        `
+        <div id="last10PointsUI-${i}">
+            <div id="last10Points-${i}" class="topTen row">
+                <div id="last10Points-${i}-RecordedBy" class="col-3 truncate studentNameHover" onClick="loadStudentProfile('last10Points-${i}-RecordedBy')"></div>
+                <div id="last10Points-${i}-Reason" class="col-5 truncate"></div>
+                <div id="last10Points-${i}-Time" class="col-4 truncate"></div>
+            </>
+        </div>
+        `
+
+        document.getElementById(`loadTopTen-${i}`).innerHTML =
+
+        // HTML Code
+        `
+        <div id="top10InCohortUI-${i}">
+            <div id="top10InCohort-${i}" class="topTen row"> 
+                <div id="top10InCohort-${i}-Name" class="col-6 truncate studentNameHover" onClick="loadStudentProfile('top10InCohort-${i}-Name')"></div>
+                <div id="top10InCohort-${i}-Points" class="col-3 truncate"></div>
+                <div id="top10InCohort-${i}-Year" class="col-3 truncate"></div>
+            </div>
+        </div>
+        `
+        }
+    } else {
+        for (i = 1; i < 11; i++) {
+        document.getElementById(`loadRecentPoints-${i}`).innerHTML =
+
+        // HTML Code
+        `
+        <div id="last10PointsUI-${i}">
+            <div id="last10Points-${i}" class="topTen row">
+                <div id="last10Points-${i}-RecordedBy" class="col-3 truncate"></div>
+                <div id="last10Points-${i}-Reason" class="col-5 truncate"></div>
+                <div id="last10Points-${i}-Time" class="col-4 truncate"></div>
+            </>
+        </div>
+        `
+
+        document.getElementById(`loadTopTen-${i}`).innerHTML =
+
+        // HTML Code
+        `
+        <div id="top10InCohortUI-${i}">
+            <div id="top10InCohort-${i}" class="topTen row"> 
+                <div id="top10InCohort-${i}-Name" class="col-6 truncate"></div>
+                <div id="top10InCohort-${i}-Points" class="col-3 truncate"></div>
+                <div id="top10InCohort-${i}-Year" class="col-3 truncate"></div>
+            </div>
+        </div>
+        `
+        }
+    }
+
+    checkUserAccessLevel()
+}
+
+function resizePanels() {
+    var windowWidth = document.documentElement.clientWidth
+
+    if (windowWidth <= 450) {
+        showElement('qr-reader')
+        document.getElementById('search-title').innerText = 'QR Scan'
+        document.getElementById('search-description').innerText = 'Scan the QR code located on the back of a students ID card.'
+        document.getElementById('search-input').style = "display: none;"
+        document.getElementById('qrcode-Loader').style = "display: block; margin-top: 0px;"
+
+        // If user is not a student (must be staff or administrator)
+        if (isUserStudent(getUser()) == false) {
+            qrCodeScanner()
+        }
+    } else {
+        hideElement('qr-reader')
+        document.getElementById('search-title').innerText = 'Search'
+        document.getElementById('search-description').innerText = 'Search for a student using their first name, last name or student number.'
+        document.getElementById('search-input').style = "display: block;"
+        hideElement('qrcode-Loader')
+    }
 }

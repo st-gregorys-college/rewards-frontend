@@ -1,138 +1,272 @@
 <!--
-  index.html
-  St Gregory's College Rewards Web Application
+index.html
+St Gregory's College Rewards Web Application
 
-  Developed by Cooper Beltrami and Robert Bisset
-  Copyright (c) 2020 Cooper Beltrami & Robert Bisset All Rights Reserved
+Developed by Cooper Beltrami and Robert Bisset
+Copyright (c) 2020 Cooper Beltrami & Robert Bisset All Rights Reserved
 
-  This code is licenced between Cooper Beltrami, Robert Bisset and St Gregory's College
- -->
+This code is licenced between Cooper Beltrami, Robert Bisset and St Gregory's College
+-->
 
- <html>
+<html>
     <head lang="en">
+
+        <!-- Reqiured Meta -->
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+        <!-- Meta Images -->
         <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
-
         <link type="image/x-icon" rel="icon" href="/assets/images/favicon.png">
 
+        <!-- Title -->
         <title>St Greg's Rewards - Dashboard</title>
 
+        <!-- Bootstrap Styles -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
         <link href="https://fonts.googleapis.com/css?family=Roboto:300&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
 
+        <!--Bootstrap JS -->
         <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
         <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
 
+        <!--jQuery -->
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 
         <!-- Chart-JS -->
         <script src="https://cdn.jsdelivr.net/npm/chart.js@2.8.0"></script>
         <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@0.7.0"></script>
 
+        <!-- Lodal Styles -->
         <link rel="stylesheet" href="/assets/stylesheets/global.css">
         <link rel="stylesheet" href="/assets/stylesheets/dashboard.css">
 
+        <!-- Grid Styles -->
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gridstack@1.1.1/dist/gridstack.min.css" />
 
-        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/emailjs-com@2.3.2/dist/email.min.js"></script>
+        <!-- Additional JS (QR, GridStack) -->
         <script src="https://cdn.jsdelivr.net/npm/gridstack@1.1.1/dist/gridstack.all.js"></script>
         <script type="text/javascript" src="/assets/frameworks/qr-scanner/qr.js"></script>
     </head>
-     
+
     <body onload="onLoad()" onresize="resizePanels()">
 
-        <!-- Navbar -->
-        <nav class="navbar navbar-expand-lg navbar-dark" style="min-height: 55px;"> 
-            <img class="d-inline-block align-top navbar-logo" src="/assets/images/logo.png">
-            <a class="navbar-brand">Dashboard</a>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="min-height: 55px;"> 
+        <img class="d-inline-block align-top navbar-logo" src="/assets/images/logo.png">
+        <a class="navbar-brand">Dashboard</a>
 
-            <!-- Collapsed navbar -->
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarText">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+        <!-- Collapsed Navbar -->
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarText">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-            <!-- Navbar items -->
-            <div class="collapse navbar-collapse" id="navbarText">
-                <ul class="navbar-nav mr-auto">
-                    <li class="nav-item active">
-                        <a class="nav-link" href="/">Home</a>
-                    </li>
-                    <li class="nav-item admin-link" id="staff-link">
-                        <a class="nav-link" href="/assets/pages/greenstamps/">Green Stamps</a>
-                    </li>
-                    <li class="nav-item admin-link" id="yearcoordinator-link">
-                        <a class="nav-link" href="/assets/pages/yearcoordinator/">Year Coordinators</a>
-                    </li>
-                    <li class="nav-item admin-link" id="admin-link">
-                        <a class="nav-link" href="/assets/pages/administration/">Administration</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/assets/pages/rewards/">Rewards</a>
-                    </li>
-                </ul>
+        <!-- Navbar Items -->
+        <div class="collapse navbar-collapse" id="navbarText">
 
-                <!-- Right side navbar items -->
-                <ul class="navbar-nav mr">
-                    <li class="nav-item nav-item-logout">
-                        <a class="nav-link user-points" id="userPoints" style="color: white; cursor: default;">Loading...</a>
-                    </li>
-                    <li class="nav-item">
-                        <div class="avatar" onclick="logOut()" id="user-profile-image">
-                            <p class="avatar-text" id="user-profile-text">&nbsp</p>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </nav>
+            <!-- Leftside Navbar Items -->
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item active">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+                <li class="nav-item admin-link" id="staff-link">
+                    <a class="nav-link" href="/assets/pages/greenstamps/">Green Stamps</a>
+                </li>
+                <li class="nav-item admin-link" id="yearcoordinator-link">
+                    <a class="nav-link" href="/assets/pages/yearcoordinator/">Year Coordinators</a>
+                </li>
+                <li class="nav-item admin-link" id="admin-link">
+                    <a class="nav-link" href="/assets/pages/administration/">Administration</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/assets/pages/rewards/">Rewards</a>
+                </li>
+            </ul>
 
-        <!-- Lighblue separation bar -->
-        <div class="navbar-underline" id="navbar-underline"></div>
-       
-        <!-- Linear progress bar -->
-        <div class="linear-progress-material" id="navbar-loader">
-            <div class="bar bar1"></div>
-            <div class="bar bar2"></div>
+            <!-- Rightside Navbar Items -->
+            <ul class="navbar-nav mr">
+                <li class="nav-item nav-item-logout">
+                    <a class="nav-link user-points" id="userPoints" style="color: white; cursor: default;">Loading...</a>
+                </li>
+                <li class="nav-item">
+                    <div class="avatar" onclick="logOut()" id="user-profile-image">
+                        <p class="avatar-text" id="user-profile-text">&nbsp</p>
+                    </div>
+                </li>
+            </ul>
         </div>
+    </nav>
 
-        <div class="wrapper student-interface">
-        <!-- Student search interface -->
-            <div class="container-fluid search-interface" style="grid-column: 1 / 3; margin-bottom: 20px;">
-                <div id="searchInterface">
-                    <div class="row">
-                        <div class="col no-padding">
-                            <div class="card card-panel">
-                                <div class="card-header">
-                                    <span class="card-title-text" id="search-title">Search</span>
-                                    <p class="card-text" id="search-description" style="margin-top: 6px;">Search for a student using their first name, last name or student number</p>
-                                </div>
-                                <div class="card-body" id="cardPanel">                                
-                                    <div class="form-row align-items-center" id="search-input">
-                                        <div class="col">
-                                            <div class="input-group">
-                                                <input type="text" class="form-control student-search-input" id="inputField" maxlength="30" oninput="searchStudentData()" placeholder="Student">
-                                            </div>
+    <!-- Lighblue Separation Bar -->
+    <div class="navbar-underline" id="navbar-underline"></div>
+
+    <!-- Linear Progress Bar -->
+    <div class="linear-progress-material" id="navbar-loader">
+        <div class="bar bar1"></div>
+        <div class="bar bar2"></div>
+    </div>
+
+    <!-- Main Dashboard Interface -->
+    <div class="wrapper student-interface">
+
+        <!-- Student Search Panel -->
+        <div class="container-fluid search-interface" style="grid-column: 1 / 3; margin-bottom: 20px;">
+            <div id="searchInterface">
+                <div class="row">
+                    <div class="col no-padding">
+                        <div class="card card-panel">
+
+                            <!-- Panel Header -->
+                            <div class="card-header">
+                                <span class="card-title-text" id="search-title">Search</span>
+                                <p class="card-text" id="search-description" style="margin-top: 6px;">Search for a student using their first name, last name or student number</p>
+                                <button class="btn btn-primary btn-sm" onclick="toggleQRScan()">Scan QR</button>
+                            </div>
+
+                            <!-- Panel Body -->
+                            <div class="card-body" id="cardPanel"> 
+                                
+                                <!-- Student Search Input -->
+                                <div class="form-row align-items-center" id="search-input">
+                                    <div class="col">
+                                        <div class="input-group">
+                                            <input type="text" class="form-control student-search-input" id="inputField" maxlength="30" oninput="searchStudentData()" placeholder="Student">
                                         </div>
                                     </div>
-                                    <p class="error" id="error-text-search"></p>
-
-                                    <!-- Student dropdowns-->
-                                    <div style="display: none;" id="student-dropdowns">
-                                        <div id="student-dropdown-0"></div>
-                                        <div id="student-dropdown-1"></div>
-                                        <div id="student-dropdown-2"></div>
-                                        <div id="student-dropdown-3"></div>
-                                        <div id="student-dropdown-4"></div>
-                                    </div>
-
-                                    <!-- Inbuilt QR Code Scanner -->
-                                    <div>
-                                        <div class="loader" id="qrcode-Loader" style="margin-top: 0px;"></div>
-                                        <div id="qr-reader" style="display: none;"></div>
-                                    </div>
                                 </div>
+
+                                <!-- Query Error -->
+                                <p class="error" id="error-text-search"></p>
+
+                                <!-- Student Dropown List -->
+                                <div style="display: none;" id="student-dropdowns">
+                                    <div id="student-dropdown-0"></div>
+                                    <div id="student-dropdown-1"></div>
+                                    <div id="student-dropdown-2"></div>
+                                    <div id="student-dropdown-3"></div>
+                                    <div id="student-dropdown-4"></div>
+                                </div>
+
+                                <!-- Inbuilt QR Code Scanner Component -->
+                                <div class="loader" id="qrcode-Loader" style="margin-top: 0px;"></div>
+                                <div id="qr-reader" style="display: none;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grid Stack Wrapper -->
+    <div class="grid-stack" data-gs-animate="true">
+
+        <!-- Recent Points Grid Item -->
+        <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" id="gridItem1" data-gs-max-height="6" data-gs-min-height="6">
+            <div class="grid-stack-item-content">
+
+                <!-- Recent Points Panel -->
+                <div class="card text-dark card-points card-panel" id="recent-points-panel">
+
+                    <!-- Panel Header -->
+                    <div class="card-header card-title-text" style="cursor: grab;">
+                        <span style="font-size: 18px;" id="recent-points-header">Recent</span>
+                        <button class="recent-points-toggle button-box-shadow" style="display: none;" onclick="switchTableAndChart('totalPoints')" id="recent-points-button">View Totals</button>
+                    </div>
+
+                    <!-- Panel Body -->
+                    <div class="card-body" id="show-recent-points">
+                        <p class="card-text" id="last10Points-subHeading" style="display: none"></p>
+
+                        <!-- Loading Spinner -->
+                        <div class="loader" id="recentPoints-Loader"></div>
+
+                        <!-- Student Points Distribution Chart -->
+                        <canvas id="totalsChart" style="display: none"></canvas>
+
+                        <!-- Sub Headings -->
+                        <div class="recent-points-subheadings" id="recentPoints-Headings" style="display: none;">
+                            <div class="row last-ten-points-headings">
+                                <div class="col-3 sub-title truncate">Name</div>
+                                <div class="col-5 sub-title truncate">Reason</div>
+                                <div class="col-4 sub-title truncate">Time</div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Points List -->
+                        <div class="recent-points-list" id="recent-points-list">
+                            <div id="loadRecentPoints-1" class="list-padding"></div>
+                            <div id="loadRecentPoints-2" class="list-padding"></div>
+                            <div id="loadRecentPoints-3" class="list-padding"></div>
+                            <div id="loadRecentPoints-4" class="list-padding"></div>
+                            <div id="loadRecentPoints-5" class="list-padding"></div>
+                            <div id="loadRecentPoints-6" class="list-padding"></div>
+                            <div id="loadRecentPoints-7" class="list-padding"></div>
+                            <div id="loadRecentPoints-8" class="list-padding"></div>
+                            <div id="loadRecentPoints-9" class="list-padding"></div>
+                            <div id="loadRecentPoints-10" class="list-padding"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- School Top Ten Grid Item -->
+        <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" id="gridItem2" data-gs-max-height="6" data-gs-min-height="6">
+            <div class="grid-stack-item-content">
+
+                <!-- School Top Ten Panel -->
+                <div class="no-padding top-ten-scaling" id="school-top-ten-panel">
+                    <div class="card text-dark card-points card-panel" id="school-topten-panel">
+
+                        <!-- Panel Header -->
+                        <div class="card-header" style="cursor: grab;">
+                            <div class="card-title-text">Top Ten
+
+                                <!-- Header Dropdown -->
+                                <div class="cohort-selection-dropdown" id="cohortSelectionDropdown">
+                                    <select id="cohortSelection" class="button-box-shadow" onchange="populateTopTen()">
+                                        <option value="All">All Students</option>
+                                        <option value="7">Year 7</option>
+                                        <option value="8">Year 8</option>
+                                        <option value="9">Year 9</option>
+                                        <option value="10">Year 10</option>
+                                        <option value="11">Year 11</option>
+                                        <option value="12">Year 12</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel Body -->
+                        <div class="card-body">
+                            <p class="card-text" id="schoolTopTen-subHeading" style="display: none;">No one has received any points yet...</p>
+
+                            <!-- Loader Spinner -->
+                            <div class="loader" id="schoolTopTen-Loader"></div>
+
+                            <!-- Sub Headings -->
+                            <div class="recent-points-subheadings" id="last10PointsHeadings" style="display: none;">
+                                <div class="row last-ten-points-headings">
+                                    <div class="col-6 sub-title truncate" id="top-ten-name">Name</div>
+                                    <div class="col-3 sub-title truncate" id="top-ten-points">Points</div>
+                                    <div class="col-3 sub-title truncate" id="top-ten-year">Year</div>
+                                </div>
+                            </div>
+
+                            <!-- Top Ten Students List -->
+                            <div class="top-ten-list">
+                                <div id="loadTopTen-1" class="list-padding student-first"></div>
+                                <div id="loadTopTen-2" class="list-padding student-second"></div>
+                                <div id="loadTopTen-3" class="list-padding student-third"></div>
+                                <div id="loadTopTen-4" class="list-padding"></div>
+                                <div id="loadTopTen-5" class="list-padding"></div>
+                                <div id="loadTopTen-6" class="list-padding"></div>
+                                <div id="loadTopTen-7" class="list-padding"></div>
+                                <div id="loadTopTen-8" class="list-padding"></div>
+                                <div id="loadTopTen-9" class="list-padding"></div>
+                                <div id="loadTopTen-10" class="list-padding"></div>
                             </div>
                         </div>
                     </div>
@@ -140,162 +274,47 @@
             </div>
         </div>
 
-        <div class="grid-stack" data-gs-animate="true">
-            
-            <!-- Recent points -->
-            <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" data-gs-no-resize="false" id="gridItem1" data-gs-max-height="6" data-gs-min-height="6">
-                <div class="grid-stack-item-content">
-                        <div class="card text-dark card-points card-panel" id="recent-points-panel">
-                            <div class="card-header card-title-text" style="cursor: grab;">
-                                <span style="font-size: 18px;" id="recent-points-header">Recent</span>
-                                <button class="recent-points-toggle button-box-shadow" style="display: none;" onclick="switchTableAndChart('totalPoints')" id="recent-points-button">View Totals</button>
-                            </div>
-                            <div class="card-body" id="show-recent-points">
-                                <p class="card-text" id="last10Points-subHeading" style="display: none"></p>
-        
-                                <!-- Loading spinner -->
-                                <div class="loader" id="recentPoints-Loader"></div>
-        
-        
-                                <canvas id="totalsChart" style="display: none"></canvas>
-        
-                                <!-- Sub headings -->
-                                <div class="recent-points-subheadings" id="recentPoints-Headings" style="display: none;">
-                                    <div class="row last-ten-points-headings">
-                                        <div class="col-3 sub-title truncate">Name</div>
-                                        <div class="col-5 sub-title truncate">Reason</div>
-                                        <div class="col-4 sub-title truncate">Time</div>
-                                    </div>
-                                </div>
-        
-                                <!-- Recent points list -->
-                                <div class="recent-points-list" id="recent-points-list">
-                                    <div id="loadRecentPoints-1" class="list-padding"></div>
-                                    <div id="loadRecentPoints-2" class="list-padding"></div>
-                                    <div id="loadRecentPoints-3" class="list-padding"></div>
-                                    <div id="loadRecentPoints-4" class="list-padding"></div>
-                                    <div id="loadRecentPoints-5" class="list-padding"></div>
-                                    <div id="loadRecentPoints-6" class="list-padding"></div>
-                                    <div id="loadRecentPoints-7" class="list-padding"></div>
-                                    <div id="loadRecentPoints-8" class="list-padding"></div>
-                                    <div id="loadRecentPoints-9" class="list-padding"></div>
-                                    <div id="loadRecentPoints-10" class="list-padding"></div>
-                                </div>
-                            </div>
-                        </div>
-                </div>
-            </div>
+        <!-- Year Totals Grid Item -->
+        <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" id="gridItem3" data-gs-max-height="6" data-gs-min-height="6">
+            <div class="grid-stack-item-content">
 
-            <!-- School top ten -->
-            <div class="grid-stack-item" data-gs-x="6" data-gs-y="0" data-gs-width="6" data-gs-height="6" data-gs-no-resize="false" id="gridItem2" data-gs-max-height="6" data-gs-min-height="6">
-                <div class="grid-stack-item-content">
-                    <div class="no-padding top-ten-scaling" id="school-top-ten-panel">
-                        <div class="card text-dark card-points card-panel" id="school-topten-panel">
-                            <div class="card-header" style="cursor: grab;">
-                                <div class="card-title-text">
-                                    Top Ten
-                                    <!-- Dropdown selection -->
-                                    <div class="cohort-selection-dropdown" id="cohortSelectionDropdown">
-                                        <select id="cohortSelection" class="button-box-shadow" onchange="populateTopTen()">
-                                            <option value="All">All Students</option>
-                                            <option value="7">Year 7</option>
-                                            <option value="8">Year 8</option>
-                                            <option value="9">Year 9</option>
-                                            <option value="10">Year 10</option>
-                                            <option value="11">Year 11</option>
-                                            <option value="12">Year 12</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="card-body">
-                                <p class="card-text" id="schoolTopTen-subHeading" style="display: none;">No one has received any points yet...</p>
-        
-                                <!-- Loader spinner -->
-                                <div class="loader" id="schoolTopTen-Loader"></div>
-        
-                                <!-- Sub headings -->
-                                <div class="recent-points-subheadings" id="last10PointsHeadings" style="display: none;">
-                                    <div class="row last-ten-points-headings">
-                                        <div class="col-6 sub-title truncate" id="top-ten-name">Name</div>
-                                        <div class="col-3 sub-title truncate" id="top-ten-points">Points</div>
-                                        <div class="col-3 sub-title truncate" id="top-ten-year">Year</div>
-                                    </div>
-                                </div>
-        
-                                <!-- Recent points list -->
-                                <div class="top-ten-list">
-                                    <div id="loadTopTen-1" class="list-padding student-first"></div>
-                                    <div id="loadTopTen-2" class="list-padding student-second"></div>
-                                    <div id="loadTopTen-3" class="list-padding student-third"></div>
-                                    <div id="loadTopTen-4" class="list-padding"></div>
-                                    <div id="loadTopTen-5" class="list-padding"></div>
-                                    <div id="loadTopTen-6" class="list-padding"></div>
-                                    <div id="loadTopTen-7" class="list-padding"></div>
-                                    <div id="loadTopTen-8" class="list-padding"></div>
-                                    <div id="loadTopTen-9" class="list-padding"></div>
-                                    <div id="loadTopTen-10" class="list-padding"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Year Totals -->
-            <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" data-gs-no-resize="false" id="gridItem3" data-gs-max-height="6" data-gs-min-height="6">
-              <div class="grid-stack-item-content">
+                <!-- Year Totals Panel -->
                 <div class="no-padding" id="year-groups-panel">
                     <div class="card card-points card-panel text-dark">
-                        <div class="card-header card-title-text" style="cursor: grab;">
-                            Year Totals
+
+                        <!-- Panel Header -->
+                        <div class="card-header card-title-text" style="cursor: grab;">Year Totals
+
+                            <!-- Panel View Toggle -->
                             <button id="yearTotalsToggle" class="button-box-shadow" onclick='switchTableAndChart("yearTotals")' style="display: none;">View Table</button>
                         </div>
+
+                        <!-- Panel Body -->
                         <div class="card-body">
-    
+
                             <!-- Loading spinner -->
                             <div class="loader" id="yearGroupTotals-Loader"></div>
-    
+
+                            <!-- Year Totals Chart -->
                             <canvas id="yearTotalsChart" style="display: none"></canvas>
-    
-                            <div class="row" id="YearGroupTotals" style="display: none">
-    
-                                <!-- Junior campus -->
-                                <div class="col-6">
-                                    <h6 class="group-totals-title" id="group-totals-title-junior">Junior Campus</h6>
-                                    <div class="list-padding" id="year0Points"></div>
-                                    <div class="list-padding" id="year1Points"></div>
-                                    <div class="list-padding" id="year2Points"></div>
-                                    <div class="list-padding" id="year3Points"></div>
-                                    <div class="list-padding" id="year4Points"></div>
-                                    <div class="list-padding" id="year5Points"></div>
-                                    <div class="list-padding" id="year6Points"></div>
-                                </div>
-    
-                                <!-- Senior campus --> 
-                                <div class="col-6">
-                                    <h6 class="group-totals-title" id="group-totals-title-senior">Senior Campus</h6>
-                                    <div class="list-padding" id="year7Points"></div>
-                                    <div class="list-padding" id="year8Points"></div>
-                                    <div class="list-padding" id="year9Points"></div>
-                                    <div class="list-padding" id="year10Points"></div>
-                                    <div class="list-padding" id="year11Points"></div>
-                                    <div class="list-padding" id="year12Points"></div>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
-              </div>
             </div>
+        </div>
 
-            <!-- Stage Challenge-->
-            <div class="grid-stack-item" data-gs-x="6" data-gs-y="0" data-gs-width="6" data-gs-height="6" data-gs-no-resize="false" id="gridItem4" data-gs-max-height="6" data-gs-min-height="6">
-              <div class="grid-stack-item-content">
+        <!-- Stage Challenge Grid Item -->
+        <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" id="gridItem4" data-gs-max-height="6" data-gs-min-height="6">
+            <div class="grid-stack-item-content">
+
+                <!-- Stage Challenge Panel -->
                 <div class="no-padding" id="year-challenge-panel">
                     <div class="card card-points card-panel text-dark">
-                        <div class="card-header card-title-text" style="cursor: grab;">
-                            Stage Challenge
+
+                        <!-- Card Header -->
+                        <div class="card-header card-title-text" style="cursor: grab;">Stage Challenge
+
+                            <!-- Header Dropdown -->
                             <div id="yearChallengeDropdown" class="year-challenge-dropdown">
                                 <select id="stageSelection" class="button-box-shadow" onchange="generateStageChallengeChart()">
                                     <option value="4">Stage 4</option>
@@ -304,97 +323,74 @@
                                 </select>
                             </div>
                         </div>
+
+                        <!-- Card Body -->
                         <div class="card-body">
-                            <!-- Loading spinner -->
+
+                            <!-- Loading Spinner -->
                             <div class="loader" id="stageChallengeTotals-Loader"></div>
 
-                            <canvas id="stageChallengeChart" style="display: none"></canvas>
-
-                            <div class="row" id="stageChallengeTotals" style="display: none">
-
-                                <!-- Junior campus -->
-                                <div class="col-6">
-                                    <h6 class="group-totals-title" id="stage-Challenge-title-junior">Junior Campus</h6>
-                                    <div class="list-padding" id="year0Points"></div>
-                                    <div class="list-padding" id="year1Points"></div>
-                                    <div class="list-padding" id="year2Points"></div>
-                                    <div class="list-padding" id="year3Points"></div>
-                                    <div class="list-padding" id="year4Points"></div>
-                                    <div class="list-padding" id="year5Points"></div>
-                                    <div class="list-padding" id="year6Points"></div>
-                                </div>
-
-                                <!-- Senior campus --> 
-                                <div class="col-6">
-                                    <h6 class="group-totals-title" id="stage-Challenge-title-senior">Senior Campus</h6>
-                                    <div class="list-padding" id="year7Points"></div>
-                                    <div class="list-padding" id="year8Points"></div>
-                                    <div class="list-padding" id="year9Points"></div>
-                                    <div class="list-padding" id="year10Points"></div>
-                                    <div class="list-padding" id="year11Points"></div>
-                                    <div class="list-padding" id="year12Points"></div>
-                                </div>
-                            </div>                       
+                            <!-- Stage Challenge Chart -->
+                            <canvas id="stageChallengeChart" style="display: none"></canvas>            
                         </div>
-                    </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        <!--Footer-->
-        <div class="footer truncate" id="footer"></div>
-
-        <!-- Standard modal trigger button -->
-        <button style="display: none" id="displayModalButton" type="button" data-toggle="modal" data-target="#exampleModalCenter">Launch Modal</button>
-  
-        <!-- Standard modal -->
-        <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="color: black;">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalLongTitle">Points Successfully Added</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <h6 id=modalText></h6>                        
-                    </div>
-                    <div class="modal-footer">
-                      <button type="button" class="btn btn-primary" data-dismiss="modal" style="display: none" id="modalCancelButton">Cancel</button>
-                      <button type="button" class="btn btn-primary" data-dismiss="modal" id="modalOkayButton">Okay</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Error modal trigger button -->
-        <button style="display: none" id="displayErrorModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleErrorModalCenter">Launch Modal</button>
-  
-        <!-- Error modal -->
-        <div class="modal fade" id="exampleErrorModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="color: black;">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="exampleErrorModalLongTitle">Error</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <h6 id=modalErrorText></h6>
-                    </div>
-                    <div class="modal-footer">
-                      <button type="button" class="btn btn-primary" data-dismiss="modal" id="modalErrorOkayButton">Okay</button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Logout Modal -->
+    <!--Footer-->
+    <div class="footer truncate" id="footer"></div>
 
+    <!-- Standard Modal trigger button -->
+    <button style="display: none" id="displayModalButton" type="button" data-toggle="modal" data-target="#exampleModalCenter">Launch Modal</button>
+
+    <!-- Standard Modal -->
+    <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="color: black;">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle">Points Successfully Added</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <h6 id=modalText></h6>                        
+            </div>
+                <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" style="display: none" id="modalCancelButton">Cancel</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" id="modalOkayButton">Okay</button>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error modal trigger button -->
+    <button style="display: none" id="displayErrorModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleErrorModalCenter">Launch Modal</button>
+
+    <!-- Error modal -->
+    <div class="modal fade" id="exampleErrorModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="color: black;">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleErrorModalLongTitle">Error</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <h6 id=modalErrorText></h6>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" id="modalErrorOkayButton">Okay</button>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Modal -->
     <button style="display: none" id="logoutModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#logoutModal">Launch Modal</button>
 
     <!-- Logout Modal -->
@@ -412,14 +408,13 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
-                  <button type="button" class="btn btn-danger" data-dismiss="modal" onclick="deauthenticate()">Sign Out</button>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal" onclick="deauthenticate()">Sign Out</button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Student Merit Modal -->
-
     <button style="display: none" id="meritModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#meritModal">Launch Modal</button>
 
     <!-- Student Merit Modal -->
@@ -446,7 +441,6 @@
     </div>
 
     <!-- Student Profile Modal -->
-
     <button style="display: none" id="profileModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#profileModal">Launch Modal</button>
 
     <!-- Profile Modal -->
@@ -464,14 +458,13 @@
                         <img id="profile-picture"></img>
                     </div>
 
-                        <div id="profile-data">
-                            <p id="profile-name" style="font-size: 15px; margin-bottom: 2px; font-weight: 600; margin-top: -2px;"></p>
-                            <p id="profile-points" style="font-size: 13px; margin-bottom: 2px;"></p>
-                            <p id="profile-yeargroup" style="font-size: 13px; margin-bottom: 2px;"></p>
-                            <p id="profile-notifications" style="font-size: 13px; margin-bottom: 2px;"></p>
-                        </div>
-                        
-                    
+                    <div id="profile-data">
+                        <p id="profile-name" style="font-size: 15px; margin-bottom: 2px; font-weight: 600; margin-top: -2px;"></p>
+                        <p id="profile-points" style="font-size: 13px; margin-bottom: 2px;"></p>
+                        <p id="profile-yeargroup" style="font-size: 13px; margin-bottom: 2px;"></p>
+                        <p id="profile-notifications" style="font-size: 13px; margin-bottom: 2px;"></p>
+                    </div>
+
                     <div id="profileChartContainer">                   
                         <canvas id="profileChart"></canvas>
                     </div>
@@ -482,11 +475,8 @@
                             <div class="col-4 sub-title truncate no-padding">Reason</div>
                             <div class="col-5 sub-title truncate no-padding">Time</div>
                         </div>
-                        <div id="profile-points-list" class="row">
-                            
-                        </div>
+                        <div id="profile-points-list" class="row"></div>
                     </div>
-                    
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-primary" data-dismiss="modal">Okay</button>
@@ -498,7 +488,7 @@
         <!-- Firebase SDK -->
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-app.js"></script>
 
-        <!-- Firebase Specfic CDN Components -->
+        <!-- Individual Firebase SDK Componenents -->
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-auth.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-database.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-analytics.js"></script>
@@ -507,9 +497,7 @@
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-remote-config.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-storage.js"></script>
 
-        <script src="https://smtpjs.com/v3/smtp.js"></script>
-
-        <!-- Local scripts -->
+        <!-- Local Scripts -->
         <script src="/assets/javascript/firebase-configuration.js"></script>
         <script src="/assets/javascript/dashboard-auth-redirection.js"></script>
         <script src="/assets/javascript/dashboard-auth.js"></script>
@@ -525,93 +513,5 @@
         <script src="/assets/javascript/firebase-notifications.js"></script>
         <script src="/assets/javascript/charts.js"></script>
         <script src="/assets/javascript/grid.js"></script>
-
-        <!-- Embedded javascript code -->
-        <script>
-            function onLoad() {
-                if (isUserStudent(getUser()) == false) {
-                    for (i = 1; i < 11; i++) {
-                    document.getElementById(`loadRecentPoints-${i}`).innerHTML =
-
-                    // HTML Code
-                    `
-                    <div id="last10PointsUI-${i}">
-                        <div id="last10Points-${i}" class="topTen row">
-                            <div id="last10Points-${i}-RecordedBy" class="col-3 truncate studentNameHover" onClick="loadStudentProfile('last10Points-${i}-RecordedBy')"></div>
-                            <div id="last10Points-${i}-Reason" class="col-5 truncate"></div>
-                            <div id="last10Points-${i}-Time" class="col-4 truncate"></div>
-                        </>
-                    </div>
-                    `
-
-                    document.getElementById(`loadTopTen-${i}`).innerHTML =
-
-                    // HTML Code
-                    `
-                    <div id="top10InCohortUI-${i}">
-                        <div id="top10InCohort-${i}" class="topTen row"> 
-                            <div id="top10InCohort-${i}-Name" class="col-6 truncate studentNameHover" onClick="loadStudentProfile('top10InCohort-${i}-Name')"></div>
-                            <div id="top10InCohort-${i}-Points" class="col-3 truncate"></div>
-                            <div id="top10InCohort-${i}-Year" class="col-3 truncate"></div>
-                        </div>
-                    </div>
-                    `
-                    }
-                } else {
-                    for (i = 1; i < 11; i++) {
-                    document.getElementById(`loadRecentPoints-${i}`).innerHTML =
-
-                    // HTML Code
-                    `
-                    <div id="last10PointsUI-${i}">
-                        <div id="last10Points-${i}" class="topTen row">
-                            <div id="last10Points-${i}-RecordedBy" class="col-3 truncate"></div>
-                            <div id="last10Points-${i}-Reason" class="col-5 truncate"></div>
-                            <div id="last10Points-${i}-Time" class="col-4 truncate"></div>
-                        </>
-                    </div>
-                    `
-
-                    document.getElementById(`loadTopTen-${i}`).innerHTML =
-
-                    // HTML Code
-                    `
-                    <div id="top10InCohortUI-${i}">
-                        <div id="top10InCohort-${i}" class="topTen row"> 
-                            <div id="top10InCohort-${i}-Name" class="col-6 truncate"></div>
-                            <div id="top10InCohort-${i}-Points" class="col-3 truncate"></div>
-                            <div id="top10InCohort-${i}-Year" class="col-3 truncate"></div>
-                        </div>
-                    </div>
-                    `
-                    }
-                }
-
-                checkUserAccessLevel()
-            }
-
-            function resizePanels() {
-                var windowWidth = document.documentElement.clientWidth
-
-                if (windowWidth <= 450) {
-                    showElement('qr-reader')
-                    document.getElementById('search-title').innerText = 'QR Scan'
-                    document.getElementById('search-description').innerText = 'Scan the QR code located on the back of a students ID card.'
-                    document.getElementById('search-input').style = "display: none;"
-                    document.getElementById('qrcode-Loader').style = "display: block; margin-top: 0px;"
-
-                    // If user is not a student (must be staff or administrator)
-                    if (isUserStudent(getUser()) == false) {
-                        qrCodeScanner()
-                    }
-                } else {
-                    hideElement('qr-reader')
-                    document.getElementById('search-title').innerText = 'Search'
-                    document.getElementById('search-description').innerText = 'Search for a student using their first name, last name or student number.'
-                    document.getElementById('search-input').style = "display: block;"
-                    hideElement('qrcode-Loader')
-                }
-            }
-        </script>
     </body>
- </html>
+</html>

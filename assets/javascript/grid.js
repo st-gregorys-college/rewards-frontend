@@ -22,7 +22,6 @@ try {
     console.log('A grid layout has not been saved yet.')
 }
 
-
 // Update grid position
 grid.commit()
 

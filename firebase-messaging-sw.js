@@ -14,5 +14,3 @@ var config = {
 }
 
 firebase.initializeApp(config)
-
-const messaging = firebase.messaging()

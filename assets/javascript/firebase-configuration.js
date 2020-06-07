@@ -31,7 +31,6 @@ const database = firebase.database()
 const storage = firebase.storage()
 const performance = firebase.performance()
 const remoteConfig = firebase.remoteConfig()
-const messaging = firebase.messaging() // Messaging is not supported on mobile devices, need to stop this from happening on mobile devices
 
 // Setup Firebase Remote Config
 remoteConfig.settings = {
@@ -56,6 +55,3 @@ remoteConfig.fetchAndActivate().then(() => {
   console.log('Remote Config Failed to Initialise')
   console.log('Error: ', error)
 })
-
-// Initialise EmailJS
-emailjs.init("user_1JzAnECVhUiYt2jxnIEun")

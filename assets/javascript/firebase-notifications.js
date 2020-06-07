@@ -10,10 +10,17 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
+function enableNotifications() {
+  var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  if (isMobile == false) {
+    notificationPermission()
+  }
+}
+
 function notificationPermission() {
-    messaging.requestPermission().then(function() {
+    firebase.messaging().requestPermission().then(function() {
       console.log('Push Notification Permission Granted!')
-        return messaging.getToken()
+        return firebase.messaging().getToken()
     }).then(function(token) {
       console.log('User FCM Token:', token)
         setUserToken(token)
@@ -21,7 +28,7 @@ function notificationPermission() {
         console.log('Error Occured: ', err)
     })
   
-    messaging.onMessage(function(payload) {
+    firebase.messaging().onMessage(function(payload) {
       showNotificationAlert(payload)
     })
   }

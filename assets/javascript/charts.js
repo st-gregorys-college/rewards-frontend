@@ -205,21 +205,6 @@ function getYearGroupTotals() {
       generateStageChallengeChart()
       hideElement('stageChallengeTotals-Loader')
       document.getElementById('stageChallengeChart').style.display = 'flex'
-
-      writeToElement('year0Points', `<strong>Kindy:</strong> ${year0Totals}`)
-      writeToElement('year1Points', `<strong>Year 1:</strong> ${year1Totals}`)
-      writeToElement('year2Points', `<strong>Year 2:</strong> ${year2Totals}`)
-      writeToElement('year3Points', `<strong>Year 3:</strong> ${year3Totals}`)
-      writeToElement('year4Points', `<strong>Year 4:</strong> ${year4Totals}`)
-      writeToElement('year5Points', `<strong>Year 5:</strong> ${year5Totals}`)
-      writeToElement('year6Points', `<strong>Year 6:</strong> ${year6Totals}`)
-      writeToElement('year7Points', `<strong>Year 7:</strong> ${year7Totals}`)
-      writeToElement('year8Points', `<strong>Year 8:</strong> ${year8Totals}`)
-      writeToElement('year9Points', `<strong>Year 9:</strong> ${year9Totals}`)
-      writeToElement('year10Points', `<strong>Year 10:</strong> ${year10Totals}`)
-      writeToElement('year11Points', `<strong>Year 11:</strong> ${year11Totals}`)
-      writeToElement('year12Points', `<strong>Year 12:</strong> ${year12Totals}`)
-
   })
   
 }
