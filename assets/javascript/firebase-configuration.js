@@ -29,9 +29,16 @@ firebase.analytics()
 // Initialise Firebase SDK Services
 const database = firebase.database()
 const storage = firebase.storage()
-const messaging = firebase.messaging()
 const performance = firebase.performance()
 const remoteConfig = firebase.remoteConfig()
+
+// Initialise cloud messaging seperately
+// Mobile devices do not have this capability and will error out
+try {
+  const messaging = firebase.messaging()
+} catch {
+  console.log('Cloud Messaging is not supported on this device.')
+}
 
 // Setup Firebase Remote Config
 remoteConfig.settings = {
