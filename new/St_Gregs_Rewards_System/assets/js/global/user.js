@@ -1,0 +1,58 @@
+//!  ------------------------------------------------------------------------------------------
+//!
+//!  user.js
+//!  St Gregory's College Rewards System
+//!
+//!  Developed by Cooper Beltrami and Robert Bisset
+//!  Copyright (c) 2020 Cooper Beltrami & Robert Bisset. All Rights Reserved
+//!
+//!  ------------------------------------------------------------------------------------------
+
+function redirectUser(destination) {
+    window.location.href = destination;
+}
+
+function getUser() {
+    return firebase.auth().currentUser.email.replace('@stgregs.nsw.edu.au', '').toLowerCase();
+}
+
+function getUserName() {
+    return firebase.auth().currentUser.displayName;
+}
+
+function isUserStudent(user) {
+    if (user.startsWith(5) || user.startsWith(6)) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+function isStudentServiceStaff(user) {
+    if (user == 'dsherd' || user == 'lwilloughby' || user == 'junderwood') {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+function createNewStaffMember(user) {
+    if (user == 'administrator') {
+        firebase.database().ref(`Users/Staff/${user.toLowerCase()}`).update({
+            isAdministrator: true,
+            YearCoordinator: 'All'
+        });
+    } else {
+        firebase.database().ref(`Users/Staff/${user.toLowerCase()}`).update({
+            isAdministrator: false,
+        });
+    }
+}
+
+function logOut() {
+    clickElement('logoutModalButton');
+}
+
+function deauthenticateUser() {
+    firebase.auth().signOut();
+}

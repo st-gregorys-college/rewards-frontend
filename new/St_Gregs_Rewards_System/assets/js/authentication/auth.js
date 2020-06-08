@@ -1,0 +1,117 @@
+//!  ------------------------------------------------------------------------------------------
+//!
+//!  auth.js
+//!  St Gregory's College Rewards System
+//!
+//!  Developed by Cooper Beltrami and Robert Bisset
+//!  Copyright (c) 2020 Cooper Beltrami & Robert Bisset. All Rights Reserved
+//!
+//!  ------------------------------------------------------------------------------------------
+
+function checkAuthentication() {
+
+    // Make sure Firebase Authentication is active
+    firebase.auth().onAuthStateChanged(function(user) {
+        if (user) {
+        // Check if user is a student or not
+            if (isUserStudent(getUser())) {
+                isStudent();
+            } else {
+                firebase.database().ref(`Users/Staff/${getUser()}`).on('value', user => {
+                    
+                    // Check if the staff member exists
+                    if (user.val() == null) {
+                        
+                        // User does not exist, create a new entry
+                        createNewStaffMember(getUser());
+
+                        // Check if user is an administrator
+                    } else if (user.val().isAdministrator) {
+                        isAdministrator();
+
+                        // Check if user is a staff member
+                    } else if (user.val().isAdministrator == false) {
+                        isStaff();
+
+                        // Check if user is a year coordinator
+                        if (user.val().YearCoordinator != null) {
+                            isYearCoordinator(user.val().YearCoordinator);
+                        } else {
+                            hideElement('yearcoordinator-link');
+                        }
+                    } else {
+
+                        // User does not fit any of the above categories - log them out.
+                        deauthenticateUser();
+                    }
+                })
+            }
+
+            // Functions to be run at load
+            if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
+                loadItemLists();
+                populateTopTen();
+                getYearGroupTotals();
+                getRecentPoints();
+                
+            } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
+                
+            } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
+                
+            } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
+                
+            } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
+                
+            }
+
+            loadAvatar();
+            displayUserPoints();
+        }
+    })
+}
+
+function isStudent() {
+    if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
+
+    } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
+        
+    } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
+        
+    } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
+        
+    } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
+        
+    }
+}
+
+function isStaff() {
+    if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
+        getStudentFromUrl(window.location.href);
+    } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
+        
+    } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
+        
+    } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
+        
+    } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
+        getStudentFromUrl(window.location.href);
+    }
+}
+
+function isAdministrator() {
+    if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
+
+    } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
+        
+    } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
+        
+    } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
+        
+    } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
+        
+    }
+}
+
+function isYearCoordinator() {
+    showElement('yearcoordinator-link');
+}
