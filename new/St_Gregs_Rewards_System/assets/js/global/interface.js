@@ -364,6 +364,6 @@ function showRedeemButtons() {
 }
 
 function refreshAfterAddingPoints() {
-    clearAll();
     clearInputValue('inputField');
+    clearAll();
 }

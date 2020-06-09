@@ -36,3 +36,24 @@ function redeemReward(rewardsPoints, reward) {
         clickElement('displayInsufficientPointsModalButton');
     }
 }
+
+function redeemRewardConfirmed() {
+
+    // Update user points - take away user points
+    firebase.database().ref(`Users/Students/${getUser()}`).once('value', user => {
+        var newPointsValue = parseInt(user.val().Points) - parseInt(selectedRewardPoints);
+
+        firebase.database().ref(`Users/Students/${getUser()}`).update({
+            Points: newPointsValue
+        })
+    })
+
+    // Create a log when a student redeems a reward
+    firebase.database().ref(`Logs/Redeemed_Rewards/${getUser()}`).push({
+        Time: getDate(),
+        Name: getUserName(),
+        Reward: selectedReward 
+    })
+
+    document.getElementById('successAlert').style.display = "block";
+}

@@ -54,7 +54,7 @@ function getStudentFromURL(qrData) {
 
                     writeToModal(modalData);
                     updatePoints(1, StudentNumber, true);
-                    writeLog(logData);
+                    writeLog(logData, false);
                 } else {
                     console.log(`${studentNumber} does not exist!`);
                 }

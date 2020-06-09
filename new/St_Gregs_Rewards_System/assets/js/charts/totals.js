@@ -59,4 +59,4 @@ var totalsChart = new Chart(totalsChartCanvas, {
         }]
         }, 
     }
-})
+});
