@@ -184,48 +184,6 @@ function getCohortTop10() {
         setElementAttribute(`top10InCohort-${i}-Name`, 'studentNumber', yearXStudents[i - 1].StudentNumber);
       }
     })
-  }
-
-function displayRecentTransactions(studentArray, staffArray) {
-
-    // Check to make sure the array contains elements
-    if (studentArray.length < 1 || staffArray.length < 1) {
-      if (isUserStudent(getUser())) {
-        writeToElement(`last10Points-subHeading`, `You currently have no points awarded to you...`);
-      } else {
-        writeToElement(`last10Points-subHeading`, `You have not given any points out yet...`);
-      }
-  
-      // Hide loader
-      showElement('last10Points-subHeading');
-      hideElement('recentPoints-Loader');
-
-    } else {
-        if (isUserStudent(getUser)) {
-            for (i = 0; i < studentArray.length -1; i++) {
-                writeToElement(`last10Points-${i + 1}-RecordedBy`, studentArray[i].Staff);
-                writeToElement(`last10Points-${i + 1}-Reason`, studentArray[i].Reason);
-                writeToElement(`last10Points-${i + 1}-Time`, studentArray[i].Time);
-            }
-        } else {
-            for (i = 0; i < staffArray.length -1; i++) {
-                writeToElement(`last10Points-${i + 1}-RecordedBy`, staffArray[i].Student);
-                writeToElement(`last10Points-${i + 1}-Reason`, staffArray[i].Reason);
-                writeToElement(`last10Points-${i + 1}-Time`, staffArray[i].Time);
-                
-                setElementAttribute(`last10Points-${i + 1}-RecordedBy`, 'studentNumber', staffArray[i].StudentNumber);
-            }
-        }
-
-        // Hide loader
-        showElement('recentPoints-Headings');
-        hideElement('recentPoints-Loader');
-    }
-
-    // Show last ten awarded points
-    for (i = 1; i < 10; i++) {
-        showElement(`last10PointsUI-${i}`);
-    }
 }
 
 function loadItemLists() {
@@ -340,7 +298,7 @@ function loadSearchInterface() {
                             </div>
                         </div>
                         <input class="form-control input-reason input-properties" type="text" id="reasonField${i}" placeholder="Other..." style="display: none;">
-                        <button class="btn btn-success btn-save" id="save${i}" style="margin-top: 15px;" onclick="updateStudentData(this.id.replace('save', ''))">Save</button>
+                        <button class="btn btn-success btn-save" id="save${i}" style="margin-top: 15px;" onclick="savePoints(this.id.replace('save', ''))">Save</button>
                         <p class="error" id="error-text-save" style="display: none;"></p>
                     </div>
                 </div>

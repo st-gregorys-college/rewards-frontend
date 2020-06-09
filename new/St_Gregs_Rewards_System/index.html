@@ -119,7 +119,7 @@
                 <div class="form-row align-items-center" id="search-input">
                     <div class="col">
                         <div class="input-group">
-                            <input type="text" class="form-control student-search-input" id="inputField" maxlength="30" oninput="searchStudentData()" placeholder="Student">
+                            <input type="text" class="form-control student-search-input" id="inputField" maxlength="30" oninput="searchForStudents()" placeholder="Student">
                         </div>
                     </div>
                 </div>
@@ -139,7 +139,7 @@
         </div>
 
         <!-- Grid Stack Wrapper -->
-        <div class="grid-stack" data-gs-animate="true">
+        <div class="grid-stack" data-gs-animate="true" id="grid-stack-element">
 
             <!-- Recent Points Grid Item -->
             <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" id="gridItem1" data-gs-max-height="6" data-gs-min-height="6">
@@ -262,11 +262,7 @@
                         <div class="card card-points card-panel text-dark">
 
                             <!-- Panel Header -->
-                            <div class="card-header card-title-text" style="cursor: grab;">Year Totals
-
-                                <!-- Panel View Toggle -->
-                                <button id="yearTotalsToggle" class="button-box-shadow" onclick='switchTableAndChart("yearTotals")' style="display: none;">View Table</button>
-                            </div>
+                            <div class="card-header card-title-text" style="cursor: grab;">Year Totals</div>
 
                             <!-- Panel Body -->
                             <div class="card-body">
@@ -499,7 +495,14 @@
          <script src="/assets/js/charts/totals.js"></script>
          <script src="/assets/js/charts/year.js"></script>
 
+         <script src="/assets/js/points/modal.js"></script>
+         <script src="/assets/js/points/update.js"></script>
+
          <script src="/assets/js/grid/config.js"></script>
          <script src="/assets/js/grid/load.js"></script>
+
+         <script src="/assets/js/search/config.js"></script>
+         <script src="/assets/js/search/interface.js"></script>
+         <script src="/assets/js/search/search.js"></script>
      </body>
  </html>

@@ -10,24 +10,6 @@
 
 function switchTableAndChart(heading) {
 
-    // Change Year Totals chart view
-    if (heading == "yearTotals") {
-
-        // Show chart
-        if (document.getElementById('yearTotalsChart').style.display === 'none') {
-            document.getElementById('yearTotalsChart').style.display = 'flex';
-            document.getElementById('yearTotalsChart').style.width = '100%';
-            document.getElementById('yearTotalsToggle').innerText = 'View Table';
-
-            hideElement('YearGroupTotals');
-        } else  {
-            hideElement('yearTotalsChart');
-
-            document.getElementById('YearGroupTotals').style.display = 'flex';
-            document.getElementById('yearTotalsToggle').innerText = 'View Graph';
-        }
-    }
-
     // Change Stage Challenge chart view
     if (heading == "stageChallenge") {
 

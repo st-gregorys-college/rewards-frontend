@@ -77,6 +77,7 @@ function isStudent() {
         enableTotalsButton();
         changeStageChallengeDropdown();
         enableNotifications();
+        
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
         showRedeemButtons();
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {

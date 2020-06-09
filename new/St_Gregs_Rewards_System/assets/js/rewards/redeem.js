@@ -18,7 +18,7 @@ function redeemReward(rewardsPoints, reward) {
     selectedRewardPoints = rewardsPoints;
 
     firebase.database().ref(`Users/Students/${getUser()}`).once('value', user => {
-          currentPoints = snapshot.val().Points;
+          currentPoints = user.val().Points;
     })
 
     if (currentPoints >= rewardsPoints) {

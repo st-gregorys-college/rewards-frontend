@@ -1,0 +1,95 @@
+//!  ------------------------------------------------------------------------------------------
+//!
+//!  search.js
+//!  St Gregory's College Rewards System
+//!
+//!  Developed by Cooper Beltrami and Robert Bisset
+//!  Copyright (c) 2020 Cooper Beltrami & Robert Bisset. All Rights Reserved
+//!
+//!  ------------------------------------------------------------------------------------------
+
+function resetSearchInterface() {
+
+    // Show student dropdowns
+    showElement('student-dropdowns');
+
+    // Clear all student dropdowns from previous searches
+    clearAll();
+
+    // Reset query error text back to default
+    hideElement('error-text-search');
+    writeToElement('error-text-search', '');
+
+    // Reset save error text back to default
+    hideElement('error-text-save');
+    writeToElement('error-text-save', '');
+
+    returnedStudentCount = 0;
+}
+
+function searchForStudents() {
+    var index = 0;
+    var inputField = document.getElementById('inputField');
+
+    resetSearchInterface();
+    
+    if (inputField.value.length == 0) {
+        
+        // Produce error
+        document.getElementById('error-text-search').style = "display: block; margin-bottom: 0;";
+        writeToElement('error-text-search', 'Please enter a correct search query.');
+
+    } else {
+
+        // Search using a student number
+        if (inputField.value.startsWith('5') || inputField.value.startsWith('6')) {
+
+            // Iterate through each student
+            allStudentRecords.forEach(student => {
+
+                // Compare input with each student number
+                if (student.StudentNumber.startsWith(inputField.value.toString())) {
+                    
+                    // Allow a max of 5 students to be returned at any one time
+                    if (index < 5) {
+                        returnedSearchStudents[index] = {Name: student.Name, StudentNumber: student.StudentNumber, YearGroup: student.YearGroup};
+                        returnedStudentCount ++;
+                        
+                        // Show students in student dropdowns
+                        writeToElement(`studentName${index}`, `${student.Name} (${student.StudentNumber}/${student.YearGroup})`);
+                        setElementAttribute(`profileButton${index}`, 'studentNumber', student.StudentNumber);
+                        
+                        // Show student dropdown
+                        showElement(`studentObject${index}`);
+                    }
+
+                    index++;
+                }
+            });
+        } else {
+            
+            // Iterate through each student
+            allStudentRecords.forEach(student => {
+
+                // Compare input with each student name
+                if (student.Name.toLowerCase().includes(inputField.value.toLowerCase())) {
+                
+                    // Allow a max of 5 students to be returned at any one time
+                    if (index < 5) {
+                        returnedSearchStudents[index] = {Name: student.Name, StudentNumber: student.StudentNumber, YearGroup: student.YearGroup};
+                        returnedStudentCount++;
+                        
+                        // Show students in student dropdowns
+                        writeToElement(`studentName${index}`, `${student.Name} (${student.StudentNumber}/${student.YearGroup})`);
+                        setElementAttribute(`profileButton${index}`, 'studentNumber', student.StudentNumber);
+                        
+                        // Show student dropdown
+                        showElement(`studentObject${index}`);
+                    }
+    
+                    index++;
+                }
+            })
+        }
+    }
+}

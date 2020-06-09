@@ -74,6 +74,100 @@ function getYearGroupTotals() {
     });
 }
 
+function getRecentPoints() {
+    if (isUserStudent(getUser())) {
+        firebase.database().ref(`Logs/Students/${getUser()}`).on('value', logs => {
+            var totalGreenStamp = 0;
+            var totalPositiveMerit = 0;
+            var totalOther = 0;
+    
+            // Iterate through all log items
+            logs.forEach(log => {
+    
+                // Tally up total points for each category
+                if (log.val().Reason.substring(0, 11) == 'Green Stamp') {
+                    totalGreenStamp += parseInt(log.val().Points);
+
+                } else if (log.val().Reason == "Positive Merit") {
+                    totalPositiveMerit += parseInt(log.val().Points);
+
+                } else {
+                    totalOther += parseInt(log.val().Points);
+                }
+            })
+
+            // Update chart data
+            updateRecentChart(totalGreenStamp, totalPositiveMerit, totalOther);
+
+            // Show the subheading which will be removed if the user has awarded or received points already
+            showElement('last10Points-subHeading');
+
+            firebase.database().ref(`Logs/Students/${getUser()}`).limitToLast(10).on('value', logs => {
+                var lastTenLogs = [];
+                var index = 1;
+                
+                // Hide subheading stating user has no points yet
+                hideElement('last10Points-subHeading');
+
+                // Iterate through each log item
+                logs.forEach(log => {
+                    var Staff = log.val().Staff;
+                    var Reason = log.val().Reason;
+                    var Time = `${log.val().Time.substring(4, 11)} - ${convertTime(log.val().Time.substring(16,21))}`;
+
+                    writeToElement(`last10Points-${index}-RecordedBy`, Staff);
+                    writeToElement(`last10Points-${index}-Reason`, Reason);
+                    writeToElement(`last10Points-${index}-Time`, Time);
+
+                    // Show last ten points item
+                    showElement(`last10PointsUI-${index}`);
+
+                    index++;
+                })
+            })
+
+            // Show headings and hide loader
+            showElement('recentPoints-Headings');
+            hideElement('recentPoints-Loader');
+        })
+    } else {
+
+        // Show the subheading which will be removed if the user has awarded or received points already
+        showElement('last10Points-subHeading');
+
+        firebase.database().ref(`Logs/Staff/${getUser()}`).limitToLast(10).on('value', logs => {
+            var lastTenLogs = [];
+            var index = 1;
+            
+            // Hide subheading stating user has no points yet
+            hideElement('last10Points-subHeading');
+
+            // Iterate through each log item
+            logs.forEach(log => {
+                var Student = log.val().Student;
+                var Reason = log.val().Reason;
+                var StudentNumber = log.val().StudentNumber;
+                var Time = `${log.val().Time.substring(4, 11)} - ${convertTime(log.val().Time.substring(16, 21))}`;
+
+                writeToElement(`last10Points-${index}-RecordedBy`, Student);
+                writeToElement(`last10Points-${index}-Reason`, Reason);
+                writeToElement(`last10Points-${index}-Time`, Time);
+
+                setElementAttribute(`last10Points-${index}-RecordedBy`, 'studentNumber', StudentNumber);
+
+                // Show last ten points item
+                showElement(`last10PointsUI-${index}`);
+
+                index++;
+            })
+
+            // Show headings and hide loader
+            showElement('recentPoints-Headings');
+            hideElement('recentPoints-Loader');
+        })
+    }
+}
+
 function updateStageChart() {
     var e = document.getElementById('stageSelection');
     var selectedStage = e.options[e.selectedIndex].value;
@@ -132,86 +226,12 @@ function updateStageChart() {
     stageChart.update();
 }
 
-function getRecentPoints() {
-    var databaseReference = firebase.database().ref(`Logs/Students/${getUser()}`);
-    var recentStaffArray = [];
-    var recentStudentArray = [];
-  
-    databaseReference.on('value', user => {
-        var totalGreenStamp = 0;
-        var totalPositiveMerit = 0;
-        var totalOther = 0;
-
-        var rewardsArray = [];
-
-        // Tally up different types of points
-        user.forEach(points => {
-        if (points.val().Reason.substring(0,11) == "Green Stamp") {
-            totalGreenStamp += parseInt(points.val().Points);
-
-        } else if (points.val().Reason == "Positive Merit") {
-            totalPositiveMerit += parseInt(points.val().Points);
-
-        } else {
-            totalOther += parseInt(points.val().Points);
-        }
-      });
-      
-      rewardsArray = {greenStamp: totalGreenStamp, positiveMerit: totalPositiveMerit, otherPoints: totalOther};
-  
-      updateRecentChart(rewardsArray)
-    })
-
-    // Change the database reference to the staff one
-    if (isUserStudent(getUser()) == false) {
-        databaseReference = firebase.database().ref(`Logs/Staff/${getUser()}`);
-    }
-
-    // Get the data from firebase using the reference above
-    databaseReference.limitToLast(10).on('value', user => {
-
-        // Clear arrays
-        recentStaffArray = [];
-        recentStudentArray = [];
-
-        // Hide subheading
-        hideElement('last10Points-subHeading');
-    
-        var index = 1;
-
-        // Populate array with the last to user awarded points
-        user.forEach(function(childSnapshot) {
-            var Student = childSnapshot.val().Student;
-            var Points = childSnapshot.val().Points;
-            var Reason = childSnapshot.val().Reason;
-            var Time = `${childSnapshot.val().Time.substring(4, 15)} - ${childSnapshot.val().Time.substring(16,21)}`;
-            var StudentNumber = childSnapshot.val().StudentNumber;
-
-            // Populate array depending on user type
-            if (isUserStudent(getUser())) {
-                recentStudentArray[index] = {Staff: childSnapshot.val().Staff, Points: childSnapshot.val().Points, Reason: childSnapshot.val().Reason, Time: `${childSnapshot.val().Time.substring(4, 15)} - ${childSnapshot.val().Time.substring(16, 21)}`, StudentNumber: childSnapshot.val().StudentNumber};
-            }else{
-                recentStaffArray[index] = {Student: Student, Points: Points, Reason: Reason, Time: Time, StudentNumber: StudentNumber};
-            }
-            
-            showElement(`last10PointsUI-${index}`);
-            index ++;
-        })
-
-        // Reverse order of array to make sure that the latest record is on top
-        recentStudentArray.reverse();
-        recentStaffArray.reverse();
-
-        displayRecentTransactions(recentStudentArray, recentStaffArray);
-    });
-}
-
-function updateRecentChart(rewardsArray) {
+function updateRecentChart(greenStamps, positiveMerits, other) {
 
     // Update data
-    totalsChart.data.datasets[0].data[0] = rewardsArray.greenStamp;
-    totalsChart.data.datasets[0].data[1] = rewardsArray.positiveMerit;
-    totalsChart.data.datasets[0].data[2] = rewardsArray.otherPoints;
+    totalsChart.data.datasets[0].data[0] = greenStamps;
+    totalsChart.data.datasets[0].data[1] = positiveMerits;
+    totalsChart.data.datasets[0].data[2] = other;
     
     // Update chart
     totalsChart.update();

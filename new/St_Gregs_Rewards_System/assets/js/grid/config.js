@@ -9,4 +9,8 @@
 //!  ------------------------------------------------------------------------------------------
 
 // Initialise Gridstack Framework
-var grid = GridStack.init();
+var grid = GridStack.init({
+    float: false
+});
+
+grid.maxRows = 2;

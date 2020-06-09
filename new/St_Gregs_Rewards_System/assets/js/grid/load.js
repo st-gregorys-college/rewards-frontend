@@ -25,10 +25,13 @@ try {
         }
     }
 
+    // Load the previously saved height of the grid stack
+    document.getElementById('grid-stack-element').style = `height: ${getLocalStorageItem('gridHeight')}px`;
+
     // Update grid position
     grid.commit();
 } catch {
-    console.log('A grid layout has not been saved yet!');
+    console.log('Default Grid Layout');
 }
 
 
@@ -38,8 +41,12 @@ grid.on('change', (e, items) => {
         var gridItemX = document.getElementById(`gridItem${i}`).getAttribute('data-gs-x');
         var gridItemY = document.getElementById(`gridItem${i}`).getAttribute('data-gs-y');
         var gridItemWidth = document.getElementById(`gridItem${i}`).getAttribute('data-gs-width');
+        var gridStackHeight = document.getElementById('grid-stack-element').clientHeight;
 
         setLocalStorageItem(`gridItem${i}Position`, gridItemX + ',' + gridItemY);
         setLocalStorageItem(`gridItem${i}Size`, gridItemWidth);
     }
+
+    // Save the current height of the grid stack
+    setLocalStorageItem('gridHeight', gridStackHeight);
 })

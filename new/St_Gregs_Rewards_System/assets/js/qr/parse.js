@@ -21,11 +21,40 @@ function getStudentFromURL(qrData) {
                 
                 // Make sure the student exists in the database
                 if (snapshot.val() != null) {
-                    var studentName = snapshot.val().Name;
-                    var studentYear = snapshot.val().YearGroup;
+                    var Name = snapshot.val().Name;
+                    var YearGroup = snapshot.val().YearGroup;
+                    var StudentNumber = snapshot.val().StudentNumber;
+                    
+                    var Reason = '';
 
-                    // Write to modal
-                    // Write to database
+                    if (getUser() == 'dsherd' || getUser() == 'lwilloughby' || getUser() == 'junderwood') {
+                        if (YearGroup == '8') {
+                            Reason = "Office Boy";
+
+                        } else if (YearGroup == '9') {
+                            Reason = "Flag Boy";
+                        }
+                    }
+
+                    var modalData = {
+                        StudentNumber: StudentNumber,
+                        Points: 1,
+                        YearGroup: YearGroup,
+                        Student: Name
+                    };
+                
+                    var logData = {
+                        Staff: getUser(),
+                        Student: Name,
+                        Points: 1,
+                        Time: getDate(),
+                        Reason: Reason,
+                        StudentNumber: StudentNumber
+                    };
+
+                    writeToModal(modalData);
+                    updatePoints(1, StudentNumber, true);
+                    writeLog(logData);
                 } else {
                     console.log(`${studentNumber} does not exist!`);
                 }
