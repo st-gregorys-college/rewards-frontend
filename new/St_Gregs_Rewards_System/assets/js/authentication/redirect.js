@@ -23,7 +23,7 @@ firebase.auth().onAuthStateChanged(user => {
 });
 
 function loginAuthRedirection() {
-    if (!isUserStudent(getUser())) {
+    if (isUserStudent(getUser()) == false) {
         var token = getLocalStorageItem('microsoftToken');
         var request = new XMLHttpRequest;
 

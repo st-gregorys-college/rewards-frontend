@@ -25,13 +25,13 @@ function displayUserPoints() {
     } else {
 
       // Check administrators and staff
-      firebase.database().ref(`Users/Staff/${getUser()}`).on('value', user => {
+      firebase.database().ref(`Users/Staff/${getUser()}`).on('value', childUser => {
         
         // Show user type
-        if (user.val().isAdministrator) {
+        if (childUser.val().isAdministrator) {
             writeToElement('userPoints', 'Administrator');
 
-        } else if (user.val().isAdministrator == false) {
+        } else if (childUser.val().isAdministrator == false) {
             writeToElement('userPoints', 'Staff');
         }
   
@@ -276,6 +276,132 @@ function loadItemLists() {
                 </div>`
             );
         }
+    }
+}
+
+function enableTotalsButton() {
+    firebase.database().ref(`Users/Students/${getUser()}/Points`).on('value', points => {
+        if (points.val() == 0) {
+            document.getElementById('recent-points-button').style = "display: none; outline: none;";
+        } else {
+            document.getElementById('recent-points-button').style = "display: block; outline: none;";
+        }
+    })
+  }
+  
+  function changeStageChallengeDropdown() {
+    firebase.database().ref(`Users/Students/${getUser()}`).once('value', user => {
+        var yearGroup = user.val().YearGroup;
+        var dropdown = document.getElementById('stageSelection');
+  
+        // Change the selected dropdown item depending on the user's yeargroup
+        if (yearGroup == 12 || yearGroup == 11) {
+            dropdown.value = "6";
+
+        } else if (yearGroup == 10 || yearGroup == 9) {
+            dropdown.value = "5";
+
+        } else if (yearGroup == 8 || yearGroup == 7) {
+            dropdown.value = "4";
+        }
+    })
+}
+
+function loadSearchInterface() {
+    // Load student 
+    for (i = 0; i < 5; i ++) {
+        writeToElement(`student-dropdown-${i}`, 
+            `<div class="card collapse collapse-properties" id="studentObject${i}" style="display: block;">
+                <div class="card-header" style="height: 46px; padding: 0px; border: none;">
+                    <div class="studentNameSelection studentNameHover" id="studentName${i}" onclick="showDropDown(this.id.replace('studentName', ''))"></div>
+                    <div class="student-search-buttons">
+                        <button class="merit-button btn btn-primary btn-sm" style="margin-right: 10px; display: none;" id="meritButton${i}" onclick="showStudentMerit('meritButton${i}')">Merit</button>
+                        <button class="profile-button btn btn-primary btn-sm" id="profileButton${i}" onclick="loadStudentProfile('profileButton${i}')">Profile</button>
+                    </div>
+                </div>
+                <div class="card-body" id="studentInformation${i}" style="display: none;">
+                    <p class="card-text" style="margin-bottom: 8px; display: none;">Points:</p>
+                    <div class="dropdown" style="display: none;"></div>
+                    <button class="btn btn-primary dropdown-toggle" type="button" id="coinDropDown${i}" style="display: none;" data-toggle="dropdown">Point Selection</button>
+                    <div class="dropdown-menu" id="coinDropdownMenu${i}"></div>
+                    <div class="input-properties input-coin" id="coinDisplayInput${i}" style="display: none;">
+                        <div class="input-group mb-2">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text">+</div>
+                            </div>
+                            <input type="number" class="form-control" id="coinInput${i}" max="50" placeholder="Other..." style="text-align: left; cursor: text;">
+                        </div>
+                    </div>
+                    <div style="padding-top: 0px;">
+                        <div>
+                            <button class="btn btn-primary dropdown-toggle" type="button" id="reasonDropDown${i}" data-toggle="dropdown">Select Reason</button>
+                            <div class="dropdown-menu" id="reasonDropdownMenu${i}">
+                                
+                            </div>
+                        </div>
+                        <input class="form-control input-reason input-properties" type="text" id="reasonField${i}" placeholder="Other..." style="display: none;">
+                        <button class="btn btn-success btn-save" id="save${i}" style="margin-top: 15px;" onclick="updateStudentData(this.id.replace('save', ''))">Save</button>
+                        <p class="error" id="error-text-save" style="display: none;"></p>
+                    </div>
+                </div>
+            </div>`
+        );
+
+        // Focus on the search input field
+        document.getElementById('inputField').focus();
+    }
+}
+
+function loadDropdownItems() {
+    var reasonIndex = 0;
+
+    firebase.database().ref(`Items/Reasons/`).once('value', dropdowns => {
+        dropdowns.forEach(dropdown => {
+            populateReasons(dropdown.val(), reasonIndex);
+            reasonIndex ++;
+        });
+
+        // Add a reason dropdown item to each dropdown menu
+        for (i = 0; i < 5; i ++) {
+            var div0 = document.createElement('DIV');
+            div0.className = 'dropdown-divider';
+            document.getElementById('reasonDropdownMenu' + i).appendChild(div0);
+    
+            var a1 = document.createElement('A');
+            a1.className = 'dropdown-item';
+            a1.style = 'cursor: pointer';
+            a1.innerText = 'Other';
+            document.getElementById('reasonDropdownMenu' + i).appendChild(a1);
+            a1.addEventListener('click', function() {
+                showReasonInput();
+            })
+        }
+    });
+}
+
+function populateReasons(item, index) {
+    for (count = 0; count < 5; count ++) {
+        var a = document.createElement('A');
+        a.className = 'dropdown-item';
+        a.style = 'cursor: pointer;';
+        a.innerText = item;
+        a.id = 'reasonItem' + index;
+        document.getElementById('reasonDropdownMenu' + count).appendChild(a);
+
+        a.addEventListener('click', function() {
+            for (i = 0; i < 5; i++) {
+                document.getElementById('reasonField' + i).style = 'display: none';
+                document.getElementById('reasonDropDown' + i).innerText = "Reason: " + item;
+            }
+        })
+    }
+}
+
+function showRedeemButtons() {
+    var elements = document.getElementsByClassName("btn-redeem");
+
+    for (i = 0; i < elements.length; i++) {
+        elements[i].style.display = 'block';
     }
 }
 

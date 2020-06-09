@@ -266,6 +266,10 @@ select {
     margin-bottom: 18px;
 }
 
+.grid-stack {
+    margin-bottom: 10px;
+}
+
 @media only screen and (max-width: 550px) {
     .studentNameSelection {
         width: 78%;

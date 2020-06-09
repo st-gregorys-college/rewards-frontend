@@ -11,7 +11,7 @@
 var yearGroupDataGlobal = [];
 
 function getYearGroupTotals() {
-    firebase.database().ref('Users/Students/').on('value', function(snapshot) {
+    firebase.database().ref('Users/Students/').on('value', snapshot => {
         var year7Totals = 0;
         var year8Totals = 0;
         var year9Totals = 0;
@@ -51,10 +51,13 @@ function getYearGroupTotals() {
         
         yearGroupDataGlobal = {Year7: year7Totals, Year8: year8Totals, Year9: year9Totals, Year10: year10Totals, Year11: year11Totals, Year12: year12Totals};
         
-        // Iterate through and populate chart with all data from array
-        for (i = 1; i <= 12; i++) {
-            yearChart.data.datasets[0].data[i - 1] = yearGroupDataGlobal[i];
-        }
+        // Populate chart with all data from array
+        yearChart.data.datasets[0].data[0] = yearGroupDataGlobal.Year7;
+        yearChart.data.datasets[0].data[1] = yearGroupDataGlobal.Year8;
+        yearChart.data.datasets[0].data[2] = yearGroupDataGlobal.Year9;
+        yearChart.data.datasets[0].data[3] = yearGroupDataGlobal.Year10;
+        yearChart.data.datasets[0].data[4] = yearGroupDataGlobal.Year11;
+        yearChart.data.datasets[0].data[5] = yearGroupDataGlobal.Year12;
 
         // Update chart
         yearChart.update();
@@ -62,12 +65,12 @@ function getYearGroupTotals() {
         // Show chart and hide loader
         document.getElementById('yearTotalsChart').style.display = 'flex';
         hideElement('yearGroupTotals-Loader');
-        
-        updateStageChart();
 
         // Show chart and hide loader
         document.getElementById('stageChallengeChart').style.display = 'flex';
         hideElement('stageChallengeTotals-Loader');
+
+        updateStageChart();
     });
 }
 
@@ -78,33 +81,45 @@ function updateStageChart() {
     var yearGroup1;
     var yearGroup2;
 
+    var yearGroupData1;
+    var yearGroupData2;
+
     // Pair year groups based on selected stage
     if (selectedStage == '4') {
         yearGroup1 = "7";
         yearGroup2 = "8";
 
+        yearGroupData1 = yearGroupDataGlobal.Year7;
+        yearGroupData2 = yearGroupDataGlobal.Year8;
+
     } else if (selectedStage == '5') {
         yearGroup1 = "9";
         yearGroup2 = "10";
 
+        yearGroupData1 = yearGroupDataGlobal.Year9;
+        yearGroupData2 = yearGroupDataGlobal.Year10;
+
     } else if (selectedStage == '6') {
         yearGroup1 = "11";
         yearGroup2 = "12";
+
+        yearGroupData1 = yearGroupDataGlobal.Year11;
+        yearGroupData2 = yearGroupDataGlobal.Year12;
     }
 
     // Update data
-    stageChart.data.datasets[0].data[0] = yearGroupDataGlobal[yearGroup1];
-    stageChart.data.datasets[0].data[1] = yearGroupDataGlobal[yearGroup2];
+    stageChart.data.datasets[0].data[0] = yearGroupData1;
+    stageChart.data.datasets[0].data[1] = yearGroupData2;
 
     // Update labels
     stageChart.data.labels = ["Year " + yearGroup1,"Year " + yearGroup2];
 
     // Change the colour of the bar depending on maximum
-    if (yearGroupDataGlobal[yearGroup1] < yearGroupDataGlobal[yearGroup2]) {
+    if (yearGroupData1 < yearGroupData2) {
         stageChart.data.datasets[0].backgroundColor = ['rgba(123, 180, 223, 0.4)','rgba(136, 0, 36, 0.4)'];
         stageChart.data.datasets[0].borderColor = ['rgba(123, 180, 223)','rgba(136, 0, 36)'];
 
-    } else if (yearGroupDataGlobal[yearGroup1] > yearGroupDataGlobal[yearGroup2]) {
+    } else if (yearGroupData1 > yearGroupData2) {
         stageChart.data.datasets[0].backgroundColor = ['rgba(136, 0, 36, 0.4)','rgba(123, 180, 223, 0.4)'];
         stageChart.data.datasets[0].borderColor = ['rgba(136, 0, 36)','rgba(123, 180, 223)'];
 
@@ -132,13 +147,13 @@ function getRecentPoints() {
         // Tally up different types of points
         user.forEach(points => {
         if (points.val().Reason.substring(0,11) == "Green Stamp") {
-        totalGreenStamp += parseInt(points.val().Points);
+            totalGreenStamp += parseInt(points.val().Points);
 
         } else if (points.val().Reason == "Positive Merit") {
-        totalPositiveMerit += parseInt(points.val().Points);
+            totalPositiveMerit += parseInt(points.val().Points);
 
         } else {
-        totalOther += parseInt(points.val().Points);
+            totalOther += parseInt(points.val().Points);
         }
       });
       
@@ -149,7 +164,7 @@ function getRecentPoints() {
 
     // Change the database reference to the staff one
     if (isUserStudent(getUser()) == false) {
-        databaseReference = database.ref(`Logs/Staff/${getUser()}`);
+        databaseReference = firebase.database().ref(`Logs/Staff/${getUser()}`);
     }
 
     // Get the data from firebase using the reference above

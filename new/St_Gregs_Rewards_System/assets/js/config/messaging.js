@@ -12,7 +12,7 @@ function enableNotifications() {
     var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
     
     if (isMobile == false) {
-        notificationPermission();
+        getNotificationPermission();
     }
 }
 

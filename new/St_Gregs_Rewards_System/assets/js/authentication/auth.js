@@ -28,6 +28,8 @@ function checkAuthentication() {
                         // Check if user is an administrator
                     } else if (user.val().isAdministrator) {
                         isAdministrator();
+                        isStaff();
+                        isYearCoordinator();
 
                         // Check if user is a staff member
                     } else if (user.val().isAdministrator == false) {
@@ -72,9 +74,11 @@ function checkAuthentication() {
 
 function isStudent() {
     if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
-
+        enableTotalsButton();
+        changeStageChallengeDropdown();
+        enableNotifications();
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
-        
+        showRedeemButtons();
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
         
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
@@ -86,7 +90,11 @@ function isStudent() {
 
 function isStaff() {
     if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
-        getStudentFromUrl(window.location.href);
+        getStudentFromURL(window.location.href);
+        showElement('searchInterface');
+        loadSearchInterface();
+        loadDropdownItems();
+
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
         
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
@@ -94,13 +102,15 @@ function isStaff() {
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
         
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
-        getStudentFromUrl(window.location.href);
+        
     }
+
+    showElement('staff-link');
 }
 
 function isAdministrator() {
     if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
-
+        
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
         
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
@@ -110,6 +120,8 @@ function isAdministrator() {
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
         
     }
+
+    showElement('admin-link');
 }
 
 function isYearCoordinator() {

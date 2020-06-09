@@ -1,0 +1,41 @@
+/* 
+
+    style.css
+    St Gregory's College Rewards System
+
+    Developed by Cooper Beltrami and Robert Bisset
+    Copyright (c) 2020 Cooper Beltrami and Robert Bisset. All Rights Reserved.
+
+*/
+
+.rewards-cards {
+    color: black; 
+    width: auto;
+    height: auto;
+    box-shadow: 0 0 7px #555;
+    background-color: rgba(255, 255, 255, 0.75);
+}
+
+.wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 400px);
+    grid-auto-rows: 200px;
+    gap: 10px;
+    margin:18px;
+}
+
+.btn-redeem {
+    display: none;
+}
+
+.rewards-images {
+    float: right;
+    width: auto;
+    height: 100px;
+}
+
+.alert {
+    margin: 18px;
+    margin-top: 10px;
+    display: none;
+}

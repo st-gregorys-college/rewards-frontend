@@ -34,7 +34,320 @@
         <link rel="stylesheet" href="style.css">
      </head>
      
-     <body>
+     <body onload="checkAuthentication()">
+
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark" style="min-height: 55px;"> 
+            <img class="d-inline-block align-top navbar-logo" src="/assets/img/logo.png">
+            <a class="navbar-brand">Rewards</a>
+
+            <!-- Collapsed Navbar -->
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarText">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navbar Items -->
+            <div class="collapse navbar-collapse" id="navbarText">
+
+                <!-- Leftside Navbar Items -->
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item admin-link" id="staff-link">
+                        <a class="nav-link" href="/pages/greenstamps/">Green Stamps</a>
+                    </li>
+                    <li class="nav-item admin-link" id="yearcoordinator-link">
+                        <a class="nav-link" href="/pages/yearcoordinator/">Year Coordinators</a>
+                    </li>
+                    <li class="nav-item admin-link" id="admin-link">
+                        <a class="nav-link" href="/pages/administration/">Administration</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a class="nav-link" href="/pages/rewards/">Rewards</a>
+                    </li>
+                </ul>
+
+                <!-- Rightside Navbar Items -->
+                <ul class="navbar-nav mr">
+                    <li class="nav-item nav-item-logout">
+                        <a class="nav-link user-points" id="userPoints" style="color: white; cursor: default;">Loading...</a>
+                    </li>
+
+                    <!-- Profile Picture -->
+                    <li class="nav-item">
+                        <div class="avatar" onclick="logOut()" id="user-profile-image">
+                            <p class="avatar-text" id="user-profile-text">&nbsp</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Lighblue Separation Bar -->
+        <div class="navbar-underline" id="navbar-underline"></div>
+
+        <!-- Linear Progress Bar -->
+        <div class="linear-progress-material" id="navbar-loader">
+            <div class="bar bar1"></div>
+            <div class="bar bar2"></div>
+        </div>
+
+        <!-- Success Alerts -->
+        <div class="alert alert-success alert-dismissible fade show" role="alert" id="successAlert">
+            Reward redeemed successfully! Mr Vetrano will contact you with further instructions. 
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    
+        <!-- Rewards Wrapper -->
+        <div class="wrapper">
+
+            <!-- Rewards Items -->
+            <div class="card rewards-cards" style="color: white; background-color: #edae12; text-shadow: 1px 1px 5px #333;">
+                <div class="card-body">
+                    <h5 class="card-title">VIP Gold Card</h5>
+                    <p class="card-text text-strong">1000 points</p>
+                </div>
+                <div class="card-body" style="margin-bottom: 0px; padding-bottom: 0;">
+                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward(1000, 'VIP Gold Card')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                </div>
+            </div>   
+
+            <div class="card rewards-cards">
+                <div class="card-body">
+                    <h5 class="card-title rewards-card-title">$5 Canteen Voucher</h5>
+                    <p class="card-text text-strong">75 points</p>
+                </div>
+                <div class="card-body">
+                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward(75, '$5 Canteen Voucher')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                </div>
+            </div>
+
+            <div class="card rewards-cards">
+                <div class="card-body">
+                    <h5 class="card-title rewards-card-title">College Laptop Sticker</h5>
+                    <p class="card-text text-strong">50 points</p>
+                </div>
+                <div class="card-body">
+                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward(50, 'College Laptop Sticker')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                </div>
+            </div>
+
+            <div class="card rewards-cards">
+                <div class="card-body">
+                    <h5 class="card-title rewards-card-title">Canteen Line Pass (1 week)</h5>
+                    <p class="card-text text-strong">60 points</p>
+                </div>
+                <div class="card-body">
+                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward(60, 'Canteen Line Pass (1 week)')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                </div>
+            </div>
+
+            <div class="card rewards-cards">
+                <div class="card-body">
+                    <h5 class="card-title rewards-card-title">Lunch Detention Pass</h5>
+                    <p class="card-text text-strong">200 points</p>
+                </div>
+                <div class="card-body">
+                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward(200, 'Lunch Detention Pass')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                </div>
+            </div>
+
+            <div class="card rewards-cards">
+                <div class="card-body">
+                    <h5 class="card-title rewards-card-title">$2 Printing Credits</h5>
+                    <p class="card-text text-strong">40 points</p>
+                </div>
+                <div class="card-body">
+                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward(40, '$2 Printing Credits')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                </div>
+            </div>
+
+            <div class="card rewards-cards">
+                <div class="card-body">
+                    <h5 class="card-title rewards-card-title">200 House points</h5>
+                    <p class="card-text text-strong">200 points</p>
+                </div>
+                <div class="card-body">
+                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward(200, '200 House points')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                </div>
+            </div>
+
+            <div class="card rewards-cards">
+                <div class="card-body">
+                    <h5 class="card-title rewards-card-title">St Greg's Stationary</h5>
+                    <p class="card-text text-strong">75 points</p>
+                </div>
+                <div class="card-body">
+                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward(75, 'St Gregs Stationary')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                </div>
+            </div>
+
+            <div class="card rewards-cards">
+                <div class="card-body">
+                    <h5 class="card-title rewards-card-title">Vintage College Pin</h5>
+                    <p class="card-text text-strong">500 points</p>
+                </div>
+                <div class="card-body">
+                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward(500, 'College Blazer Pin')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                </div>
+            </div>
+
+            <div class="card rewards-cards">
+                <div class="card-body">
+                    <h5 class="card-title rewards-card-title">St Greg's Water Bottle</h5>
+                    <p class="card-text text-strong">175 points</p>
+                </div>
+                <div class="card-body">
+                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward(175, 'St Gregs College Water Bottle')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                </div>
+            </div>
+
+            <div class="card rewards-cards">
+                <div class="card-body">
+                    <img class="rewards-images" id="reward-headphones">
+                    <h5 class="card-title rewards-card-title">Wireless Headphones</h5>
+                    <p class="card-text text-strong">250 points</p>
+                </div>
+                <div class="card-body">
+                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward(250, 'Wireless Headphones')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                </div>
+            </div>
+
+            <div class="card rewards-cards">
+                <div class="card-body">
+                    <h5 class="card-title rewards-card-title">College Vintage Rugby Jersey</h5>
+                    <p class="card-text text-strong">750 points</p>
+                </div>
+                <div class="card-body">
+                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward(750, 'College Vintage Rugby Jersey')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                </div>
+            </div>
+
+            <div class="card rewards-cards">
+                <div class="card-body">
+                    <h5 class="card-title rewards-card-title">St Greg's Sports Equipment</h5>
+                    <p class="card-text text-strong">1000 points</p>
+                </div>
+                <div class="card-body">
+                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward(1000, 'St Gregs Sports Equipment')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                </div>
+            </div>
+
+            <div class="card rewards-cards">
+                <div class="card-body">
+                    <h5 class="card-title rewards-card-title">St Greg's Grooming Kit</h5>
+                    <p class="card-text text-strong">1000 points</p>
+                </div>
+                <div class="card-body">
+                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward(1000, 'St Gregs Grooming Kit')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                </div>
+            </div>
+            
+            <div class="card rewards-cards">
+                <div class="card-body">
+                    <h5 class="card-title rewards-card-title">Gaming Mouse</h5>
+                    <p class="card-text text-strong">1750 points</p>
+                </div>
+                <div class="card-body">
+                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward(1750, 'Gaming Mouse')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                </div>
+            </div>
+            
+            <div class="card rewards-cards" style="border: 2px solid gold;">
+                <div class="card-body">
+                    <h5 class="card-title rewards-card-title">$50 Event Cinema Tickets</h5>
+                    <p class="card-text text-strong">2000 points</p>
+                </div>
+                <div class="card-body">
+                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward(2000,'$50 Event Cinema Tickets')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                </div>
+            </div>
+            
+            <div class="card rewards-cards" style="border: 2px solid gold;">
+                <div class="card-body">
+                    <h5 class="card-title rewards-card-title">$50 JB HiFi Gift Card</h5>
+                    <p class="card-text text-strong" style="text-shadow: 1px 1px 5px #FFF;">2000 points</p>
+                </div>
+                <div class="card-body">
+                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward(2000, '$50 JB Hifi Gift Card')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+                </div>
+                </div>
+            </div>
+        
+            <!-- Insufficient Points Modal Trigger -->
+            <button style="display: none" id="displayInsufficientPointsModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#insufficientPointsModalCenter">Launch Modal</button>
+        
+            <!-- Insufficient Points Modal -->
+            <div class="modal fade" id="insufficientPointsModalCenter" tabindex="-1" role="dialog" aria-labelledby="insufficientPointsModalCenterTitle" aria-hidden="true" style="color: black;">
+                <div class="modal-dialog modal-dialog-centered" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="insufficientPointsModalLongTitle">Insufficient Points</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <h6 id=insufficientPointsModalText>You don't have enough points to redeem this reward.</br></br>Keep earning points!</h6>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-primary" data-dismiss="modal" id="insufficientPointsModalOkayButton">Okay</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    
+        <!-- Redeem Confirmation Modal Trigger -->
+        <button style="display: none" id="displayRedeemPointsModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#redeemPointsModalCenter">Launch Modal</button>
+    
+        <!-- Redeem Confirmation Modal -->
+        <div class="modal fade" id="redeemPointsModalCenter" tabindex="-1" role="dialog" aria-labelledby="redeemPointsModalCenterTitle" aria-hidden="true" style="color: black;">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="redeemPointsModalLongTitle">Redeem Points</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <h6 id="redeemPointsModalText"></h6>
+                        <h6 id="redeemPointsModalConfirmationText">Are you sure you wish to proceed?</h6>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-primary" data-dismiss="modal" id="redeemPointsModalOkayButton" onclick="redeemRewardConfirmed()")>Proceed</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Logout Modal Trigger -->
+        <button style="display: none" id="logoutModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#logoutModal">Launch Modal</button>
+    
+        <!-- Logout Modal -->
+        <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="logoutModalCenterTitle" aria-hidden="true" style="color: black;">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="logoutModalLongTitle">Sign Out</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <h6 id=logoutModalText>Are you sure you would like to sign out of your current session?</h6>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-danger" data-dismiss="modal" onclick="deauthenticate()">Sign Out</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
          <!-- Firebase Core SDK -->
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-app.js"></script>
@@ -51,13 +364,15 @@
 
          <!-- Local Scripts -->
          <script src="/assets/js/config/configuration.js"></script>
-         <script src="/assets/js/config/messaging.js"></script>
-         <script src="/assets/js/config/remote-config.js"></script>
+
+         <script src="/assets/js/global/interface.js"></script>
+         <script src="/assets/js/global/methods.js"></script>
+         <script src="/assets/js/global/data.js"></script>
+         <script src="/assets/js/global/user.js"></script>
 
          <script src="/assets/js/authentication/redirect.js"></script>
+         <script src="/assets/js/authentication/auth.js"></script>
 
-         <script src="/assets/js/global/methods.js"></script>
-         <script src="/assets/js/global/interface.js"></script>
-         <script src="/assets/js/global/user.js"></script>
+         <script src="/assets/js/rewards/redeem.js"></script>
      </body>
  </html>

@@ -25,7 +25,7 @@ var stageChart = new Chart(stageChartCanvas, {
             borderColor: 'rgb(130,0,36)',
             pointBackgroundColor:  'rgb(238, 179, 20)',
             borderWidth: '2',
-            data: [yearGroupDataGlobal[11],yearGroupDataGlobal[12]]
+            data: []
         }]
     },
 

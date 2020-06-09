@@ -65,16 +65,16 @@
                         <a class="nav-link" href="/">Home</a>
                     </li>
                     <li class="nav-item admin-link" id="staff-link">
-                        <a class="nav-link" href="/assets/pages/greenstamps/">Green Stamps</a>
+                        <a class="nav-link" href="/pages/greenstamps/">Green Stamps</a>
                     </li>
                     <li class="nav-item admin-link" id="yearcoordinator-link">
-                        <a class="nav-link" href="/assets/pages/yearcoordinator/">Year Coordinators</a>
+                        <a class="nav-link" href="/pages/yearcoordinator/">Year Coordinators</a>
                     </li>
                     <li class="nav-item admin-link" id="admin-link">
-                        <a class="nav-link" href="/assets/pages/administration/">Administration</a>
+                        <a class="nav-link" href="/pages/administration/">Administration</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/assets/pages/rewards/">Rewards</a>
+                        <a class="nav-link" href="/pages/rewards/">Rewards</a>
                     </li>
                 </ul>
 
@@ -104,7 +104,7 @@
         </div>
 
         <!-- Student Search Panel -->
-        <div class="card text-dark card-panel" id="searchInterface">
+        <div class="card text-dark card-panel" id="searchInterface" style="display: none;">
 
             <!-- Panel Header -->
             <div class="card-header">
@@ -319,7 +319,7 @@
         </div>
 
         <!--Footer-->
-        <div class="footer truncate" id="footer"></div>
+        <div class="footer truncate" id="footer" style="display: none;"></div>
 
         <!-- Standard Modal trigger button -->
         <button style="display: none" id="displayModalButton" type="button" data-toggle="modal" data-target="#exampleModalCenter">Launch Modal</button>
@@ -487,6 +487,8 @@
          <script src="/assets/js/global/data.js"></script>
          <script src="/assets/js/global/user.js"></script>
 
+         <script src="/assets/js/qr/parse.js"></script>
+
          <script src="/assets/js/authentication/redirect.js"></script>
          <script src="/assets/js/authentication/auth.js"></script>
 
@@ -499,7 +501,5 @@
 
          <script src="/assets/js/grid/config.js"></script>
          <script src="/assets/js/grid/load.js"></script>
-
-         <script src="/assets/js/qr/parse.js"></script>
      </body>
  </html>

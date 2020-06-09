@@ -32,7 +32,7 @@ function removeLocalStorageItem(key) {
     window.localStorage.removeItem(key);
 }
 
-function getLocalStorageItem() {
+function getLocalStorageItem(key) {
     return window.localStorage.getItem(key)
 }
 
