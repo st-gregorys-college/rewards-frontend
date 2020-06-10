@@ -198,7 +198,7 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
     })
 })
 
-exports.sendRewardNotifications = functions.database.ref('Logs/Redeemed_Rewards/{studentId}').onUpdate((snapshot, context) => {
+exports.sendRewardNotifications = functions.database.ref('Logs/Redeemed_Rewards/{studentId}/{rewardId}').onUpdate((snapshot, context) => {
     var studentID = context.params.studentId
 
     var studentName = snapshot.after.val().Name
