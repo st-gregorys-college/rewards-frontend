@@ -121,7 +121,7 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
         var meritPoints = user.val().MeritPoints
         var yearGroup = user.val().YearGroup
 
-        var numberOfMeritsToGiveOut = Math.floor(totalPoints - meritPoints / 25)
+        var numberOfMeritsToGiveOut = Math.floor((totalPoints - meritPoints) / 25)
         var yearCoordinatorEmail = `year${yearGroup}coordinator@stgregs.nsw.edu.au`
 
         if (numberOfMeritsToGiveOut > 0) {
@@ -159,7 +159,7 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
                 admin.database().ref(`Logs/Merits/${studentID}/`).push({
                     Name: studentName,
                     Merit: merit,
-                    Time: getDate(), // check this works
+                    Time: new Date().toString().substring(0, 24),
                     Actioned: false,
                 })
             })
