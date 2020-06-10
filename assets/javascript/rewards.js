@@ -67,16 +67,3 @@ function redeemRewardConfirmed() {
 
     document.getElementById('successAlert').style.display = "block"
 }
-
-firebase.storage().ref().child('rewards-images/headphones.png').getDownloadURL().then(function(url) {
-    // Or inserted into an <img> element:
-    var img = document.getElementById('reward-headphones');
-    img.setAttribute('src', url)
-  }).catch(function(error) {
-    // Handle any errors
-})
-
-// var field = document.getElementById('reward-headphones')
-// field.src = url
-// += `<img class="rewards-images" url="${headphones}">`
-// document.querySelector('src')
