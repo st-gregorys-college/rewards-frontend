@@ -159,7 +159,7 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
                 admin.database().ref(`Logs/Merits/${studentID}/`).push({
                     Name: studentName,
                     Merit: merit,
-                    Time: new Date().toString().substring(0, 24),
+                    Time: new Date(new Date().getTime() + 10 * 3600 * 1000).toUTCString().replace( / GMT$/, "" ).toString().substring(0, 24),
                     Actioned: false,
                 })
             })
@@ -175,7 +175,7 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
                 to: `${studentID}@stgregs.nsw.edu.au`,
                 cc: yearCoordinatorEmail,
                 subject: `Award Notification`,
-                html: `Dear ${firstName},
+                html: `Hi ${firstName},
                 </br>
                 </br>
                 Congratulations, you have earned the following merit awards:</br>
