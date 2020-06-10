@@ -103,21 +103,27 @@ function getRecentPoints() {
             showElement('last10Points-subHeading');
 
             firebase.database().ref(`Logs/Students/${getUser()}`).limitToLast(10).on('value', logs => {
-                var lastTenLogs = [];
-                var index = 10;
-                
+                var index = 1;
+                var logItems = [];
+
                 // Hide subheading stating user has no points yet
                 hideElement('last10Points-subHeading');
 
-                // Iterate through each log item
                 logs.forEach(log => {
-                    var Staff = log.val().Staff;
-                    var Reason = log.val().Reason;
+                    logItems.push(log.val());
+                });
+
+                logItems.reverse();
+
+                //Iterate through each log item
+                logItems.forEach(log => {
+                    var Staff = log.Staff;
+                    var Reason = log.Reason;
                     
                     // Format time
-                    var Day = log.val().Time.substring(8, 10);
-                    var Month = log.val().Time.substring(4, 7);
-                    var shortTime = convertTime(log.val().Time.substring(16, 21));
+                    var Day = log.Time.substring(8, 10);
+                    var Month = log.Time.substring(4, 7);
+                    var shortTime = convertTime(log.Time.substring(16, 21));
 
                     var Time = `${Day} ${Month} - ${shortTime}`;
 
@@ -126,9 +132,10 @@ function getRecentPoints() {
                     writeToElement(`last10Points-${index}-Time`, Time);
 
                     // Show last ten points item
+                    showElement(`loadRecentPoints-${index}`);
                     showElement(`last10PointsUI-${index}`);
 
-                    index--;
+                    index++;
                 })
             })
 
@@ -142,22 +149,28 @@ function getRecentPoints() {
         showElement('last10Points-subHeading');
 
         firebase.database().ref(`Logs/Staff/${getUser()}`).limitToLast(10).on('value', logs => {
-            var lastTenLogs = [];
-            var index = 10;
+            var index = 1;
+            var logItems = [];
             
             // Hide subheading stating user has no points yet
             hideElement('last10Points-subHeading');
 
-            // Iterate through each log item
             logs.forEach(log => {
-                var Student = log.val().Student;
-                var Reason = log.val().Reason;
-                var StudentNumber = log.val().StudentNumber;
+                logItems.push(log.val());
+            });
+
+            logItems.reverse();
+
+            // Iterate through each log item
+            logItems.forEach(log => {
+                var Student = log.Student;
+                var Reason = log.Reason;
+                var StudentNumber = log.StudentNumber;
 
                 // Format time
-                var Day = log.val().Time.substring(8, 10);
-                var Month = log.val().Time.substring(4, 7);
-                var shortTime = convertTime(log.val().Time.substring(16, 21));
+                var Day = log.Time.substring(8, 10);
+                var Month = log.Time.substring(4, 7);
+                var shortTime = convertTime(log.Time.substring(16, 21));
 
                 var Time = `${Day} ${Month} - ${shortTime}`;
 
@@ -170,7 +183,7 @@ function getRecentPoints() {
                 // Show last ten points item
                 showElement(`last10PointsUI-${index}`);
 
-                index--     ;
+                index++;
             })
 
             // Show headings and hide loader

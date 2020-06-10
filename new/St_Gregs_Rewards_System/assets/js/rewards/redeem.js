@@ -45,7 +45,7 @@ function redeemRewardConfirmed() {
 
         firebase.database().ref(`Users/Students/${getUser()}`).update({
             Points: newPointsValue
-        })
+        });
     })
 
     // Create a log when a student redeems a reward
@@ -53,7 +53,7 @@ function redeemRewardConfirmed() {
         Time: getDate(),
         Name: getUserName(),
         Reward: selectedReward 
-    })
+    });
 
     document.getElementById('successAlert').style.display = "block";
 }

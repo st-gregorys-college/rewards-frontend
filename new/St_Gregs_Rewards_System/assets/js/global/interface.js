@@ -313,28 +313,18 @@ function loadSearchInterface() {
 function loadDropdownItems() {
     var reasonIndex = 0;
 
-    firebase.database().ref(`Items/Reasons/`).once('value', dropdowns => {
-        dropdowns.forEach(dropdown => {
-            populateReasons(dropdown.val(), reasonIndex);
-            reasonIndex ++;
-        });
-
-        // Add a reason dropdown item to each dropdown menu
-        for (i = 0; i < 5; i ++) {
-            var div0 = document.createElement('DIV');
-            div0.className = 'dropdown-divider';
-            document.getElementById('reasonDropdownMenu' + i).appendChild(div0);
-    
-            var a1 = document.createElement('A');
-            a1.className = 'dropdown-item';
-            a1.style = 'cursor: pointer';
-            a1.innerText = 'Other';
-            document.getElementById('reasonDropdownMenu' + i).appendChild(a1);
-            a1.addEventListener('click', function() {
-                showReasonInput();
-            })
+    firebase.database().ref('Items/Reasons/').on('value', reasons => {
+        for (count = 0; count < 5; count ++) {
+            writeToElement(`reasonDropdownMenu${count}`, '');
         }
-    });
+
+        reasons.forEach(function(reason) {
+            populateReasons(reason.val(), reasonIndex);
+            reasonIndex ++;
+        })
+
+        populateReasonOther();
+    })
 }
 
 function populateReasons(item, index) {
@@ -351,6 +341,23 @@ function populateReasons(item, index) {
                 document.getElementById('reasonField' + i).style = 'display: none';
                 document.getElementById('reasonDropDown' + i).innerText = "Reason: " + item;
             }
+        })
+    }
+}
+
+function populateReasonOther() {
+    for (i = 0; i < 5; i ++) {
+        var div0 = document.createElement('DIV');
+        div0.className = 'dropdown-divider';
+        document.getElementById('reasonDropdownMenu' + i).appendChild(div0);
+
+        var a1 = document.createElement('A');
+        a1.className = 'dropdown-item';
+        a1.style = 'cursor: pointer';
+        a1.innerText = 'Other';
+        document.getElementById('reasonDropdownMenu' + i).appendChild(a1);
+        a1.addEventListener('click', function() {
+            showReasonInput();
         })
     }
 }
@@ -377,6 +384,7 @@ function loadStudentProfile(id) {
             var Notifications = `<strong>Notifications: </strong>${(snapshot.val().fcmToken) ? 'Enabled' : 'Disabled'}`;
             var YearGroup = `<strong>Year: </strong> ${snapshot.val().YearGroup}`;
             var ProfilePicture = (snapshot.val().profileUrl) ? snapshot.val().profileUrl : '../../assets/img/user.png';
+            var LastLogon = (snapshot.val().lastLogon) ? `<strong>Logon: </strong>${snapshot.val().lastLogon}` : '<strong>Logon: </strong>No Prior Logins';
     
             // Get snapshot of the user's logs
             firebase.database().ref(`Logs/Students/${studentNumber}`).once('value', logs => {
@@ -420,6 +428,7 @@ function loadStudentProfile(id) {
             writeToElement('profile-name', NameLine);
             writeToElement('profile-points', Points);
             writeToElement('profile-notifications', Notifications);
+            writeToElement('profile-lastlogon', LastLogon);
             
             document.getElementById('profile-picture').setAttribute('src', ProfilePicture);
 
