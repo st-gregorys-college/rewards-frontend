@@ -25,7 +25,7 @@ function getStudentFromURL(qrData) {
                     var YearGroup = snapshot.val().YearGroup;
                     var StudentNumber = snapshot.val().StudentNumber;
                     
-                    var Reason = '';
+                    var Reason = 'QR';
 
                     if (getUser() == 'dsherd' || getUser() == 'lwilloughby' || getUser() == 'junderwood') {
                         if (YearGroup == '8') {

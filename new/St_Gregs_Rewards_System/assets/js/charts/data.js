@@ -104,7 +104,7 @@ function getRecentPoints() {
 
             firebase.database().ref(`Logs/Students/${getUser()}`).limitToLast(10).on('value', logs => {
                 var lastTenLogs = [];
-                var index = 1;
+                var index = 10;
                 
                 // Hide subheading stating user has no points yet
                 hideElement('last10Points-subHeading');
@@ -113,7 +113,13 @@ function getRecentPoints() {
                 logs.forEach(log => {
                     var Staff = log.val().Staff;
                     var Reason = log.val().Reason;
-                    var Time = `${log.val().Time.substring(4, 11)} - ${convertTime(log.val().Time.substring(16,21))}`;
+                    
+                    // Format time
+                    var Day = log.val().Time.substring(8, 10);
+                    var Month = log.val().Time.substring(4, 7);
+                    var shortTime = convertTime(log.val().Time.substring(16, 21));
+
+                    var Time = `${Day} ${Month} - ${shortTime}`;
 
                     writeToElement(`last10Points-${index}-RecordedBy`, Staff);
                     writeToElement(`last10Points-${index}-Reason`, Reason);
@@ -122,7 +128,7 @@ function getRecentPoints() {
                     // Show last ten points item
                     showElement(`last10PointsUI-${index}`);
 
-                    index++;
+                    index--;
                 })
             })
 
@@ -137,7 +143,7 @@ function getRecentPoints() {
 
         firebase.database().ref(`Logs/Staff/${getUser()}`).limitToLast(10).on('value', logs => {
             var lastTenLogs = [];
-            var index = 1;
+            var index = 10;
             
             // Hide subheading stating user has no points yet
             hideElement('last10Points-subHeading');
@@ -147,7 +153,13 @@ function getRecentPoints() {
                 var Student = log.val().Student;
                 var Reason = log.val().Reason;
                 var StudentNumber = log.val().StudentNumber;
-                var Time = `${log.val().Time.substring(4, 11)} - ${convertTime(log.val().Time.substring(16, 21))}`;
+
+                // Format time
+                var Day = log.val().Time.substring(8, 10);
+                var Month = log.val().Time.substring(4, 7);
+                var shortTime = convertTime(log.val().Time.substring(16, 21));
+
+                var Time = `${Day} ${Month} - ${shortTime}`;
 
                 writeToElement(`last10Points-${index}-RecordedBy`, Student);
                 writeToElement(`last10Points-${index}-Reason`, Reason);
@@ -158,7 +170,7 @@ function getRecentPoints() {
                 // Show last ten points item
                 showElement(`last10PointsUI-${index}`);
 
-                index++;
+                index--     ;
             })
 
             // Show headings and hide loader
