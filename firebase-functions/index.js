@@ -181,7 +181,6 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
                 Congratulations, you have earned the following merit awards:</br>
                 ${meritText}
                 </br>
-                </br>
                 Regards,
                 </br>
                 <a href="https://rewards.stgregs.nsw.edu.au">St Greg's Rewards</a>`
