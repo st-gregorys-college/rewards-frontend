@@ -159,7 +159,7 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
                 admin.database().ref(`Logs/Merits/${studentID}/`).push({
                     Name: studentName,
                     Merit: merit,
-                    Time: new Date(new Date().getTime() + 10 * 3600 * 1000).toUTCString().replace( / GMT$/, "" ).toString().substring(0, 24),
+                    Time: new Date(new Date().getTime() + 10 * 3600 * 1000).toString().replace( / GMT$/, "" ).substring(0, 24),
                     Actioned: false,
                 })
             })
@@ -198,7 +198,7 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
     })
 })
 
-exports.sendRewardNotifications = functions.database.ref('Logs/Redeemed_Rewards/{studentId}/').onUpdate((snapshot, context) => {
+exports.sendRewardNotifications = functions.database.ref('Logs/Redeemed_Rewards/{studentId}').onUpdate((snapshot, context) => {
     var studentID = context.params.studentId
 
     var studentName = snapshot.after.val().Name
