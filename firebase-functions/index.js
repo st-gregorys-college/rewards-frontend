@@ -135,16 +135,16 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
             if ((totalAwards % 3) == 2) lastMeritAwardGiven = "White Merit"
 
             // Figure out how many we need to give out and of what type.
-            for (i = 0; i <= numberOfMeritsToGiveOut; i++) {
+            for (i = 1; i <= numberOfMeritsToGiveOut; i++) {
                 if (lastMeritAwardGiven == "Blue Merit") {
                     meritsToGiveOut.push("White Merit")
                     lastMeritAwardGiven = "White Merit"
                 } else if (lastMeritAwardGiven == "White Merit") {
                     meritsToGiveOut.push("Maroon Merit")
-                    lastMeritAwardGiven == "Maroon Merit"
+                    lastMeritAwardGiven = "Maroon Merit"
                 } else if (lastMeritAwardGiven == "Maroon Merit") {
                     meritsToGiveOut.push("Blue Merit")
-                    lastMeritAwardGiven == "Blue Merit"
+                    lastMeritAwardGiven = "Blue Merit"
                 }
             }
 
@@ -165,7 +165,7 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
             })
 
             // Use meritsToGiveOut array and send an email one email with a list of merits earned.
-            var meritText
+            var meritText = ""
             meritsToGiveOut.forEach(merit => {
                 meritText += ` - ${merit}</br>`
             })
@@ -179,7 +179,8 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
                 </br>
                 </br>
                 Congratulations, you have earned the following merit awards:</br>
-                ${meritText}.
+                ${meritText}
+                </br>
                 </br>
                 Regards,
                 </br>
