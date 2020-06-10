@@ -126,7 +126,7 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
 
         if (numberOfMeritsToGiveOut > 0) {
             // We need to give out some merits
-            // check what last merit given was and give out "numberOfMeritsToGiveOut" amount of merits
+            // Check what last merit given was and give out "numberOfMeritsToGiveOut" amount of merits
             var meritsToGiveOut = []
             var lastMeritAwardGiven
 
@@ -174,7 +174,7 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
                 from: 'St Greg\'s Rewards <rewards@stgregs.nsw.edu.au>',
                 to: `${studentID}@stgregs.nsw.edu.au`,
                 cc: yearCoordinatorEmail,
-                subject: meritType,
+                subject: `Award Notification`,
                 html: `Dear ${firstName},
                 </br>
                 </br>
