@@ -114,7 +114,7 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
     var totalPoints = snapshot.after.val()
 
     admin.database().ref(`Users/Students/${studentID}`).once('value', user => {
-        var studentName = snapshot.after.val().Name
+        var studentName = user.after.val().Name
         var firstName = studentName.substring(0, studentName.indexOf(' '))
 
         var totalAwards =  user.val().TotalAwards
