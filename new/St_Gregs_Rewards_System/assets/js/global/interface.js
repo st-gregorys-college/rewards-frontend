@@ -313,28 +313,18 @@ function loadSearchInterface() {
 function loadDropdownItems() {
     var reasonIndex = 0;
 
-    firebase.database().ref(`Items/Reasons/`).once('value', dropdowns => {
-        dropdowns.forEach(dropdown => {
-            populateReasons(dropdown.val(), reasonIndex);
-            reasonIndex ++;
-        });
-
-        // Add a reason dropdown item to each dropdown menu
-        for (i = 0; i < 5; i ++) {
-            var div0 = document.createElement('DIV');
-            div0.className = 'dropdown-divider';
-            document.getElementById('reasonDropdownMenu' + i).appendChild(div0);
-    
-            var a1 = document.createElement('A');
-            a1.className = 'dropdown-item';
-            a1.style = 'cursor: pointer';
-            a1.innerText = 'Other';
-            document.getElementById('reasonDropdownMenu' + i).appendChild(a1);
-            a1.addEventListener('click', function() {
-                showReasonInput();
-            })
+    firebase.database().ref('Items/Reasons/').on('value', reasons => {
+        for (count = 0; count < 5; count ++) {
+            writeToElement(`reasonDropdownMenu${count}`, '');
         }
-    });
+
+        reasons.forEach(function(reason) {
+            populateReasons(reason.val(), reasonIndex);
+            reasonIndex ++;
+        })
+
+        populateReasonOther();
+    })
 }
 
 function populateReasons(item, index) {
@@ -355,11 +345,97 @@ function populateReasons(item, index) {
     }
 }
 
+function populateReasonOther() {
+    for (i = 0; i < 5; i ++) {
+        var div0 = document.createElement('DIV');
+        div0.className = 'dropdown-divider';
+        document.getElementById('reasonDropdownMenu' + i).appendChild(div0);
+
+        var a1 = document.createElement('A');
+        a1.className = 'dropdown-item';
+        a1.style = 'cursor: pointer';
+        a1.innerText = 'Other';
+        document.getElementById('reasonDropdownMenu' + i).appendChild(a1);
+        a1.addEventListener('click', function() {
+            showReasonInput();
+        })
+    }
+}
+
 function showRedeemButtons() {
     var elements = document.getElementsByClassName("btn-redeem");
 
     for (i = 0; i < elements.length; i++) {
         elements[i].style.display = 'block';
+    }
+}
+
+function loadStudentProfile(id) {
+    var studentNumber = document.getElementById(id).getAttribute('studentnumber');
+
+    // Make sure user is a student
+    if (studentNumber != 'N/A') {
+
+        // Get a snapshot of the student
+        firebase.database().ref(`Users/Students/${studentNumber}/`).once('value', snapshot => {            
+            var modalHeader = `${snapshot.val().Name.substring(0, snapshot.val().Name.indexOf(' '))}'s Profile`;
+            var NameLine = `${snapshot.val().Name} (${snapshot.val().StudentNumber})`;
+            var Points = `<strong>Points: </strong> ${snapshot.val().Points}`;
+            var Notifications = `<strong>Notifications: </strong>${(snapshot.val().fcmToken) ? 'Enabled' : 'Disabled'}`;
+            var YearGroup = `<strong>Year: </strong> ${snapshot.val().YearGroup}`;
+            var ProfilePicture = (snapshot.val().profileUrl) ? snapshot.val().profileUrl : '../../assets/img/user.png';
+            var LastLogon = (snapshot.val().lastLogon) ? `<strong>Logon: </strong>${snapshot.val().lastLogon}` : '<strong>Logon: </strong>No Prior Logins';
+    
+            // Get snapshot of the user's logs
+            firebase.database().ref(`Logs/Students/${studentNumber}`).once('value', logs => {
+                var greenStampTotal = 0;
+                var positiveMeritTotal = 0;
+                var otherTotal = 0;
+
+                // Clear points list
+                writeToElement('profile-points-list', '');
+    
+                // Separate points for graph
+                logs.forEach(log => {    
+                    var logReason = log.val().Reason;
+    
+                    // Sort each log item depending on their the reason points
+                    if (logReason == 'Positive Merit') {
+                        positiveMeritTotal += positiveMeritWorth;
+
+                    } else if (logReason.substring(0,11) == 'Green Stamp') {
+                        greenStampTotal += parseInt(log.val().Points);
+
+                    } else {
+                        otherTotal++;
+                    }
+                    
+                    var existingHTML = document.getElementById('profile-points-list').innerHTML;
+
+                    document.getElementById('profile-points-list').innerHTML = `
+                        <div class="col-3 truncate no-padding">${log.val().Staff}</div>
+                        <div class="col-4 truncate no-padding">${log.val().Reason}</div>
+                        <div class="col-5 truncate no-padding">${log.val().Time.substring(0, 24)}</div>
+                    `
+                    + existingHTML;
+                });
+
+                updateProfileChart(positiveMeritTotal, greenStampTotal, otherTotal);
+            })
+            
+            writeToElement('profileModalLongTitle', modalHeader);
+            writeToElement('profile-yeargroup', YearGroup);
+            writeToElement('profile-name', NameLine);
+            writeToElement('profile-points', Points);
+            writeToElement('profile-notifications', Notifications);
+            writeToElement('profile-lastlogon', LastLogon);
+            
+            document.getElementById('profile-picture').setAttribute('src', ProfilePicture);
+
+        })
+       
+        clickElement('profileModalButton');
+    
     }
 }
 

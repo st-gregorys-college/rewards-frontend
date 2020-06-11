@@ -18,6 +18,7 @@ function enableNotifications() {
 
 function getNotificationPermission() {
     firebase.messaging().requestPermission().then(() => {
+        console.log('Notification Permission Granted.')
         return firebase.messaging().getToken();
     }).then(token => {
         setUserToken(token);
@@ -26,8 +27,8 @@ function getNotificationPermission() {
     });
 
     firebase.messaging().onMessage(payload => {
-        // TODO: SHOW NOTIFICATION ALERT MODAL
         console.log(payload);
+        showNotificationAlert(payload);
     });
 }
 
@@ -37,4 +38,12 @@ function setUserToken(token) {
     }).catch(error => {
         console.log('messaging.js (line 38) - setUserToken(): ', error);
     });
+}
+
+function showNotificationAlert(payload) {
+    writeToElement('exampleModalLongTitle', 'You Received Points!');
+    writeToElement('modalText', `${payload.notification.body}`);
+    showElement('modalOkayButton');
+  
+    clickElement('displayModalButton');
 }

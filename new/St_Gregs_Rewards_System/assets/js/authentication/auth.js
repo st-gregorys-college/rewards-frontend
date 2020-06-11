@@ -16,6 +16,11 @@ function checkAuthentication() {
         // Check if user is a student or not
             if (isUserStudent(getUser())) {
                 isStudent();
+
+                // Last login time
+                firebase.database().ref(`Users/Students/${getUser()}`).update({
+                    lastLogon: `${getDate().substring(0, 10)} ${convertTime(getDate().substring(16, 21))}`
+                });
             } else {
                 firebase.database().ref(`Users/Staff/${getUser()}`).on('value', user => {
                     
@@ -41,11 +46,12 @@ function checkAuthentication() {
                         } else {
                             hideElement('yearcoordinator-link');
                         }
-                    } else {
-
-                        // User does not fit any of the above categories - log them out.
-                        deauthenticateUser();
                     }
+
+                    // Last login time
+                    firebase.database().ref(`Users/Staff/${getUser()}`).update({
+                        lastLogon: `${getDate().substring(0, 10)} ${convertTime(getDate().substring(16, 21))}`
+                    });
                 })
             }
 

@@ -71,9 +71,17 @@ function searchForStudents() {
             // Iterate through each student
             allStudentRecords.forEach(student => {
 
+                // Two ways of presenting the name, last - first and first - last
+                var studentName1 = `${student.FirstName} ${student.LastName}`;
+                var studentName2 = `${student.LastName} ${student.FirstName}`;
+
+                // Split the input field contents into two halfs, first name and last name
+                var firstHalf = inputField.value.toLowerCase().substring(0, inputField.value.toLowerCase().indexOf(' '));
+                var secondHalf = inputField.value.toLowerCase().substring(inputField.value.toLowerCase().indexOf(' ') + 1, inputField.value.length);
+
                 // Compare input with each student name
-                if (student.Name.toLowerCase().includes(inputField.value.toLowerCase())) {
-                
+                if (studentName1.includes(inputField.value.toLowerCase()) || studentName2.includes(inputField.value.toLowerCase()) || student.FirstName.includes(firstHalf) && student.LastName.includes(secondHalf) || student.FirstName.includes(secondHalf) && student.LastName.includes(firstHalf)) {
+
                     // Allow a max of 5 students to be returned at any one time
                     if (index < 5) {
                         returnedSearchStudents[index] = {Name: student.Name, StudentNumber: student.StudentNumber, YearGroup: student.YearGroup};

@@ -142,14 +142,14 @@
         <div class="grid-stack" data-gs-animate="true" id="grid-stack-element">
 
             <!-- Recent Points Grid Item -->
-            <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" id="gridItem1" data-gs-max-height="6" data-gs-min-height="6">
+            <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" id="gridItem1" data-gs-no-resize="true" data-gs-no-move="true">
                 <div class="grid-stack-item-content grid-item">
 
                     <!-- Recent Points Panel -->
                     <div class="card text-dark card-points card-panel" id="recent-points-panel">
 
                         <!-- Panel Header -->
-                        <div class="card-header card-title-text" style="cursor: grab;">
+                        <div class="card-header card-title-text">
                             <span style="font-size: 18px;" id="recent-points-header">Recent</span>
                             <button class="recent-points-toggle button-box-shadow" style="display: none;" onclick="switchTableAndChart('totalPoints')" id="recent-points-button">View Totals</button>
                         </div>
@@ -192,7 +192,7 @@
             </div>
 
             <!-- School Top Ten Grid Item -->
-            <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" id="gridItem2" data-gs-max-height="6" data-gs-min-height="6">
+            <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" id="gridItem2" data-gs-no-resize="true" data-gs-no-move="true">
                 <div class="grid-stack-item-content grid-item">
 
                     <!-- School Top Ten Panel -->
@@ -200,7 +200,7 @@
                         <div class="card text-dark card-points card-panel" id="school-topten-panel">
 
                             <!-- Panel Header -->
-                            <div class="card-header" style="cursor: grab;">
+                            <div class="card-header">
                                 <div class="card-title-text">Top Ten
 
                                     <!-- Header Dropdown -->
@@ -254,7 +254,7 @@
             </div>
 
             <!-- Year Totals Grid Item -->
-            <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" id="gridItem3" data-gs-max-height="6" data-gs-min-height="6">
+            <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" id="gridItem3" data-gs-no-resize="true" data-gs-no-move="true">
                 <div class="grid-stack-item-content grid-item">
 
                     <!-- Year Totals Panel -->
@@ -262,7 +262,7 @@
                         <div class="card card-points card-panel text-dark">
 
                             <!-- Panel Header -->
-                            <div class="card-header card-title-text" style="cursor: grab;">Year Totals</div>
+                            <div class="card-header card-title-text">Year Totals</div>
 
                             <!-- Panel Body -->
                             <div class="card-body">
@@ -279,7 +279,7 @@
             </div>
 
             <!-- Stage Challenge Grid Item -->
-            <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" id="gridItem4" data-gs-max-height="6" data-gs-min-height="6">
+            <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" id="gridItem4" data-gs-no-resize="true" data-gs-no-move="true">
                 <div class="grid-stack-item-content grid-item">
 
                     <!-- Stage Challenge Panel -->
@@ -287,7 +287,7 @@
                         <div class="card card-points card-panel text-dark">
 
                             <!-- Card Header -->
-                            <div class="card-header card-title-text" style="cursor: grab;">Stage Challenge
+                            <div class="card-header card-title-text">Stage Challenge
 
                                 <!-- Header Dropdown -->
                                 <div id="yearChallengeDropdown" class="year-challenge-dropdown">
@@ -438,6 +438,7 @@
                             <p id="profile-points" style="font-size: 13px; margin-bottom: 2px;"></p>
                             <p id="profile-yeargroup" style="font-size: 13px; margin-bottom: 2px;"></p>
                             <p id="profile-notifications" style="font-size: 13px; margin-bottom: 2px;"></p>
+                            <p id="profile-lastlogon" style="font-size: 13px; margin-bottom: 2px;"></p>
                         </div>
 
                         <div id="profileChartContainer">                   
@@ -500,7 +501,6 @@
          <script src="/assets/js/points/update.js"></script>
 
          <script src="/assets/js/grid/config.js"></script>
-         <script src="/assets/js/grid/load.js"></script>
 
          <script src="/assets/js/search/config.js"></script>
          <script src="/assets/js/search/interface.js"></script>

@@ -13,18 +13,20 @@ var returnedSearchStudents = [];
 
 var returnedStudentCount = 0;
 
-var temp = [];
-
 // Get a snapshot of all students when the page loads and when student data is changed
-firebase.database().ref('Users/Students/').on('value', students => {
+firebase.database().ref('Users/Students/').once('value', students => {
+    var index = 0;
+
+    // Stop array from populating with the same person multiple times
+    allStudentRecords = [];
+
     students.forEach(student => {
         var Name = student.val().Name;
 
-        temp.push({FirstName: Name.substring(0, Name.indexOf(' ')), LastName: Name.substring(Name.indexOf(' ') + 1, Name.length), StudentNumber: student.val().StudentNumber, YearGroup: student.val().YearGroup}); 
+
+        allStudentRecords[index] = {FirstName: Name.substring(0, Name.indexOf(' ')).toLowerCase(), LastName: Name.substring(Name.indexOf(' ') + 1, Name.length).toLowerCase().replace("'", '').replace("-", '').replace(' ', ''), Name: Name.substring(0, Name.indexOf(' ')) + ' ' + Name.substring(Name.indexOf(' ') + 1, Name.Length), StudentNumber: student.val().StudentNumber, YearGroup: student.val().YearGroup};
+        index++;
     });
 
-    // Sort based on last name
-    temp.forEach(student => {
-        allStudentRecords.push({Name: student.LastName + ' ' + student.FirstName, StudentNumber: student.StudentNumber, YearGroup: student.YearGroup});
-    });
+    allStudentRecords.sort(sortArrayByKey('LastName'));
 });
