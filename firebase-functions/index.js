@@ -21,7 +21,7 @@ exports.sendWebNotifications = functions.database.ref('Logs/Students/{studentId}
     var receivedBy = snapshot.after.val().Staff
     var reason = snapshot.after.val().Reason
 
-    return admin.database().ref(`Users/Students/${studentId}`).once('value', studentSnapshot => {
+    admin.database().ref(`Users/Students/${studentId}`).once('value', studentSnapshot => {
         // User messaging token
         var fcmToken = studentSnapshot.val().fcmToken
         var pointsTotal = studentSnapshot.val().Points
@@ -37,7 +37,7 @@ exports.sendWebNotifications = functions.database.ref('Logs/Students/{studentId}
         // Check if the user has an FCM token
         if (fcmToken != null) {
             // Make grammar changes
-            if (pointsMod == 1) {
+            if (pointsMod == "1") {
                 notificationBody.replace('points', 'point')
             }
 
@@ -47,18 +47,18 @@ exports.sendWebNotifications = functions.database.ref('Logs/Students/{studentId}
                     title: notificationTitle,
                     body: notificationBody,
                     click_action: 'https://rewards.stgregs.nsw.edu.au/',
-                    icon: 'https://rewards.stgregs.nsw.edu.au/assets/images/notifications.png',  
+                    icon: 'https://rewards.stgregs.nsw.edu.au/assets/img/notifications.png',  
                 }
             }
 
             // Send notification
-            admin.messaging().sendToDevice(fcmToken, payload).then(response => {
+            return admin.messaging().sendToDevice(fcmToken, payload).then(response => {
                 // Notification sent successfully
             }).catch(function(err) {
                 console.log(`Error sending notification: ${err}`)
             })
         }else{
-            console.log('Firebase message could not be sent as the user has not authenticated before to capture their fcmtoken.')
+            return 'Firebase Messaging Token does not exist.'
         }
     })
 })
@@ -106,6 +106,8 @@ exports.positiveMeritEmails = functions.database.ref('Logs/Students/{studentId}/
                 console.log('Mail Sent!')
             }
         })
+    } else {
+        return 'Reason given was not of type Positve Merit.'
     }
 })
 
@@ -139,9 +141,11 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
                 if (lastMeritAwardGiven == "Blue Merit") {
                     meritsToGiveOut.push("White Merit")
                     lastMeritAwardGiven = "White Merit"
+                    
                 } else if (lastMeritAwardGiven == "White Merit") {
                     meritsToGiveOut.push("Maroon Merit")
                     lastMeritAwardGiven = "Maroon Merit"
+
                 } else if (lastMeritAwardGiven == "Maroon Merit") {
                     meritsToGiveOut.push("Blue Merit")
                     lastMeritAwardGiven = "Blue Merit"
@@ -194,6 +198,8 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
                     console.log('Mail Sent!' + info)
                 }
             })
+        } else {
+            return 'Student does not require a merit.'
         }
     })
 })
@@ -207,7 +213,7 @@ exports.sendRewardNotifications = functions.database.ref('Logs/Redeemed_Rewards/
 
     var mailOptions = {
         from: 'St Greg\'s Rewards <rewards@stgregs.nsw.edu.au>',
-        to: 'bvetrano@stgregs.nsw.edu.au',
+        to: '63895@stgregs.nsw.edu.au',
         subject: `${firstName} has redeemed a reward!`,
         html: `Hi Mr Vetrano,</br>
         </br>
