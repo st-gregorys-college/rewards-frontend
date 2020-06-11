@@ -8,6 +8,9 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
+var isYearCoordinator = false;
+var isAdmin = false;
+
 function checkAuthentication() {
 
     // Make sure Firebase Authentication is active
@@ -17,10 +20,6 @@ function checkAuthentication() {
             if (isUserStudent(getUser())) {
                 isStudent();
 
-                // Last login time
-                firebase.database().ref(`Users/Students/${getUser()}`).update({
-                    lastLogon: `${getDate().substring(0, 10)} ${convertTime(getDate().substring(16, 21))}`
-                });
             } else {
                 firebase.database().ref(`Users/Staff/${getUser()}`).on('value', user => {
                     
@@ -33,25 +32,25 @@ function checkAuthentication() {
                         // Check if user is an administrator
                     } else if (user.val().isAdministrator) {
                         isAdministrator();
-                        isStaff();
-                        isYearCoordinator();
+                        isAdmin = true;
+                        isYearCoordinator = true;
 
                         // Check if user is a staff member
                     } else if (user.val().isAdministrator == false) {
                         isStaff();
+                        isAdmin = false;
+                        hideElement('admin-link');
 
                         // Check if user is a year coordinator
                         if (user.val().YearCoordinator != null) {
-                            isYearCoordinator(user.val().YearCoordinator);
+                            showElement('yearcoordinator-link');
+                            isYearCoordinator = true;
+
                         } else {
                             hideElement('yearcoordinator-link');
+                            isYearCoordinator = false;
                         }
                     }
-
-                    // Last login time
-                    firebase.database().ref(`Users/Staff/${getUser()}`).update({
-                        lastLogon: `${getDate().substring(0, 10)} ${convertTime(getDate().substring(16, 21))}`
-                    });
                 })
             }
 
@@ -83,7 +82,8 @@ function isStudent() {
         enableTotalsButton();
         changeStageChallengeDropdown();
         enableNotifications();
-        
+        lastLoginTime();
+
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
         showRedeemButtons();
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
@@ -101,15 +101,22 @@ function isStaff() {
         showElement('searchInterface');
         loadSearchInterface();
         loadDropdownItems();
+        lastLoginTime();
 
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
         
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
-        
+        if (isAdmin == false) {
+            redirectUser('/');
+        }
+
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
         
+
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
-        
+        if (isYearCoordinator == false) {
+            redirectUser('/');
+        }
     }
 
     showElement('staff-link');
@@ -117,20 +124,43 @@ function isStaff() {
 
 function isAdministrator() {
     if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
-        
+        getStudentFromURL(window.location.href);
+        showElement('searchInterface');
+        loadSearchInterface();
+        loadDropdownItems();
+        lastLoginTime();
+
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
         
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
-        
+        getRewards()
+        getAllStudents()
+        getAllStaff()
+
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
         
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
-        
+
     }
 
+    showElement('yearcoordinator-link');
     showElement('admin-link');
 }
 
-function isYearCoordinator() {
-    showElement('yearcoordinator-link');
+function lastLoginTime() {
+    var currentTime = `${getDate().substring(0, 10)} ${convertTime(getDate().substring(16, 21))}`
+
+    // Don't run if we are debugging and working on dev versions of the app - this can be removed in the production version
+    if (getUser() != '63895' || getUser() != 'rbisset' || getUser() != 'training05') {
+        if (isUserStudent(getUser())) {
+            firebase.database().ref(`Users/Students/${getUser()}`).update({
+                lastLogon: currentTime
+            });
+    
+        } else {
+            firebase.database().ref(`Users/Staff/${getUser()}`).update({
+                lastLogon: currentTime
+            });
+        }
+    }
 }

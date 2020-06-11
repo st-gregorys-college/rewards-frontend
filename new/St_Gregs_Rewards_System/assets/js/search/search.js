@@ -80,7 +80,7 @@ function searchForStudents() {
                 var secondHalf = inputField.value.toLowerCase().substring(inputField.value.toLowerCase().indexOf(' ') + 1, inputField.value.length);
 
                 // Compare input with each student name
-                if (studentName1.includes(inputField.value.toLowerCase()) || studentName2.includes(inputField.value.toLowerCase()) || student.FirstName.includes(firstHalf) && student.LastName.includes(secondHalf) || student.FirstName.includes(secondHalf) && student.LastName.includes(firstHalf)) {
+                if (student.FirstName.startsWith(firstHalf) && student.LastName.startsWith(secondHalf) || student.FirstName.startsWith(secondHalf) && student.LastName.startsWith(firstHalf)) {
 
                     // Allow a max of 5 students to be returned at any one time
                     if (index < 5) {

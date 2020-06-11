@@ -22,9 +22,11 @@ firebase.database().ref('Users/Students/').once('value', students => {
 
     students.forEach(student => {
         var Name = student.val().Name;
+        var FirstName = Name.substring(0, Name.indexOf(' ')).toLowerCase();
+        var LastName = Name.substring(Name.indexOf(' ') + 1, Name.length).toLowerCase().replace("'", '').replace("-", '').replace(' ', '');
+        var FullName = Name.substring(0, Name.indexOf(' ')) + ' ' + Name.substring(Name.indexOf(' ') + 1, Name.Length);
 
-
-        allStudentRecords[index] = {FirstName: Name.substring(0, Name.indexOf(' ')).toLowerCase(), LastName: Name.substring(Name.indexOf(' ') + 1, Name.length).toLowerCase().replace("'", '').replace("-", '').replace(' ', ''), Name: Name.substring(0, Name.indexOf(' ')) + ' ' + Name.substring(Name.indexOf(' ') + 1, Name.Length), StudentNumber: student.val().StudentNumber, YearGroup: student.val().YearGroup};
+        allStudentRecords[index] = {FirstName: FirstName, LastName: LastName, Name: FullName, StudentNumber: student.val().StudentNumber, YearGroup: student.val().YearGroup};
         index++;
     });
 
