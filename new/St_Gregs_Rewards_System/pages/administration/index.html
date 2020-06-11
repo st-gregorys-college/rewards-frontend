@@ -9,6 +9,7 @@
 
  <html>
      <head>
+
         <!-- Required Meta -->
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -32,9 +33,366 @@
         <!-- Local Styles -->
         <link rel="stylesheet" href="/assets/css/style.css">
         <link rel="stylesheet" href="style.css">
+
+        <!-- GridStack -->
+        <script src="https://cdn.jsdelivr.net/npm/gridstack@1.1.1/dist/gridstack.all.js"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gridstack@1.1.1/dist/gridstack.min.css" />
      </head>
      
-     <body>
+     <body onload="checkAuthentication()">
+         
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark" style="min-height: 55px;"> 
+            <img class="d-inline-block align-top navbar-logo" src="/assets/img/logo.png">
+            <a class="navbar-brand">Dashboard</a>
+
+            <!-- Collapsed Navbar -->
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarText">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navbar Items -->
+            <div class="collapse navbar-collapse" id="navbarText">
+
+                <!-- Leftside Navbar Items -->
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item admin-link" id="staff-link">
+                        <a class="nav-link" href="/pages/greenstamps/">Green Stamps</a>
+                    </li>
+                    <li class="nav-item admin-link" id="yearcoordinator-link">
+                        <a class="nav-link" href="/pages/yearcoordinator/">Year Coordinators</a>
+                    </li>
+                    <li class="nav-item admin-link active" id="admin-link">
+                        <a class="nav-link" href="/pages/administration/">Administration</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/pages/rewards/">Rewards</a>
+                    </li>
+                </ul>
+
+                <!-- Rightside Navbar Items -->
+                <ul class="navbar-nav mr">
+                    <li class="nav-item nav-item-logout">
+                        <a class="nav-link user-points" id="userPoints" style="color: white; cursor: default;">Loading...</a>
+                    </li>
+
+                    <!-- Profile Picture -->
+                    <li class="nav-item">
+                        <div class="avatar" onclick="logOut()" id="user-profile-image">
+                            <p class="avatar-text" id="user-profile-text">&nbsp</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Lighblue Separation Bar -->
+        <div class="navbar-underline" id="navbar-underline"></div>
+
+        <!-- Linear Progress Bar -->
+        <div class="linear-progress-material" id="navbar-loader">
+            <div class="bar bar1"></div>
+            <div class="bar bar2"></div>
+        </div>
+
+        <div class="grid-stack">
+
+            <!-- Import Students Grid Item -->
+            <div class="grid-stack-item" data-gs-width="6" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+
+                    <!-- Import Students Card -->
+                    <div class="card card-panel text-dark" style="margin: 0; height: 100%;">
+                        <div class="card-header card-title">Import Student</div>
+                        <div class="card-body">
+                            <p class="card-text">Import student data from a <strong>Microsoft Excel (CSV)</strong> file. The file should include the students <strong>Student Number, Year Group, Full Name</strong> and <strong>Homeroom Code</strong>.</p>
+                            <div class="input-group">
+                                <div class="custom-file">
+                                    <input type="file" class="custom-file-input" id="importFile" onchange="readFile()" accept=".csv">
+                                    <label for="importFile" class="custom-file-label" style="font-weight: bold; font-size: medium;" id="fileLabel">Import Student Data</label>
+                                </div>
+                            </div>
+
+                            <p class="error" id="incorrect-input-error">Undefined Error</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Import Positive Merits Grid Item -->
+            <div class="grid-stack-item" data-gs-width="6" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+
+                    <!-- Import Positive Merits Card -->
+                    <div class="card card-panel text-dark" style="margin: 0; height: 100%;">
+                        <div class="card-header card-title">Import Positive Merits</div>
+                        <div class="card-body">
+                            <p class="card-text">Import positive merits from a <strong>Microsoft Excel (CSV)</strong> file. The file should include the students <strong>Student Number, Date, Subject, Description </strong> and <strong>Teacher</strong>.</p>
+                            <div class="input-group">
+                                <div class="custom-file">
+                                    <input type="file" class="custom-file-input" id="importMeritFile" onchange="readMeritFile()" accept=".csv">
+                                    <label for="importMeritFile" class="custom-file-label" style="font-weight: bold; font-size: medium;" id="fileMeritLabel">Import Positive Merits</label>
+                                </div>
+                            </div>
+        
+                            <p class="error" id="incorrect-input-error-merits">Undefined Error</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sync Profile Pictures Grid Item -->
+            <div class="grid-stack-item" data-gs-width="6" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+
+                    <!-- Sync Profile Pictures Card -->
+                    <div class="card card-panel" style="margin: 0; height: 100%;">
+                        <div class="card-header card-title">Sync Student Profile Pictures</div>
+                        <div class="card-body">
+                            <p class="card-text">Add the student's profile picture URL to their database record. <strong>Only to be used when profile pictures are updated or re-imported!</strong></p>
+
+                            <button class="btn btn-danger" onclick="syncProfilePictures()">Sync Profile Pictures</button>
+
+                            <p class="error" id="sync-profile-pictures-error">Undefined Error</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export Data Grid Item -->
+            <div class="grid-stack-item" data-gs-width="6" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+
+                    <!-- Export Data Card -->
+                    <div class="card card-panel text-dark" style="margin: 0; height: 100%;">
+                        <div class="card-header card-title">Export Data</div>
+                        <div class="card-body">
+                            <p class="card-text">Export data to a Microsoft Excel (CSV) file.</p>
+        
+                            <button class="btn btn-primary" onclick="exportData('Students')" style="width: 170px; margin-top: 6px; margin-right: 10px;">Export Student Data</button>
+                            <button class="btn btn-primary" style="margin-right: 10px; width: 170px; margin-top: 6px;" onclick="exportData('Staff')">Export Staff Data</button>
+                            <button class="btn btn-primary" style="width: 170px; margin-top: 6px;" onclick="exportData('Logs')">Export Log Data</button>
+        
+                            <p class="error" id="incorrect-input-error">Undefined Error</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Query Grid Item -->
+            <div class="grid-stack-item" data-gs-width="6" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+
+                    <!-- Student Query Card -->
+                    <div class="card card-panel" style="margin: 0; height: 100%;">
+                        <div class="card-header card-title">Student Query</div>
+                        <div class="card-body">
+                            <p class="card-text">Returns a list of students based on a set of specified criteria.</p>
+        
+                            <div class="input-group mb-3">
+                                <div class="input-group-prepend">
+                                    <div class="dropdown query-selector" id="operator-dropdown">
+                                        <button class="btn btn-secondary dropdown-toggle" type="button" id="operatorDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                           Operator
+                                        </button>
+                                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                          <a class="dropdown-item" onclick="operatorDropdown('Greater than')">Greater than</a>
+                                          <a class="dropdown-item" onclick="operatorDropdown('Less than')">Less than</a>
+                                          <a class="dropdown-item" onclick="operatorDropdown('Equal to')">Equal to</a>
+                                        </div>
+                                    </div>
+            
+                                    <input type="number" class="form-control query-selector" id="valueInput" placeholder="Value">
+                                </div>
+                                <button class="btn btn-primary" style="border-radius: 4px;" onclick="queryStudents()">Query</button>
+                            </div>
+                            
+                            <div id="student-query-list" style="max-height: 500px; overflow-y: scroll; overflow-x: hidden;"></div>
+        
+                            <p class="error" id="student-query-error">Undefined Error</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export Data Grid Item -->
+            <div class="grid-stack-item" data-gs-width="6" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+
+                    <!-- Export Data Card -->
+                    <div class="card card-panel text-dark" style="margin: 0; height: 100%;">
+                        <div class="card-header card-title">Export Data</div>
+                        <div class="card-body">
+                            <p class="card-text">Export data to a Microsoft Excel (CSV) file.</p>
+        
+                            <button class="btn btn-primary" onclick="exportData('Students')" style="width: 170px; margin-top: 6px; margin-right: 10px;">Export Student Data</button>
+                            <button class="btn btn-primary" style="margin-right: 10px; width: 170px; margin-top: 6px;" onclick="exportData('Staff')">Export Staff Data</button>
+                            <button class="btn btn-primary" style="width: 170px; margin-top: 6px;" onclick="exportData('Logs')">Export Log Data</button>
+        
+                            <p class="error" id="incorrect-input-error">Undefined Error</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px; margin-bottom: 10px;">
+            <div class="card card-panel">
+                <div class="card-header card-title">Administrator Access</div>
+                <div class="card-body">
+                    <p class="card-text">Change a user's access level. This setting can only be applied to staff.</p>
+
+                    <div class="input-group mb-3">
+                        <div class="input-group-prepend">
+                            <input type="text" class="form-control" placeholder="Username" id="userInputField" style="border-radius: 4px;">
+                        </div>
+                        <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="addAdministrator()">Add Admin</button>
+                    </div>
+                    <div class="loader-small" id="administrator-loader"></div>
+
+                    <div id="administrator-list"></div>
+
+                    <p style="display: none" id="administrator-access-error">Undefined Error</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px; margin-bottom: 10px;">
+            <div class="card card-panel">
+                <div class="card-header card-title">Year Coordinator Access</div>
+                <div class="card-body">
+                    <p class="card-text">Give a staff member year coordinator access. This setting can only be applied to staff.</p>
+
+                    <div class="input-group mb-3">
+                        <div class="input-group-prepend">
+                            <input type="text" class="form-control" placeholder="Username" id="yearcoordinatorInputField" style="border-radius: 4px; margin-right: 10px;">
+                            <input type="text" class="form-control" placeholder="Year Group" id="yearGroupInputField" style="border-radius: 4px;">
+                        </div>
+                        <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="addYearCoordinator()">Add Year Coordinator</button>
+                    </div>
+                    <div class="loader-small" id="yearcoordinator-loader"></div>
+
+                    <div id="yearcoordinator-list"></div>
+
+                    <p style="display: none" id="yearcoordinator-access-error">Undefined Error</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px; margin-bottom: 10px;">
+            <div class="card card-panel">
+                <div class="card-header card-title">Positive Merits</div>
+                <div class="card-body">
+                    <p class="card-text">Specify a value of a single positive merit</p>
+
+                    <div class="input-group mb-3">
+                        <div class="input-group-prepend">
+                            <input type="text" class="form-control" placeholder="Positive Merit Value" id="positiveMeritField" style="border-radius: 4px;">
+                        </div>
+                        <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="updatePositiveMeritValue()">Update</button>
+                    </div>
+
+                    <p style="display: none" id="positive-merit-error">Undefined Error</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px; margin-bottom: 10px;">
+            <div class="card card-panel">
+                <div class="card-header card-title">Rewards Fields</div>
+                <div class="card-body">
+                    <p class="card-text">Add or remove rewards selection dropdown fields.</p>
+
+                    <div class="input-group mb-3">
+                        <div class="input-group-prepend">
+                            <input type="text" class="form-control" placeholder="Reward Name" id="reasonsField" style="border-radius: 4px;">
+                        </div>
+                        <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="addReasons()">Add</button>
+                    </div>
+
+                    <p class="error message-green" style="color: green;" id="reasons-error">Successfully added reason dropdown item</p>
+
+                    <div class="loader-small" id="reasons-loader"></div>
+
+                    <div id="reasonsList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logout Modal Trigger Button -->
+        <button style="display: none" id="logoutModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#logoutModal">Launch Modal</button>
+
+        <!-- Logout Modal -->
+        <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="logoutModalCenterTitle" aria-hidden="true" style="color: black;">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="logoutModalLongTitle">Sign Out</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                <div class="modal-body">
+                    <h6 id=logoutModalText>Are you sure you would like to sign out of your current session?</h6>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal" onclick="deauthenticate()">Sign Out</button>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Trigger Button -->
+        <button style="display: none" id="displayModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">Launch Modal</button>
+
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="color: black;">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLongTitle">Import Student Data</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="uploadCancelled()">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                <div class="modal-body">Are you sure you want to continue? Clicking on <b>Import Data</b> will update all student data within the database and is <strong>not reversible</strong>.</div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="uploadCancelled()">Cancel</button>
+                        <button type="button" class="btn btn-primary" data-dismiss="modal" onclick="confirmParse()">Update Data</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Trigger Button -->
+        <button style="display: none" id="postiveMeritsModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#postiveMeritsModalCenter">Launch Modal</button>
+
+        <!-- Modal -->
+        <div class="modal fade" id="postiveMeritsModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="color: black;">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLongTitle">Import Positive Merits</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="uploadCancelled()">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                <div class="modal-body">Are you sure you want to continue?
+                    <div id=positiveMeritsModalDescription></div>
+                </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="uploadCancelled()">Cancel</button>
+                        <button type="button" class="btn btn-primary" data-dismiss="modal" onclick="parseMeritContent(parsedString, false)">Import Data</button>
+                        <button type="button" class="btn btn-danger" data-dismiss="modal" onclick="parseMeritContent(parsedString, true)">Import & Email</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
          <!-- Firebase Core SDK -->
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-app.js"></script>
@@ -49,14 +407,17 @@
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-remote-config.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-storage.js"></script>
 
-         <!-- Local Scripts -->
-         <script src="/assets/js/config/configuration.js"></script>
-         <script src="/assets/js/config/messaging.js"></script>
-         <script src="/assets/js/config/remote-config.js"></script>
+        <!-- Local Scripts -->
+        <script src="/assets/js/config/configuration.js"></script>
 
-         <script src="/assets/js/authentication/redirect.js"></script>
+        <script src="/assets/js/grid/config.js"></script>
 
-         <script src="/assets/js/global/interface.js"></script>
-         <script src="/assets/js/global/user.js"></script>
+        <script src="/assets/js/global/interface.js"></script>
+        <script src="/assets/js/global/methods.js"></script>
+        <script src="/assets/js/global/data.js"></script>
+        <script src="/assets/js/global/user.js"></script>
+
+        <script src="/assets/js/authentication/redirect.js"></script>
+        <script src="/assets/js/authentication/auth.js"></script>
      </body>
  </html>
