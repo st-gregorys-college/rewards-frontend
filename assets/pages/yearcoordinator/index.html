@@ -87,29 +87,80 @@
         <div class="wrapper student-interface" style="color: black;">
             <div class="card card-panel card-points">
                 <div class="card-header card-title">
-                    Points Distribution
+                    Lowest Points
+                    <div class="cohort-selection-dropdown" id="cohortLowestDropdown">
+                        <select id="cohortSelection" class="button-box-shadow" onchange="populateTopTen()">
+                            <option value="All">All Students</option>
+                            <option value="7">Year 7</option>
+                            <option value="8">Year 8</option>
+                            <option value="9">Year 9</option>
+                            <option value="10">Year 10</option>
+                            <option value="11">Year 11</option>
+                            <option value="12">Year 12</option>
+                        </select>
+                    </div>
+                    <div class="cohort-selection-dropdown" id="dateRangeLowestDropdown">
+                        <select id="cohortSelection" class="button-box-shadow" onchange="populateTopTen()">
+                            <option value="day">1 Day</option>
+                            <option value="week">1 Week</option>
+                            <option value="month">1 Month</option>
+                            <option value="year">This Year</option>
+                            <option value="all">All Time</option>
+                        </select>
+                    </div>
                 </div>
                 <div class="card-body">
                     <div class="loader" id="pointDistribution-Loader"></div>
-                    <canvas id="pointsDistributionChart" style="display: none"></canvas>
                 </div>
             </div>
             <div class="card card-panel">
                 <div class="card-header card-title">
-                    Lowest Group
+                    Highest Points
+                    <div class="cohort-selection-dropdown" id="cohortHighestDropdown">
+                        <select id="cohortSelection" class="button-box-shadow" onchange="populateTopTen()">
+                            <option value="All">All Students</option>
+                            <option value="7">Year 7</option>
+                            <option value="8">Year 8</option>
+                            <option value="9">Year 9</option>
+                            <option value="10">Year 10</option>
+                            <option value="11">Year 11</option>
+                            <option value="12">Year 12</option>
+                        </select>
+                    </div>
+                    <div class="cohort-selection-dropdown" id="dateRangeHighestDropdown">
+                        <select id="cohortSelection" class="button-box-shadow" onchange="populateTopTen()">
+                            <option value="day">1 Day</option>
+                            <option value="week">1 Week</option>
+                            <option value="month">1 Month</option>
+                            <option value="year">This Year</option>
+                            <option value="all">All Time</option>
+                        </select>
+                    </div>
                 </div>
                 <div class="card-body">
-
+                    Data </br>
+                    Data
                 </div>
             </div>
 
             <div class="card card-points card-panel" style="grid-column: 1 / 3">
                 <div class="card-header card-title">
-                    Collective Point Distribution
+                    Awards Earned
+                    <div class="cohort-selection-dropdown" id="cohortAwardsDropdown">
+                        <select id="cohortSelection" class="button-box-shadow" onchange="populateTopTen()">
+                            <option value="All">All Students</option>
+                            <option value="7">Year 7</option>
+                            <option value="8">Year 8</option>
+                            <option value="9">Year 9</option>
+                            <option value="10">Year 10</option>
+                            <option value="11">Year 11</option>
+                            <option value="12">Year 12</option>
+                        </select>
+                    </div>
                 </div>
                 <div class="card-body">
                     <div class="loader" id="collectivePointDistribution-Loader"></div>
-                    <canvas id="collectivePointsDistributionChart" style="display: none"></canvas>
+                    
                 </div>
             </div>
 
