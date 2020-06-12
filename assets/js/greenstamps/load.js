@@ -9,6 +9,7 @@
 //!  ------------------------------------------------------------------------------------------
 
 var homeroomCode = '';
+const pointsThreshold = 50;
 
 function homeroomButtonClick(homeroomId) {
 
@@ -94,7 +95,7 @@ function increasePoints(elementID) {
         document.getElementById(elementID.replace('in', 'de')).classList.add('btn-primary');
     }
 
-    if (points < 20) {
+    if (points < pointsThreshold) {
         document.getElementById('pointsInput' + elementID.replace('increaseButton', '')).value++;
     }
 }
