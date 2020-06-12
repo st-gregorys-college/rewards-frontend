@@ -17,7 +17,7 @@ function getAllStudents() {
     // Get a snapshot of all students
     firebase.database().ref('Users/Students/').on('value', snapshot => {
         snapshot.forEach(student => {
-            allStudents[index] = {Points: student.val().Points, Name: student.val().Name, StudentNumber: student.val().StudentNumber, YearGroup: student.val().YearGroup};
+            allStudents[index] = student.val();
             index++;
         });
     });
@@ -29,6 +29,7 @@ function getAllStaff() {
     firebase.database().ref('Users/Staff').on('value', snapshot => {
         var adminHTML = '';
         var yearCoHTML = '';
+        var index = 0;
         
         // Add administrators and year coordinators to cards
         snapshot.forEach(staff => {
@@ -39,6 +40,10 @@ function getAllStaff() {
             if (staff.val().YearCoordinator != null || staff.val().isAdministrator) {
                 yearCoHTML += `<div class="alert alert-primary points-fields list-item" onclick="removeYearCoordinator('${staff.key}')"><strong>${staff.key}</strong> (${(staff.val().isAdministrator) ? 'All Year Groups' : `Year ${staff.val().YearCoordinator}`})</div>`;
             }
+
+            allStaff[index] = staff.val();
+
+            index++;
         });
         
         // Hide loaders

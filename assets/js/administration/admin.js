@@ -53,75 +53,74 @@ function removePoint(itemIndex, itemText) {
 
 // Export database nodes to CSV file
 function exportData(type) {
-    console.log(`Exporting ${type} data.`);
-    var path = `/Users/${type}`;
+    var csvContent = "data:text/csv;charset=utf-8,";
 
-    if (type == "Logs") {  
-        path = '/Logs/';
+    if (type == 'Students') {
+        csvContent += ['Homeroom', 'Merit Points', 'Name', 'Points', 'Student Number', 'Total Awards', 'Total Points', 'Year Group', 'FCM Token', 'Last Logon', 'Profile URL', '\r\n'];
+
+        allStudents.forEach(student => {
+            console.log(Object.values(student))
+            csvContent += (Object.values(student) + ',\r\n');
+        });
+
+        downloadExport(csvContent, 'student_export.csv');
     }
 
-    firebase.database().ref(path).once('value', function(snapshot) {
-        var csvContent = "data:text/csv;charset=utf-8,";
-        var index = 0;
+    if (type == 'Staff') {
+        csvContent += ['Year Coordinator', 'Administrator Access', 'Last Login', '\r\n'];
 
-        if (type == "Students") {
-            csvContent += ["Homeroom","Name","Current Points","Student Number","Total Points", "Year Group", "FCM Token", "Profile Picture", "\r\n"];       
-        } else if (type == "Staff") {
-            csvContent += ["Staff Name","Administrator", "User ID", "\r\n"];
-        }
+        allStaff.forEach(staff => {
+            csvContent += (Object.values(staff) + ',\r\n');
+        });
 
-        // Convert objects to an array
-        snapshot.forEach(function(childSnapshot) {
-            if (type == "Students") {
-                csvContent += (Object.values(childSnapshot.val()) + ",\r\n");
+        downloadExport(csvContent, 'staff_export.csv');
+    }
 
-            } else if (type == "Staff") {
-                csvContent += (Object.keys(snapshot.val())[index] + "," + Object.values(childSnapshot.val()) + ",\r\n");
+    if (type == 'Logs') {
+        firebase.database().ref('Logs/Staff/').once('value', snapshot => {
 
-            } else if (type == "Logs") {
-                var ii = 0;
+            var staffList = Object.keys(snapshot.val());
+            
+            snapshot.forEach(logs => {
+                console.log(logs.val())
+            })
 
-                childSnapshot.forEach(function(users) {
-                    // Format:
-                    // Space
-                    // 63895
-                    // Space
-                    // Headings
-                    // logs
+            // snapshot.forEach(logs => {
+                
 
-                    // Add space for log data
-                    csvContent += (" ,\r\n");
+            //         logs.forEach(staff => {
+            //             csvContent += (" ,\r\n");
 
-                    // User name
-                    csvContent += (Object.keys(childSnapshot.val())[ii] + ",\r\n");
+            //             console.log(Object.keys(snapshot.val()));
+                        
 
-                    // Add space for log data
-                    csvContent += (" ,\r\n");
+            //             ii++;
+            //         });
 
-                    // Headings
-                    csvContent += ["Points","Reason","Name","Time","\r\n"]    ;
+            //     index++;
+            // });
 
-                    // Enumerate logs
-                    users.forEach(function(log) {
-                        csvContent += (Object.values(log.val()) + ",\r\n");
-                    })
+            //downloadExport(csvContent, 'logs_export.csv');
 
-                    ii++;
-                })
-            } 
+            // csvContent += (Object.keys(staff.val())[ii] + ",\r\n");
+            //             csvContent += (" ,\r\n");
+            //             csvContent += ["Points","Reason","Name","Time","\r\n"];
 
-            index++;
+            //             staff.forEach(log => {
+            //                 csvContent += (Object.values(log.val()) + ",\r\n");
+            //             });
         })
+    }
+}
 
-        // Download CSV
-        var encodedUri = encodeURI(csvContent);
-        var link = document.createElement("a");
-        link.setAttribute("href", encodedUri);
-        link.setAttribute("download", `${type}_export.csv`);
-        document.body.appendChild(link); // Required for FF
-        link.click();
-    })
-    
+function downloadExport(content, filename) {
+    // Download CSV
+    var encodedUri = encodeURI(content);
+    var link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", filename);
+    document.body.appendChild(link); 
+    link.click();
 }
 
 var operator = ''
