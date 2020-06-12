@@ -98,7 +98,7 @@
             <div class="bar bar2"></div>
         </div>
 
-        <div class="grid-stack">
+        <div class="grid-stack" style="margin-bottom: 10px;">
 
             <!-- Import Students Grid Item -->
             <div class="grid-stack-item" data-gs-width="6" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
@@ -218,109 +218,109 @@
                 </div>
             </div>
 
-            <!-- Export Data Grid Item -->
+            <!-- Postive Merits Grid Item -->
             <div class="grid-stack-item" data-gs-width="6" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
                 <div class="grid-stack-item-content grid-item">
 
-                    <!-- Export Data Card -->
+                    <!-- Positive Merits Card -->
                     <div class="card card-panel text-dark" style="margin: 0; height: 100%;">
-                        <div class="card-header card-title">Export Data</div>
+                        <div class="card-header card-title">Positive Merits</div>
                         <div class="card-body">
-                            <p class="card-text">Export data to a Microsoft Excel (CSV) file.</p>
+                            <p class="card-text">Specify a value of a single positive merit</p>
+
+                            <div class="input-group mb-3">
+                                <div class="input-group-prepend">
+                                    <input type="text" class="form-control" placeholder="Positive Merit Value" id="positiveMeritField" style="border-radius: 4px;">
+                                </div>
+                                <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="updatePositiveMeritValue()">Update</button>
+                            </div>
+
+                            <p style="display: none" id="positive-merit-error">Undefined Error</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Administrator Access Grid Item -->
+            <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+
+                    <!-- Administrator Access Card -->
+                    <div class="card card-panel text-dark" style="margin: 0; height: 100%;">
+                        <div class="card-header card-title">Administrator Access</div>
+                        <div class="card-body">
+                            <p class="card-text">Change a user's access level. This setting can only be applied to staff.</p>
+
+                            <div class="input-group mb-3">
+                                <div class="input-group-prepend">
+                                    <input type="text" class="form-control" placeholder="Username" id="userInputField" style="border-radius: 4px;">
+                                </div>
+                                <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="addAdministrator()">Add Admin</button>
+                            </div>
+                            <div class="loader-small" id="administrator-loader"></div>
+
+                            <div id="administrator-list" style="overflow-y: scroll; max-height: 280px;"></div>
+
+                            <p style="display: none" id="administrator-access-error">Undefined Error</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Year Coordinator Access Grid Item -->
+            <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+
+                    <!-- Year Coordinator Access Card -->
+                    <div class="card card-panel text-dark" style="margin: 0; height: 100%;">
+                        <div class="card-header card-title">Year Coordinator Access</div>
+                        <div class="card-body">
+                            <p class="card-text">Give a staff member year coordinator access. This setting can only be applied to staff.</p>
+
+                            <div class="input-group mb-3">
+                                <div class="input-group-prepend">
+                                    <input type="text" class="form-control" placeholder="Username" id="yearcoordinatorInputField" style="border-radius: 4px; margin-right: 10px;">
+                                    <input type="text" class="form-control" placeholder="Year Group" id="yearGroupInputField" style="border-radius: 4px;">
+                                </div>
+                                <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="addYearCoordinator()">Add</button>
+                            </div>
+                            <div class="loader-small" id="yearcoordinator-loader"></div>
+
+                            <div id="yearcoordinator-list" style="overflow-y: scroll; max-height: 280px;"></div>
+
+                            <p style="display: none" id="yearcoordinator-access-error">Undefined Error</p>
+                        </div>
+                    </div>
+                </div>
+            </div>             
+
+            <!-- Rewards Fields Grid Item -->
+            <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+
+                    <!-- Rewards Fields Card -->
+                    <div class="card card-panel text-dark" style="margin: 0; height: 100%;">
+                        <div class="card-header card-title">Rewards Fields</div>
+                        <div class="card-body">
+                            <p class="card-text">Add or remove rewards selection dropdown fields.</p>
         
-                            <button class="btn btn-primary" onclick="exportData('Students')" style="width: 170px; margin-top: 6px; margin-right: 10px;">Export Student Data</button>
-                            <button class="btn btn-primary" style="margin-right: 10px; width: 170px; margin-top: 6px;" onclick="exportData('Staff')">Export Staff Data</button>
-                            <button class="btn btn-primary" style="width: 170px; margin-top: 6px;" onclick="exportData('Logs')">Export Log Data</button>
+                            <div class="input-group mb-3">
+                                <div class="input-group-prepend">
+                                    <input type="text" class="form-control" placeholder="Reward Name" id="reasonsField" style="border-radius: 4px;">
+                                </div>
+                                <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="addReasons()">Add</button>
+                            </div>
         
-                            <p class="error" id="incorrect-input-error">Undefined Error</p>
+                            <p class="error message-green" style="color: green;" id="reasons-error">Successfully added reason dropdown item</p>
+        
+                            <div class="loader-small" id="reasons-loader"></div>
+        
+                            <div id="reasonsList" style="overflow-y: scroll; max-height: 280px;"></div>
                         </div>
                     </div>
                 </div>
             </div>
 
-        </div>
-
-        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px; margin-bottom: 10px;">
-            <div class="card card-panel">
-                <div class="card-header card-title">Administrator Access</div>
-                <div class="card-body">
-                    <p class="card-text">Change a user's access level. This setting can only be applied to staff.</p>
-
-                    <div class="input-group mb-3">
-                        <div class="input-group-prepend">
-                            <input type="text" class="form-control" placeholder="Username" id="userInputField" style="border-radius: 4px;">
-                        </div>
-                        <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="addAdministrator()">Add Admin</button>
-                    </div>
-                    <div class="loader-small" id="administrator-loader"></div>
-
-                    <div id="administrator-list"></div>
-
-                    <p style="display: none" id="administrator-access-error">Undefined Error</p>
-                </div>
-            </div>
-        </div>
-
-        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px; margin-bottom: 10px;">
-            <div class="card card-panel">
-                <div class="card-header card-title">Year Coordinator Access</div>
-                <div class="card-body">
-                    <p class="card-text">Give a staff member year coordinator access. This setting can only be applied to staff.</p>
-
-                    <div class="input-group mb-3">
-                        <div class="input-group-prepend">
-                            <input type="text" class="form-control" placeholder="Username" id="yearcoordinatorInputField" style="border-radius: 4px; margin-right: 10px;">
-                            <input type="text" class="form-control" placeholder="Year Group" id="yearGroupInputField" style="border-radius: 4px;">
-                        </div>
-                        <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="addYearCoordinator()">Add Year Coordinator</button>
-                    </div>
-                    <div class="loader-small" id="yearcoordinator-loader"></div>
-
-                    <div id="yearcoordinator-list"></div>
-
-                    <p style="display: none" id="yearcoordinator-access-error">Undefined Error</p>
-                </div>
-            </div>
-        </div>
-
-        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px; margin-bottom: 10px;">
-            <div class="card card-panel">
-                <div class="card-header card-title">Positive Merits</div>
-                <div class="card-body">
-                    <p class="card-text">Specify a value of a single positive merit</p>
-
-                    <div class="input-group mb-3">
-                        <div class="input-group-prepend">
-                            <input type="text" class="form-control" placeholder="Positive Merit Value" id="positiveMeritField" style="border-radius: 4px;">
-                        </div>
-                        <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="updatePositiveMeritValue()">Update</button>
-                    </div>
-
-                    <p style="display: none" id="positive-merit-error">Undefined Error</p>
-                </div>
-            </div>
-        </div>
-
-        <div style="color: black; margin-top: 10px; margin-left: 10px; margin-right: 10px; margin-bottom: 10px;">
-            <div class="card card-panel">
-                <div class="card-header card-title">Rewards Fields</div>
-                <div class="card-body">
-                    <p class="card-text">Add or remove rewards selection dropdown fields.</p>
-
-                    <div class="input-group mb-3">
-                        <div class="input-group-prepend">
-                            <input type="text" class="form-control" placeholder="Reward Name" id="reasonsField" style="border-radius: 4px;">
-                        </div>
-                        <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="addReasons()">Add</button>
-                    </div>
-
-                    <p class="error message-green" style="color: green;" id="reasons-error">Successfully added reason dropdown item</p>
-
-                    <div class="loader-small" id="reasons-loader"></div>
-
-                    <div id="reasonsList"></div>
-                </div>
-            </div>
         </div>
 
         <!-- Logout Modal Trigger Button -->

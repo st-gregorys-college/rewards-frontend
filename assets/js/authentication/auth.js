@@ -87,11 +87,13 @@ function isStudent() {
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
         showRedeemButtons();
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
-        
+        redirectUser('/');
+
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
-        
+        redirectUser('/');
+
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
-        
+        redirectUser('/');
     }
 }
 
@@ -144,6 +146,7 @@ function isAdministrator() {
     }
 
     showElement('yearcoordinator-link');
+    showElement('staff-link');
     showElement('admin-link');
 }
 
