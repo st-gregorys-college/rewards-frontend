@@ -34,6 +34,7 @@ function checkAuthentication() {
                         isAdministrator();
                         isAdmin = true;
                         isYearCoordinator = true;
+                        userYearGroup = 'All';
 
                         // Check if user is a staff member
                     } else if (user.val().isAdministrator == false) {
@@ -45,6 +46,7 @@ function checkAuthentication() {
                         if (user.val().YearCoordinator != null) {
                             showElement('yearcoordinator-link');
                             isYearCoordinator = true;
+                            userYearGroup = user.val().YearCoordinator;
 
                         } else {
                             hideElement('yearcoordinator-link');
@@ -119,6 +121,8 @@ function isStaff() {
         if (isYearCoordinator == false) {
             redirectUser('/');
         }
+
+        getLowestPoints();
     }
 
     showElement('staff-link');
@@ -142,7 +146,7 @@ function isAdministrator() {
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
         
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
-
+        getLowestPoints();
     }
 
     showElement('yearcoordinator-link');

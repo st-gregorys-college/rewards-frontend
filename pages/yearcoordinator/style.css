@@ -15,3 +15,9 @@
 #dateRangeLowestDropdown {
     padding-right: 15px;
 }
+
+.card-dropdown {
+    display: block;
+    margin-top: 2px;
+    float: right;
+}

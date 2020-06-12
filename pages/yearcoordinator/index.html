@@ -100,15 +100,14 @@
         <div class="grid-stack" style="margin-bottom: 10px;" data-gs-animate="true">
 
             <!-- Lowest Points Grid Item -->
-            <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" data-gs-no-resize="true" data-gs-no-move="true">
+            <div class="grid-stack-item" data-gs-width="6" data-gs-height="12" data-gs-no-resize="true" data-gs-no-move="true">
                 <div class="grid-stack-item-content grid-item">
 
                     <!-- Lowest Points Card -->
                     <div class="card card-panel text-dark" style="margin: 0; height: 100%;">
-                        <div class="card-header card-title">
-                            Lowest Points
-                            <div class="cohort-selection-dropdown" id="cohortLowestDropdown">
-                                <select id="cohortSelection" class="button-box-shadow" onchange="populateTopTen()">
+                        <div class="card-header card-title">Lowest Points
+                            <div class="card-dropdown">
+                                <select id="cohortLowestDropdown" class="button-box-shadow" onchange="getLowestPoints()">
                                     <option value="All">All Students</option>
                                     <option value="7">Year 7</option>
                                     <option value="8">Year 8</option>
@@ -118,18 +117,19 @@
                                     <option value="12">Year 12</option>
                                 </select>
                             </div>
-                            <div class="cohort-selection-dropdown" id="dateRangeLowestDropdown">
-                                <select id="cohortSelection" class="button-box-shadow" onchange="populateTopTen()">
-                                    <option value="day">1 Day</option>
-                                    <option value="week">1 Week</option>
-                                    <option value="month">1 Month</option>
-                                    <option value="year">This Year</option>
-                                    <option value="all">All Time</option>
+                            <div class="card-dropdown" style="margin-right: 10px;">
+                                <select id="lowestPointsDropdown" class="button-box-shadow" onchange="getLowestPoints()">
+                                    <option value="0">0 Points</option>
+                                    <option value="5">5 Points</option>
+                                    <option value="10">10 Points</option>
+                                    <option value="15">15 Points</option>
                                 </select>
                             </div>
                         </div>
                         <div class="card-body">
-                            <div class="loader" id="pointDistribution-Loader"></div>
+                            <div class="loader" id="lowestPoints-Loader"></div>
+
+                            <div id="lowestPointsList" style="max-height: 850px; overflow-y: scroll;"></div>
                         </div>
                     </div>
                 </div>
@@ -142,7 +142,7 @@
                     <!-- Highest Points Card -->
                     <div class="card card-panel text-dark" style="margin: 0; height: 100%;">
                         <div class="card-header card-title">Awards Earned
-                            <div class="cohort-selection-dropdown" id="cohortAwardsDropdown">
+                            <div class="card-dropdown" id="cohortAwardsDropdown">
                                 <select id="cohortSelection" class="button-box-shadow" onchange="populateTopTen()">
                                     <option value="All">All Students</option>
                                     <option value="7">Year 7</option>
@@ -241,5 +241,8 @@
          <script src="/assets/js/authentication/auth.js"></script>
 
          <script src="/assets/js/grid/config.js"></script>
+
+         <script src="/assets/js/yearcoordinator/config.js"></script>
+         <script src="/assets/js/yearcoordinator/yearcoordinator.js"></script>
      </body>
  </html>
