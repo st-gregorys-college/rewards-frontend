@@ -143,14 +143,15 @@
                     <div class="card card-panel text-dark" style="margin: 0; height: 100%;">
                         <div class="card-header card-title">Awards Earned
                             <div class="card-dropdown" id="cohortAwardsDropdown">
-                                <select id="cohortSelection" class="button-box-shadow" onchange="loadMerits()">
+                                <select id="meritsSelection" class="button-box-shadow" onchange="getMerits()">
                                     <option value="unactioned">Unactioned</option>
                                     <option value="actioned">Actioned</option>
                                 </select>
                             </div>
                         </div>
                         <div class="card-body">
-                            <div class="loader" id="collectivePointDistribution-Loader"></div>
+                            <div class="loader" id="merits-Loader"></div>
+                            <div id="meritsList"></div>
                         </div>
                     </div>
                 </div>

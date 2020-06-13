@@ -21,3 +21,9 @@
     margin-top: 2px;
     float: right;
 }
+
+.list-item:hover {
+    text-decoration: line-through;
+    color: red;
+    cursor: pointer;
+}

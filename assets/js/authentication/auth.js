@@ -132,7 +132,6 @@ function isStaff() {
             });
         }
 
-        getMerits();
         getLowestPoints();
     }
 
@@ -158,7 +157,6 @@ function isAdministrator() {
         
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
         getLowestPoints();
-        getMerits();
     }
 
     showElement('yearcoordinator-link');

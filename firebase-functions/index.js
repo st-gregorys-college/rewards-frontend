@@ -165,6 +165,7 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
                     Merit: merit,
                     Time: new Date(new Date().getTime() + 10 * 3600 * 1000).toString().replace( / GMT$/, "" ).substring(0, 24),
                     Actioned: false,
+                    StudentNumber: studentID,
                 })
             })
 
