@@ -137,7 +137,7 @@ function saveChanges(homeroomStudents) {
                 writeLog(logData, true);
             }
         });
-    })
+    });
 
     // Log once for the staff member
     firebase.database().ref(`Logs/Staff/${getUser()}`).push({
@@ -147,6 +147,8 @@ function saveChanges(homeroomStudents) {
         Student: `Homeroom - ${homeroomCode}`,
         StudentNumber: 'N/A',
     });
+
+    writeAuditLog(`User has awarded points to students in homeroom ${homeroomCode}`, getUser());
 
     document.getElementById('saveChangesModalButton').click()
 }

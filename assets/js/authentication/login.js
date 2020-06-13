@@ -14,7 +14,8 @@ function loginWithMicrosoft() {
 
     //!  VERY IMPORTANT - LINKS AZURE AD
     provider.setCustomParameters({
-        tenant: 'de214aaf-7042-482c-a00c-fab6d7cae45f'
+        tenant: 'de214aaf-7042-482c-a00c-fab6d7cae45f',
+        prompt: 'consent',
     });
 
     firebase.auth().signInWithPopup(provider).then(result => {
@@ -31,8 +32,10 @@ function loginWithMicrosoft() {
             email: emailAddress,
         }).catch(error => {
             console.log('login.js (line 27) - loginWithMicrosoft(): ', error);
+            writeAuditLog(`login.js (line 27) - loginWithMicrosoft(): ${error}`, 'unauthenticated');
         });
     }).catch(error => {
         console.log('login.js (line 30) - loginWithMicrosoft(): ', error);
+        writeAuditLog(`login.js (line 30) - loginWithMicrosoft(): ${error}`, 'unauthenticated');
     });
 }

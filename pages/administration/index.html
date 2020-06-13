@@ -107,7 +107,7 @@
                     <a class="nav-item nav-link" id="nav-search" data-toggle="tab" href="#search-tab" role="tab" style="font-weight: 600;">Search & Query</a>
                     <a class="nav-item nav-link" id="nav-update" data-toggle="tab" href="#update-tab" role="tab" style="font-weight: 600;">Update</a>
                     <a class="nav-item nav-link" id="nav-addremove" data-toggle="tab" href="#addremove-tab" role="tab" style="font-weight: 600;">Add & Remove</a>
-                    <a class="nav-item nav-link" id="nav-logs" data-toggle="tab" href="#logs-tab" role="tab" style="font-weight: 600;">Logs</a>
+                    <a class="nav-item nav-link" id="nav-logs" data-toggle="tab" href="#logs-tab" role="tab" style="font-weight: 600;" onclick="getAuditLogs()">Logs</a>
                 </div>
             </div>
             <div class="card-body">
@@ -309,7 +309,7 @@
 
                         <!-- Logs Fields Card -->
                         <div class="card card-panel">
-                            <div class="card-header card-title">Firebase Logs</div>
+                            <div class="card-header card-title">Audit Logs</div>
                             <div class="card-body">
                                 <div id="logsList"></div>
                             </div>
@@ -337,7 +337,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-danger" data-dismiss="modal" onclick="deauthenticate()">Sign Out</button>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal" onclick="deauthenticateUser()">Sign Out</button>
                 </div>
                 </div>
             </div>
@@ -394,14 +394,15 @@
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-app.js"></script>
 
         <!-- Firebase Componenets SDK -->
-        <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-auth.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-database.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-analytics.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-messaging.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-storage.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-performance.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-remote-config.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-storage.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/7.15/firebase-auth.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/7.15/firebase-database.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/7.15/firebase-analytics.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/7.15/firebase-messaging.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/7.15/firebase-storage.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/7.15/firebase-performance.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/7.15/firebase-remote-config.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/7.15/firebase-storage.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/7.15/firebase-firestore.js"></script>
 
         <!-- Local Scripts -->
         <script src="/assets/js/config/configuration.js"></script>
@@ -412,11 +413,13 @@
         <script src="/assets/js/global/methods.js"></script>
         <script src="/assets/js/global/data.js"></script>
         <script src="/assets/js/global/user.js"></script>
+        <script src="/assets/js/global/logging.js"></script>
 
         <script src="/assets/js/authentication/redirect.js"></script>
         <script src="/assets/js/authentication/auth.js"></script>
 
         <script src="/assets/js/administration/config.js"></script>
         <script src="/assets/js/administration/admin.js"></script>
+        <script src="/assets/js/administration/logs.js"></script>
      </body>
  </html>

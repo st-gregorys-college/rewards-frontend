@@ -47,6 +47,8 @@ function createNewStaffMember(user) {
             isAdministrator: false,
         });
     }
+
+    writeAuditLog(`New user has been created (${user.toLowerCase})`, getUser());
 }
 
 function logOut() {
@@ -54,5 +56,6 @@ function logOut() {
 }
 
 function deauthenticateUser() {
+    writeAuditLog(`User has deauthenticated`, getUser());
     firebase.auth().signOut();
 }
