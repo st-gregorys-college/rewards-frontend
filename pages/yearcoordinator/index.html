@@ -143,14 +143,9 @@
                     <div class="card card-panel text-dark" style="margin: 0; height: 100%;">
                         <div class="card-header card-title">Awards Earned
                             <div class="card-dropdown" id="cohortAwardsDropdown">
-                                <select id="cohortSelection" class="button-box-shadow" onchange="populateTopTen()">
-                                    <option value="All">All Students</option>
-                                    <option value="7">Year 7</option>
-                                    <option value="8">Year 8</option>
-                                    <option value="9">Year 9</option>
-                                    <option value="10">Year 10</option>
-                                    <option value="11">Year 11</option>
-                                    <option value="12">Year 12</option>
+                                <select id="cohortSelection" class="button-box-shadow" onchange="loadMerits()">
+                                    <option value="unactioned">Unactioned</option>
+                                    <option value="actioned">Actioned</option>
                                 </select>
                             </div>
                         </div>

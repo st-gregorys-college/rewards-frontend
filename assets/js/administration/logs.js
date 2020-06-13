@@ -14,7 +14,7 @@ function getAuditLogs() {
 
     // Make sure it only queries firestore if the user specifies they would like to view audit logs - do this once
     if (alreadyQueried == false) {
-        firebase.firestore().collection('AuditLogs').limit(25).orderBy('time').get().then(logs => {
+        firebase.firestore().collection('AuditLogs').limit(50).orderBy('time', 'desc').get().then(logs => {
             logs.forEach(log => {
                 var Message = log.data().message;
                 var LogUser = log.data().user.toUpperCase();

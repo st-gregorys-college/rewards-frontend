@@ -26,3 +26,10 @@ firebase.database().ref('Users/Students/').on('value', students => {
     allStudents.sort(sortArrayByKey('LastName'));
 });
 
+var studentMerits = [];
+
+firebase.database().ref('Logs/Merits').on('value', meritLogs => {
+    meritLogs.forEach(log => {
+        
+    });
+});

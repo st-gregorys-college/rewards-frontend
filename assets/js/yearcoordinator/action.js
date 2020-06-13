@@ -8,6 +8,10 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
-function getMerits() {
+function loadMerits() {
     
+}
+
+function actionMerit(logID) {
+
 }

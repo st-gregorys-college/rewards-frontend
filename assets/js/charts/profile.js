@@ -24,7 +24,7 @@ var profileChart = new Chart(profileChartCanvas, {
           borderColor: ['rgb(105, 224, 105)','rgba(136, 0, 36)','rgb(123, 180, 223)'],
           pointBackgroundColor:  'rgb(238, 179, 20)',
           borderWidth: '2',
-          data: [0,0,0],
+          data: [],
       }],
   },
 

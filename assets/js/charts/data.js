@@ -264,10 +264,18 @@ function updateRecentChart(greenStamps, positiveMerits, other) {
 
 function updateProfileChart(positiveMerits, greenStamps, other) {
 
-    // Update data
-    profileChart.data.datasets[0].data[0] = greenStamps;
-    profileChart.data.datasets[0].data[1] = positiveMerits;
-    profileChart.data.datasets[0].data[2] = other;
+    // Update data and make sure the graph only contains the points the student has received.
+    if (positiveMerits != 0) {
+        profileChart.data.datasets[0].data[1] = positiveMerits;
+    } 
+
+    if (greenStamps != 0) {
+        profileChart.data.datasets[0].data[0] = greenStamps;
+    }
+
+    if (other != 0) {
+        profileChart.data.datasets[0].data[2] = other;
+    }
   
     // Update chart
     profileChart.update();
