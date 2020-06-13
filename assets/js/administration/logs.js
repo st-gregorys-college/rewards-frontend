@@ -16,11 +16,18 @@ function getAuditLogs() {
     if (alreadyQueried == false) {
         firebase.firestore().collection('AuditLogs').limit(25).orderBy('time').get().then(logs => {
             logs.forEach(log => {
-                var LogMessage = log.data().message;
+                var Message = log.data().message;
                 var LogUser = log.data().user.toUpperCase();
                 var LogTime = log.data().time;
 
-                document.getElementById('logsList').innerHTML += `<p style="font-size: 12px; margin: 0;"><strong style="padding-right: 6px;">[ ${LogTime} ]</strong> ${LogUser} <strong style="font-size: 18px; padding-left: 6px; padding-right: 6px;">&#8594;</strong> ${LogMessage}</p>`;
+                var prefix = '<strong style="color: green;">[SUCCESS] </strong>';
+
+                Message.toLowerCase().includes('error') ? prefix = '<strong style="color: red;">[ERROR] </strong>' : '';
+                Message.toLowerCase().includes('user tried to access') ? prefix = '<strong style="color: purple;">[SECURITY] </strong>' : '';
+
+                var LogMessage = prefix + Message;
+
+                document.getElementById('logsList').innerHTML += `<p style="font-size: 14px; margin: 0; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;"><strong style="padding-right: 6px;">[${LogTime}]</strong> <i>${LogUser}</i> <strong style="font-size: 20px; padding-left: 6px; padding-right: 6px;">&#8594;</strong><span title="${Message}"> ${LogMessage}</span></p>`;
             });
         });
 

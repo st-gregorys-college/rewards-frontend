@@ -132,6 +132,7 @@ function isStaff() {
             });
         }
 
+        getMerits();
         getLowestPoints();
     }
 
@@ -157,6 +158,7 @@ function isAdministrator() {
         
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
         getLowestPoints();
+        getMerits();
     }
 
     showElement('yearcoordinator-link');
@@ -168,7 +170,7 @@ function lastLoginTime() {
     var currentTime = `${getDate().substring(0, 10)} ${convertTime(getDate().substring(16, 21))}`
 
     // Don't run if we are debugging and working on dev versions of the app - this can be removed in the production version
-    if (getUser() != '63895' || getUser() != 'rbisset' || getUser() != 'training05') {
+    if (getUser() != '63895' && getUser() != 'rbisset' && getUser() != 'training05') {
         if (isUserStudent(getUser())) {
             firebase.database().ref(`Users/Students/${getUser()}`).update({
                 lastLogon: currentTime

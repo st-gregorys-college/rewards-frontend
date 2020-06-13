@@ -28,11 +28,18 @@ function displayUserPoints() {
       firebase.database().ref(`Users/Staff/${getUser()}`).on('value', childUser => {
         
         // Show user type
-        if (childUser.val().isAdministrator) {
-            writeToElement('userPoints', 'Administrator');
+        if (childUser.val() != null) {
+            if (childUser.val().isAdministrator) {
+                writeToElement('userPoints', 'Administrator');
+    
+            } else if (childUser.val().isAdministrator == false) {
+                writeToElement('userPoints', 'Teaching Staff');
 
-        } else if (childUser.val().isAdministrator == false) {
-            writeToElement('userPoints', 'Staff');
+                // Check if user is also a year coordinator
+                if (childUser.val().YearCoordinator != null) {
+                    writeToElement('userPoints', `Year ${childUser.val().YearCoordinator} Coordinator`)
+                }
+            }
         }
   
         // Hide horizontal loader

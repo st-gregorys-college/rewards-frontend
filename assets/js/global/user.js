@@ -48,7 +48,7 @@ function createNewStaffMember(user) {
         });
     }
 
-    writeAuditLog(`New user has been created (${user.toLowerCase})`, getUser());
+    writeAuditLog(`New user has been created (${user.toLowerCase()})`, getUser());
 }
 
 function logOut() {
