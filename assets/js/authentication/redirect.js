@@ -13,8 +13,9 @@ firebase.auth().onAuthStateChanged(user => {
     if (user) {
         if (document.title == "St Greg\'s Rewards - Login") {
             writeToElement('logging-in-message', 'Signing into account...');
-            writeAuditLog(`User has logged into dashboard`, getUser());
-            loginAuthRedirection();
+            writeAuditLog(`User has logged into dashboard`, getUser()).then(() => {
+                loginAuthRedirection();
+            });
         }
     } else {
         if (document.title != "St Greg\'s Rewards - Login") {

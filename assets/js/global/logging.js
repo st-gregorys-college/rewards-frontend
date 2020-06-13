@@ -8,19 +8,25 @@
 //!
 //!  ------------------------------------------------------------------------------------------ 
 
-function writeAuditLog(message, user) {
-    var DayNum = getDate().substring(8, 10);
-    var DayStr = getDate().substring(0, 3);
-    var Month = getDate().substring(4, 7);
-    var Time = convertTime(getDate().substring(16, getDate().length));
-
-    var LogMessage = message + '.';
-    var LogUser = user;
-    var LogTime = `${DayStr} ${DayNum} ${Month} - ${Time}`
-
-    firebase.firestore().collection('AuditLogs').doc().set({
-        message: LogType,
-        user: LogUser,
-        time: LogTime,
+var writeAuditLog = ((message, user) => {
+    return writeAuditLog = new Promise((resolve, reject) => {
+        var DayNum = getDate().substring(8, 10);
+        var DayStr = getDate().substring(0, 3);
+        var Month = getDate().substring(4, 7);
+        var Time = convertTime(getDate().substring(16, getDate().length));
+    
+        var LogMessage = message + '.';
+        var LogUser = user;
+        var LogTime = `${DayStr} ${DayNum} ${Month} - ${Time}`;
+    
+        firebase.firestore().collection('AuditLogs').doc().set({
+            message: LogMessage,
+            user: LogUser,
+            time: LogTime,
+        }).then(() => {
+            resolve('Created Audit Log.');
+        }).catch(() => {
+            reject('Failed to Create Audit Log.');
+        });
     });
-}
+});

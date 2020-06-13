@@ -89,16 +89,19 @@ function isStudent() {
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
         showRedeemButtons();
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
-        writeAuditLog(`User tried to access administration page`, getUser());
-        redirectUser('/');
+        writeAuditLog(`User tried to access administration page`, getUser()).then(() => {
+            redirectUser('/');
+        });
 
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
-        writeAuditLog(`User tried to access green stamps page`, getUser());
-        redirectUser('/');
+        writeAuditLog(`User tried to access green stamps page`, getUser()).then(() => {
+            redirectUser('/');
+        });
 
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
-        writeAuditLog(`User tried to access year coordinator page`, getUser());
-        redirectUser('/');
+        writeAuditLog(`User tried to access year coordinator page`, getUser()).then(() => {
+            redirectUser('/');
+        });
     }
 }
 
@@ -114,8 +117,9 @@ function isStaff() {
         
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
         if (isAdmin == false) {
-            writeAuditLog(`User tried to access administration page`, getUser());
-            redirectUser('/');
+            writeAuditLog(`User tried to access administration page`, getUser()).then(() => {
+                redirectUser('/');
+            });
         }
 
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
@@ -123,8 +127,9 @@ function isStaff() {
 
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
         if (isYearCoordinator == false) {
-            writeAuditLog(`User tried to access year coordinator page`, getUser());
-            redirectUser('/');
+            writeAuditLog(`User tried to access year coordinator page`, getUser()).then(() => {
+                redirectUser('/');
+            });
         }
 
         getLowestPoints();

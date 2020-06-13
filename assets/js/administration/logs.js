@@ -11,17 +11,17 @@
 var alreadyQueried = false;
 
 function getAuditLogs() {
-    if (alreadyQueried == false ) {
-        firebase.firestore().collection('AuditLogs').limit(50).get().then(logs => {
-            if (logs.exists) {
-                logs.forEach(log => {
-                    var LogMessage = log.message;
-                    var LogUser = log.user;
-                    var LogTime = log.time;
 
-                    console.log(LogMessage, LogUser, LogTime);
-                });
-            }
+    // Make sure it only queries firestore if the user specifies they would like to view audit logs - do this once
+    if (alreadyQueried == false) {
+        firebase.firestore().collection('AuditLogs').limit(25).orderBy('time').get().then(logs => {
+            logs.forEach(log => {
+                var LogMessage = log.data().message;
+                var LogUser = log.data().user.toUpperCase();
+                var LogTime = log.data().time;
+
+                document.getElementById('logsList').innerHTML += `<p style="font-size: 12px; margin: 0;"><strong style="padding-right: 6px;">[ ${LogTime} ]</strong> ${LogUser} <strong style="font-size: 18px; padding-left: 6px; padding-right: 6px;">&#8594;</strong> ${LogMessage}</p>`;
+            });
         });
 
         alreadyQueried = true;

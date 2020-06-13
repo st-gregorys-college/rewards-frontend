@@ -56,6 +56,7 @@ function logOut() {
 }
 
 function deauthenticateUser() {
-    writeAuditLog(`User has deauthenticated`, getUser());
-    firebase.auth().signOut();
+    writeAuditLog(`User has deauthenticated`, getUser()).then(() => {
+        firebase.auth().signOut();
+    });
 }

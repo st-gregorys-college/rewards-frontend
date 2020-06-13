@@ -15,7 +15,6 @@ function loginWithMicrosoft() {
     //!  VERY IMPORTANT - LINKS AZURE AD
     provider.setCustomParameters({
         tenant: 'de214aaf-7042-482c-a00c-fab6d7cae45f',
-        prompt: 'consent',
     });
 
     firebase.auth().signInWithPopup(provider).then(result => {

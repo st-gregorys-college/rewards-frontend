@@ -148,7 +148,5 @@ function saveChanges(homeroomStudents) {
         StudentNumber: 'N/A',
     });
 
-    writeAuditLog(`User has awarded points to students in homeroom ${homeroomCode}`, getUser());
-
-    document.getElementById('saveChangesModalButton').click()
+    document.getElementById('saveChangesModalButton').click();
 }
