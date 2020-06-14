@@ -10,6 +10,7 @@
 
 var allStudents = [];
 var allStaff = [];
+var disabledUsers = [];
 
 function getAllStudents() {
     var index = 0;
@@ -18,8 +19,15 @@ function getAllStudents() {
     firebase.database().ref('Users/Students/').on('value', snapshot => {
         snapshot.forEach(student => {
             allStudents[index] = student.val();
+
+            if (student.val().disabled) {
+                disabledUsers.push(student.val());
+            }
+
             index++;
         });
+
+        getDisabledUsers()
     });
 }
 
@@ -75,4 +83,12 @@ function getRewards() {
         // Add html to list
        writeToElement('reasonsList', reasonsHTML);
     })
+}
+
+function getDisabledUsers() {
+    hideElement('disabledUsers-loader');
+
+    disabledUsers.forEach(user => {
+        document.getElementById('disabledUsers-list').innerHTML += `<div class="alert alert-primary points-fields list-item"><strong>${user.Name}</strong> (${user.StudentNumber}/${user.YearGroup})</div>`;
+    });
 }

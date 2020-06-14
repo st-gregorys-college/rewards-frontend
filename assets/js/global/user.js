@@ -62,25 +62,29 @@ function deauthenticateUser() {
 }
 
 function disableUser(user) {
-    if (isUserStudent(user)) {
-        firebase.database().ref(`Users/Students/${user}`).update({
-            disabled: true
-        });
-    } else {
-        firebase.database().ref(`Users/Staff/${user}`).update({
-            disabled: true
-        });
+    if (user != '') {
+        if (isUserStudent(user)) {
+            firebase.database().ref(`Users/Students/${user}`).update({
+                disabled: true
+            });
+        } else {
+            firebase.database().ref(`Users/Staff/${user}`).update({
+                disabled: true
+            });
+        }
     }
 }
 
 function enableUser(user) {
-    if (isUserStudent(user)) {
-        firebase.database().ref(`Users/Students/${user}`).update({
-            disabled: false
-        });
-    } else {
-        firebase.database().ref(`Users/Staff/${user}`).update({
-            disabled: false
-        });
+    if (user != '') {
+        if (isUserStudent(user)) {
+            firebase.database().ref(`Users/Students/${user}`).update({
+                disabled: false
+            });
+        } else {
+            firebase.database().ref(`Users/Staff/${user}`).update({
+                disabled: false
+            });
+        }
     }
 }

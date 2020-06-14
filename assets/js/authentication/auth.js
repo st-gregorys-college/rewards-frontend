@@ -160,9 +160,9 @@ function isAdministrator() {
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
         
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
-        getRewards()
-        getAllStudents()
-        getAllStaff()
+        getRewards();
+        getAllStudents();
+        getAllStaff();
 
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
         
