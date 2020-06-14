@@ -22,6 +22,8 @@ function loginWithMicrosoft() {
         var userName = `${result.additionalUserInfo.profile.givenName} ${result.additionalUserInfo.profile.surname}`;
         var microsoftToken = result.credential.accessToken;
 
+        var userId = emailAddress.substring(0, emailAddress.indexOf('@'))
+
         // Set Microsoft OAuth Token
         setLocalStorageItem('microsoftToken', microsoftToken);
 
@@ -31,10 +33,10 @@ function loginWithMicrosoft() {
             email: emailAddress,
         }).catch(error => {
             console.log('login.js (line 27) - loginWithMicrosoft(): ', error);
-            writeAuditLog(`login.js (line 27) - loginWithMicrosoft(): ${error}`, 'unauthenticated');
+            writeAuditLog(`login.js (line 27) - loginWithMicrosoft(): ${error}`, userId);
         });
     }).catch(error => {
         console.log('login.js (line 30) - loginWithMicrosoft(): ', error);
-        writeAuditLog(`login.js (line 30) - loginWithMicrosoft(): ${error}`, 'unauthenticated');
+        writeAuditLog(`login.js (line 30) - loginWithMicrosoft(): ${error}`, 'N/A');
     });
 }

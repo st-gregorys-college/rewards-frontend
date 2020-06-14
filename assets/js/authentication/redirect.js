@@ -9,13 +9,35 @@
 //!  ------------------------------------------------------------------------------------------
 
 firebase.auth().onAuthStateChanged(user => {
+    
     // Login Redirection
     if (user) {
-        if (document.title == "St Greg\'s Rewards - Login") {
-            writeToElement('logging-in-message', 'Signing into account...');
-            writeAuditLog(`User has logged into dashboard`, getUser()).then(() => {
-                loginAuthRedirection();
-            });
+        if (isUserStudent(getUser())) {
+            firebase.database().ref(`Users/Students/${getUser()}/disabled`).once('value', user => {
+                if (user.val() == true) {
+                    writeToElement('logging-in-message', '<p style="font-size: 12px; color: red;">Your account is disabled. Please visit IT.</p>');
+                } else {
+                    if (document.title == "St Greg\'s Rewards - Login") {
+                        writeToElement('logging-in-message', 'Signing into account...');
+                        writeAuditLog(`User has logged into dashboard`, getUser()).then(() => {
+                            loginAuthRedirection();
+                        });
+                    }
+                }
+            })
+        } else {
+            firebase.database().ref(`Users/Staff/${getUser()}/disabled`).once('value', user => {
+                if (user.val() == true) {
+                    writeToElement('logging-in-message', '<p style="font-size: 12px; color: red;">Your account is disabled. Please visit IT.</p>');
+                } else {
+                    if (document.title == "St Greg\'s Rewards - Login") {
+                        writeToElement('logging-in-message', 'Signing into account...');
+                        writeAuditLog(`User has logged into dashboard`, getUser()).then(() => {
+                            loginAuthRedirection();
+                        });
+                    }
+                }
+            })
         }
     } else {
         if (document.title != "St Greg\'s Rewards - Login") {

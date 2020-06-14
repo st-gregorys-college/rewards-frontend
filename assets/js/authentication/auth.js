@@ -17,44 +17,50 @@ function checkAuthentication() {
     firebase.auth().onAuthStateChanged(function(user) {
         if (user) {
         // Check if user is a student or not
-            if (isUserStudent(getUser())) {
-                isStudent();
+        if (isUserStudent(getUser())) {
+            firebase.database().ref(`Users/Students/${getUser()}/disabled`).on('value', user => {
+                if (user.val() == null) {
+                    isStudent();
+                } else {
+                    deauthenticateUser();
+                }
+            });
 
-            } else {
-                firebase.database().ref(`Users/Staff/${getUser()}`).on('value', user => {
+        } else {
+            firebase.database().ref(`Users/Staff/${getUser()}`).on('value', user => {
+                
+                // Check if the staff member exists
+                if (user.val() == null) {
                     
-                    // Check if the staff member exists
-                    if (user.val() == null) {
-                        
-                        // User does not exist, create a new entry
-                        createNewStaffMember(getUser());
+                    // User does not exist, create a new entry
+                    createNewStaffMember(getUser());
 
-                        // Check if user is an administrator
-                    } else if (user.val().isAdministrator) {
-                        isAdministrator();
-                        isAdmin = true;
+                    // Check if user is an administrator
+                } else if (user.val().isAdministrator) {
+                    isAdministrator();
+                    isAdmin = true;
+                    isYearCoordinator = true;
+                    userYearGroup = 'All';
+
+                    // Check if user is a staff member
+                } else if (user.val().isAdministrator == false) {
+                    isStaff();
+                    isAdmin = false;
+                    hideElement('admin-link');
+
+                    // Check if user is a year coordinator
+                    if (user.val().YearCoordinator != null) {
+                        showElement('yearcoordinator-link');
                         isYearCoordinator = true;
-                        userYearGroup = 'All';
+                        userYearGroup = user.val().YearCoordinator;
 
-                        // Check if user is a staff member
-                    } else if (user.val().isAdministrator == false) {
-                        isStaff();
-                        isAdmin = false;
-                        hideElement('admin-link');
-
-                        // Check if user is a year coordinator
-                        if (user.val().YearCoordinator != null) {
-                            showElement('yearcoordinator-link');
-                            isYearCoordinator = true;
-                            userYearGroup = user.val().YearCoordinator;
-
-                        } else {
-                            hideElement('yearcoordinator-link');
-                            isYearCoordinator = false;
-                        }
+                    } else {
+                        hideElement('yearcoordinator-link');
+                        isYearCoordinator = false;
                     }
-                })
-            }
+                }
+            })
+        }
 
             // Functions to be run at load
             if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
@@ -90,16 +96,19 @@ function isStudent() {
         showRedeemButtons();
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
         writeAuditLog(`User tried to access administration page`, getUser()).then(() => {
+            disableUser(getUser());
             redirectUser('/');
         });
 
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
         writeAuditLog(`User tried to access green stamps page`, getUser()).then(() => {
+            disableUser(getUser());
             redirectUser('/');
         });
 
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
         writeAuditLog(`User tried to access year coordinator page`, getUser()).then(() => {
+            disableUser(getUser());
             redirectUser('/');
         });
     }
@@ -118,6 +127,7 @@ function isStaff() {
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
         if (isAdmin == false) {
             writeAuditLog(`User tried to access administration page`, getUser()).then(() => {
+                disableUser(getUser());
                 redirectUser('/');
             });
         }
@@ -128,6 +138,7 @@ function isStaff() {
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
         if (isYearCoordinator == false) {
             writeAuditLog(`User tried to access year coordinator page`, getUser()).then(() => {
+                disableUser(getUser());
                 redirectUser('/');
             });
         }
