@@ -12,7 +12,7 @@
 const emulatorDatabase = 'http://localhost:9000?ns=st-gregs-rewards-production';
 const productionDatabase = 'https://st-gregs-rewards-production.firebaseio.com';
 
-const useEmulators = true;
+const useEmulators = false;
 
 if (useEmulators) {
     firebase.functions().useFunctionsEmulator('http://localhost:5001');
@@ -27,7 +27,7 @@ if (useEmulators) {
 var config = {
     apiKey: "AIzaSyAWw_in9JRmkqYfIbyfuGoRZT6eAMx0r4k",
     authDomain: "st-gregs-rewards-production.firebaseapp.com",
-    databaseURL: emulatorDatabase,
+    databaseURL: productionDatabase,
     projectId: "st-gregs-rewards-production",
     storageBucket: "st-gregs-rewards-production.appspot.com",
     messagingSenderId: "444363101866",
