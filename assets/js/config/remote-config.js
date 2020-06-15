@@ -26,7 +26,9 @@ remoteConfig.fetchAndActivate().then(() => {
 }).catch(error => {
     if (error.code != 'remoteconfig/fetch-throttle') {
         console.log('remote-config.js (line 26) - remoteConfig.fetchAndActivate(): ', error);
-        writeAuditLog(`remote-config.js (line 26) - remoteConfig.fetchAndActivate(): ${error}`, getUser());
+        writeAuditLog(`remote-config.js (line 26) - remoteConfig.fetchAndActivate(): ${error}`, getUser()).then(() => {
+            console.log('Created new audit log.');
+        });
     } else {
         console.log('Remote Config - Fetch Throttle');
     }
