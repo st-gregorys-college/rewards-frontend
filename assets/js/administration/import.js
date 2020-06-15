@@ -77,6 +77,8 @@ function uploadCancelled() {
               StudentNumber: element.StudentNumber,
               Points: 0,
               TotalPoints: 0,
+              MeritPoints: 0,
+              TotalAwards: 0,
             })
           } else {          
             firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
