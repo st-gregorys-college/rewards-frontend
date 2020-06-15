@@ -12,44 +12,19 @@ var yearGroupDataGlobal = [];
 
 function getYearGroupTotals() {
     firebase.database().ref('Users/Students/').on('value', snapshot => {
-        var year7Totals = 0;
-        var year8Totals = 0;
-        var year9Totals = 0;
-        var year10Totals = 0;
-        var year11Totals = 0;
-        var year12Totals = 0;
+
+        yearGroupDataGlobal = {Year7: 0, Year8: 0, Year9: 0, Year10: 0, Year11: 0, Year12: 0};
     
         snapshot.forEach(user => {
-            switch(user.val().YearGroup) {
-                case "7": 
-                year7Totals += user.val().Points;
-                break;
 
-                case "8": 
-                year8Totals += user.val().Points;
-                break;
-
-                case "9":
-                year9Totals += user.val().Points;
-                break;
-
-                case "10":
-                year10Totals += user.val().Points;
-                break;
-
-                case "11":
-                year11Totals += user.val().Points;
-                break;
-
-                case "12":
-                year12Totals += user.val().Points;
-                break;
-
-                default:
-            }
+            if (user.val().YearGroup == "7") yearGroupDataGlobal.Year7 += user.val().Points;
+            if (user.val().YearGroup == "8") yearGroupDataGlobal.Year8  += user.val().Points;
+            if (user.val().YearGroup == "9") yearGroupDataGlobal.Year9  += user.val().Points;
+            if (user.val().YearGroup == "10") yearGroupDataGlobal.Year10  += user.val().Points;
+            if (user.val().YearGroup == "11") yearGroupDataGlobal.Year11  += user.val().Points;
+            if (user.val().YearGroup == "12") yearGroupDataGlobal.Year12  += user.val().Points;
+            
         });
-        
-        yearGroupDataGlobal = {Year7: year7Totals, Year8: year8Totals, Year9: year9Totals, Year10: year10Totals, Year11: year11Totals, Year12: year12Totals};
         
         // Populate chart with all data from array
         yearChart.data.datasets[0].data[0] = yearGroupDataGlobal.Year7;
@@ -265,17 +240,11 @@ function updateRecentChart(greenStamps, positiveMerits, other) {
 function updateProfileChart(positiveMerits, greenStamps, other) {
 
     // Update data and make sure the graph only contains the points the student has received.
-    if (positiveMerits != 0) {
-        profileChart.data.datasets[0].data[1] = positiveMerits;
-    } 
+    if (positiveMerits != 0) profileChart.data.datasets[0].data[1] = positiveMerits;
 
-    if (greenStamps != 0) {
-        profileChart.data.datasets[0].data[0] = greenStamps;
-    }
+    if (greenStamps != 0) profileChart.data.datasets[0].data[0] = greenStamps;
 
-    if (other != 0) {
-        profileChart.data.datasets[0].data[2] = other;
-    }
+    if (other != 0) profileChart.data.datasets[0].data[2] = other;
   
     // Update chart
     profileChart.update();
