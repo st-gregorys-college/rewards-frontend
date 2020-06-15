@@ -18,6 +18,11 @@ var writeAuditLog = ((message, user) => {
         var LogMessage = message + '.';
         var LogUser = user;
         var LogTime = `${DayStr} ${DayNum} ${Month} - ${Time}`;
+
+        if (isUserStudent(user)) {
+            var username = firebase.auth().currentUser.displayName;
+            LogUser = username.substring(0, 1) + username.substring(username.indexOf(' '), username.length).replace(' ', '');
+        }
     
         firebase.firestore().collection('AuditLogs').add({
             message: LogMessage,

@@ -126,10 +126,7 @@ function isStaff() {
         
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
         if (isAdmin == false) {
-            writeAuditLog(`User tried to access administration page`, getUser()).then(() => {
-                disableUser(getUser());
-                redirectUser('/');
-            });
+            redirectUser('/');
         }
 
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
@@ -137,10 +134,7 @@ function isStaff() {
 
     } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
         if (isYearCoordinator == false) {
-            writeAuditLog(`User tried to access year coordinator page`, getUser()).then(() => {
-                disableUser(getUser());
-                redirectUser('/');
-            });
+            redirectUser('/');
         }
 
         getLowestPoints();
