@@ -33,10 +33,16 @@ function loginWithMicrosoft() {
             email: emailAddress,
         }).catch(error => {
             console.log('login.js (line 27) - loginWithMicrosoft(): ', error);
-            writeAuditLog(`login.js (line 27) - loginWithMicrosoft(): ${error}`, userId);
+
+            writeAuditLog(`login.js (line 27) - loginWithMicrosoft(): ${error}`, userId).then(() => {
+                console.log('Created new audit log.');
+            });
         });
     }).catch(error => {
         console.log('login.js (line 30) - loginWithMicrosoft(): ', error);
-        writeAuditLog(`login.js (line 30) - loginWithMicrosoft(): ${error}`, 'N/A');
+        
+        writeAuditLog(`login.js (line 30) - loginWithMicrosoft(): ${error}`, 'N/A').then(() => {
+            console.log('Created new audit log.');
+        });
     });
 }

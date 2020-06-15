@@ -19,7 +19,7 @@ var writeAuditLog = ((message, user) => {
         var LogUser = user;
         var LogTime = `${DayStr} ${DayNum} ${Month} - ${Time}`;
     
-        firebase.firestore().collection('AuditLogs').doc().set({
+        firebase.firestore().collection('AuditLogs').add({
             message: LogMessage,
             user: LogUser,
             time: LogTime,
