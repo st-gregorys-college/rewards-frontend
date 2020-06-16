@@ -24,7 +24,7 @@ function getStudentFromURL(qrData) {
                     var Name = snapshot.val().Name;
                     var YearGroup = snapshot.val().YearGroup;
                     var StudentNumber = snapshot.val().StudentNumber;
-                    
+
                     var Reason = 'QR';
 
                     // Get all the student student services staff memebers
@@ -33,7 +33,6 @@ function getStudentFromURL(qrData) {
                         // Check each staff member to check if they are a student services staff
                         staff.forEach(staff => {
                             if (staff.val().StudentServices) {
-
                                 // Change the reason depending on the year group
                                 if (getUser() == staff.key) {
                                     if (YearGroup == '8') {
@@ -44,11 +43,7 @@ function getStudentFromURL(qrData) {
                                     }
                                 }
                             }
-
-                            console.log(getUser(), staff.key)
                         });
-
-                        alert('BREAKPOINT')
 
                         // Log the awarded points and update then on the students profile
                         var modalData = {
