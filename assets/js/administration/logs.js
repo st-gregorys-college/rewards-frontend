@@ -27,7 +27,10 @@ function getAuditLogs() {
 
                 var LogMessage = prefix + Message;
 
-                document.getElementById('logsList').innerHTML += `<p style="font-size: 14px; margin: 0; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;"><strong style="padding-right: 6px;">[${LogTime}]</strong> <i>${LogUser}</i> <strong style="font-size: 20px; padding-left: 6px; padding-right: 6px;">&#8594;</strong><span title="${Message}"> ${LogMessage}</span></p>`;
+                // Make sure cooper beltrami (63895) does not show up in the logs because of the constant logging in and out that occurs during debugging
+                if (LogUser != 'CBELTRAMI(63895)' && LogUser != '63895') {
+                    document.getElementById('logsList').innerHTML += `<p style="font-size: 14px; margin: 0; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;"><strong style="padding-right: 6px;">[${LogTime}]</strong> <i>${LogUser}</i> <strong style="font-size: 20px; padding-left: 6px; padding-right: 6px;">&#8594;</strong><span title="${Message}"> ${LogMessage}</span></p>`;
+                }
             });
         });
 

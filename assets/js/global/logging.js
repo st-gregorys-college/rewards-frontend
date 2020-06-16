@@ -23,7 +23,7 @@ var writeAuditLog = ((message, user) => {
             var username = firebase.auth().currentUser.displayName;
             LogUser = username.substring(0, 1) + username.substring(username.indexOf(' '), username.length).replace(' ', '') + `(${user})`;
         }
-    
+
         firebase.firestore().collection('AuditLogs').add({
             message: LogMessage,
             user: LogUser,

@@ -27,34 +27,50 @@ function getStudentFromURL(qrData) {
                     
                     var Reason = 'QR';
 
-                    if (getUser() == 'dsherd' || getUser() == 'lwilloughby' || getUser() == 'junderwood') {
-                        if (YearGroup == '8') {
-                            Reason = "Office Boy";
+                    // Get all the student student services staff memebers
+                    firebase.database().ref('Users/Staff/').once('value', staff => {
 
-                        } else if (YearGroup == '9') {
-                            Reason = "Flag Boy";
-                        }
-                    }
+                        // Check each staff member to check if they are a student services staff
+                        staff.forEach(staff => {
+                            if (staff.val().StudentServices) {
 
-                    var modalData = {
-                        StudentNumber: StudentNumber,
-                        Points: 1,
-                        YearGroup: YearGroup,
-                        Student: Name
-                    };
-                
-                    var logData = {
-                        Staff: getUser(),
-                        Student: Name,
-                        Points: 1,
-                        Time: getDate(),
-                        Reason: Reason,
-                        StudentNumber: StudentNumber
-                    };
+                                // Change the reason depending on the year group
+                                if (getUser() == staff.key) {
+                                    if (YearGroup == '8') {
+                                        Reason = "Office Boy";
+            
+                                    } else if (YearGroup == '9') {
+                                        Reason = "Flag Boy";
+                                    }
+                                }
+                            }
 
-                    writeToModal(modalData);
-                    updatePoints(1, StudentNumber, true);
-                    writeLog(logData, false);
+                            console.log(getUser(), staff.key)
+                        });
+
+                        alert('BREAKPOINT')
+
+                        // Log the awarded points and update then on the students profile
+                        var modalData = {
+                            StudentNumber: StudentNumber,
+                            Points: 1,
+                            YearGroup: YearGroup,
+                            Student: Name
+                        };
+                    
+                        var logData = {
+                            Staff: getUser(),
+                            Student: Name,
+                            Points: 1,
+                            Time: getDate(),
+                            Reason: Reason,
+                            StudentNumber: StudentNumber
+                        };
+    
+                        writeToModal(modalData);
+                        updatePoints(1, StudentNumber, true);
+                        writeLog(logData, false);
+                    });
                 } else {
                     console.log(`${studentNumber} does not exist!`);
                 }
