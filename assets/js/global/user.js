@@ -28,14 +28,6 @@ function isUserStudent(user) {
     }
 }
 
-function isStudentServiceStaff(user) {
-    if (user == 'dsherd' || user == 'lwilloughby' || user == 'junderwood') {
-        return true;
-    } else {
-        return false;
-    }
-}
-
 function createNewStaffMember(user) {
     if (user == 'administrator') {
         firebase.database().ref(`Users/Staff/${user.toLowerCase()}`).update({

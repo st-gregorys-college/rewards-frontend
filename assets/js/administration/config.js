@@ -50,6 +50,10 @@ function getAllStaff() {
                 yearCoHTML += `<div class="alert alert-primary points-fields list-item" onclick="removeYearCoordinator('${staff.key}')"><strong>${staff.key}</strong> (${(staff.val().isAdministrator) ? 'All Year Groups' : `Year ${staff.val().YearCoordinator}`})</div>`;
             }
 
+            if (staff.val().disabled) {
+                document.getElementById('disabledUsers-list').innerHTML += `<div class="alert alert-primary points-fields list-item" onclick="enableUserAccount('${staff.key}')"><strong>${staff.key} (${(staff.val().isAdministrator) ? 'Administrator' : (staff.val().YearCoordinator) ? `Year ${staff.val().YearCoordinator} Coordinator` : 'Teaching Staff' })</strong></div>`;
+            }
+
             allStaff[index] = staff.val();
 
             index++;

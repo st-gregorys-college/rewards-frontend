@@ -70,13 +70,12 @@ function redeemReward(reward) {
 
     }
 
-    console.log(selectedRewardPoints);
-           
-
+    // Get the current amount of points from the student
     firebase.database().ref(`Users/Students/${getUser()}`).once('value', user => {
           currentPoints = user.val().Points;
     })
 
+    // Check if the student has enough points to redeem the reward
     if (currentPoints >= selectedRewardPoints) {
         var balance = currentPoints - selectedRewardPoints;
 

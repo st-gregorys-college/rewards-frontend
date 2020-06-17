@@ -22,7 +22,7 @@ function checkAuthentication() {
                 if (user.val() == null) {
                     isStudent();
                 } else {
-                    deauthenticateUser();
+                    redirectUser('/pages/login/');
                 }
             });
 
