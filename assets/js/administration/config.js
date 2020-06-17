@@ -39,6 +39,9 @@ function getAllStaff() {
         var adminHTML = '';
         var yearCoHTML = '';
         var index = 0;
+
+        writeToElement('disabledUsers-list', '');
+        writeToElement('studentServices-list', '');
         
         // Add administrators and year coordinators to cards
         snapshot.forEach(staff => {
@@ -51,7 +54,11 @@ function getAllStaff() {
             }
 
             if (staff.val().disabled) {
-                document.getElementById('disabledUsers-list').innerHTML += `<div class="alert alert-primary points-fields list-item" onclick="enableUserAccount('${staff.key}')"><strong>${staff.key} (${(staff.val().isAdministrator) ? 'Administrator' : (staff.val().YearCoordinator) ? `Year ${staff.val().YearCoordinator} Coordinator` : 'Teaching Staff' })</strong></div>`;
+                document.getElementById('disabledUsers-list').innerHTML += `<div class="alert alert-primary points-fields list-item" onclick="enableUserAccount('${staff.key}')"><strong>${staff.key}</strong></div>`;
+            }
+
+            if (staff.val().StudentServices) {
+                document.getElementById('studentServices-list').innerHTML += `<div class="alert alert-primary points-fields list-item" onclick="removeStudentServicesStaff('${staff.key}')"><strong>${staff.key}</strong></div>`;
             }
 
             allStaff[index] = staff.val();
@@ -60,6 +67,7 @@ function getAllStaff() {
         });
         
         // Hide loaders
+        hideElement('studentServices-loader')
         hideElement('administrator-loader');
         hideElement('yearcoordinator-loader');
 

@@ -224,6 +224,24 @@
                             </div>
                         </div>
 
+                        <!-- Student Services Staff Card -->
+                        <div class="card card-panel text-dark">
+                            <div class="card-header card-title">Student Services Staff</div>
+                            <div class="card-body">
+                                <p class="card-text">Specify a student services staff member so QR code reasons are automatically changed.</p>
+
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <input type="text" class="form-control" placeholder="Username" id="studentServicesUserField" style="border-radius: 4px; margin-right: 10px;">
+                                    </div>
+                                    <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="addStudentServicesStaff(document.getElementById('studentServicesUserField').value)">Add</button>
+                                </div>
+                                <div class="loader-small" id="studentServices-loader"></div>
+
+                                <div id="studentServices-list" style="overflow-y: scroll; max-height: 280px;"></div>
+                            </div>
+                        </div>
+
                         <!-- Disable User Card -->
                         <div class="card card-panel text-dark">
                             <div class="card-header card-title">Edit User Account</div>

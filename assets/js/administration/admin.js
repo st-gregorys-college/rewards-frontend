@@ -278,3 +278,17 @@ function enableUserAccount(user) {
         writeToElement('disabledUsers-access-error', `${user} has been enabled.`)
     }
 }
+
+function addStudentServicesStaff(user) {
+    if (user != '') {
+        firebase.database().ref(`Users/Staff/${user}`).update({
+            StudentServices: true
+        });
+    }
+}
+
+function removeStudentServicesStaff(user) {
+    if (user != '') {
+        firebase.database().ref(`Users/Staff/${user}/StudentServices`).remove();
+    }
+}
