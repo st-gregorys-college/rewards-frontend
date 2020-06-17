@@ -270,3 +270,10 @@ function disableUserAccount(user) {
         writeToElement('disabledUsers-access-error', `${user} has been disabled.`);
     }
 }
+
+function enableUserAccount(user) {
+    if (user != '') {
+        enableUser(user);
+        writeToElement('disabledUsers-access-error', `${user} has been enabled.`)
+    }
+}
