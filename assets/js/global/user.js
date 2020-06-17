@@ -80,13 +80,9 @@ function disableUser(user) {
 function enableUser(user) {
     if (user != '') {
         if (isUserStudent(user)) {
-            firebase.database().ref(`Users/Students/${user}`).update({
-                disabled: false
-            });
+            firebase.database().ref(`Users/Students/${user}/disabled`).remove();
         } else {
-            firebase.database().ref(`Users/Staff/${user}`).update({
-                disabled: false
-            });
+            firebase.database().ref(`Users/Staff/${user}/disabled`).remove();
         }
     }
 }
