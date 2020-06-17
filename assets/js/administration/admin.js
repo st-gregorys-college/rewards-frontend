@@ -268,6 +268,7 @@ function disableUserAccount(user) {
     if (user != '') {
         disableUser(user);
         writeToElement('disabledUsers-access-error', `${user} has been disabled.`);
+        clearInputValue('disabledUsersInputField');
     }
 }
 

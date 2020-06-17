@@ -13,7 +13,7 @@ firebase.auth().onAuthStateChanged(user => {
     // Login Redirection
     if (user) {
         if (isUserStudent(getUser())) {
-            firebase.database().ref(`Users/Students/${getUser()}/disabled`).once('value', user => {
+            firebase.database().ref(`Users/Students/${getUser()}/disabled`).on('value', user => {
                 if (user.val() == true) {
                     writeToElement('logging-in-message', '<p style="font-size: 12px; color: red;">Your account is disabled. Please visit IT.</p>');
                 } else {
@@ -26,7 +26,7 @@ firebase.auth().onAuthStateChanged(user => {
                 }
             })
         } else {
-            firebase.database().ref(`Users/Staff/${getUser()}/disabled`).once('value', user => {
+            firebase.database().ref(`Users/Staff/${getUser()}/disabled`).on('value', user => {
                 if (user.val() == true) {
                     writeToElement('logging-in-message', '<p style="font-size: 12px; color: red;">Your account is disabled. Please visit IT.</p>');
                 } else {
