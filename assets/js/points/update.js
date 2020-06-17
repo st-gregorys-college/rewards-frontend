@@ -106,35 +106,35 @@ function updateGreenStampPoints(pointsValue, StudentNumber) {
 }
 
 function writeLog(logData, greenStamps) {
-    // if (greenStamps == false) {
-    //     firebase.database().ref(`Logs/Students/${logData.StudentNumber}`).push({
-    //         Reason: logData.Reason,
-    //         Time: logData.Time,
-    //         Points: logData.Points,
-    //         Staff: logData.Staff
-    //     });
+    if (greenStamps == false) {
+        firebase.database().ref(`Logs/Students/${logData.StudentNumber}`).push({
+            Reason: logData.Reason,
+            Time: logData.Time,
+            Points: logData.Points,
+            Staff: logData.Staff
+        });
     
-    //     firebase.database().ref(`Logs/Staff/${getUser()}`).push({
-    //         Reason: logData.Reason,
-    //         Time: logData.Time,
-    //         Points: logData.Points,
-    //         Student: logData.Student,
-    //         StudentNumber: logData.StudentNumber,
-    //     });
-    // } else {
-    //     firebase.database().ref(`Logs/Students/${logData.StudentNumber}`).push({
-    //         Reason: logData.Reason,
-    //         Time: logData.Time,
-    //         Points: logData.Points,
-    //         Staff: logData.Staff
-    //     });
+        firebase.database().ref(`Logs/Staff/${getUser()}`).push({
+            Reason: logData.Reason,
+            Time: logData.Time,
+            Points: logData.Points,
+            Student: logData.Student,
+            StudentNumber: logData.StudentNumber,
+        });
+    } else {
+        firebase.database().ref(`Logs/Students/${logData.StudentNumber}`).push({
+            Reason: logData.Reason,
+            Time: logData.Time,
+            Points: logData.Points,
+            Staff: logData.Staff
+        });
 
-    //     firebase.database().ref(`Logs/Greenstamps/${getUser()}`).push({
-    //         Reason: logData.Reason,
-    //         Time: logData.Time,
-    //         Points: logData.Points,
-    //         Student: logData.Student,
-    //         StudentNumber: logData.StudentNumber,
-    //     });
-    // }
+        firebase.database().ref(`Logs/Greenstamps/${getUser()}`).push({
+            Reason: logData.Reason,
+            Time: logData.Time,
+            Points: logData.Points,
+            Student: logData.Student,
+            StudentNumber: logData.StudentNumber,
+        });
+    }
 }

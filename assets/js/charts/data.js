@@ -71,6 +71,14 @@ function getRecentPoints() {
                 }
             });
 
+            if (logs.val() == null) {
+                if (isStudent) writeToElement(`last10Points-subHeading`, `You currently have no points awarded to you...`);
+
+            } else {
+                hideElement('last10Points-subHeading');
+                showElement('recentPoints-Headings');
+            }
+
             // Update chart data
             updateRecentChart(totalGreenStamp, totalPositiveMerit, totalOther);
 
@@ -107,19 +115,27 @@ function getRecentPoints() {
                     index++;
                 });
             });
+            
+            // Hide loader
+            hideElement('recentPoints-Loader');
         });
     } else {
 
         firebase.database().ref(`Logs/Staff/${getUser()}`).limitToLast(10).on('value', logs => {
             var index = 1;
             var logItems = [];
-            
-            // Hide subheading stating user has no points yet
-            hideElement('last10Points-subHeading');
 
             logs.forEach(log => {
                 logItems.push(log.val());
             });
+
+            if (logs.val() == null) {
+                if (isStudent) writeToElement(`last10Points-subHeading`, `You haven't awarded any points to students yet...`);
+
+            } else {
+                hideElement('last10Points-subHeading');
+                showElement('recentPoints-Headings');
+            }
 
             logItems.reverse();
 
@@ -149,8 +165,6 @@ function getRecentPoints() {
             });
         });
 
-        // Hide loader
-        showElement('last10Points-subHeading-Staff');
         hideElement('recentPoints-Loader');
     }
 }
