@@ -69,20 +69,14 @@ function getRecentPoints() {
                 } else {
                     totalOther += parseInt(log.val().Points);
                 }
-            })
+            });
 
             // Update chart data
             updateRecentChart(totalGreenStamp, totalPositiveMerit, totalOther);
 
-            // Show the subheading which will be removed if the user has awarded or received points already
-            showElement('last10Points-subHeading');
-
             firebase.database().ref(`Logs/Students/${getUser()}`).limitToLast(10).on('value', logs => {
                 var index = 1;
                 var logItems = [];
-
-                // Hide subheading stating user has no points yet
-                hideElement('last10Points-subHeading');
 
                 logs.forEach(log => {
                     logItems.push(log.val());
@@ -111,17 +105,10 @@ function getRecentPoints() {
                     showElement(`last10PointsUI-${index}`);
 
                     index++;
-                })
-            })
-
-            // Show headings and hide loader
-            showElement('recentPoints-Headings');
-            hideElement('recentPoints-Loader');
-        })
+                });
+            });
+        });
     } else {
-
-        // Show the subheading which will be removed if the user has awarded or received points already
-        showElement('last10Points-subHeading');
 
         firebase.database().ref(`Logs/Staff/${getUser()}`).limitToLast(10).on('value', logs => {
             var index = 1;
@@ -159,12 +146,12 @@ function getRecentPoints() {
                 showElement(`last10PointsUI-${index}`);
 
                 index++;
-            })
+            });
+        });
 
-            // Show headings and hide loader
-            showElement('recentPoints-Headings');
-            hideElement('recentPoints-Loader');
-        })
+        // Hide loader
+        showElement('last10Points-subHeading-Staff');
+        hideElement('recentPoints-Loader');
     }
 }
 
