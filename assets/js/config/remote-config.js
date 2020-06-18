@@ -22,7 +22,7 @@ remoteConfig.defaultConfig = ({
 remoteConfig.fetchAndActivate().then(() => {
     console.log('App Version', remoteConfig.getString('version'));
 
-    writeToElement('footer', `<div class="footer truncate" style="color: white">Version ${remoteConfig.getString('version')}. Developed By Cooper Beltrami & Robert Bisset &copy 2020. All Rights Reserved</div>`);
+    writeToElement('footer', `<div class="footer truncate" style="color: white">${remoteConfig.getString('version')}</div>`);
 }).catch(error => {
     if (error.code != 'remoteconfig/fetch-throttle') {
         console.log('remote-config.js (line 26) - remoteConfig.fetchAndActivate(): ', error);
