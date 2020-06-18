@@ -17,11 +17,11 @@ var totalsChart = new Chart(totalsChartCanvas, {
 
     // Chart data
     data: {
-        labels: ["Green Stamps", "Positive Merits", "Others"],
+        labels: ["Green Stamps", "Positive Merits", "Rewards"],
         datasets: [{
             label: '',
-            backgroundColor: ['rgba(105, 224, 105, 0.4)','rgba(136, 0, 36, 0.4)','rgb(123, 180, 223, 0.4)'],
-        borderColor: ['rgb(105, 224, 105)','rgba(136, 0, 36)','rgb(123, 180, 223)'],
+            backgroundColor: ['rgba(105, 224, 105, 0.4)','rgb(123, 180, 223, 0.4)','rgba(136, 0, 36, 0.4)'],
+            borderColor: ['rgb(105, 224, 105)','rgb(123, 180, 223)','rgba(136, 0, 36)'],
             pointBackgroundColor:  'rgb(238, 179, 20)',
             borderWidth: '2',
             data: [],
