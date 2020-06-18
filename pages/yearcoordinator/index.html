@@ -120,9 +120,9 @@
                             <div class="card-dropdown" style="margin-right: 10px;">
                                 <select id="lowestPointsDropdown" class="button-box-shadow" onchange="getLowestPoints()">
                                     <option value="0">0 Points</option>
-                                    <option value="5">5 Points</option>
-                                    <option value="10">10 Points</option>
-                                    <option value="15">15 Points</option>
+                                    <option value="5"> <5 Points</option>
+                                    <option value="10"> <10 Points</option>
+                                    <option value="15"> <15 Points</option>
                                 </select>
                             </div>
                         </div>
@@ -151,7 +151,7 @@
                         </div>
                         <div class="card-body">
                             <div class="loader" id="merits-Loader"></div>
-                            <div id="meritsList"></div>
+                            <div id="meritsList" style="overflow-y: scroll; max-height: 360px;"></div>
                         </div>
                     </div>
                 </div>

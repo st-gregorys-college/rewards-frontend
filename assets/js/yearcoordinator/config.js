@@ -28,6 +28,9 @@ firebase.database().ref('Users/Students/').on('value', students => {
 
 var studentMerits = [];
 
+
+
+
 firebase.database().ref('Logs/Merits').on('value', meritLogs => {
     var index = 0;
     studentMerits = [];
@@ -37,9 +40,12 @@ firebase.database().ref('Logs/Merits').on('value', meritLogs => {
             var Name = merits.val().Name;
             var FirstName = Name.substring(0, Name.indexOf(' '));
             var LastName = Name.substring(Name.indexOf(' '), Name.length);
-
+            var YearGroup = allStudents[allStudents.map(function(e) { return e.StudentNumber; }).indexOf(merits.val().StudentNumber)].YearGroup
+            
+            if (YearGroup == userYearGroup || user.val().isAdministrator) {
             studentMerits[index] = {FirstName: FirstName, LastName: LastName, Actioned: merits.val().Actioned, Merit: merits.val().Merit, StudentNumber: merits.val().StudentNumber, MeritID: merits.key};
-        
+            }
+
             index++;
         })
     })
