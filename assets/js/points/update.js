@@ -75,34 +75,34 @@ function savePoints(index) {
 function updatePoints(pointsValue, StudentNumber, isQR) {
     
     // Get previous points value
-    // firebase.database().ref(`Users/Students/${StudentNumber}`).once('value', user => {
-    //     var updatedTotal = parseInt(user.val().Points) + parseInt(pointsValue);
-    //     var updatedTotalPoints = parseInt(user.val().TotalPoints) + parseInt(pointsValue);
+    firebase.database().ref(`Users/Students/${StudentNumber}`).once('value', user => {
+        var updatedTotal = parseInt(user.val().Points) + parseInt(pointsValue);
+        var updatedTotalPoints = parseInt(user.val().TotalPoints) + parseInt(pointsValue);
 
-    //     firebase.database().ref(`Users/Students/${StudentNumber}`).update({
-    //         Points: updatedTotal,
-    //         TotalPoints: updatedTotalPoints
-    //     });
+        firebase.database().ref(`Users/Students/${StudentNumber}`).update({
+            Points: updatedTotal,
+            TotalPoints: updatedTotalPoints
+        });
 
-    //     if (isQR == true) {
-    //         setElementAttribute('modalOkayButton', 'onclick', 'refreshPage()');
-    //       } else {
-    //         setElementAttribute('modalOkayButton', 'onclick', 'refreshAfterAddingPoints()');
-    //       }
-    // });
+        if (isQR == true) {
+            setElementAttribute('modalOkayButton', 'onclick', 'refreshPage()');
+          } else {
+            setElementAttribute('modalOkayButton', 'onclick', 'refreshAfterAddingPoints()');
+          }
+    });
 }
 
 function updateGreenStampPoints(pointsValue, StudentNumber) {
-    // Get previous points value
-    // firebase.database().ref(`Users/Students/${StudentNumber}`).once('value', user => {
-    //     var updatedTotal = parseInt(user.val().Points) + parseInt(pointsValue);
-    //     var updatedTotalPoints = parseInt(user.val().TotalPoints) + parseInt(pointsValue);
+    //Get previous points value
+    firebase.database().ref(`Users/Students/${StudentNumber}`).once('value', user => {
+        var updatedTotal = parseInt(user.val().Points) + parseInt(pointsValue);
+        var updatedTotalPoints = parseInt(user.val().TotalPoints) + parseInt(pointsValue);
 
-    //     firebase.database().ref(`Users/Students/${StudentNumber}`).update({
-    //         Points: updatedTotal,
-    //         TotalPoints: updatedTotalPoints
-    //     });
-    // });
+        firebase.database().ref(`Users/Students/${StudentNumber}`).update({
+            Points: updatedTotal,
+            TotalPoints: updatedTotalPoints
+        });
+    });
 }
 
 function writeLog(logData, greenStamps) {

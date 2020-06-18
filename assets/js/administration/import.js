@@ -159,7 +159,7 @@ function uploadCancelled() {
         })
   
         // Write database logs
-        database.ref(`Logs/Students/${element.StudentNumber}`).push({
+        firebase.database().ref(`Logs/Students/${element.StudentNumber}`).push({
           Reason: "Positive Merit",
           TeacherComment: element.TeacherMessage,
           Subject: element.Subject,
@@ -171,7 +171,7 @@ function uploadCancelled() {
           Emailed: sendEmail
         })
   
-        database.ref(`Logs/Positive_Merits/${teacherCode}`).push({
+        firebase.database().ref(`Logs/Positive_Merits/${teacherCode}`).push({
           Reason: "Positive Merit",
           TeacherComment: element.TeacherMessage,
           Subject: element.Subject,
