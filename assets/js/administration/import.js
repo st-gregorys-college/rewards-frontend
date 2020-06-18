@@ -126,7 +126,7 @@ function uploadCancelled() {
   function meritFileLoaded(event) {
     var fileString = event.target.result
     parsedString = Papa.parse(fileString)
-    var numberOfMerits = (parsedString.data.length - 1)
+    var numberOfMerits = (parsedString.data.length - 2)
     var meritWording = 'merits'
     if (numberOfMerits == 1) {
       meritWording = 'merit'
