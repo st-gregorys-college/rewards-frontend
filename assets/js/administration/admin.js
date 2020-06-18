@@ -292,3 +292,21 @@ function removeStudentServicesStaff(user) {
         firebase.database().ref(`Users/Staff/${user}/StudentServices`).remove();
     }
 }
+
+function queryStaffLogs(user) {
+    console.log(user);
+
+    if (user != '') {
+        firebase.database().ref(`Logs/${user}`).once('value', logs => {
+            if (logs.val() == null) {
+                // No Logs
+            }
+            console.log(logs.val());
+        });
+
+        // Get all positive merits
+        firebase.database().ref(`Logs/Positive_Merits/${user}`).once('value', positiveMerits => {
+            console.log(positiveMerits.val());
+        });
+    }
+}

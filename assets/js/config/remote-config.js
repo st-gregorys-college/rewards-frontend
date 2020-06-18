@@ -20,7 +20,7 @@ remoteConfig.defaultConfig = ({
 });
 
 remoteConfig.fetchAndActivate().then(() => {
-    console.log('App Version', remoteConfig.getString('version'));
+    console.log(`%c ${remoteConfig.getString('version')}`, 'font-size: 14px; color: green;');
 
     writeToElement('footer', `<div class="footer truncate" style="color: white">${remoteConfig.getString('version')}</div>`);
 }).catch(error => {

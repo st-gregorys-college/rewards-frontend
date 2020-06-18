@@ -15,8 +15,8 @@ function getLowestPoints() {
     var selectedThreshhold = e.options[e.selectedIndex].value;
 
     // Get year group dropdown selection
-    var e = document.getElementById('cohortLowestDropdown');
-    var selectedYearGroup = e.options[e.selectedIndex].value;
+    // var e = document.getElementById('cohortLowestDropdown');
+    // var selectedYearGroup = e.options[e.selectedIndex].value;
 
     var lowPointsHTML = '';
 
@@ -25,8 +25,8 @@ function getLowestPoints() {
 
     allStudents.forEach(student => {
         if (student.TotalPoints <= parseInt(selectedThreshhold)) {
-            if (selectedYearGroup != "All") {
-                if (student.YearGroup == selectedYearGroup) {
+            if (userYearGroup != "All") {
+                if (student.YearGroup == userYearGroup) {
                     lowPointsHTML += `<div class="alert alert-primary" style="font-size: 14px; margin-bottom: 4px; padding: 8px;"><strong>${student.LastName} ${student.FirstName}</strong> (${student.StudentNumber}) - ${student.TotalPoints} points</div>`;
                 }
             } else {

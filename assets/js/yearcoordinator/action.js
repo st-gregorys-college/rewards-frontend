@@ -13,7 +13,7 @@ function getMerits() {
     var selectedMerit = e.options[e.selectedIndex].value;
 
     writeToElement('meritsList', '');
-
+    
     studentMerits.forEach(merit => {
         if (selectedMerit == 'unactioned') {
             if (merit.Actioned == false) {

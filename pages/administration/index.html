@@ -295,6 +295,25 @@
                                 <p class="error" id="student-query-error">Undefined Error</p>
                             </div>
                         </div>
+
+                        <!-- Staff Query Card -->
+                        <div class="card card-panel">
+                            <div class="card-header card-title">Staff Query</div>
+                            <div class="card-body">
+                                <p class="card-text">Returns a list of logs from a specified staff member.</p>
+            
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <input type="text" class="form-control query-selector" id="staffUsername" placeholder="Username">
+                                    </div>
+                                    <button class="btn btn-primary" style="border-radius: 4px;" onclick="queryStaffLogs(document.getElementById('staffUsername').value)">Query</button>
+                                </div>
+                                
+                                <div id="staffLogs-list" style="max-height: 500px; overflow-y: scroll; overflow-x: hidden;"></div>
+            
+                                <p class="error" id="student-query-error">Undefined Error</p>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Add & Remove Page -->
