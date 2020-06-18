@@ -17,8 +17,11 @@ firebase.database().ref('Users/Students/').on('value', students => {
     students.forEach(student => {
         var firstName = student.val().Name.substring(0, student.val().Name.indexOf(' '));
         var lastName = student.val().Name.substring(student.val().Name.indexOf(' '), student.val().Name.length);
+        var yearGroup = allStudents[allStudents.map(function(e) { return e.StudentNumber; }).indexOf(merits.val().StudentNumber)].YearGroup
 
+        if (yearGroup == userYearGroup || userYearGroup == 'All') {
         allStudents.push({FirstName: firstName, LastName: lastName, StudentNumber: student.val().StudentNumber, YearGroup: student.val().YearGroup, TotalPoints: student.val().TotalPoints});
+        }
     });
 
 
@@ -38,12 +41,12 @@ firebase.database().ref('Logs/Merits').on('value', meritLogs => {
     meritLogs.forEach(logs => {
         logs.forEach(merits => {
             var Name = merits.val().Name;
-            var FirstName = Name.substring(0, Name.indexOf(' '));
-            var LastName = Name.substring(Name.indexOf(' '), Name.length);
-            var YearGroup = allStudents[allStudents.map(function(e) { return e.StudentNumber; }).indexOf(merits.val().StudentNumber)].YearGroup
+            var firstName = Name.substring(0, Name.indexOf(' '));
+            var lastName = Name.substring(Name.indexOf(' '), Name.length);
+            var yearGroup = allStudents[allStudents.map(function(e) { return e.StudentNumber; }).indexOf(merits.val().StudentNumber)].YearGroup
             
-            if (YearGroup == userYearGroup || user.val().isAdministrator) {
-            studentMerits[index] = {FirstName: FirstName, LastName: LastName, Actioned: merits.val().Actioned, Merit: merits.val().Merit, StudentNumber: merits.val().StudentNumber, MeritID: merits.key};
+            if (yearGroup == userYearGroup || userYearGroup == 'All') {
+            studentMerits[index] = {FirstName: firstName, LastName: lastName, Actioned: merits.val().Actioned, Merit: merits.val().Merit, StudentNumber: merits.val().StudentNumber, MeritID: merits.key};
             }
 
             index++;
