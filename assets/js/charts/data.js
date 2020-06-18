@@ -17,12 +17,12 @@ function getYearGroupTotals() {
     
         snapshot.forEach(user => {
 
-            if (user.val().YearGroup == "7") yearGroupDataGlobal.Year7 += user.val().Points;
-            if (user.val().YearGroup == "8") yearGroupDataGlobal.Year8  += user.val().Points;
-            if (user.val().YearGroup == "9") yearGroupDataGlobal.Year9  += user.val().Points;
-            if (user.val().YearGroup == "10") yearGroupDataGlobal.Year10  += user.val().Points;
-            if (user.val().YearGroup == "11") yearGroupDataGlobal.Year11  += user.val().Points;
-            if (user.val().YearGroup == "12") yearGroupDataGlobal.Year12  += user.val().Points;
+            if (user.val().YearGroup == "7") yearGroupDataGlobal.Year7 += user.val().TotalPoints;
+            if (user.val().YearGroup == "8") yearGroupDataGlobal.Year8  += user.val().TotalPoints;
+            if (user.val().YearGroup == "9") yearGroupDataGlobal.Year9  += user.val().TotalPoints;
+            if (user.val().YearGroup == "10") yearGroupDataGlobal.Year10  += user.val().TotalPoints;
+            if (user.val().YearGroup == "11") yearGroupDataGlobal.Year11  += user.val().TotalPoints;
+            if (user.val().YearGroup == "12") yearGroupDataGlobal.Year12  += user.val().TotalPoints;
             
         });
         

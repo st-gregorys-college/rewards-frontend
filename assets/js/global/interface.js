@@ -106,10 +106,10 @@ function getSchoolTopTen() {
         user.forEach(function(childSnapshot) {
 
             // Make sure the user has points
-            if (childSnapshot.val().Points != 0) {
+            if (childSnapshot.val().TotalPoints != 0) {
                 writeToElement(`top10InCohort-${index}-Name`, `<strong style="padding-right: 5px;">${index}.</strong> ${childSnapshot.val().Name}`);
                 writeToElement(`top10InCohort-${index}-Year`, childSnapshot.val().YearGroup);
-                writeToElement(`top10InCohort-${index}-Points`, childSnapshot.val().Points);
+                writeToElement(`top10InCohort-${index}-Points`, childSnapshot.val().TotalPoints);
 
                 setElementAttribute(`top10InCohort-${index}-Name`, 'studentNumber', childSnapshot.val().StudentNumber);
             } else {
@@ -169,7 +169,7 @@ function getCohortTop10() {
         // Sort through each student and get the top ten
         students.forEach(function(childSnapshot) {
         var Name = childSnapshot.val().Name;
-        var Points = childSnapshot.val().Points;
+        var Points = childSnapshot.val().TotalPoints;
         var YearGroup = childSnapshot.val().YearGroup;
         var StudentNumber = childSnapshot.val().StudentNumber;
 
