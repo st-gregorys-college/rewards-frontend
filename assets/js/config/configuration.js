@@ -46,7 +46,5 @@ window.oncontextmenu = function () {
  document.onkeydown = function (e) { 
      if (window.event.keyCode == 123 ||  e.button == 2) {
          return false;
-     } else if (window.event.keyCode == 17 && window.event.keyCode == 16 && window.event.keyCode == 73) {
-        return false;
-     } 
+     }
  }
