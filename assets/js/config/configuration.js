@@ -48,5 +48,5 @@ window.oncontextmenu = function () {
          return false;
      } else if (window.event.keyCode == 17 && window.event.keyCode == 16 && window.event.keyCode == 73) {
         return false;
-     }
+     } 
  }
