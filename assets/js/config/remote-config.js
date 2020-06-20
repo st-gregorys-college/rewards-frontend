@@ -16,7 +16,7 @@ remoteConfig.settings = {
 
 // Setup default parameter values
 remoteConfig.defaultConfig = ({
-    'version': ''
+    'version': 'Developed By Cooper Beltrami & Robert Bisset © 2020. All Rights Reserved'
 });
 
 remoteConfig.fetchAndActivate().then(() => {
