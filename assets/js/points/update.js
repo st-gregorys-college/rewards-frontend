@@ -74,67 +74,75 @@ function savePoints(index) {
 
 function updatePoints(pointsValue, StudentNumber, isQR) {
     
-    // Get previous points value
-    firebase.database().ref(`Users/Students/${StudentNumber}`).once('value', user => {
-        var updatedTotal = parseInt(user.val().Points) + parseInt(pointsValue);
-        var updatedTotalPoints = parseInt(user.val().TotalPoints) + parseInt(pointsValue);
+    if (isUserStudent(getUser()) == false) {
 
-        firebase.database().ref(`Users/Students/${StudentNumber}`).update({
-            Points: updatedTotal,
-            TotalPoints: updatedTotalPoints
+        // Get previous points value
+        firebase.database().ref(`Users/Students/${StudentNumber}`).once('value', user => {
+            var updatedTotal = parseInt(user.val().Points) + parseInt(pointsValue);
+            var updatedTotalPoints = parseInt(user.val().TotalPoints) + parseInt(pointsValue);
+
+            firebase.database().ref(`Users/Students/${StudentNumber}`).update({
+                Points: updatedTotal,
+                TotalPoints: updatedTotalPoints
+            });
+
+            if (isQR == true) {
+                setElementAttribute('modalOkayButton', 'onclick', 'refreshPage()');
+            } else {
+                setElementAttribute('modalOkayButton', 'onclick', 'refreshAfterAddingPoints()');
+            }
         });
-
-        if (isQR == true) {
-            setElementAttribute('modalOkayButton', 'onclick', 'refreshPage()');
-          } else {
-            setElementAttribute('modalOkayButton', 'onclick', 'refreshAfterAddingPoints()');
-          }
-    });
+    }
 }
 
 function updateGreenStampPoints(pointsValue, StudentNumber) {
-    //Get previous points value
-    firebase.database().ref(`Users/Students/${StudentNumber}`).once('value', user => {
-        var updatedTotal = parseInt(user.val().Points) + parseInt(pointsValue);
-        var updatedTotalPoints = parseInt(user.val().TotalPoints) + parseInt(pointsValue);
 
-        firebase.database().ref(`Users/Students/${StudentNumber}`).update({
-            Points: updatedTotal,
-            TotalPoints: updatedTotalPoints
+    //Get previous points value
+    if (isUserStudent(getUser()) == false) {
+        firebase.database().ref(`Users/Students/${StudentNumber}`).once('value', user => {
+            var updatedTotal = parseInt(user.val().Points) + parseInt(pointsValue);
+            var updatedTotalPoints = parseInt(user.val().TotalPoints) + parseInt(pointsValue);
+    
+            firebase.database().ref(`Users/Students/${StudentNumber}`).update({
+                Points: updatedTotal,
+                TotalPoints: updatedTotalPoints
+            });
         });
-    });
+    }
 }
 
 function writeLog(logData, greenStamps) {
-    if (greenStamps == false) {
-        firebase.database().ref(`Logs/Students/${logData.StudentNumber}`).push({
-            Reason: logData.Reason,
-            Time: logData.Time,
-            Points: logData.Points,
-            Staff: logData.Staff
-        });
+    if (isUserStudent(getUser()) == false) {
+        if (greenStamps == false) {
+            firebase.database().ref(`Logs/Students/${logData.StudentNumber}`).push({
+                Reason: logData.Reason,
+                Time: logData.Time,
+                Points: logData.Points,
+                Staff: logData.Staff
+            });
+        
+            firebase.database().ref(`Logs/Staff/${getUser()}`).push({
+                Reason: logData.Reason,
+                Time: logData.Time,
+                Points: logData.Points,
+                Student: logData.Student,
+                StudentNumber: logData.StudentNumber,
+            });
+        } else {
+            firebase.database().ref(`Logs/Students/${logData.StudentNumber}`).push({
+                Reason: logData.Reason,
+                Time: logData.Time,
+                Points: logData.Points,
+                Staff: logData.Staff
+            });
     
-        firebase.database().ref(`Logs/Staff/${getUser()}`).push({
-            Reason: logData.Reason,
-            Time: logData.Time,
-            Points: logData.Points,
-            Student: logData.Student,
-            StudentNumber: logData.StudentNumber,
-        });
-    } else {
-        firebase.database().ref(`Logs/Students/${logData.StudentNumber}`).push({
-            Reason: logData.Reason,
-            Time: logData.Time,
-            Points: logData.Points,
-            Staff: logData.Staff
-        });
-
-        firebase.database().ref(`Logs/Greenstamps/${getUser()}`).push({
-            Reason: logData.Reason,
-            Time: logData.Time,
-            Points: logData.Points,
-            Student: logData.Student,
-            StudentNumber: logData.StudentNumber,
-        });
+            firebase.database().ref(`Logs/Greenstamps/${getUser()}`).push({
+                Reason: logData.Reason,
+                Time: logData.Time,
+                Points: logData.Points,
+                Student: logData.Student,
+                StudentNumber: logData.StudentNumber,
+            });
+        }
     }
 }
