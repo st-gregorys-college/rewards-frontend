@@ -61,15 +61,19 @@ function getStudentFromURL(qrData) {
                             Reason: Reason,
                             StudentNumber: StudentNumber
                         };
-    
-                        writeToModal(modalData);
-                        updatePoints(1, StudentNumber, true);
-                        writeLog(logData, false);
+
+                        writeAuditLog(`QR code scanned for ${Name} (${studentNumber})`, getUser()).then(() => {
+                            writeToModal(modalData);
+                            updatePoints(1, StudentNumber, true);
+                            writeLog(logData, false);
+                        });
                     });
                 } else {
-                    console.log(`${studentNumber} does not exist!`);
+                    writeAuditLog(`QR Code scanned for ${studentNumber} who does not exist!`, getUser()).then(() => {
+                        console.log(`${studentNumber} does not exist!`);
+                    });
                 }
-            })
+            });
         }
         currentQRCode = qrData;
     }

@@ -92,6 +92,8 @@ function updatePoints(pointsValue, StudentNumber, isQR) {
                 setElementAttribute('modalOkayButton', 'onclick', 'refreshAfterAddingPoints()');
             }
         });
+    } else {
+        writeAuditLog(`User tried to access updatePoints();`, getUser())
     }
 }
 
@@ -108,6 +110,8 @@ function updateGreenStampPoints(pointsValue, StudentNumber) {
                 TotalPoints: updatedTotalPoints
             });
         });
+    } else {
+        writeAuditLog(`User tried to access updateGreenStampPoints();`, getUser())
     }
 }
 
@@ -144,5 +148,7 @@ function writeLog(logData, greenStamps) {
                 StudentNumber: logData.StudentNumber,
             });
         }
+    } else {
+        writeAuditLog(`User tried to access writeLog();`, getUser())
     }
 }

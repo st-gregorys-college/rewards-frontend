@@ -72,7 +72,7 @@ function getRecentPoints() {
             });
 
             if (logs.val() == null) {
-                if (isStudent) writeToElement(`last10Points-subHeading`, `You currently have no points awarded to you...`);
+                if (isUserStudent(getUser())) writeToElement(`last10Points-subHeading`, `You currently have no points awarded to you...`);
 
             } else {
                 hideElement('last10Points-subHeading');
@@ -130,7 +130,7 @@ function getRecentPoints() {
             });
 
             if (logs.val() == null) {
-                if (isStudent) writeToElement(`last10Points-subHeading`, `You haven't awarded any points to students yet...`);
+                if (isUserStudent(getUser()) == false) writeToElement(`last10Points-subHeading`, `You haven't awarded any points to students yet...`);
 
             } else {
                 hideElement('last10Points-subHeading');
@@ -163,9 +163,10 @@ function getRecentPoints() {
 
                 index++;
             });
-        });
 
-        hideElement('recentPoints-Loader');
+            hideElement('recentPoints-Loader');
+        });
+        
     }
 }
 

@@ -101,52 +101,58 @@ function increasePoints(elementID) {
 }
 
 function saveChanges(homeroomStudents) {
-    var homeroomHtml = [homeroomStudents];
-    var numberOfStudents = homeroomHtml[0].childElementCount;
-    var studentList = [];
+    if (isUserStudent(getUser()) == false) {
+        var homeroomHtml = [homeroomStudents];
+        var numberOfStudents = homeroomHtml[0].childElementCount;
+        var studentList = [];
 
-    for (var i = 0; i < numberOfStudents; i++) {
-        var studentElement = homeroomHtml[0].childNodes[i];
-        var elementID = studentElement.id;
+        for (var i = 0; i < numberOfStudents; i++) {
+            var studentElement = homeroomHtml[0].childNodes[i];
+            var elementID = studentElement.id;
 
-        if (elementID != undefined) {
-            var studentNumber =  studentElement.getAttribute('studentnumber');
-            var elementIndex = elementID.replace('student', '');
-            var pointsValue = document.getElementById('pointsInput' + elementIndex).value;
+            if (elementID != undefined) {
+                var studentNumber =  studentElement.getAttribute('studentnumber');
+                var elementIndex = elementID.replace('student', '');
+                var pointsValue = document.getElementById('pointsInput' + elementIndex).value;
 
-            studentList[i] = {StudentNumber: studentNumber, Points: pointsValue};
-        }
-    }
-
-    studentList.forEach(element => {
-        firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
-
-            // Make sure the user is receiving points
-            if (element.Points != 0) {
-                updateGreenStampPoints(element.Points, snapshot.val().StudentNumber);
-
-                var logData = {
-                    Staff: getUser(),
-                    Student: snapshot.val().Name,
-                    Points: element.Points,
-                    Time: getDate(),
-                    Reason: 'Green Stamp x' + element.Points,
-                    StudentNumber: snapshot.val().StudentNumber
-                };
-
-                writeLog(logData, true);
+                studentList[i] = {StudentNumber: studentNumber, Points: pointsValue};
             }
+        }
+
+        studentList.forEach(element => {
+            firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
+
+                // Make sure the user is receiving points
+                if (element.Points != 0) {
+                    updateGreenStampPoints(element.Points, snapshot.val().StudentNumber);
+
+                    var logData = {
+                        Staff: getUser(),
+                        Student: snapshot.val().Name,
+                        Points: element.Points,
+                        Time: getDate(),
+                        Reason: 'Green Stamp x' + element.Points,
+                        StudentNumber: snapshot.val().StudentNumber
+                    };
+
+                    writeLog(logData, true);
+                }
+            });
         });
-    });
 
-    // Log once for the staff member
-    firebase.database().ref(`Logs/Staff/${getUser()}`).push({
-        Reason: 'Green Stamps',
-        Time: getDate(),
-        Points: 'N/A',
-        Student: `Homeroom - ${homeroomCode}`,
-        StudentNumber: 'N/A',
-    });
+        // Log once for the staff member
+        firebase.database().ref(`Logs/Staff/${getUser()}`).push({
+            Reason: 'Green Stamps',
+            Time: getDate(),
+            Points: 'N/A',
+            Student: `Homeroom - ${homeroomCode}`,
+            StudentNumber: 'N/A',
+        });
 
-    document.getElementById('saveChangesModalButton').click();
+        writeAuditLog(`Green Stamps logged for ${homeroomCode}`, getUser()).then(() => {
+            document.getElementById('saveChangesModalButton').click();
+        });
+    } else {
+        writeAuditLog(`User tried to access saveChanges();`, getUser());
+    }
 }

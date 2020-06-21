@@ -10,14 +10,9 @@
 
 var writeAuditLog = ((message, user) => {
     return writeAuditLog = new Promise((resolve, reject) => {
-        var DayNum = getDate().substring(8, 10);
-        var DayStr = getDate().substring(0, 3);
-        var Month = getDate().substring(4, 7);
-        var Time = convertTime(getDate().substring(16, getDate().length));
-    
         var LogMessage = message + '.';
         var LogUser = user;
-        var LogTime = `${DayStr} ${DayNum} ${Month} - ${Time}`;
+        var LogTime = Date.now();
 
         if (isUserStudent(user)) {
             var username = firebase.auth().currentUser.displayName;
@@ -35,3 +30,21 @@ var writeAuditLog = ((message, user) => {
         });
     });
 });
+
+function lastLoginTime() {
+    var currentTime = `${getDate().substring(0, 10)} ${convertTime(getDate().substring(16, 21))}`
+
+    // Don't run if we are debugging and working on dev versions of the app - this can be removed in the production version
+    if (getUser() != '63895' && getUser() != 'rbisset' && getUser() != 'training05') {
+        if (isUserStudent(getUser())) {
+            firebase.database().ref(`Users/Students/${getUser()}`).update({
+                lastLogon: currentTime
+            });
+    
+        } else {
+            firebase.database().ref(`Users/Staff/${getUser()}`).update({
+                lastLogon: currentTime
+            });
+        }
+    }
+}

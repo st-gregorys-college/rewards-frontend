@@ -14,21 +14,16 @@ function getAuditLogs() {
 
     // Make sure it only queries firestore if the user specifies they would like to view audit logs - do this once
     if (alreadyQueried == false) {
-        firebase.firestore().collection('AuditLogs').get().then(logs => {
+        firebase.firestore().collection('AuditLogs').limitToLast(50).orderBy('time', 'desc').get().then(logs => {
             var logArray = [];
 
             logs.forEach(log => {
                 var Message = log.data().message;
                 var LogUser = log.data().user.toUpperCase();
-                var LogTime = log.data().time;
+                var LogTime = new Date(log.data().time).toString().substring(0, 24);
 
-                var hourTime = convertTime12to24(LogTime.substring(13, LogTime.length));
-                var hourDay = LogTime.substring(4, 13);
-
-                logArray.push({Message: Message, User: LogUser, Time: LogTime, HourTime: (hourTime.length == 4) ? `${hourDay}0${hourTime}` : hourDay + hourTime});
+                logArray.push({Message: Message, User: LogUser, Time: LogTime});
             });
-
-            logArray.sort(sortArrayByKey('HourTime', 'desc'));
 
             // Keep track of the last message's day
             var lastDay = '';
@@ -52,7 +47,7 @@ function getAuditLogs() {
 
                     if (lastDay != currentDay) {
                         var day = '';
-                        (logItem.Time.substring(0, 10) == `${DayStr} ${DayNum} ${Month}`) ? day = 'Today' : day = logItem.Time.substring(0, 10);
+                         (logItem.Time.substring(0, 10) == `${DayStr} ${DayNum} ${Month}`) ? day = 'Today' : day = logItem.Time.substring(0, 10);
 
                         document.getElementById('logsList').innerHTML += `<p style="margin-top: 20px; margin-bottom: 20px; font-size: 15px; font-weight: 600;">------------------------------------------------------------ ${day} ------------------------------------------------------------</p>`
                     }

@@ -9,19 +9,8 @@
 //!  ------------------------------------------------------------------------------------------
 
 // Enable Firebase Emulator
-const emulatorDatabase = 'http://localhost:9000?ns=st-gregs-rewards-production';
+const developmentDatabase = '';
 const productionDatabase = 'https://st-gregs-rewards-production.firebaseio.com';
-
-const useEmulators = false;
-
-if (useEmulators) {
-    firebase.functions().useFunctionsEmulator('http://localhost:5001');
-
-    firebase.firestore().settings({
-        host: 'localhost:8080',
-        ssl: false,
-    });
-}
 
 // Firebase Config
 var config = {
@@ -41,10 +30,11 @@ firebase.analytics();
 console.log('%c Using Inspect Element and trying to reverse enginner our code will be logged! Trying to access forbidden pages will disable your account. Don\'t be stupid, we will find out!', 'font-size: 18px; color: red; font-weight: 600;');
 
 window.oncontextmenu = function () {
-    return false;
- }
- document.onkeydown = function (e) { 
-     if (window.event.keyCode == 123 ||  e.button == 2) {
-         return false;
+    writeAuditLog(`User tried to access Developer Tools`, getUser());
+}
+
+document.onkeydown = function (e) { 
+     if (window.event.keyCode == 123 || e.button == 2) {
+        writeAuditLog(`User tried to access Developer Tools`, getUser());
      }
- }
+}

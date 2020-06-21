@@ -12,23 +12,24 @@ var allStudents = [];
 var allStaff = [];
 
 function getAllStudents() {
-    var index = 0;
-    
+
     // Get a snapshot of all students
     firebase.database().ref('Users/Students/').on('value', snapshot => {
-        writeToElement('disabledUsers-list', '');
 
+        // Clear out existing values
+        writeToElement('disabledUsersListStudents', '');
+
+        // Iterate through students and add to array
         snapshot.forEach(student => {
-            allStudents[index] = student.val();
-
-            hideElement('disabledUsers-loader');
-
             if (student.val().disabled) {
-                document.getElementById('disabledUsers-list').innerHTML += `<div class="alert alert-primary points-fields list-item" onclick="enableUserAccount('${student.val().StudentNumber}')"><strong>${student.val().Name}</strong> (${student.val().StudentNumber}/${student.val().YearGroup})</div>`;
+                document.getElementById('disabledUsersListStudents').innerHTML += `<div class="alert alert-primary points-fields list-item" onclick="enableUserAccount('${student.val().StudentNumber}')"><strong>${student.val().Name}</strong> (${student.val().StudentNumber}/${student.val().YearGroup})</div>`;
             }
-
-            index++;
+            
+            allStudents.push(student.val());
         });
+
+        // Hide loaders
+        hideElement('disabledUsers-loader');
     });
 }
 
@@ -36,44 +37,36 @@ function getAllStaff() {
 
     // Get a snapshot of all staff
     firebase.database().ref('Users/Staff').on('value', snapshot => {
-        var adminHTML = '';
-        var yearCoHTML = '';
-        var index = 0;
 
-        writeToElement('disabledUsers-list', '');
+        // Clear out existing values
+        writeToElement('disabledUsersListStaff', '');
         writeToElement('studentServices-list', '');
         
         // Add administrators and year coordinators to cards
         snapshot.forEach(staff => {
             if (staff.val().isAdministrator) {
-                adminHTML += `<div class="alert alert-primary points-fields list-item" onclick="removeAdministrator('${staff.key}')"><strong>${staff.key}</strong></div>`;
+                document.getElementById('administrator-list').innerHTML += `<div class="alert alert-primary points-fields list-item" onclick="removeAdministrator('${staff.key}')"><strong>${staff.key}</strong></div>`;
             }
 
             if (staff.val().YearCoordinator != null || staff.val().isAdministrator) {
-                yearCoHTML += `<div class="alert alert-primary points-fields list-item" onclick="removeYearCoordinator('${staff.key}')"><strong>${staff.key}</strong> (${(staff.val().isAdministrator) ? 'All Year Groups' : `Year ${staff.val().YearCoordinator}`})</div>`;
+                document.getElementById('yearcoordinator-list').innerHTML += `<div class="alert alert-primary points-fields list-item" onclick="removeYearCoordinator('${staff.key}')"><strong>${staff.key}</strong> (${(staff.val().isAdministrator) ? 'All Year Groups' : `Year ${staff.val().YearCoordinator}`})</div>`;
             }
 
             if (staff.val().disabled) {
-                document.getElementById('disabledUsers-list').innerHTML += `<div class="alert alert-primary points-fields list-item" onclick="enableUserAccount('${staff.key}')"><strong>${staff.key}</strong></div>`;
+               document.getElementById('disabledUsersListStaff').innerHTML = `<div class="alert alert-primary points-fields list-item" onclick="enableUserAccount('${staff.key}')"><strong>${staff.key}</strong></div>`;
             }
 
             if (staff.val().StudentServices) {
                 document.getElementById('studentServices-list').innerHTML += `<div class="alert alert-primary points-fields list-item" onclick="removeStudentServicesStaff('${staff.key}')"><strong>${staff.key}</strong></div>`;
             }
 
-            allStaff[index] = staff.val();
-
-            index++;
+            allStaff.push(staff.val());
         });
         
         // Hide loaders
-        hideElement('studentServices-loader')
+        hideElement('studentServices-loader');
         hideElement('administrator-loader');
         hideElement('yearcoordinator-loader');
-
-        // Add list html
-        writeToElement('administrator-list', adminHTML);
-        writeToElement('yearcoordinator-list', yearCoHTML);
     });
 }
 
