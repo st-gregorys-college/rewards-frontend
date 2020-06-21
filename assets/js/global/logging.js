@@ -46,5 +46,7 @@ function lastLoginTime() {
                 lastLogon: currentTime
             });
         }
+
+        writeAuditLog(`User loaded the dashboard`, getUser()).then(() => {});
     }
 }

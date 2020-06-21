@@ -61,13 +61,13 @@ function disableUser(user) {
             firebase.database().ref(`Users/Students/${user}`).update({
                 disabled: true
             }).then(() => {
-                writeAuditLog(`User disabled ${user}'s staff account`, getUser()).then(() => {});
+                writeAuditLog(`User disabled ${user}'s student account`, getUser()).then(() => {});
             });
         } else {
             firebase.database().ref(`Users/Staff/${user}`).update({
                 disabled: true
             }).then(() => {
-                writeAuditLog(`User disabled ${user}'s student account`, getUser()).then(() => {});
+                writeAuditLog(`User disabled ${user}'s staff account`, getUser()).then(() => {});
             });
         }
     }
