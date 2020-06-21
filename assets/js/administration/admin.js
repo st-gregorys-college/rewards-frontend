@@ -45,7 +45,7 @@ function updatePositiveMeritValue() {
         firebase.database().ref('Items/PositiveMerit/').update({
             Value: parseInt(newValue)
         }).then(() => {
-            writeAuditLog(`User updated the value of a positive merit to ${newValue}`, getUser());
+            writeAuditLog(`User updated the value of a positive merit to ${newValue}`, getUser()).then(() => {});
         });
 
         document.getElementById('positive-merit-error').style = 'display: block; color: green; font-size: 12px; margin-bottom: 0px;';
@@ -211,7 +211,7 @@ function removeAdministrator(username) {
         firebase.database().ref(`Users/Staff/${username}`).update({
         isAdministrator: false
     }).then(() => {
-        writeAuditLog(`User removed ${username} from the administrator group`, getUser());
+        writeAuditLog(`User removed ${username} from the administrator group`, getUser()).then(() => {});
     });
     } else {
         alert('You cannot remove the local admin from administrator group.');
@@ -225,7 +225,7 @@ function addAdministrator() {
         firebase.database().ref(`Users/Staff/${username}`).update({
             isAdministrator: true
         }).then(() => {
-            writeAuditLog(`User added ${username} to the administrator group`, getUser());
+            writeAuditLog(`User added ${username} to the administrator group`, getUser()).then(() => {});
         });
 
         document.getElementById('userInputField').value = "";
@@ -235,7 +235,7 @@ function addAdministrator() {
 function removeYearCoordinator(username) {
     if (username != 'administrator') {
         firebase.database().ref(`Users/Staff/${username}/YearCoordinator`).remove().then(() => {
-            writeAuditLog(`User remove ${username} from the yearcoodinator group`, getUser());
+            writeAuditLog(`User remove ${username} from the yearcoodinator group`, getUser()).then(() => {});
         });
     } else {
         alert('You cannot remove the local admin the year coordinator group.');
@@ -250,7 +250,7 @@ function addYearCoordinator() {
         firebase.database().ref(`Users/Staff/${username}`).update({
             YearCoordinator: yearGroup
         }).then(() => {
-            writeAuditLog(`User added ${username} to the yearcoordinator group`, getUser());
+            writeAuditLog(`User added ${username} to the yearcoordinator group`, getUser()).then(() => {});
         });
     } 
 

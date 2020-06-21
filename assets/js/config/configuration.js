@@ -30,11 +30,11 @@ firebase.analytics();
 console.log('%c Using Inspect Element and trying to reverse enginner our code will be logged! Trying to access forbidden pages will disable your account. Don\'t be stupid, we will find out!', 'font-size: 18px; color: red; font-weight: 600;');
 
 window.oncontextmenu = function () {
-    writeAuditLog(`User tried to access Developer Tools`, getUser());
+    writeAuditLog(`User tried to access Developer Tools`, getUser()).then(() => {});
 }
 
 document.onkeydown = function (e) { 
      if (window.event.keyCode == 123 || e.button == 2) {
-        writeAuditLog(`User tried to access Developer Tools`, getUser());
+        writeAuditLog(`User tried to access Developer Tools`, getUser()).then(() => {});
      }
 }

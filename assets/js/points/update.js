@@ -93,7 +93,7 @@ function updatePoints(pointsValue, StudentNumber, isQR) {
             }
         });
     } else {
-        writeAuditLog(`User tried to access updatePoints();`, getUser())
+        writeAuditLog(`User tried to access updatePoints();`, getUser()).then(() => {});
     }
 }
 
@@ -111,7 +111,7 @@ function updateGreenStampPoints(pointsValue, StudentNumber) {
             });
         });
     } else {
-        writeAuditLog(`User tried to access updateGreenStampPoints();`, getUser())
+        writeAuditLog(`User tried to access updateGreenStampPoints();`, getUser()).then(() => {});
     }
 }
 
@@ -149,6 +149,6 @@ function writeLog(logData, greenStamps) {
             });
         }
     } else {
-        writeAuditLog(`User tried to access writeLog();`, getUser())
+        writeAuditLog(`User tried to access writeLog();`, getUser()).then(() => {});
     }
 }

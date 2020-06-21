@@ -35,7 +35,7 @@ function actionMerit(studentNumber) {
     firebase.database().ref(`Logs/Merits/${studentNumber}/${meritId}/`).update({
         Actioned: true
     }).then(() => {
-        writeAuditLog(`User actioned a merit for ${studentNumber}`, getUser());
+        writeAuditLog(`User actioned a merit for ${studentNumber}`, getUser()).then(() => {});
     });
 }
 
@@ -45,6 +45,6 @@ function unactionMerit(studentNumber) {
     firebase.database().ref(`Logs/Merits/${studentNumber}/${meritId}/`).update({
         Actioned: false
     }).then(() => {
-        writeAuditLog(`User unactioned a merit for ${studentNumber}`, getUser());
+        writeAuditLog(`User unactioned a merit for ${studentNumber}`, getUser()).then(() => {});
     });
 }

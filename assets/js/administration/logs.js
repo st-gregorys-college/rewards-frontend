@@ -39,22 +39,22 @@ function getAuditLogs() {
 
                 // Make sure cooper beltrami (63895) does not show up in the logs because of the constant logging in and out that occurs during debugging
                 if (logItem.User != 'CBELTRAMI(63895)' && logItem.User != '63895' && logItem.User != 'rbisset') {
-                    var currentDay = logItem.Time.substring(0, 6);
+                    // var currentDay = logItem.Time.substring(0, 6);
 
-                    var DayNum = getDate().substring(8, 10);
-                    var DayStr = getDate().substring(0, 3);
-                    var Month = getDate().substring(4, 7);
+                    // var DayNum = getDate().substring(8, 10);
+                    // var DayStr = getDate().substring(0, 3);
+                    // var Month = getDate().substring(4, 7);
 
-                    if (lastDay != currentDay) {
-                        var day = '';
-                         (logItem.Time.substring(0, 10) == `${DayStr} ${DayNum} ${Month}`) ? day = 'Today' : day = logItem.Time.substring(0, 10);
+                    // if (lastDay != currentDay) {
+                    //     var day = '';
+                    //      (logItem.Time.substring(0, 10) == `${DayStr} ${DayNum} ${Month}`) ? day = 'Today' : day = logItem.Time.substring(0, 10);
 
-                        document.getElementById('logsList').innerHTML += `<p style="margin-top: 20px; margin-bottom: 20px; font-size: 15px; font-weight: 600;">------------------------------------------------------------ ${day} ------------------------------------------------------------</p>`
-                    }
+                    //     document.getElementById('logsList').innerHTML += `<p style="margin-top: 20px; margin-bottom: 20px; font-size: 15px; font-weight: 600;">------------------------------------------------------------ ${day} ------------------------------------------------------------</p>`
+                    // }
 
                     document.getElementById('logsList').innerHTML += `<p style="font-size: 14px; margin: 0; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;"><strong style="padding-right: 6px;">[${logItem.Time}]</strong> <i>${logItem.User}</i> <strong style="font-size: 20px; padding-left: 6px; padding-right: 6px;">&#8594;</strong><span title="${logItem.Message}"> ${LogMessage}</span></p>`;
                 
-                    lastDay = currentDay;
+                    // lastDay = currentDay;
                 }
             });
         });

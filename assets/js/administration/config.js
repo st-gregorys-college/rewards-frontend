@@ -41,6 +41,7 @@ function getAllStaff() {
         // Clear out existing values
         writeToElement('disabledUsersListStaff', '');
         writeToElement('studentServices-list', '');
+        writeToElement('administrator-list', '');
         
         // Add administrators and year coordinators to cards
         snapshot.forEach(staff => {

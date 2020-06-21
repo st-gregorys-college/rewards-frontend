@@ -153,6 +153,6 @@ function saveChanges(homeroomStudents) {
             document.getElementById('saveChangesModalButton').click();
         });
     } else {
-        writeAuditLog(`User tried to access saveChanges();`, getUser());
+        writeAuditLog(`User tried to access saveChanges();`, getUser()).then(() => {});
     }
 }
