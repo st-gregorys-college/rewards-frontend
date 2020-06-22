@@ -61,13 +61,13 @@ function getRecentPoints() {
     
                 // Tally up total points for each category
                 if (log.val().Reason.substring(0, 11) == 'Green Stamp') {
-                    totalGreenStamp += parseInt(log.val().Points);
-
+                        totalGreenStamp += parseInt(log.val().Points);
                 } else if (log.val().Reason == "Positive Merit") {
-                    totalPositiveMerit += parseInt(log.val().Points);
-
+                        totalPositiveMerit += parseInt(log.val().Points);
                 } else {
-                    totalOther += parseInt(log.val().Points);
+                    if (log.val().Points.toString.includes('.') == false) {
+                        totalOther += parseInt(log.val().Points);
+                    }
                 }
             });
 

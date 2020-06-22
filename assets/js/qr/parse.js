@@ -26,6 +26,7 @@ function getStudentFromURL(qrData) {
                     var StudentNumber = snapshot.val().StudentNumber;
 
                     var Reason = 'QR';
+                    var Points = 1;
 
                     // Get all the student student services staff memebers
                     firebase.database().ref('Users/Staff/').once('value', staff => {
@@ -40,6 +41,7 @@ function getStudentFromURL(qrData) {
             
                                     } else if (YearGroup == '9') {
                                         Reason = "Flag Boy";
+                                        Points = 0.5;
                                     }
                                 }
                             }
@@ -56,7 +58,7 @@ function getStudentFromURL(qrData) {
                         var logData = {
                             Staff: getUser(),
                             Student: Name,
-                            Points: 1,
+                            Points: Points,
                             Time: getDate(),
                             Reason: Reason,
                             StudentNumber: StudentNumber

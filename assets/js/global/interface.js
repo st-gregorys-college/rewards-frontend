@@ -13,7 +13,13 @@ function displayUserPoints() {
 
         // Student points
         firebase.database().ref(`Users/Students/${getUser()}`).on('value', user => {
-            var points = user.val().Points;
+            var points = 0;
+
+            if (user.val().Points.toString().includes('.')) {
+                points = parseInt(user.val().Points) - 0.5;
+            } else {
+                points = parseInt(user.val().Points)
+            }            
             
             // Show user's points in navbar
             writeToElement('userPoints', `Points: ${points}`);
@@ -384,10 +390,17 @@ function loadStudentProfile(id) {
     if (studentNumber != 'N/A') {
 
         // Get a snapshot of the student
-        firebase.database().ref(`Users/Students/${studentNumber}/`).once('value', snapshot => {            
+        firebase.database().ref(`Users/Students/${studentNumber}/`).once('value', snapshot => { 
+            var Points = '';
+
+            if (snapshot.val().Points.toString().includes('.')) {
+                Points = `<strong>Points: </strong> ${parseInt(snapshot.val().Points) - 0.5}`;
+            } else {
+                Points = `<strong>Points: </strong> ${snapshot.val().Points}`;
+            }
+            
             var modalHeader = `${snapshot.val().Name.substring(0, snapshot.val().Name.indexOf(' '))}'s Profile`;
             var NameLine = `${snapshot.val().Name} (${snapshot.val().StudentNumber})`;
-            var Points = `<strong>Points: </strong> ${snapshot.val().Points}`;
             var Notifications = `<strong>Notifications: </strong>${(snapshot.val().fcmToken) ? 'Enabled' : 'Disabled'}`;
             var YearGroup = `<strong>Year: </strong> ${snapshot.val().YearGroup}`;
             var ProfilePicture = (snapshot.val().profileUrl) ? snapshot.val().profileUrl : '../../assets/img/user.png';
@@ -414,7 +427,9 @@ function loadStudentProfile(id) {
                         greenStampTotal += parseInt(log.val().Points);
 
                     } else {
-                        otherTotal++;
+                        if ((log.val().Points).toString().includes('.') == false) {
+                            otherTotal++;
+                        }
                     }
                     
                     var existingHTML = document.getElementById('profile-points-list').innerHTML;
