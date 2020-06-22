@@ -58,14 +58,16 @@ function getRecentPoints() {
     
             // Iterate through all log items
             logs.forEach(log => {
-    
+
                 // Tally up total points for each category
                 if (log.val().Reason.substring(0, 11) == 'Green Stamp') {
                         totalGreenStamp += parseInt(log.val().Points);
+
                 } else if (log.val().Reason == "Positive Merit") {
                         totalPositiveMerit += parseInt(log.val().Points);
+
                 } else {
-                    if (log.val().Points.toString.includes('.') == false) {
+                    if (log.val().Points.toString().includes('.') == false) {
                         totalOther += parseInt(log.val().Points);
                     }
                 }
