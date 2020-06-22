@@ -14,7 +14,8 @@ body {
     background-repeat: no-repeat;
     background-size: cover;
 
-    font-family: 'Roboto', sans-serif;
+    /* font-family: 'Roboto', sans-serif; */
+    font-family: 'Balsamiq Sans', cursive;
 }
 
 .navbar {
