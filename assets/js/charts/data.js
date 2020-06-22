@@ -66,12 +66,15 @@ function getRecentPoints() {
                 } else if (log.val().Reason == "Positive Merit") {
                         totalPositiveMerit += parseInt(log.val().Points);
 
-                } else {
-                    if (log.val().Points.toString().includes('.') == false) {
-                        totalOther += parseInt(log.val().Points);
-                    }
+                } else {                    
+                    totalOther += parseInt(log.val().Points);                    
                 }
             });
+
+            // Remove 0.5 from the student's profile
+            if (totalOther.toString().includes('.')) {
+                parseFloat(totalOther) - 0.5;
+            }
 
             if (logs.val() == null) {
                 if (isUserStudent(getUser())) writeToElement(`last10Points-subHeading`, `You currently have no points awarded to you...`);

@@ -427,9 +427,11 @@ function loadStudentProfile(id) {
                         greenStampTotal += parseInt(log.val().Points);
 
                     } else {
-                        if ((log.val().Points).toString().includes('.') == false) {
-                            otherTotal++;
-                        }
+                        otherTotal++;                        
+                    }
+
+                    if ((log.val().Points).toString().includes('.')) {
+                        parseFloat(otherTotal) - 0.5;
                     }
                     
                     var existingHTML = document.getElementById('profile-points-list').innerHTML;
