@@ -14,8 +14,9 @@ function savePoints(index) {
     var YearGroup = returnedSearchStudents[index].YearGroup;
 
     var Reason = '';
+    var Points = 1;
 
-    var error = false;
+    var error = false;    
 
     // Determine where to get the reason input from
     if (document.getElementById(`reasonDropDown${index}`).innerText == 'Other') {
@@ -46,30 +47,47 @@ function savePoints(index) {
 
     }
 
-    var modalData = {
-        StudentNumber: StudentNumber,
-        Points: 1,
-        YearGroup: YearGroup,
-        Student: Name 
-    };
+    // Get all the student student services staff memebers
+    firebase.database().ref('Users/Staff/').once('value', staff => {
 
-    var logData = {
-        Staff: getUser(),
-        Student: Name,
-        Points: 1,
-        Time: getDate(),
-        Reason: Reason,
-        StudentNumber: StudentNumber
-    };
+        // Check each staff member to check if they are a student services staff
+        staff.forEach(staff => {
+            if (staff.val().StudentServices) {
 
-    if (error == false) {
-        writeLog(logData, false);
-        updatePoints(1, StudentNumber, false);
-        writeToModal(modalData);
+                // Change the reason depending on the year group
+                if (getUser() == staff.key) {
+                    if (YearGroup == '9' && Reason == 'Flag Boy') {
+                        Points = 0.5;
+                    }
+                }
+            }
+        });
 
-    } else {
-        clickElement('displayErrorModalButton');
-    }
+        var modalData = {
+            StudentNumber: StudentNumber,
+            Points: Points,
+            YearGroup: YearGroup,
+            Student: Name 
+        };
+    
+        var logData = {
+            Staff: getUser(),
+            Student: Name,
+            Points: Points,
+            Time: getDate(),
+            Reason: Reason,
+            StudentNumber: StudentNumber
+        };
+    
+        if (error == false) {
+            writeLog(logData, false);
+            updatePoints(1, StudentNumber, false);
+            writeToModal(modalData);
+    
+        } else {
+            clickElement('displayErrorModalButton');
+        }
+    });    
 }
 
 function updatePoints(pointsValue, StudentNumber, isQR) {

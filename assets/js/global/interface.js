@@ -394,7 +394,7 @@ function loadStudentProfile(id) {
             var Points = '';
 
             if (snapshot.val().Points.toString().includes('.')) {
-                Points = `<strong>Points: </strong> ${parseInt(snapshot.val().Points) - 0.5}`;
+                Points = `<strong>Points: </strong> ${parseFloat(snapshot.val().Points) - 0.5}`;
             } else {
                 Points = `<strong>Points: </strong> ${snapshot.val().Points}`;
             }
