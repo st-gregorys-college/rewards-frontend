@@ -442,10 +442,12 @@ function loadStudentProfile(id) {
 
                 updateProfileChart(positiveMeritTotal, greenStampTotal, otherTotal);
 
+                var Points = parseInt(positiveMeritTotal) + parseInt(greenStampTotal) + parseInt(otherTotal)
+
                 writeToElement('profileModalLongTitle', modalHeader);
                 writeToElement('profile-yeargroup', YearGroup);
                 writeToElement('profile-name', NameLine);
-                writeToElement('profile-points', positiveMeritTotal + greenStampTotal + otherTotal);
+                writeToElement('profile-points', '<strong>Points: </strong>' + Points);
                 writeToElement('profile-notifications', Notifications);
                 writeToElement('profile-lastlogon', LastLogon);
             });
