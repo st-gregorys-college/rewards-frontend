@@ -12,6 +12,8 @@ var homeroomCode = '';
 const pointsThreshold = 50;
 
 function homeroomButtonClick(homeroomId) {
+    hideElement('navbar-underline');
+    showElement('navbar-loader'); // show for initial loading
 
     // Get list of students in selected homeroom
     firebase.database().ref(`/Users/Students/`).orderByChild('HomeRoom').equalTo(homeroomId).once('value', snapshot => {
@@ -66,6 +68,7 @@ function homeroomButtonClick(homeroomId) {
 
         // Load students into page
         writeToElement(`year${yearGroup}-homeroom-students`, studentsHtml);
+        hideElement('navbar-loader');
     })
 }
 

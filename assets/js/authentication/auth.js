@@ -16,124 +16,56 @@ function checkAuthentication() {
     // Make sure Firebase Authentication is active
     firebase.auth().onAuthStateChanged(function(user) {
         if (user) {
-        // Check if user is a student or not
-        if (isUserStudent(getUser())) {
-            firebase.database().ref(`Users/Students/${getUser()}/disabled`).on('value', user => {
-                if (user.val() == null) {
-                    
-                    if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
-                        enableTotalsButton();
-                        changeStageChallengeDropdown();
-                        enableNotifications();
-                        lastLoginTime();
-                
-                    } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
-                        showRedeemButtons();
-                    } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
-                        writeAuditLog(`User tried to access administration page`, getUser()).then(() => {
-                            disableUser(getUser());
-                            redirectUser('/');
-                        });
-                
-                    } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
-                        writeAuditLog(`User tried to access green stamps page`, getUser()).then(() => {
-                            disableUser(getUser());
-                            redirectUser('/');
-                        });
-                
-                    } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
-                        writeAuditLog(`User tried to access year coordinator page`, getUser()).then(() => {
-                            disableUser(getUser());
-                            redirectUser('/');
-                        });
-                    }
-
-                } else {
-                    redirectUser('/pages/login/');
-                }
-            });
-
-        } else {
-            firebase.database().ref(`Users/Staff/${getUser()}`).on('value', user => {
-                
-                // Check if the staff member exists
-                if (user.val() == null) {
-                    
-                    // User does not exist, create a new entry
-                    createNewStaffMember(getUser());
-
-                    // Check if user is an administrator
-                } else if (user.val().isAdministrator) {
-                    
-                    if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
-                        getStudentFromURL(window.location.href);
-                        showElement('searchInterface');
-                        loadSearchInterface();
-                        loadDropdownItems();
-                        lastLoginTime();
-                
-                    } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
+            
+            // Check if user is a student or not
+            if (isUserStudent(getUser())) {
+                firebase.database().ref(`Users/Students/${getUser()}/disabled`).on('value', user => {
+                    if (user.val() == null) {
                         
-                    } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
-                        getRewards();
-                        getAllStudents();
-                        getAllStaff();
-                
-                    } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
-                        
-                    } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
-                        getStudents();
-                    }
-                
-                    showElement('yearcoordinator-link');
-                    showElement('staff-link');
-                    showElement('admin-link');
-
-                    isAdmin = true;
-                    isYearCoordinator = true;
-                    userYearGroup = 'All';
-
-                    // Check if user is a staff member
-                } else if (user.val().isAdministrator == false) {
-                    isAdmin = false;
-                    hideElement('admin-link');
-
-                    // Check if user is a year coordinator
-                    if (user.val().YearCoordinator != null) {
-                        showElement('yearcoordinator-link');
-                        isYearCoordinator = true;
-                        userYearGroup = user.val().YearCoordinator;
-
                         if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
-                            getStudentFromURL(window.location.href);
-                            showElement('searchInterface');
-                            loadSearchInterface();
-                            loadDropdownItems();
+                            enableTotalsButton();
+                            changeStageChallengeDropdown();
+                            enableNotifications();
                             lastLoginTime();
                     
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
-                            
+                            showRedeemButtons();
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
-                            if (isAdmin == false) {
+                            writeAuditLog(`User tried to access administration page`, getUser()).then(() => {
+                                disableUser(getUser());
                                 redirectUser('/');
-                            }
+                            });
                     
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
-                            
+                            writeAuditLog(`User tried to access green stamps page`, getUser()).then(() => {
+                                disableUser(getUser());
+                                redirectUser('/');
+                            });
                     
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
-                            if (isYearCoordinator == false) {
+                            writeAuditLog(`User tried to access year coordinator page`, getUser()).then(() => {
+                                disableUser(getUser());
                                 redirectUser('/');
-                            }
-                    
-                            getStudents();
+                            });
                         }
-                    
-                        showElement('staff-link');
+
                     } else {
-                        hideElement('yearcoordinator-link');
-                        isYearCoordinator = false;
+                        redirectUser('/pages/login/');
+                    }
+                });
 
+            } else {
+                firebase.database().ref(`Users/Staff/${getUser()}`).on('value', user => {
+                    
+                    // Check if the staff member exists
+                    if (user.val() == null) {
+                        
+                        // User does not exist, create a new entry
+                        createNewStaffMember(getUser());
+
+                        // Check if user is an administrator
+                    } else if (user.val().isAdministrator) {
+                        
                         if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
                             getStudentFromURL(window.location.href);
                             showElement('searchInterface');
@@ -144,26 +76,95 @@ function checkAuthentication() {
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
                             
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
-                            if (isAdmin == false) {
-                                redirectUser('/');
-                            }
+                            getRewards();
+                            getAllStudents();
+                            getAllStaff();
                     
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
                             
-                    
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
-                            if (isYearCoordinator == false) {
-                                redirectUser('/');
-                            }
-                    
                             getStudents();
                         }
                     
+                        showElement('yearcoordinator-link');
                         showElement('staff-link');
+                        showElement('admin-link');
+
+                        isAdmin = true;
+                        isYearCoordinator = true;
+                        userYearGroup = 'All';
+
+                        // Check if user is a staff member
+                    } else if (user.val().isAdministrator == false) {
+                        isAdmin = false;
+                        hideElement('admin-link');
+
+                        // Check if user is a year coordinator
+                        if (user.val().YearCoordinator != null) {
+                            showElement('yearcoordinator-link');
+                            isYearCoordinator = true;
+                            userYearGroup = user.val().YearCoordinator;
+
+                            if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
+                                getStudentFromURL(window.location.href);
+                                showElement('searchInterface');
+                                loadSearchInterface();
+                                loadDropdownItems();
+                                lastLoginTime();
+                        
+                            } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
+                                
+                            } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
+                                if (isAdmin == false) {
+                                    redirectUser('/');
+                                }
+                        
+                            } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
+                                
+                        
+                            } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
+                                if (isYearCoordinator == false) {
+                                    redirectUser('/');
+                                }
+                        
+                                getStudents();
+                            }
+                        
+                            showElement('staff-link');
+                        } else {
+                            hideElement('yearcoordinator-link');
+                            isYearCoordinator = false;
+
+                            if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
+                                getStudentFromURL(window.location.href);
+                                showElement('searchInterface');
+                                loadSearchInterface();
+                                loadDropdownItems();
+                                lastLoginTime();
+                        
+                            } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
+                                
+                            } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
+                                if (isAdmin == false) {
+                                    redirectUser('/');
+                                }
+                        
+                            } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
+                                
+                        
+                            } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
+                                if (isYearCoordinator == false) {
+                                    redirectUser('/');
+                                }
+                        
+                                getStudents();
+                            }
+                        
+                            showElement('staff-link');
+                        }
                     }
-                }
-            });
-        }
+                });
+            }
 
             // Functions to be run at load
             if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {

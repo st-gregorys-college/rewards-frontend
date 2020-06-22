@@ -16,7 +16,7 @@ function displayUserPoints() {
             var points = 0;
 
             if (user.val().Points.toString().includes('.')) {
-                points = parseInt(user.val().Points) - 0.5;
+                points = parseFloat(user.val().Points) - 0.5;
             } else {
                 points = parseInt(user.val().Points)
             }            
@@ -36,14 +36,18 @@ function displayUserPoints() {
         // Show user type
         if (childUser.val() != null) {
             if (childUser.val().isAdministrator) {
-                writeToElement('userPoints', 'Administrator');
+                writeToElement('userPoints', 'System Administrator');
     
             } else if (childUser.val().isAdministrator == false) {
-                writeToElement('userPoints', 'Teaching Staff');
+                writeToElement('userPoints', 'Staff');
 
                 // Check if user is also a year coordinator
                 if (childUser.val().YearCoordinator != null) {
                     writeToElement('userPoints', `Year ${childUser.val().YearCoordinator} Coordinator`)
+                }
+
+                if (childUser.val().StudentServices) {
+                    writeToElement('userPoints', 'Student Services')
                 }
             }
         }
@@ -391,14 +395,6 @@ function loadStudentProfile(id) {
 
         // Get a snapshot of the student
         firebase.database().ref(`Users/Students/${studentNumber}/`).once('value', snapshot => { 
-            var Points = '';
-
-            if (snapshot.val().Points.toString().includes('.')) {
-                Points = `<strong>Points: </strong> ${parseFloat(snapshot.val().Points) - 0.5}`;
-            } else {
-                Points = `<strong>Points: </strong> ${snapshot.val().Points}`;
-            }
-            
             var modalHeader = `${snapshot.val().Name.substring(0, snapshot.val().Name.indexOf(' '))}'s Profile`;
             var NameLine = `${snapshot.val().Name} (${snapshot.val().StudentNumber})`;
             var Notifications = `<strong>Notifications: </strong>${(snapshot.val().fcmToken) ? 'Enabled' : 'Disabled'}`;
@@ -427,7 +423,7 @@ function loadStudentProfile(id) {
                         greenStampTotal += parseInt(log.val().Points);
 
                     } else {
-                        otherTotal++;                        
+                        otherTotal += parseFloat(log.val().Points);                        
                     }
 
                     if ((log.val().Points).toString().includes('.')) {
@@ -445,14 +441,14 @@ function loadStudentProfile(id) {
                 });
 
                 updateProfileChart(positiveMeritTotal, greenStampTotal, otherTotal);
-            })
-            
-            writeToElement('profileModalLongTitle', modalHeader);
-            writeToElement('profile-yeargroup', YearGroup);
-            writeToElement('profile-name', NameLine);
-            writeToElement('profile-points', Points);
-            writeToElement('profile-notifications', Notifications);
-            writeToElement('profile-lastlogon', LastLogon);
+
+                writeToElement('profileModalLongTitle', modalHeader);
+                writeToElement('profile-yeargroup', YearGroup);
+                writeToElement('profile-name', NameLine);
+                writeToElement('profile-points', positiveMeritTotal + greenStampTotal + otherTotal);
+                writeToElement('profile-notifications', Notifications);
+                writeToElement('profile-lastlogon', LastLogon);
+            });
             
             document.getElementById('profile-picture').setAttribute('src', ProfilePicture);
 

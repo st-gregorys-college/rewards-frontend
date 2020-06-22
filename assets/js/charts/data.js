@@ -26,6 +26,31 @@ function getYearGroupTotals() {
             
         });
         
+        // Round points
+        if (yearGroupDataGlobal.Year7.toString().includes('.')) {
+            yearGroupDataGlobal.Year7 = parseFloat(yearGroupDataGlobal.Year7) - 0.5;
+        }
+
+        if (yearGroupDataGlobal.Year8.toString().includes('.')) {
+            yearGroupDataGlobal.Year8 = parseFloat(yearGroupDataGlobal.Year8) - 0.5;
+        }
+
+        if (yearGroupDataGlobal.Year9.toString().includes('.')) {
+            yearGroupDataGlobal.Year9 = parseFloat(yearGroupDataGlobal.Year9) - 0.5;
+        }
+
+        if (yearGroupDataGlobal.Year10.toString().includes('.')) {
+            yearGroupDataGlobal.Year10 = parseFloat(yearGroupDataGlobal.Year10) - 0.5;
+        }
+
+        if (yearGroupDataGlobal.Year11.toString().includes('.')) {
+            yearGroupDataGlobal.Year11 = parseFloat(yearGroupDataGlobal.Year11) - 0.5;
+        }
+
+        if (yearGroupDataGlobal.Year12.toString().includes('.')) {
+            yearGroupDataGlobal.Year12 = parseFloat(yearGroupDataGlobal.Year12) - 0.5;
+        }
+
         // Populate chart with all data from array
         yearChart.data.datasets[0].data[0] = yearGroupDataGlobal.Year7;
         yearChart.data.datasets[0].data[1] = yearGroupDataGlobal.Year8;

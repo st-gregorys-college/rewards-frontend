@@ -107,7 +107,7 @@
                     <div class="card card-panel text-dark" style="margin: 0; height: 100%;">
                         <div class="card-header card-title">Lowest Points
                             <div class="card-dropdown">
-                                <select id="cohortLowestDropdown" class="button-box-shadow" onchange="getLowestPoints()">
+                                <select id="cohortLowestDropdown" class="button-box-shadow" onchange="getLowestPoints()" style="display: none;">
                                     <option value="All">All Students</option>
                                     <option value="7">Year 7</option>
                                     <option value="8">Year 8</option>
@@ -136,7 +136,7 @@
             </div>
 
             <!-- Highest Points Grid Item -->
-            <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" data-gs-no-resize="true" data-gs-no-move="true">
+            <div class="grid-stack-item" data-gs-width="6" data-gs-height="12" data-gs-no-resize="true" data-gs-no-move="true">
                 <div class="grid-stack-item-content grid-item">
 
                     <!-- Highest Points Card -->
@@ -151,37 +151,7 @@
                         </div>
                         <div class="card-body">
                             <div class="loader" id="merits-Loader"></div>
-                            <div id="meritsList" style="overflow-y: scroll; max-height: 360px;"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Highest Points Grid Item -->
-            <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" data-gs-no-resize="true" data-gs-no-move="true">
-                <div class="grid-stack-item-content grid-item">
-
-                    <!-- Highest Points Card -->
-                    <div class="card card-panel text-dark" style="margin: 0; height: 100%;">
-                        <div class="card-header card-title">Year Group Query</div>
-                        <div class="card-body">
-                            <div class="input-group mb-3">
-                                <div class="input-group-prepend">
-                                    <div class="dropdown query-selector" id="operator-dropdown">
-                                        <button class="btn btn-secondary dropdown-toggle" type="button" id="operatorDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Operator</button>
-                                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                            <a class="dropdown-item" onclick="operatorDropdown('Greater than')">Greater than</a>
-                                            <a class="dropdown-item" onclick="operatorDropdown('Less than')">Less than</a>
-                                            <a class="dropdown-item" onclick="operatorDropdown('Equal to')">Equal to</a>
-                                        </div>
-                                    </div>
-            
-                                    <input type="number" class="form-control" style="margin-left: 10px; margin-right: 10px;" id="valueInput" placeholder="Value">
-                                </div>
-                                <button class="btn btn-primary" style="border-radius: 4px;" onclick="queryStudents()">Query</button>
-                            </div>
-                            
-                            <div id="student-query-list" style="max-height: 280px; overflow-y: scroll; overflow-x: hidden;"></div>
+                            <div id="meritsList" style="overflow-y: scroll; max-height: 850px;"></div>
                         </div>
                     </div>
                 </div>
