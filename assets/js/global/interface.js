@@ -89,7 +89,7 @@ function loadAvatar() {
 }
 
 function getSchoolTopTen() {
-    firebase.database().ref('Users/Students/').orderByChild('Points').limitToLast(10).on('value', user => {
+    firebase.database().ref('Users/Students/').orderByChild('TotalPoints').limitToLast(10).on('value', user => {
         
         // Reset existing values
         for (i = 1; i < 11; i ++) {
