@@ -24,6 +24,7 @@ function checkAuthentication() {
                         
                         if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
                             enableTotalsButton();
+                            getStudentFromURL(window.location.href);
                             changeStageChallengeDropdown();
                             enableNotifications();
                             lastLoginTime();
