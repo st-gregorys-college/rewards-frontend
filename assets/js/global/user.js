@@ -86,3 +86,21 @@ function enableUser(user) {
         }
     }
 }
+
+function showChangeUserModal() {
+    if (isUserStudent(getUser()) == false) {
+        clickElement('changeUserModalButton');
+    }
+}
+
+function changeUser(username) {
+    if (username != '' ) {
+        firebase.auth().currentUser.updateProfile({
+            email: username + '@stgregs.nsw.edu.au'
+        });
+        
+        console.log(firebase.auth().currentUser.email);
+    } else {
+        alert('Please enter a valid username!');
+    }
+}

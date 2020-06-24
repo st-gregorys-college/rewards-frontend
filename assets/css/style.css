@@ -19,7 +19,8 @@ body {
 
 .navbar {
     background-color: #820024;
-    filter: drop-shadow(0 0 15px #333);
+    min-height: 55px;
+    z-index: 1;
 }
 
 .navbar-logo {
@@ -69,20 +70,20 @@ body {
 }
 
 .avatar {
-    height: 40px;
-    width: 40px;
-    background-color: #7CB6E1;
-    border-radius: 50%;
-    display: inline-block;
-    cursor: hand;
-}
+  height: 40px;
+  width: 40px;
+  background-color: #7CB6E1;
+  border-radius: 50%;
+  display: inline-block;
+  cursor: hand;
+  
+  padding-top: 4.5px;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
 
-.avatar-text {
-    text-align: center;
-    padding-top: 5px;
-    font-size: 20px;
-    font-weight: 600;
-    color: white;
+  background-position: center;
+  background-size: cover;
 }
 
 .user-points {

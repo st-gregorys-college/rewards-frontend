@@ -37,6 +37,7 @@ function displayUserPoints() {
         if (childUser.val() != null) {
             if (childUser.val().isAdministrator) {
                 writeToElement('userPoints', 'System Administrator');
+                document.getElementById('dropdown-menu').innerHTML = '<a class="dropdown-item" href="#" onclick="showChangeUserModal()">Change User</a>' + document.getElementById('dropdown-menu').innerHTML
     
             } else if (childUser.val().isAdministrator == false) {
                 writeToElement('userPoints', 'Staff');
@@ -67,24 +68,15 @@ function loadAvatar() {
         // Check if the student has a profile picture or not
         firebase.database().ref(`Users/Students/${getUser()}/profileUrl`).once('value', profileURL => {
             if (profileURL.val() != null) {
-                document.getElementById('user-profile-image').style = `background-image: url(${profileURL.val()}); background-position: center; background-size: cover;`;
+                document.getElementById('user-profile-avatar').style = `background-image: url(${profileURL.val()}); outline: 0;`;
 
             } else {
-                document.getElementById('user-profile-image').style = '';
-                writeToElement('user-profile-text', getUserName().substring(0, 1));
+                writeToElement('user-profile-avatar', getUserName().substring(0, 1).toUpperCase());
             }
         });
 
     } else {
-        firebase.database().ref(`Users/Staff/${getUser()}/profileUrl`).once('value', profileURL => {
-            if (profileURL.val() != null) {
-                document.getElementById('user-profile-image').style = `background-image: url(${profileURL.val()}); background-position: center; background-size: cover;`;
-
-            } else {
-                document.getElementById('user-profile-image').style = '';
-                writeToElement('user-profile-text', getUserName().substring(0, 1));
-            }
-        });
+        writeToElement('user-profile-avatar', getUserName().substring(0, 1).toUpperCase());
     }
 }
 
@@ -200,7 +192,7 @@ function getCohortTop10() {
         
         setElementAttribute(`top10InCohort-${i}-Name`, 'studentNumber', yearXStudents[i - 1].StudentNumber);
       }
-    })
+    });
 }
 
 function loadItemLists() {

@@ -45,7 +45,7 @@
      <body onload="checkAuthentication()">
 
         <!-- Navbar -->
-        <nav class="navbar navbar-expand-lg navbar-dark" style="min-height: 55px;"> 
+        <nav class="navbar navbar-expand-lg navbar-dark" > 
             <img class="d-inline-block align-top navbar-logo" src="/assets/img/logo.png">
             <a class="navbar-brand">Dashboard</a>
 
@@ -83,9 +83,14 @@
                     </li>
 
                     <!-- Profile Picture -->
-                    <li class="nav-item">
-                        <div class="avatar" onclick="logOut()" id="user-profile-image">
-                            <p class="avatar-text" id="user-profile-text">&nbsp</p>
+                    <li class="nav-item dropdown" style="color: white;">
+                        <a class="avatar" id="user-profile-avatar" data-toggle="dropdown">&nbsp</a>
+
+                        <div class="dropdown-menu dropdown-menu-right" id="dropdown-menu">
+                            <a class="dropdown-item" href="/pages/profile">Profile</a>
+                            <a class="dropdown-item" href="/pages/settings">Settings</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" onclick="logOut()" href="#">Log Out</a>
                         </div>
                     </li>
                 </ul>
@@ -102,7 +107,7 @@
         </div>
 
         <!-- Student Search Panel -->
-        <div class="card text-dark card-panel" id="searchInterface" style="display: none;">
+        <div class="card text-dark card-panel" id="searchInterface" style="display: none; ">
 
             <!-- Panel Header -->
             <div class="card-header">
@@ -387,27 +392,26 @@
             </div>
         </div>
 
-        <!-- Student Merit Modal -->
-        <button style="display: none" id="meritModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#meritModal">Launch Modal</button>
+        <!-- Change User Modal -->
+        <button style="display: none" id="changeUserModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#meritModal">Launch Modal</button>
 
-        <!-- Student Merit Modal -->
+        <!-- Change User Modal -->
         <div class="modal fade" id="meritModal" tabindex="-1" role="dialog" aria-labelledby="logoutModalCenterTitle" aria-hidden="true" style="color: black;">
             <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="meritModalLongTitle">Positive Merit</h5>
+                        <h5 class="modal-title" id="changeUserModalLongTitle">Change User</h5>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
                     </div>
                     <div class="modal-body">
-                        <h6 id=meritModalText></h6>
-                        <input type="text" placeholder="Comment" class="form-control" style="margin-bottom: 10px; margin-top: 10px;" id="reasonInputField">
-                        <input type="text" placeholder="Subject" class="form-control" id="subjectInputField">
+                        <h6 id=changeUserModalText>Please enter a username below. If you select to <strong>Change User</strong>, you will navigate through the site as if that user was logged in.</h6>
+                        <input type="text" placeholder="Username" class="form-control" id="newUsernameInputField">
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
-                        <button type="button" class="btn btn-success" data-dismiss="modal" onclick="awardStudentMerit(this.id)" id="awardMerit">Award Merit</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-danger" data-dismiss="modal" onclick="changeUser(document.getElementById('newUsernameInputField').value)">Change User</button>
                     </div>
                 </div>
             </div>

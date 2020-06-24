@@ -16,7 +16,7 @@ function checkAuthentication() {
     // Make sure Firebase Authentication is active
     firebase.auth().onAuthStateChanged(function(user) {
         if (user) {
-            
+
             // Check if user is a student or not
             if (isUserStudent(getUser())) {
                 firebase.database().ref(`Users/Students/${getUser()}/disabled`).on('value', user => {
