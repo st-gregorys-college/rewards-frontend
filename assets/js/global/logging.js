@@ -24,8 +24,10 @@ var writeAuditLog = ((message, user) => {
             user: LogUser,
             time: LogTime,
         }).then(() => {
+            alert('BREAKPOINT')
             resolve('Created Audit Log.');
         }).catch(() => {
+            alert('BREAKPOINT')
             reject('Failed to Create Audit Log.');
         });
     });
