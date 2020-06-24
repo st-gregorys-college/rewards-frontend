@@ -121,40 +121,46 @@ function saveChanges(homeroomStudents) {
                 studentList[i] = {StudentNumber: studentNumber, Points: pointsValue};
             }
         }
+        
+        // Okay yeah, that makes more sense
+        if (studentList.length != 0) { 
+            studentList.forEach(element => {
+                firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
 
-        studentList.forEach(element => {
-            firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
+                    // Make sure the user is receiving points
+                    if (element.Points != 0) {
+                        updateGreenStampPoints(element.Points, snapshot.val().StudentNumber);
 
-                // Make sure the user is receiving points
-                if (element.Points != 0) {
-                    updateGreenStampPoints(element.Points, snapshot.val().StudentNumber);
+                        var logData = {
+                            Staff: getUser(),
+                            Student: snapshot.val().Name,
+                            Points: element.Points,
+                            Time: getDate(),
+                            Reason: 'Green Stamp x' + element.Points,
+                            StudentNumber: snapshot.val().StudentNumber
+                        };
 
-                    var logData = {
-                        Staff: getUser(),
-                        Student: snapshot.val().Name,
-                        Points: element.Points,
-                        Time: getDate(),
-                        Reason: 'Green Stamp x' + element.Points,
-                        StudentNumber: snapshot.val().StudentNumber
-                    };
-
-                    writeLog(logData, true);
-                }
+                        writeLog(logData, true);
+                    }
+                });
             });
-        });
+        
+            // Log once for the staff member
+            firebase.database().ref(`Logs/Staff/${getUser()}`).push({
+                Reason: 'Green Stamps',
+                Time: getDate(),
+                Points: 'N/A',
+                Student: `Homeroom - ${homeroomCode}`,
+                StudentNumber: 'N/A',
+            });
 
-        // Log once for the staff member
-        firebase.database().ref(`Logs/Staff/${getUser()}`).push({
-            Reason: 'Green Stamps',
-            Time: getDate(),
-            Points: 'N/A',
-            Student: `Homeroom - ${homeroomCode}`,
-            StudentNumber: 'N/A',
-        });
-
-        writeAuditLog(`Green Stamps logged for ${homeroomCode}`, getUser()).then(() => {
-            document.getElementById('saveChangesModalButton').click();
-        });
+            writeAuditLog(`Green Stamps logged for ${homeroomCode}`, getUser()).then(() => {
+                document.getElementById('saveChangesModalButton').click();
+            });
+        } else {
+            //The user has not allocated any stamps
+            document.getElementById('save-changes-button').setAttribute('disabled');
+        }
     } else {
         writeAuditLog(`User tried to access saveChanges();`, getUser()).then(() => {});
     }

@@ -158,7 +158,7 @@
                                                 <div id="year8-homeroom-students"></div>
     
                                                 <button class="btn btn-secondary" style="margin-top: 16px;" onclick="cancelHomeroomSearch()">Cancel</button>
-                                                <button class="btn btn-success" style="margin-top: 16px;" onclick="saveChanges(document.getElementById('year8-homeroom-students'))">Save Changes</button>
+                                                <button class="btn btn-success" style="margin-top: 16px;" onclick="saveChanges(document.getElementById('year8-homeroom-students'))" id="save-changes-button">Save Changes</button>
                                             </div>
                                         </div>
                                         <div class="card" id="year9-homerooms">
@@ -317,10 +317,34 @@
                         </button>
                     </div>
                     <div class="modal-body">
-                        <h6 id=logoutModalText>Changes to student points have been made successfully!</h6>
+                        <h6 id=saveChangesModalText>Changes to student points have been made successfully!</h6>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-primary" data-dismiss="modal" id="modalOkayButton" onclick="cancelHomeroomSearch()">Okay</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Modal -->
+    
+        <button style="display: none" id="errorModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#errorModal">Launch Modal</button>
+    
+        <!-- Error Modal -->
+        <div class="modal fade" id="errorModal" tabindex="-1" role="dialog" aria-labelledby="errorModalCenterTitle" aria-hidden="true" style="color: black;">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Error</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <h6 id=errorModalText>No points have been allocated.</h6>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-dismiss="modal" id="modalOkayButton">Okay</button>
                     </div>
                 </div>
             </div>
