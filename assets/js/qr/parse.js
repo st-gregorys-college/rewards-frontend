@@ -64,11 +64,11 @@ function getStudentFromURL(qrData) {
                             StudentNumber: StudentNumber
                         };
 
-                        writeAuditLog(`QR code scanned for ${Name} (${studentNumber})`, getUser()).then(() => {
-                            writeToModal(modalData);
-                            updatePoints(1, StudentNumber, true);
-                            writeLog(logData, false);
-                        });
+                        writeAuditLog(`QR code scanned for ${Name} (${studentNumber})`, getUser()).then(() => {});
+
+                        writeToModal(modalData);
+                        updatePoints(1, StudentNumber, true);
+                        writeLog(logData, false);
                     });
                 } else {
                     writeAuditLog(`QR Code scanned for ${studentNumber} who does not exist!`, getUser()).then(() => {
