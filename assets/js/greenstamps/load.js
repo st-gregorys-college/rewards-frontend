@@ -9,11 +9,24 @@
 //!  ------------------------------------------------------------------------------------------
 
 var homeroomCode = '';
+var yearGroup = '';
+
 const pointsThreshold = 50;
 
 function homeroomButtonClick(homeroomId) {
+
+    // show loader for initial loading
     hideElement('navbar-underline');
-    showElement('navbar-loader'); // show for initial loading
+    showElement('navbar-loader'); 
+
+    for (var i = 7; i < 13; i++) {
+        if (document.getElementById(`HR${i}-save-changes-button`).getAttribute('disabled') == null){
+            document.getElementById(`HR${i}-save-changes-button`).setAttribute('disabled',"")
+            document.getElementById(`HR${i}-save-changes-button`).classList.remove('btn-success');
+            document.getElementById(`HR${i}-save-changes-button`).classList.add('btn-secondary');
+           
+        }
+    }
 
     // Get list of students in selected homeroom
     firebase.database().ref(`/Users/Students/`).orderByChild('HomeRoom').equalTo(homeroomId).once('value', snapshot => {
@@ -32,7 +45,7 @@ function homeroomButtonClick(homeroomId) {
 
         // Get the homeroom code
         homeroomCode = snapshot.child(Object.keys(snapshot.val())[0]).val().HomeRoom;
-        var yearGroup = snapshot.child(Object.keys(snapshot.val())[0]).val().YearGroup;
+        yearGroup = snapshot.child(Object.keys(snapshot.val())[0]).val().YearGroup;
 
         var index = 0;
 
@@ -83,6 +96,11 @@ function decreasePoints(elementID) {
     if (points == 1) {
         document.getElementById(elementID).classList.remove('btn-primary');
         document.getElementById(elementID).classList.add('btn-secondary');
+
+    if (document.getElementById(`HR${yearGroup}-save-changes-button`).getAttribute('disabled') == null){
+        document.getElementById(`HR${yearGroup}-save-changes-button`).setAttribute('disabled',"")
+        document.getElementById(`HR${yearGroup}-save-changes-button`).classList.remove('btn-success');
+        document.getElementById(`HR${yearGroup}-save-changes-button`).classList.add('btn-secondary');
     }
 
     if (points > 0) {
@@ -100,6 +118,12 @@ function increasePoints(elementID) {
 
     if (points < pointsThreshold) {
         document.getElementById('pointsInput' + elementID.replace('increaseButton', '')).value++;
+    }
+
+    if (document.getElementById(`HR${yearGroup}-save-changes-button`).getAttribute('disabled') != null){
+        document.getElementById(`HR${yearGroup}-save-changes-button`).classList.remove('btn-secondary');
+        document.getElementById(`HR${yearGroup}-save-changes-button`).classList.add('btn-success');
+        document.getElementById(`HR${yearGroup}-save-changes-button`).removeAttribute('disabled')
     }
 }
 
@@ -122,45 +146,39 @@ function saveChanges(homeroomStudents) {
             }
         }
         
-        // Okay yeah, that makes more sense
-        if (studentList.length != 0) { 
-            studentList.forEach(element => {
-                firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
+        studentList.forEach(element => {
+            firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
 
-                    // Make sure the user is receiving points
-                    if (element.Points != 0) {
-                        updateGreenStampPoints(element.Points, snapshot.val().StudentNumber);
+                // Make sure the user is receiving points
+                if (element.Points != 0) {
+                    updateGreenStampPoints(element.Points, snapshot.val().StudentNumber);
 
-                        var logData = {
-                            Staff: getUser(),
-                            Student: snapshot.val().Name,
-                            Points: element.Points,
-                            Time: getDate(),
-                            Reason: 'Green Stamp x' + element.Points,
-                            StudentNumber: snapshot.val().StudentNumber
-                        };
+                    var logData = {
+                        Staff: getUser(),
+                        Student: snapshot.val().Name,
+                        Points: element.Points,
+                        Time: getDate(),
+                        Reason: 'Green Stamp x' + element.Points,
+                        StudentNumber: snapshot.val().StudentNumber
+                    };
 
-                        writeLog(logData, true);
-                    }
-                });
+                    writeLog(logData, true);
+                }
             });
-        
-            // Log once for the staff member
-            firebase.database().ref(`Logs/Staff/${getUser()}`).push({
-                Reason: 'Green Stamps',
-                Time: getDate(),
-                Points: 'N/A',
-                Student: `Homeroom - ${homeroomCode}`,
-                StudentNumber: 'N/A',
-            });
+        });
+    
+        // Log once for the staff member
+        firebase.database().ref(`Logs/Staff/${getUser()}`).push({
+            Reason: 'Green Stamps',
+            Time: getDate(),
+            Points: 'N/A',
+            Student: `Homeroom - ${homeroomCode}`,
+            StudentNumber: 'N/A',
+        });
 
-            writeAuditLog(`Green Stamps logged for ${homeroomCode}`, getUser()).then(() => {
-                document.getElementById('saveChangesModalButton').click();
-            });
-        } else {
-            //The user has not allocated any stamps
-            document.getElementById('save-changes-button').setAttribute('disabled');
-        }
+        writeAuditLog(`Green Stamps logged for ${homeroomCode}`, getUser()).then(() => {
+            document.getElementById('saveChangesModalButton').click();
+        });
     } else {
         writeAuditLog(`User tried to access saveChanges();`, getUser()).then(() => {});
     }
