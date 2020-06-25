@@ -9,36 +9,40 @@
 //!  ------------------------------------------------------------------------------------------ 
 
 function writeAuditLog(message, user) {
-    var LogMessage = message + '.';
-    var LogUser = user;
-    var LogTime = Date.now();
+    if (getLocalStorageItem('temporaryUser') == false) {
+        var LogMessage = message + '.';
+        var LogUser = user;
+        var LogTime = Date.now();
 
-    if (isUserStudent(user)) {
-        var username = firebase.auth().currentUser.displayName;
-        LogUser = username.substring(0, 1) + username.substring(username.indexOf(' '), username.length).replace(' ', '') + `(${user})`;
+        if (isUserStudent(user)) {
+            var username = firebase.auth().currentUser.displayName;
+            LogUser = username.substring(0, 1) + username.substring(username.indexOf(' '), username.length).replace(' ', '') + `(${user})`;
+        }
+
+        firebase.firestore().collection('AuditLogs').add({
+            message: LogMessage,
+            user: LogUser,
+            time: LogTime,
+        });
     }
-
-    firebase.firestore().collection('AuditLogs').add({
-        message: LogMessage,
-        user: LogUser,
-        time: LogTime,
-    });
 }
 
 function lastLoginTime() {
-    var currentTime = `${getDate().substring(0, 10)} ${convertTime(getDate().substring(16, 21))}`
+    if (getLocalStorageItem('temporaryUser') == false) {
+        var currentTime = `${getDate().substring(0, 10)} ${convertTime(getDate().substring(16, 21))}`
 
-    // Don't run if we are debugging and working on dev versions of the app - this can be removed in the production version
-    if (isUserStudent(getUser())) {
-        firebase.database().ref(`Users/Students/${getUser()}`).update({
-            lastLogon: currentTime
-        });
+        // Don't run if we are debugging and working on dev versions of the app - this can be removed in the production version
+        if (isUserStudent(getUser())) {
+            firebase.database().ref(`Users/Students/${getUser()}`).update({
+                lastLogon: currentTime
+            });
 
-    } else {
-        firebase.database().ref(`Users/Staff/${getUser()}`).update({
-            lastLogon: currentTime
-        });
+        } else {
+            firebase.database().ref(`Users/Staff/${getUser()}`).update({
+                lastLogon: currentTime
+            });
+        }
+
+        writeAuditLog(`User loaded the dashboard`, getUser());
     }
-
-    writeAuditLog(`User loaded the dashboard`, getUser());
 }
