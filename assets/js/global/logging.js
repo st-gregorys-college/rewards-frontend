@@ -10,20 +10,22 @@
 
 function writeAuditLog(message, user) {
     if (getLocalStorageItem('temporaryUser') == false) {
-        var LogMessage = message + '.';
-        var LogUser = user;
-        var LogTime = Date.now();
+        if (getUser() == '63895' == false && getUser() == 'training05' == false && getUser() == 'rbisset' == false) {
+            var LogMessage = message + '.';
+            var LogUser = user;
+            var LogTime = Date.now();
 
-        if (isUserStudent(user)) {
-            var username = firebase.auth().currentUser.displayName;
-            LogUser = username.substring(0, 1) + username.substring(username.indexOf(' '), username.length).replace(' ', '') + `(${user})`;
+            if (isUserStudent(user)) {
+                var username = firebase.auth().currentUser.displayName;
+                LogUser = username.substring(0, 1) + username.substring(username.indexOf(' '), username.length).replace(' ', '') + `(${user})`;
+            }
+
+            firebase.firestore().collection('AuditLogs').add({
+                message: LogMessage,
+                user: LogUser,
+                time: LogTime,
+            });
         }
-
-        firebase.firestore().collection('AuditLogs').add({
-            message: LogMessage,
-            user: LogUser,
-            time: LogTime,
-        });
     }
 }
 
