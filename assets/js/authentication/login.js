@@ -20,17 +20,12 @@ function loginWithMicrosoft() {
     firebase.auth().signInWithPopup(provider).then(result => {
         var emailAddress = result.additionalUserInfo.profile.userPrincipalName;
         var userName = `${result.additionalUserInfo.profile.givenName} ${result.additionalUserInfo.profile.surname}`;
-        var microsoftToken = result.credential.accessToken;
 
-        var userId = emailAddress.substring(0, emailAddress.indexOf('@'))
-
-        // Set Microsoft OAuth Token
-        setLocalStorageItem('microsoftToken', microsoftToken);
+        var userId = emailAddress.substring(0, emailAddress.indexOf('@'));
 
         // Update user profile
         firebase.auth().currentUser.updateProfile({
-            displayName: userName,
-            email: emailAddress,
+            displayName: userId + '#' + userName
         }).catch(error => {
             console.log('login.js (line 27) - loginWithMicrosoft(): ', error);
         });
