@@ -94,18 +94,19 @@ function decreasePoints(elementID) {
     var points = document.getElementById('pointsInput' + elementID.replace('decreaseButton', '')).value;
 
     if (points == 1) {
-        document.getElementById(elementID).classList.remove('btn-primary');
-        document.getElementById(elementID).classList.add('btn-secondary');
+            document.getElementById(elementID).classList.remove('btn-primary');
+            document.getElementById(elementID).classList.add('btn-secondary');
 
-    if (document.getElementById(`HR${yearGroup}-save-changes-button`).getAttribute('disabled') == null){
-        document.getElementById(`HR${yearGroup}-save-changes-button`).setAttribute('disabled',"")
-        document.getElementById(`HR${yearGroup}-save-changes-button`).classList.remove('btn-success');
-        document.getElementById(`HR${yearGroup}-save-changes-button`).classList.add('btn-secondary');
+        if (document.getElementById(`HR${yearGroup}-save-changes-button`).getAttribute('disabled') == null){
+            document.getElementById(`HR${yearGroup}-save-changes-button`).setAttribute('disabled',"")
+            document.getElementById(`HR${yearGroup}-save-changes-button`).classList.remove('btn-success');
+            document.getElementById(`HR${yearGroup}-save-changes-button`).classList.add('btn-secondary');
+        }
     }
-
-    if (points > 0) {
-        document.getElementById('pointsInput' + elementID.replace('decreaseButton', '')).value--;
-    }
+        if (points > 0) {
+            document.getElementById('pointsInput' + elementID.replace('decreaseButton', '')).value--;
+        }
+    
 }
 
 function increasePoints(elementID) {
