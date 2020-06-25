@@ -26,9 +26,9 @@ function getStudents() {
 
         // Sort array via student last names
         allStudents.sort(sortArrayByKey('LastName'));
-
-        getStudentMerits();
     });
+
+    getStudentMerits();
 }
 
 var studentMerits = [];
@@ -36,6 +36,9 @@ var studentMerits = [];
 function getStudentMerits() {
     firebase.database().ref('Logs/Merits').on('value', meritLogs => {
         studentMerits = [];
+
+        // Clear recent points list before adding elements back in
+        writeToElement('lowestPointsList', '');
 
         meritLogs.forEach(logs => {
             logs.forEach(merits => {
@@ -53,7 +56,6 @@ function getStudentMerits() {
                 }
             });
         });
-
 
         getMerits();
         getLowestPoints();

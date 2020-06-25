@@ -177,10 +177,9 @@ function saveChanges(homeroomStudents) {
             StudentNumber: 'N/A',
         });
 
-        writeAuditLog(`Green Stamps logged for ${homeroomCode}`, getUser()).then(() => {
-            document.getElementById('saveChangesModalButton').click();
-        });
+        writeAuditLog(`Green Stamps logged for ${homeroomCode}`, getUser());
+        document.getElementById('saveChangesModalButton').click();
     } else {
-        writeAuditLog(`User tried to access saveChanges();`, getUser()).then(() => {});
+        writeAuditLog(`User tried to access saveChanges();`, getUser());
     }
 }

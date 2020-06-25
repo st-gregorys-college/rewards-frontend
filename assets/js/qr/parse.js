@@ -66,19 +66,18 @@ function getStudentFromURL(qrData) {
                                 StudentNumber: StudentNumber
                             };
 
-                            writeAuditLog(`QR code scanned for ${Name} (${studentNumber})`, getUser()).then(() => {});
+                            writeAuditLog(`QR code scanned for ${Name} (${studentNumber})`, getUser());
 
                             writeToModal(modalData);
                             updatePoints(1, StudentNumber, true);
                             writeLog(logData, false);
                         });
                     } else {
-                        writeAuditLog(`QR Code scanned for ${studentNumber} who does not exist!`, getUser()).then(() => {
-                            console.log(`${studentNumber} does not exist!`);
-                        });
+                        writeAuditLog(`QR Code scanned for ${studentNumber} who does not exist!`, getUser());
                     }
                 });
             } else {
+                writeAuditLog(`QR Code scanned for ${studentNumber} by student`, getUser());
                 window.location.href = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
             }
         }

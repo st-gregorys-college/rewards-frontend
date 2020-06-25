@@ -12,27 +12,30 @@ function getLowestPoints() {
 
     // Get lowest points dropdown selection
     var e = document.getElementById('lowestPointsDropdown');
-    var selectedThreshhold = e.options[e.selectedIndex].value;
+    var selectedThreshold = e.options[e.selectedIndex].value;
 
     // Get year group dropdown selection
     // var e = document.getElementById('cohortLowestDropdown');
     // var selectedYearGroup = e.options[e.selectedIndex].value;
 
     var lowPointsHTML = '';
+    var index = 0;
 
-    // Clear list items
+    // Clear recent points list before adding elements back in
     writeToElement('lowestPointsList', '');
 
     allStudents.forEach(student => {
-        if (student.TotalPoints <= parseInt(selectedThreshhold)) {
+        if (student.TotalPoints <= parseInt(selectedThreshold)) {
             if (userYearGroup != "All") {
                 if (student.YearGroup == userYearGroup) {
-                    lowPointsHTML += `<div class="alert alert-primary" style="font-size: 14px; margin-bottom: 4px; padding: 8px;"><strong>${student.LastName} ${student.FirstName}</strong> (${student.StudentNumber}) - ${student.TotalPoints} points</div>`;
+                    lowPointsHTML += `<div class="alert alert-primary" style="font-size: 14px; margin-bottom: 4px; padding: 8px; cursor: hand;" onclick="loadStudentProfile(this.id)" id="logItem${index}" studentNumber="${student.StudentNumber}"><strong>${student.LastName} ${student.FirstName}</strong> (${student.StudentNumber}) - ${student.TotalPoints} points</div>`;
                 }
             } else {
                 lowPointsHTML += `<div class="alert alert-primary" style="font-size: 14px; margin-bottom: 4px; padding: 8px;"><strong>${student.LastName} ${student.FirstName}</strong> (${student.StudentNumber}/${student.YearGroup}) - ${student.TotalPoints} points</div>`;
             }
         }
+
+        index++;
     });
 
     hideElement('lowestPoints-Loader');

@@ -13,12 +13,11 @@ var selectedRewardPoints;
 
 function redeemReward(reward) {
     writeToElement('insufficientPointsModalText', 
-        `We are having problems with out system and you are unable to redeem points at this time!<br></br> Please see Mr Vetrano to make arrangements. <br><br> We are trying to fix this issue as quickly as possible. Thank you for your cooperation.`
+        `We are having problems with our system and you are unable to redeem points at this time!<br></br> Please see Mr Vetrano to make arrangements. <br><br> We are trying to fix this issue as quickly as possible. Thank you for your cooperation.`
     );
 
-    writeToElement('insufficientPointsModalLongTitle', 'Redeem Rewards Outage')
-
-        clickElement('displayInsufficientPointsModalButton');
+    writeToElement('insufficientPointsModalLongTitle', 'Redeem Rewards Outage');
+    clickElement('displayInsufficientPointsModalButton');
 
     // var currentPoints = 0;
 

@@ -37,18 +37,21 @@ function displayUserPoints() {
         if (childUser.val() != null) {
             if (childUser.val().isAdministrator) {
                 writeToElement('userPoints', 'System Administrator');
-                document.getElementById('dropdown-menu').innerHTML = '<a class="dropdown-item" href="#" onclick="showChangeUserModal()">Change User</a>' + document.getElementById('dropdown-menu').innerHTML
-    
+
+                if (getWindowTitle() == "St Greg's Rewards - Administration") {
+                    document.getElementById('dropdown-menu').innerHTML = '<a class="dropdown-item" href="#" onclick="showChangeUserModal()">Change User</a>' + document.getElementById('dropdown-menu').innerHTML;
+                }
+            
             } else if (childUser.val().isAdministrator == false) {
                 writeToElement('userPoints', 'Staff');
 
                 // Check if user is also a year coordinator
                 if (childUser.val().YearCoordinator != null) {
-                    writeToElement('userPoints', `Year ${childUser.val().YearCoordinator} Coordinator`)
+                    writeToElement('userPoints', `Year ${childUser.val().YearCoordinator} Coordinator`);
                 }
 
                 if (childUser.val().StudentServices) {
-                    writeToElement('userPoints', 'Student Services')
+                    writeToElement('userPoints', 'Student Services');
                 }
             }
         }
@@ -56,7 +59,12 @@ function displayUserPoints() {
         // Hide horizontal loader
         hideElement(`navbar-loader`);
         showElement(`navbar-underline`);
-      })
+      });
+    }
+
+    // Show revert back to default user dropdown item
+    if (getLocalStorageItem('temporaryUser')) {
+        document.getElementById('dropdown-menu').innerHTML = '<a class="dropdown-item" href="#" onclick="revertUserBack()">Revert User</a>' + document.getElementById('dropdown-menu').innerHTML;
     }
 }
 

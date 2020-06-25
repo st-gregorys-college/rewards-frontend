@@ -32,22 +32,19 @@ function checkAuthentication() {
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
                             showRedeemButtons();
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
-                            writeAuditLog(`User tried to access administration page`, getUser()).then(() => {
-                                disableUser(getUser());
-                                redirectUser('/');
-                            });
+                            writeAuditLog(`User tried to access administration page`, getUser());
+                            disableUser(getUser());
+                            redirectUser('/');
                     
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
-                            writeAuditLog(`User tried to access green stamps page`, getUser()).then(() => {
-                                disableUser(getUser());
-                                redirectUser('/');
-                            });
+                            writeAuditLog(`User tried to access green stamps page`, getUser());
+                            disableUser(getUser());
+                            redirectUser('/');
                     
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
-                            writeAuditLog(`User tried to access year coordinator page`, getUser()).then(() => {
-                                disableUser(getUser());
-                                redirectUser('/');
-                            });
+                            writeAuditLog(`User tried to access year coordinator page`, getUser());
+                            disableUser(getUser());
+                            redirectUser('/');
                         }
 
                     } else {
@@ -90,7 +87,7 @@ function checkAuthentication() {
                         showElement('yearcoordinator-link');
                         showElement('staff-link');
                         showElement('admin-link');
-
+                        
                         isAdmin = true;
                         isYearCoordinator = true;
                         userYearGroup = 'All';

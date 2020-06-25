@@ -19,9 +19,8 @@ firebase.auth().onAuthStateChanged(user => {
                 } else {
                     if (document.title == "St Greg\'s Rewards - Login") {
                         writeToElement('logging-in-message', 'Signing into account...');
-                        writeAuditLog(`User has logged into dashboard`, getUser()).then(() => {
-                            loginAuthRedirection();
-                        });
+                        writeAuditLog(`User has logged into dashboard`, getUser());
+                        loginAuthRedirection();
                     }
                 }
             })
@@ -32,9 +31,8 @@ firebase.auth().onAuthStateChanged(user => {
                 } else {
                     if (document.title == "St Greg\'s Rewards - Login") {
                         writeToElement('logging-in-message', 'Signing into account...');
-                        writeAuditLog(`User has logged into dashboard`, getUser()).then(() => {
-                            loginAuthRedirection();
-                        });
+                        writeAuditLog(`User has logged into dashboard`, getUser());
+                        loginAuthRedirection();
                     }
                 }
             })

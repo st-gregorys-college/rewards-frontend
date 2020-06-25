@@ -13,11 +13,27 @@ function redirectUser(destination) {
 }
 
 function getUser() {
-    return firebase.auth().currentUser.email.replace('@stgregs.nsw.edu.au', '').toLowerCase();
+    var username = firebase.auth().currentUser.email;
+
+    if (getLocalStorageItem('temporaryUser')) {
+        if (username.startsWith('5') == false || username.startsWith('6') == false) {
+            return getLocalStorageItem('temporaryUser').toLowerCase();
+        }
+    } else {
+        return firebase.auth().currentUser.email.replace('@stgregs.nsw.edu.au', '').toLowerCase();
+    }
 }
 
 function getUserName() {
-    return firebase.auth().currentUser.displayName;
+    var username = firebase.auth().currentUser.email;
+
+    if (getLocalStorageItem('temporaryUser')) {
+        if (username.startsWith('5') == false || username.startsWith('6') == false) {
+            return getLocalStorageItem('temporaryUser').toLowerCase();
+        }
+    } else {
+        return firebase.auth().currentUser.displayName;
+    }
 }
 
 function isUserStudent(user) {
@@ -40,9 +56,7 @@ function createNewStaffMember(user) {
         });
     }
 
-    writeAuditLog(`New user has been created (${user.toLowerCase()})`, getUser()).then(() => {
-        console.log('Created new audit log.');
-    });
+    writeAuditLog(`New user has been created (${user.toLowerCase()})`, getUser());
 }
 
 function logOut() {
@@ -50,9 +64,11 @@ function logOut() {
 }
 
 function deauthenticateUser() {
-    writeAuditLog(`User has deauthenticated`, getUser()).then(() => {
+    writeAuditLog(`User has deauthenticated`, getUser());
+
+    setTimeout(() => {
         firebase.auth().signOut();
-    });
+     }, 1500);
 }
 
 function disableUser(user) {
@@ -61,13 +77,13 @@ function disableUser(user) {
             firebase.database().ref(`Users/Students/${user}`).update({
                 disabled: true
             }).then(() => {
-                writeAuditLog(`User disabled ${user}'s student account`, getUser()).then(() => {});
+                writeAuditLog(`User disabled ${user}'s student account`, getUser());
             });
         } else {
             firebase.database().ref(`Users/Staff/${user}`).update({
                 disabled: true
             }).then(() => {
-                writeAuditLog(`User disabled ${user}'s staff account`, getUser()).then(() => {});
+                writeAuditLog(`User disabled ${user}'s staff account`, getUser());
             });
         }
     }
@@ -77,30 +93,17 @@ function enableUser(user) {
     if (user != '') {
         if (isUserStudent(user)) {
             firebase.database().ref(`Users/Students/${user}/disabled`).remove().then(() => {
-                writeAuditLog(`User enabled ${user}'s student account`, getUser()).then(() => {});
+                writeAuditLog(`User enabled ${user}'s student account`, getUser());
             });
         } else {
             firebase.database().ref(`Users/Staff/${user}/disabled`).remove().then(() => {
-                writeAuditLog(`User enabled ${user}'s staff account`, getUser()).then(() => {});
+                writeAuditLog(`User enabled ${user}'s staff account`, getUser());
             });;
         }
     }
 }
 
-function showChangeUserModal() {
-    if (isUserStudent(getUser()) == false) {
-        clickElement('changeUserModalButton');
-    }
-}
-
-function changeUser(username) {
-    if (username != '' ) {
-        firebase.auth().currentUser.updateProfile({
-            email: username + '@stgregs.nsw.edu.au'
-        });
-        
-        console.log(firebase.auth().currentUser.email);
-    } else {
-        alert('Please enter a valid username!');
-    }
+function revertUserBack() {
+    removeLocalStorageItem('temporaryUser');
+    refreshPage(window.location.href);
 }
