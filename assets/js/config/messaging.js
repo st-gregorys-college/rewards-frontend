@@ -11,7 +11,7 @@
 function enableNotifications() {
     var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
     
-    if (isMobile == false) {
+    if (isMobile == false && getLocalStorageItem('temporaryUser')) {
         getNotificationPermission();
     }
 }

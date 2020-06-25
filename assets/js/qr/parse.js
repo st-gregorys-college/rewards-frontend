@@ -40,10 +40,6 @@ function getStudentFromURL(qrData) {
                                     if (getUser() == staff.key) {
                                         if (YearGroup == '8') {
                                             Reason = "Office Boy";
-                
-                                        } else if (YearGroup == '9') {
-                                            Reason = "Flag Boy";
-                                            Points = 0.5;
                                         }
                                     }
                                 }
