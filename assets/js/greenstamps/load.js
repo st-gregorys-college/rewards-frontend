@@ -24,7 +24,6 @@ function homeroomButtonClick(homeroomId) {
             document.getElementById(`HR${i}-save-changes-button`).setAttribute('disabled', "")
             document.getElementById(`HR${i}-save-changes-button`).classList.remove('btn-success');
             document.getElementById(`HR${i}-save-changes-button`).classList.add('btn-secondary');
-           
         }
     }
 
@@ -36,9 +35,8 @@ function homeroomButtonClick(homeroomId) {
         var i = 0;
 
         snapshot.forEach(element => {
-            homeroomStudents[i] = {FirstName: element.val().Name.substring(0, element.val().Name.indexOf(' ')), LastName: element.val().Name.substring(element.val().Name.indexOf(' '), element.val().Name.length) ,StudentNumber: element.val().StudentNumber};
-            
-            i++
+            homeroomStudents[i] = {FirstName: element.val().Name.substring(0, element.val().Name.indexOf(' ')), LastName: element.val().Name.substring(element.val().Name.indexOf(' '), element.val().Name.length), StudentNumber: element.val().StudentNumber, TotalPoints: element.val().TotalPoints};
+            i++;
         });
 
         homeroomStudents.sort(sortArrayByKey('LastName'));
@@ -64,17 +62,25 @@ function homeroomButtonClick(homeroomId) {
             }
         }
 
+        var lastGreenStampTime = '';
+
         // Load all students into html
         homeroomStudents.forEach(student => {
             firebase.database().ref(`Logs/Students/${student.StudentNumber}`).orderByChild('Reason').once('value', logs => {
                 if (logs.val()) {
-                    console.log(logs.val());
+                    logs.forEach(log => {
+                        if (log.val().Reason.includes('Green Stamp')) {
+                            lastGreenStampTime = log.val().Time;
+                        }
+                    });
                 }
             });
 
+            console.log(lastGreenStampTime);
+
             studentsHtml +=
             `<div class="input-group-prepend student-item">
-                <div class="studentName studentNameHover" onclick="loadStudentProfile(this.id)" id="student${index}" studentnumber="${student.StudentNumber}">${student.LastName + ' ' + student.FirstName} (${student.StudentNumber})</div>
+                <div class="studentName studentNameHover" onclick="loadStudentProfile(this.id)" id="student${index}" studentnumber="${student.StudentNumber}"><strong>${student.LastName + ' ' + student.FirstName}</strong> (${student.StudentNumber} - ${student.TotalPoints} points)</div>
                 <div class="input-group-prepend input-group-sm points-input-group">
                     <button class="btn btn-secondary btn-sm modifier-buttons" style="border-top-right-radius: 0; border-bottom-right-radius: 0; box-shadow: none;" id="decreaseButton${index}" onclick="decreasePoints(this.id)">-</button>
                     <input type="number" class="points-input-field" style="border-radius: 0; height: 30px; outline: none;" disabled value="0" id="pointsInput${index}">
@@ -82,7 +88,7 @@ function homeroomButtonClick(homeroomId) {
                 </div>
             </div>`
 
-            index++
+            index++;
         });
 
         // Load students into page

@@ -56,7 +56,7 @@
     border: 1px solid grey;
     border-radius: 4px;
     margin-top: 6px;
-    width: 360px;
+    width: 420px;
 }
 
 .points-input-field {
@@ -73,7 +73,7 @@
     text-overflow: ellipsis;
     overflow: hidden;
     padding: 10px;
-    width: 240px
+    width: 320px
 }
 
 input[type=number]::-webkit-inner-spin-button,
