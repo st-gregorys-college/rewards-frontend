@@ -18,24 +18,20 @@ firebase.auth().onAuthStateChanged(user => {
                     writeToElement('logging-in-message', '<p style="font-size: 12px; color: red;">Your account is disabled. Please visit IT.</p>');
                 } else {
                     if (document.title == "St Greg\'s Rewards - Login") {
-                        writeToElement('logging-in-message', 'Signing into account...');
-                        writeAuditLog(`User has logged into dashboard`, getUser());
-                        loginAuthRedirection();
+                        loggingIn();
                     }
                 }
-            })
+            });
         } else {
             firebase.database().ref(`Users/Staff/${getUser()}/disabled`).on('value', user => {
-                if (user.val() == true) {
+                if (user.val() == true) {                    
                     writeToElement('logging-in-message', '<p style="font-size: 12px; color: red;">Your account is disabled. Please visit IT.</p>');
                 } else {
                     if (document.title == "St Greg\'s Rewards - Login") {
-                        writeToElement('logging-in-message', 'Signing into account...');
-                        writeAuditLog(`User has logged into dashboard`, getUser());
-                        loginAuthRedirection();
+                        loggingIn();
                     }
                 }
-            })
+            });
         }
     } else {
         if (document.title != "St Greg\'s Rewards - Login") {
@@ -43,6 +39,12 @@ firebase.auth().onAuthStateChanged(user => {
         }
     }
 });
+
+function loggingIn() {
+    writeToElement('logging-in-message', 'Signing into account...');
+    writeAuditLog(`User has logged into dashboard`, getUser());
+    loginAuthRedirection();
+}
 
 function loginAuthRedirection() {
     if (isUserStudent(getUser()) == false) {
