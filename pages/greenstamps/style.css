@@ -39,6 +39,14 @@
     font-weight: 600;
 }
 
+.studentNameHover :hover {
+    font-weight: 600;
+}
+
+.studentNameHover {
+    cursor: hand;
+}
+
 .points-input-group {
     padding: 6px;
 }

@@ -20,8 +20,8 @@ function homeroomButtonClick(homeroomId) {
     showElement('navbar-loader'); 
 
     for (var i = 7; i < 13; i++) {
-        if (document.getElementById(`HR${i}-save-changes-button`).getAttribute('disabled') == null){
-            document.getElementById(`HR${i}-save-changes-button`).setAttribute('disabled',"")
+        if (document.getElementById(`HR${i}-save-changes-button`).getAttribute('disabled') == null) {
+            document.getElementById(`HR${i}-save-changes-button`).setAttribute('disabled', "")
             document.getElementById(`HR${i}-save-changes-button`).classList.remove('btn-success');
             document.getElementById(`HR${i}-save-changes-button`).classList.add('btn-secondary');
            
@@ -66,9 +66,15 @@ function homeroomButtonClick(homeroomId) {
 
         // Load all students into html
         homeroomStudents.forEach(student => {
-            studentsHtml += 
-            `<div class="input-group-prepend student-item studentNameHover" id="student${index}" studentnumber="${student.StudentNumber}">
-                <div class="studentName">${student.LastName + ' ' + student.FirstName} (${student.StudentNumber})</div>
+            firebase.database().ref(`Logs/Students/${student.StudentNumber}`).orderByChild('Reason').once('value', logs => {
+                if (logs.val()) {
+                    console.log(logs.val());
+                }
+            });
+
+            studentsHtml +=
+            `<div class="input-group-prepend student-item">
+                <div class="studentName studentNameHover" onclick="loadStudentProfile(this.id)" id="student${index}" studentnumber="${student.StudentNumber}">${student.LastName + ' ' + student.FirstName} (${student.StudentNumber})</div>
                 <div class="input-group-prepend input-group-sm points-input-group">
                     <button class="btn btn-secondary btn-sm modifier-buttons" style="border-top-right-radius: 0; border-bottom-right-radius: 0; box-shadow: none;" id="decreaseButton${index}" onclick="decreasePoints(this.id)">-</button>
                     <input type="number" class="points-input-field" style="border-radius: 0; height: 30px; outline: none;" disabled value="0" id="pointsInput${index}">
@@ -82,7 +88,7 @@ function homeroomButtonClick(homeroomId) {
         // Load students into page
         writeToElement(`year${yearGroup}-homeroom-students`, studentsHtml);
         hideElement('navbar-loader');
-    })
+    });
 }
 
 function cancelHomeroomSearch() {
@@ -93,19 +99,33 @@ function cancelHomeroomSearch() {
 function decreasePoints(elementID) {
     var points = document.getElementById('pointsInput' + elementID.replace('decreaseButton', '')).value;
 
-    if (points == 1) {
-            document.getElementById(elementID).classList.remove('btn-primary');
-            document.getElementById(elementID).classList.add('btn-secondary');
-
-        if (document.getElementById(`HR${yearGroup}-save-changes-button`).getAttribute('disabled') == null){
-            document.getElementById(`HR${yearGroup}-save-changes-button`).setAttribute('disabled',"")
-            document.getElementById(`HR${yearGroup}-save-changes-button`).classList.remove('btn-success');
-            document.getElementById(`HR${yearGroup}-save-changes-button`).classList.add('btn-secondary');
-        }
+    if (points > 0) {
+        document.getElementById('pointsInput' + elementID.replace('decreaseButton', '')).value--;
     }
-        if (points > 0) {
-            document.getElementById('pointsInput' + elementID.replace('decreaseButton', '')).value--;
+
+    if (points == 1) {
+
+        var totalNumberOfGreenStamps = 0;
+        //We end up getting the number of elements and because there are 2 extra divs in each div we divide by 3 and then -1 to get 0 index
+        var numberOfElements = (document.getElementById(`year${yearGroup}-homeroom-students`).getElementsByTagName('div').length) / 3 - 1;
+
+        while (totalNumberOfGreenStamps == 0 && numberOfElements >= 0) {
+            totalNumberOfGreenStamps += parseInt(document.getElementById(`pointsInput${numberOfElements}`).value)
+            numberOfElements--
         }
+
+        if (totalNumberOfGreenStamps == 0) {
+            if (document.getElementById(`HR${yearGroup}-save-changes-button`).getAttribute('disabled') == null) {
+                document.getElementById(`HR${yearGroup}-save-changes-button`).setAttribute('disabled', "")
+                document.getElementById(`HR${yearGroup}-save-changes-button`).classList.remove('btn-success');
+                document.getElementById(`HR${yearGroup}-save-changes-button`).classList.add('btn-secondary');
+            }
+        }
+
+        document.getElementById(elementID).classList.remove('btn-primary');
+        document.getElementById(elementID).classList.add('btn-secondary');
+    }
+    
     
 }
 
