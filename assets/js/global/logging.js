@@ -9,7 +9,7 @@
 //!  ------------------------------------------------------------------------------------------ 
 
 function writeAuditLog(message, user) {
-    if (getLocalStorageItem('temporaryUser') === null) {
+    if (getLocalStorageItem('temporaryUser') === null && getUser() != 'training05' && getUser() == 'rbisset') {
         var LogMessage = message + '.';
         var LogUser = user;
         var LogTime = Date.now();
@@ -28,7 +28,7 @@ function writeAuditLog(message, user) {
 }
 
 function lastLoginTime() {
-    if (getLocalStorageItem('temporaryUser')=== null) {
+    if (getLocalStorageItem('temporaryUser') === null && getUser() != 'training05' && getUser() != 'rbisset') {
         var currentTime = `${getDate().substring(0, 10)} ${convertTime(getDate().substring(16, 21))}`
 
         // Don't run if we are debugging and working on dev versions of the app - this can be removed in the production version

@@ -30,7 +30,6 @@ function homeroomButtonClick(homeroomId) {
     // Get list of students in selected homeroom
     firebase.database().ref(`/Users/Students/`).orderByChild('HomeRoom').equalTo(homeroomId).once('value', snapshot => {
         var homeroomStudents = [];
-        var studentsHtml = '';
 
         var i = 0;
 
@@ -62,37 +61,39 @@ function homeroomButtonClick(homeroomId) {
             }
         }
 
-        var lastGreenStampTime = '';
-
         // Load all students into html
         homeroomStudents.forEach(student => {
+            var lastGreenStampTime = '';
+
             firebase.database().ref(`Logs/Students/${student.StudentNumber}`).orderByChild('Reason').once('value', logs => {
                 if (logs.val()) {
                     logs.forEach(log => {
+
+                        // Get the last time a student was rewarded a green stamp
                         if (log.val().Reason.includes('Green Stamp')) {
                             lastGreenStampTime = log.val().Time;
                         }
                     });
                 }
+
+                document.getElementById(`year${yearGroup}-homeroom-students`).innerHTML +=
+                `<div class="input-group-prepend student-item">
+                    <div style="position: relative; padding: 10px;">    
+                        <div class="studentName studentNameHover" onclick="loadStudentProfile(this.id)" id="student${index}" studentnumber="${student.StudentNumber}"><strong>${student.LastName + ' ' + student.FirstName}</strong> (${student.StudentNumber} - ${student.TotalPoints} points)</div>
+                        <div class="studentName studentNameHover" style="font-size: 12px;" id="lastTime${index}"><strong>Last Received: </strong>${(lastGreenStampTime) ? lastGreenStampTime.substring(0, 10) : 'N/A'}</div>
+                    </div>
+                    <div class="input-group-prepend input-group-sm points-input-group">
+                        <button class="btn btn-secondary btn-sm modifier-buttons" style="border-top-right-radius: 0; border-bottom-right-radius: 0; box-shadow: none;" id="decreaseButton${index}" onclick="decreasePoints(this.id)">-</button>
+                        <input type="number" class="points-input-field" style="border-radius: 0; height: 30px; outline: none;" disabled value="0" id="pointsInput${index}">
+                        <button class="btn btn-primary btn-sm modifier-buttons" style="border-top-left-radius: 0; border-bottom-left-radius: 0; box-shadow: none;" id="increaseButton${index}" onclick="increasePoints(this.id)">+</button>
+                    </div>
+                </div>`
+
+                index++;
             });
-
-            console.log(lastGreenStampTime);
-
-            studentsHtml +=
-            `<div class="input-group-prepend student-item">
-                <div class="studentName studentNameHover" onclick="loadStudentProfile(this.id)" id="student${index}" studentnumber="${student.StudentNumber}"><strong>${student.LastName + ' ' + student.FirstName}</strong> (${student.StudentNumber} - ${student.TotalPoints} points)</div>
-                <div class="input-group-prepend input-group-sm points-input-group">
-                    <button class="btn btn-secondary btn-sm modifier-buttons" style="border-top-right-radius: 0; border-bottom-right-radius: 0; box-shadow: none;" id="decreaseButton${index}" onclick="decreasePoints(this.id)">-</button>
-                    <input type="number" class="points-input-field" style="border-radius: 0; height: 30px; outline: none;" disabled value="0" id="pointsInput${index}">
-                    <button class="btn btn-primary btn-sm modifier-buttons" style="border-top-left-radius: 0; border-bottom-left-radius: 0; box-shadow: none;" id="increaseButton${index}" onclick="increasePoints(this.id)">+</button>
-                </div>
-            </div>`
-
-            index++;
         });
 
-        // Load students into page
-        writeToElement(`year${yearGroup}-homeroom-students`, studentsHtml);
+        // Hide page loader when students are loaded in
         hideElement('navbar-loader');
     });
 }

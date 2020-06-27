@@ -15,8 +15,8 @@ function getLowestPoints() {
     var selectedThreshold = e.options[e.selectedIndex].value;
 
     // Get year group dropdown selection
-    // var e = document.getElementById('cohortLowestDropdown');
-    // var selectedYearGroup = e.options[e.selectedIndex].value;
+    var e = document.getElementById('cohortLowestDropdown');
+    var selectedYearGroup = e.options[e.selectedIndex].value;
 
     var lowPointsHTML = '';
     var index = 0;
@@ -31,13 +31,17 @@ function getLowestPoints() {
                     lowPointsHTML += `<div class="alert alert-primary" style="font-size: 14px; margin-bottom: 4px; padding: 8px; cursor: hand;" onclick="loadStudentProfile(this.id)" id="logItem${index}" studentNumber="${student.StudentNumber}"><strong>${student.LastName} ${student.FirstName}</strong> (${student.StudentNumber}) - ${student.TotalPoints} points</div>`;
                 }
             } else {
-                lowPointsHTML += `<div class="alert alert-primary" style="font-size: 14px; margin-bottom: 4px; padding: 8px; cursor: hand;" onclick="loadStudentProfile(this.id)" id="logItem${index}" studentNumber="${student.StudentNumber}"><strong>${student.LastName} ${student.FirstName}</strong> (${student.StudentNumber}/${student.YearGroup}) - ${student.TotalPoints} points</div>`;
+                if (student.YearGroup == selectedYearGroup) {
+                    lowPointsHTML += `<div class="alert alert-primary" style="font-size: 14px; margin-bottom: 4px; padding: 8px; cursor: hand;" onclick="loadStudentProfile(this.id)" id="logItem${index}" studentNumber="${student.StudentNumber}"><strong>${student.LastName} ${student.FirstName}</strong> (${student.StudentNumber}/${student.YearGroup}) - ${student.TotalPoints} points</div>`;
+                } else if (selectedYearGroup == 'All') {
+                    lowPointsHTML += `<div class="alert alert-primary" style="font-size: 14px; margin-bottom: 4px; padding: 8px; cursor: hand;" onclick="loadStudentProfile(this.id)" id="logItem${index}" studentNumber="${student.StudentNumber}"><strong>${student.LastName} ${student.FirstName}</strong> (${student.StudentNumber}/${student.YearGroup}) - ${student.TotalPoints} points</div>`;
+                }
             }
         }
 
         index++;
     });
 
-    hideElement('lowestPoints-Loader');
+    hideElement('lowestpoints-loader');
     writeToElement('lowestPointsList', lowPointsHTML);
 }

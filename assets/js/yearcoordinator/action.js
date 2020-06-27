@@ -12,6 +12,9 @@ function getMerits() {
     var e = document.getElementById('meritsSelection');
     var selectedMerit = e.options[e.selectedIndex].value;
 
+    showElement('merits-loader');
+
+    // Clear existing values
     writeToElement('meritsList', '');
     
     studentMerits.forEach(merit => {
@@ -24,9 +27,9 @@ function getMerits() {
                 document.getElementById('meritsList').innerHTML += `<div class="alert alert-primary points-fields list-item" style="font-size: 14px; margin-bottom: 4px; padding: 8px;" id="${merit.StudentNumber}" meritId="${merit.MeritID}" onclick="unactionMerit(${merit.StudentNumber})"><strong>${merit.LastName} ${merit.FirstName}</strong> (${merit.StudentNumber}) - ${merit.Merit}</div>`;
             }
         }
-    })
+    });
 
-    hideElement('merits-Loader');
+    hideElement('merits-loader');
 }
 
 function actionMerit(studentNumber) {

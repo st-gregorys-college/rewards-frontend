@@ -41,7 +41,7 @@ firebase.auth().onAuthStateChanged(user => {
 });
 
 function loggingIn() {
-    writeToElement('logging-in-message', 'Signing into account...');
+    writeToElement('logging-in-message', 'Signing in...');
     writeAuditLog(`User has logged into dashboard`, getUser());
     loginAuthRedirection();
 }

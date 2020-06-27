@@ -136,10 +136,15 @@
                             </div>
                         </div>
                         <div class="card-body">
-                            <div class="loader" id="lowestPoints-Loader"></div>
+
+                            <!-- Linear Progress Bar -->
+                            <div class="linear-progress-material" id="lowestpoints-loader" style="margin-top: -20px; margin-left: -20px; margin-right: -40px; width: 1000px;">
+                                <div class="bar bar1"></div>
+                                <div class="bar bar2"></div>
+                            </div>
 
                             <div id="lowestPointsList" style="max-height: 850px; overflow-y: scroll;"></div>
-                        </div>
+                        </div>``
                     </div>
                 </div>
             </div>
@@ -151,6 +156,18 @@
                     <!-- Highest Points Card -->
                     <div class="card card-panel text-dark" style="margin: 0; height: 100%;">
                         <div class="card-header card-title">Awards Earned
+                            <div class="card-dropdown">
+                                <select id="meritsYearGroupDropdown" class="button-box-shadow" onchange="getMerits()" style="display: none;">
+                                    <option value="All">All Students</option>
+                                    <option value="7">Year 7</option>
+                                    <option value="8">Year 8</option>
+                                    <option value="9">Year 9</option>
+                                    <option value="10">Year 10</option>
+                                    <option value="11">Year 11</option>
+                                    <option value="12">Year 12</option>
+                                </select>
+                            </div>
+
                             <div class="card-dropdown" id="cohortAwardsDropdown">
                                 <select id="meritsSelection" class="button-box-shadow" onchange="getMerits()">
                                     <option value="unactioned">Unactioned</option>
@@ -159,7 +176,12 @@
                             </div>
                         </div>
                         <div class="card-body">
-                            <div class="loader" id="merits-Loader"></div>
+                            <!-- Linear Progress Bar -->
+                            <div class="linear-progress-material" id="merits-loader" style="margin-top: -20px; margin-left: -20px; margin-right: -40px; width: 1000px;">
+                                <div class="bar bar1"></div>
+                                <div class="bar bar2"></div>
+                            </div>
+
                             <div id="meritsList" style="overflow-y: scroll; max-height: 850px;"></div>
                         </div>
                     </div>

@@ -26,8 +26,15 @@ function getStudents() {
 
         // Sort array via student last names
         allStudents.sort(sortArrayByKey('LastName'));
-    });
 
+        // Check if the user is an administrator
+        if (userYearGroup == 'All') {
+            showElement('cohortLowestDropdown');
+        } else {
+            hideElement('cohortLowestDropdown');
+        }
+    });
+    
     getStudentMerits();
 }
 
