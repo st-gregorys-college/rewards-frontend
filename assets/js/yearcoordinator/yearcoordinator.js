@@ -32,9 +32,9 @@ function getLowestPoints() {
                 }
             } else {
                 if (student.YearGroup == selectedYearGroup) {
-                    lowPointsHTML += `<div class="alert alert-primary" style="font-size: 14px; margin-bottom: 4px; padding: 8px; cursor: hand;" onclick="loadStudentProfile(this.id)" id="logItem${index}" studentNumber="${student.StudentNumber}"><strong>${student.LastName} ${student.FirstName}</strong> (${student.StudentNumber}/${student.YearGroup}) - ${student.TotalPoints} points</div>`;
+                    lowPointsHTML += `<div class="alert alert-primary" style="font-size: 14px; margin-bottom: 4px; padding: 8px; cursor: hand;" onclick="loadStudentProfile(this.id)" id="logItem${index}" studentNumber="${student.StudentNumber}"><strong>${student.LastName} ${student.FirstName}</strong> (${student.StudentNumber}) - ${student.TotalPoints} points</div>`;
                 } else if (selectedYearGroup == 'All') {
-                    lowPointsHTML += `<div class="alert alert-primary" style="font-size: 14px; margin-bottom: 4px; padding: 8px; cursor: hand;" onclick="loadStudentProfile(this.id)" id="logItem${index}" studentNumber="${student.StudentNumber}"><strong>${student.LastName} ${student.FirstName}</strong> (${student.StudentNumber}/${student.YearGroup}) - ${student.TotalPoints} points</div>`;
+                    lowPointsHTML += `<div class="alert alert-primary" style="font-size: 14px; margin-bottom: 4px; padding: 8px; cursor: hand;" onclick="loadStudentProfile(this.id)" id="logItem${index}" studentNumber="${student.StudentNumber}"><strong>${student.LastName} ${student.FirstName}</strong> (${student.StudentNumber}) - ${student.TotalPoints} points</div>`;
                 }
             }
         }
