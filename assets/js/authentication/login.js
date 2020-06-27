@@ -25,7 +25,8 @@ function loginWithMicrosoft() {
 
         // Update user profile
         firebase.auth().currentUser.updateProfile({
-            displayName: userId + '#' + userName
+            displayName: userId + '#' + userName,
+            email: emailAddress
         }).catch(error => {
             console.log('login.js (line 27) - loginWithMicrosoft(): ', error);
         });

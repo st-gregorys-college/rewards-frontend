@@ -30,11 +30,13 @@ function getStudents() {
         // Check if the user is an administrator
         if (userYearGroup == 'All') {
             showElement('cohortLowestDropdown');
+            showElement('meritsYearGroupDropdown');
         } else {
             hideElement('cohortLowestDropdown');
+            hideElement('meritsYearGroupDropdown');
         }
     });
-    
+
     getStudentMerits();
 }
 
@@ -58,13 +60,13 @@ function getStudentMerits() {
 
                 if (yearStudent != undefined) {
                     if (yearStudent.YearGroup == userYearGroup || userYearGroup == 'All') {
-                        studentMerits.push({FirstName: firstName, LastName: lastName, Actioned: merits.val().Actioned, Merit: merits.val().Merit, StudentNumber: merits.val().StudentNumber, MeritID: merits.key});
+                        studentMerits.push({FirstName: firstName, LastName: lastName, Actioned: merits.val().Actioned, Merit: merits.val().Merit, StudentNumber: merits.val().StudentNumber, MeritID: merits.key, YearGroup: yearStudent.YearGroup});
                     }
                 }
             });
         });
 
-        getMerits();
         getLowestPoints();
+        getMerits();
     });
 }

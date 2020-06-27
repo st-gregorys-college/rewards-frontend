@@ -12,19 +12,31 @@ function getMerits() {
     var e = document.getElementById('meritsSelection');
     var selectedMerit = e.options[e.selectedIndex].value;
 
+    var meritDropdownElement = document.getElementById('meritsYearGroupDropdown');
+    var selectedMeritsYearGroup = meritDropdownElement.options[meritDropdownElement.selectedIndex].value;
+
+    console.log(selectedMeritsYearGroup);
+
     showElement('merits-loader');
 
     // Clear existing values
     writeToElement('meritsList', '');
     
     studentMerits.forEach(merit => {
+        var meritType = merit.Merit.substring(merit.Merit.length - 6, merit.Merit);
+        var meritColour = (meritType == 'Blue') ?  '#7CB6E1' : (meritType == 'White') ? '#ffffff' : (meritType == 'Maroon') ? '#820024' : '';
+
         if (selectedMerit == 'unactioned') {
             if (merit.Actioned == false) {
-                document.getElementById('meritsList').innerHTML += `<div class="alert alert-primary points-fields list-item" style="font-size: 14px; margin-bottom: 4px; padding: 8px;" id="${merit.StudentNumber}" meritId="${merit.MeritID}" onclick="actionMerit(${merit.StudentNumber})"><strong>${merit.LastName} ${merit.FirstName}</strong> (${merit.StudentNumber}) - ${merit.Merit}</div>`;
+                if (merit.YearGroup == selectedMeritsYearGroup || selectedMeritsYearGroup == 'All') {
+                    document.getElementById('meritsList').innerHTML += `<div class="alert alert-primary points-fields list-item" style="font-size: 14px; margin-bottom: 4px; padding: 8px;" id="${merit.StudentNumber}" meritId="${merit.MeritID}" onclick="actionMerit(${merit.StudentNumber})"><strong>${merit.LastName} ${merit.FirstName}</strong> (${merit.StudentNumber}) - ${merit.Merit}<div style="float: right; border-radius: 50%; background-color: ${meritColour}; padding: 10px;"></div></div>`;
+                }
             }
         } else if (selectedMerit == 'actioned') {
             if (merit.Actioned) {
-                document.getElementById('meritsList').innerHTML += `<div class="alert alert-primary points-fields list-item" style="font-size: 14px; margin-bottom: 4px; padding: 8px;" id="${merit.StudentNumber}" meritId="${merit.MeritID}" onclick="unactionMerit(${merit.StudentNumber})"><strong>${merit.LastName} ${merit.FirstName}</strong> (${merit.StudentNumber}) - ${merit.Merit}</div>`;
+                if (merit.YearGroup == selectedMeritsYearGroup || selectedMeritsYearGroup == 'All') {
+                    document.getElementById('meritsList').innerHTML += `<div class="alert alert-primary points-fields list-item" style="font-size: 14px; margin-bottom: 4px; padding: 8px;" id="${merit.StudentNumber}" meritId="${merit.MeritID}" onclick="unactionMerit(${merit.StudentNumber})"><strong>${merit.LastName} ${merit.FirstName}</strong> (${merit.StudentNumber}) - ${merit.Merit}<div style="float: right; border-radius: 50%; background-color: ${meritColour}; padding: 10px;"></div></div>`;
+                }
             }
         }
     });
