@@ -10,6 +10,7 @@
 
 var homeroomCode = '';
 var yearGroup = '';
+var numberOfElements = 0;
 
 const pointsThreshold = 50;
 
@@ -37,6 +38,9 @@ function homeroomButtonClick(homeroomId) {
             homeroomStudents[i] = {FirstName: element.val().Name.substring(0, element.val().Name.indexOf(' ')), LastName: element.val().Name.substring(element.val().Name.indexOf(' '), element.val().Name.length), StudentNumber: element.val().StudentNumber, TotalPoints: element.val().TotalPoints};
             i++;
         });
+
+        // Get the number of students in the selected homeroom
+        numberOfStudents = i;
 
         homeroomStudents.sort(sortArrayByKey('LastName'));
 
@@ -79,10 +83,11 @@ function homeroomButtonClick(homeroomId) {
                         }
                     });
                 }
-                
+
                 var lastGreenStampTime = (currentGreenStamps.length != 0) ? currentGreenStamps[currentGreenStamps.length - 1] : 'N/A';
 
                 document.getElementById(`year${yearGroup}-homeroom-students`).innerHTML +=
+
                 `<div class="input-group-prepend student-item">
                     <div style="position: relative; padding: 10px;">    
                         <div class="studentName studentNameHover" onclick="loadStudentProfile(this.id)" id="student${index}" studentnumber="${student.StudentNumber}"><strong>${student.LastName + ' ' + student.FirstName}</strong> (${student.StudentNumber} - ${student.TotalPoints} points)</div>
@@ -117,14 +122,11 @@ function decreasePoints(elementID) {
     }
 
     if (points == 1) {
-
         var totalNumberOfGreenStamps = 0;
-        //We end up getting the number of elements and because there are 2 extra divs in each div we divide by 3 and then -1 to get 0 index
-        var numberOfElements = (document.getElementById(`year${yearGroup}-homeroom-students`).getElementsByTagName('div').length) / 3 - 1;
 
-        while (totalNumberOfGreenStamps == 0 && numberOfElements >= 0) {
-            totalNumberOfGreenStamps += parseInt(document.getElementById(`pointsInput${numberOfElements}`).value)
-            numberOfElements--
+        // Get the total number of green stamps
+        for (i = 0; i < numberOfStudents; i++) {
+            totalNumberOfGreenStamps += parseInt(document.getElementById(`pointsInput${i}`).value);
         }
 
         if (totalNumberOfGreenStamps == 0) {
