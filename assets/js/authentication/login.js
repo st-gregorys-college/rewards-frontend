@@ -21,11 +21,9 @@ function loginWithMicrosoft() {
         var emailAddress = result.additionalUserInfo.profile.userPrincipalName;
         var userName = `${result.additionalUserInfo.profile.givenName} ${result.additionalUserInfo.profile.surname}`;
 
-        var userId = emailAddress.substring(0, emailAddress.indexOf('@'));
-
         // Update user profile
         firebase.auth().currentUser.updateProfile({
-            displayName: userId + '#' + userName,
+            displayName: userName,
             email: emailAddress
         }).catch(error => {
             console.log('login.js (line 27) - loginWithMicrosoft(): ', error);

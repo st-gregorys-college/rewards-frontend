@@ -45,6 +45,9 @@ function checkAuthentication() {
                             writeAuditLog(`User tried to access year coordinator page`, getUser());
                             disableUser(getUser());
                             redirectUser('/');
+
+                        } else if (getWindowTitle() == 'St Greg\'s Rewards - Profile') {
+
                         }
 
                     } else {
@@ -82,6 +85,7 @@ function checkAuthentication() {
                             
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
                             getStudents();
+
                         }
                     
                         showElement('yearcoordinator-link');
@@ -171,6 +175,9 @@ function checkAuthentication() {
                 getYearGroupTotals();
                 getRecentPoints();
                 
+            } else if (getWindowTitle() == 'St Greg\'s Rewards - Profile') {
+                loadUserName();
+                getUserProfile();
             }
 
             loadAvatar();

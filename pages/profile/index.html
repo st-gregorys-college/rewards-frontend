@@ -29,6 +29,10 @@
         <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
         <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
 
+         <!-- Chart-JS -->
+         <script src="https://cdn.jsdelivr.net/npm/chart.js@2.8.0"></script>
+         <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@0.7.0"></script>
+
         <!-- Local Styles -->
         <link rel="stylesheet" href="/assets/css/style.css">
         <link rel="stylesheet" href="style.css">
@@ -97,6 +101,40 @@
             <div class="bar bar1"></div>
             <div class="bar bar2"></div>
         </div>
+
+        <div class="wrapper">
+            <div class="card">
+                <div class="card-header" style="font-weight: 600;" id="header">
+                    
+                </div>
+                <div class="card-body">
+                    <div id="profileModal" class="modal-body">
+                        <div id="profile-picture-container">
+                            <img id="profile-picture"></img>
+                        </div>
+
+                        <div id="profile-data">
+                            <p id="profile-name" style="font-size: 15px; margin-bottom: 2px; font-weight: 600; margin-top: -2px;"></p>
+                            <p id="profile-currentmerits" style="font-size: 13px; margin-bottom: 2px;"></p>
+                            <p id="profile-points" style="font-size: 13px; margin-bottom: 2px;"></p>
+                        </div>
+
+                        <div id="profileChartContainer">                   
+                            <canvas id="profileChart"></canvas>
+                        </div>
+
+                        <div id="history">
+                            <div class="row">
+                                <div class="col-3 sub-title truncate no-padding" style="font-weight: 600">Staff Member</div>
+                                <div class="col-4 sub-title truncate no-padding" style="font-weight: 600">Reason</div>
+                                <div class="col-5 sub-title truncate no-padding" style="font-weight: 600">Time</div>
+                            </div>
+                            <div id="profile-points-list" class="row"></div>
+                        </div>
+                    </div>
+                </div>                
+            </div>
+        </div>
     
         <!-- Logout Modal Trigger -->
         <button style="display: none" id="logoutModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#logoutModal">Launch Modal</button>
@@ -144,7 +182,13 @@
          <script src="/assets/js/global/user.js"></script>
          <script src="/assets/js/global/logging.js"></script>
 
+         <script src="/assets/js/charts/config.js"></script>
+         <script src="/assets/js/charts/data.js"></script>
+         <script src="/assets/js/charts/profile.js"></script>
+
          <script src="/assets/js/authentication/redirect.js"></script>
          <script src="/assets/js/authentication/auth.js"></script>
+
+         <script src="/assets/js/profile/config.js"></script>
      </body>
  </html>

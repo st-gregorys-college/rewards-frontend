@@ -111,6 +111,7 @@ function redeemRewardConfirmed() {
     })
 
     // Create a log when a student redeems a reward
+    // getusername is different now - change it
     firebase.database().ref(`Logs/Redeemed_Rewards/${getUser()}`).push({
         Time: getDate(),
         Name: getUserName(),
