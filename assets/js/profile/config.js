@@ -43,9 +43,9 @@ function getUserProfile() {
                 logReason = (log.Reason == 'Green Stamp') ? `${log.val().Reason} x${log.val().Points}` : log.val().Reason;
 
                 document.getElementById('profile-points-list').innerHTML = `
-                    <div class="col-3 truncate no-padding">${log.val().Staff}</div>
+                    <div class="col-5 truncate no-padding">${log.val().Staff}</div>
                     <div class="col-4 truncate no-padding">${logReason}</div>
-                    <div class="col-5 truncate no-padding">${log.val().Time.substring(0, 24)}</div>
+                    <div class="col-3 truncate no-padding">${log.val().Time.substring(0, 24)}</div>
                 `
                 + existingHTML;                
             });
@@ -61,8 +61,6 @@ function getUserProfile() {
             var otherTotal = 0;
 
             logs.forEach(log => {
-                // Separate points for graph
-                var logReason = log.val().Reason;
 
                 // Sort each log item depending on their the reason points
                 if (logReason == 'Positive Merit') {
@@ -78,20 +76,23 @@ function getUserProfile() {
                 if ((log.val().Points).toString().includes('.')) {
                     parseFloat(otherTotal) - 0.5;
                 }
+
+                // Separate points for graph
+                var logReason = log.val().Reason;
                 
                 var existingHTML = document.getElementById('profile-points-list').innerHTML;
 
                 logReason = (log.val().Reason == 'Green Stamp') ? `${log.val().Reason} x${log.val().Points}` : log.val().Reason;
 
                 document.getElementById('profile-points-list').innerHTML = `
-                    <div class="col-3 truncate no-padding">${log.val().Staff}</div>
+                    <div class="col-5 truncate no-padding">${log.val().Student} (${log.val().StudentNumber})</div>
                     <div class="col-4 truncate no-padding">${logReason}</div>
-                    <div class="col-5 truncate no-padding">${log.val().Time.substring(0, 24)}</div>
+                    <div class="col-3 truncate no-padding">${log.val().Time.substring(0, 10)} - ${log.val().Time.substring(16, 21)}</div>
                 `
                 + existingHTML;                
             });
 
-            updateProfileChart(positiveMeritTotal, greenStampTotal, otherTotal);
+            updateProfileChart(parseInt(positiveMeritTotal), parseInt(greenStampTotal), parseInt(otherTotal));
             loadProfile(positiveMeritTotal, greenStampTotal, otherTotal);
         });
     }
@@ -106,7 +107,7 @@ function loadProfile(positiveMeritTotal, greenStampTotal, otherTotal) {
             var ProfilePicture = (snapshot.val().profileUrl) ? snapshot.val().profileUrl : '../../assets/img/user.png';
             var CurrentMerits = (snapshot.val().TotalAwards) ? snapshot.val().TotalAwards : 'No Awards';
 
-            var Points = parseInt(positiveMeritTotal) + parseInt(greenStampTotal) + parseInt(otherTotal)
+            var Points = parseInt(positiveMeritTotal) + parseInt(greenStampTotal) + parseInt(otherTotal);
     
             writeToElement('profile-name', NameLine);
             writeToElement('profile-points', '<strong>Points: </strong>' + Points);
@@ -116,15 +117,14 @@ function loadProfile(positiveMeritTotal, greenStampTotal, otherTotal) {
         });
     } else {
         firebase.database().ref(`Users/Staff/${getUser()}/`).once('value', snapshot => {
-            var NameLine = `${snapshot.val().Name} (${snapshot.val().StudentNumber})`;
-            var ProfilePicture = (snapshot.val().profileUrl) ? snapshot.val().profileUrl : '../../assets/img/user.png';
-    
-            var Points = parseInt(positiveMeritTotal) + parseInt(greenStampTotal) + parseInt(otherTotal)
+            var NameLine = snapshot.key.toUpperCase();
+            var ProfileInitials = NameLine.substring(0, 2);
+
+            var Points = parseInt(positiveMeritTotal) + parseInt(greenStampTotal) + parseInt(otherTotal);
 
             writeToElement('profile-name', NameLine);
-            writeToElement('profile-points', '<strong>Points: </strong>' + Points);
-        
-            document.getElementById('profile-picture').setAttribute('src', ProfilePicture);
+            writeToElement('profile-points', `<strong>Points Awarded: </strong>${Points}`);
+            writeToElement('profile-picture', ProfileInitials);
         });
     }
 }
