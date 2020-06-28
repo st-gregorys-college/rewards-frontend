@@ -69,38 +69,8 @@ function homeroomButtonClick(homeroomId) {
 
         // Load all students into html
         homeroomStudents.forEach(student => {
-            firebase.database().ref(`Logs/Students/${student.StudentNumber}`).once('value', logs => {
-                var currentGreenStamps = [];
-                
-                if (logs.val()) {
-
-                    // Iterate through each log
-                    logs.forEach(log => {
-
-                        // Get the last time a student was rewarded a green stamp
-                        if (log.val().Reason.includes('Green Stamp')) {
-                            currentGreenStamps.push(log.val().Time.substring(0, 10));
-                        }
-                    });
-                }
-
-                var lastGreenStampTime = (currentGreenStamps.length != 0) ? currentGreenStamps[currentGreenStamps.length - 1] : 'N/A';
-
-                document.getElementById(`year${yearGroup}-homeroom-students`).innerHTML +=
-
-                `<div class="input-group-prepend student-item">
-                    <div style="position: relative; padding: 10px;">    
-                        <div class="studentName studentNameHover" onclick="loadStudentProfile(this.id)" id="student${index}" studentnumber="${student.StudentNumber}"><strong>${student.LastName + ' ' + student.FirstName}</strong> (${student.StudentNumber} - ${student.TotalPoints} points)</div>
-                        <div style="font-size: 12px; cursor: default;"><strong>Last Received: </strong>${lastGreenStampTime}</div>
-                    </div>
-                    <div class="input-group-prepend input-group-sm points-input-group">
-                        <button class="btn btn-secondary btn-sm modifier-buttons" style="border-top-right-radius: 0; border-bottom-right-radius: 0; box-shadow: none;" id="decreaseButton${index}" onclick="decreasePoints(this.id)">-</button>
-                        <input type="number" class="points-input-field" style="border-radius: 0; height: 30px; outline: none;" disabled value="0" id="pointsInput${index}">
-                        <button class="btn btn-primary btn-sm modifier-buttons" style="border-top-left-radius: 0; border-bottom-left-radius: 0; box-shadow: none;" id="increaseButton${index}" onclick="increasePoints(this.id)">+</button>
-                    </div>
-                </div>`
-
-                index++;
+            firebase.database().ref(`Logs/Students/${student.StudentNumber}`).orderByChild('Reason').equalTo('Green Stamp').once('value', logs => {
+                console.log(logs.val())
             });
         });
 
@@ -194,7 +164,7 @@ function saveChanges(homeroomStudents) {
                         Student: snapshot.val().Name,
                         Points: element.Points,
                         Time: getDate(),
-                        Reason: 'Green Stamp x' + element.Points,
+                        Reason: 'Green Stamp',
                         StudentNumber: snapshot.val().StudentNumber
                     };
 

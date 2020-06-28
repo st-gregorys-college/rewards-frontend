@@ -85,7 +85,7 @@ function getRecentPoints() {
             logs.forEach(log => {
 
                 // Tally up total points for each category
-                if (log.val().Reason.substring(0, 11) == 'Green Stamp') {
+                if (log.val().Reason == 'Green Stamp') {
                         totalGreenStamp += parseInt(log.val().Points);
 
                 } else if (log.val().Reason == "Positive Merit") {
@@ -134,8 +134,10 @@ function getRecentPoints() {
 
                     var Time = `${Day} ${Month} - ${shortTime}`;
 
+                    var logReason = (log.Reason == 'Green Stamp') ? `${log.Reason} x${log.Points}` : log.Reason;
+
                     writeToElement(`last10Points-${index}-RecordedBy`, Staff);
-                    writeToElement(`last10Points-${index}-Reason`, Reason);
+                    writeToElement(`last10Points-${index}-Reason`, logReason);
                     writeToElement(`last10Points-${index}-Time`, Time);
 
                     // Show last ten points item

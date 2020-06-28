@@ -419,7 +419,7 @@ function loadStudentProfile(id) {
                     if (logReason == 'Positive Merit') {
                         positiveMeritTotal += positiveMeritWorth;
 
-                    } else if (logReason.substring(0,11) == 'Green Stamp') {
+                    } else if (logReason == 'Green Stamp') {
                         greenStampTotal += parseInt(log.val().Points);
 
                     } else {
@@ -432,9 +432,11 @@ function loadStudentProfile(id) {
                     
                     var existingHTML = document.getElementById('profile-points-list').innerHTML;
 
+                    logReason = (log.val().Reason == 'Green Stamp') ? `${log.val().Reason} x${log.val().Points}` : log.val().Reason;
+
                     document.getElementById('profile-points-list').innerHTML = `
                         <div class="col-3 truncate no-padding">${log.val().Staff}</div>
-                        <div class="col-4 truncate no-padding">${log.val().Reason}</div>
+                        <div class="col-4 truncate no-padding">${logReason}</div>
                         <div class="col-5 truncate no-padding">${log.val().Time.substring(0, 24)}</div>
                     `
                     + existingHTML;
