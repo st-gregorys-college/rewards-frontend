@@ -248,7 +248,8 @@ function addYearCoordinator() {
 
     if (username != '' && yearGroup != '') {
         firebase.database().ref(`Users/Staff/${username}`).update({
-            YearCoordinator: yearGroup
+            YearCoordinator: yearGroup,
+            isAdministrator: false
         }).then(() => {
             writeAuditLog(`User added ${username} to the yearcoordinator group`, getUser());
         });
@@ -292,7 +293,8 @@ function enableUserAccount(user) {
 function addStudentServicesStaff(user) {
     if (user != '') {
         firebase.database().ref(`Users/Staff/${user}`).update({
-            StudentServices: true
+            StudentServices: true,
+            isAdministrator: false
         });
     }
 }

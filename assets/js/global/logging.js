@@ -9,7 +9,7 @@
 //!  ------------------------------------------------------------------------------------------ 
 
 function writeAuditLog(message, user) {
-    if (getLocalStorageItem('temporaryUser') === null && getUser() != 'training05' && getUser() == 'rbisset') {
+    if (getLocalStorageItem('temporaryUser') === null && getUser() != 'training05' && getUser() != 'rbisset' && getUser() != '63895') {
         var LogMessage = message + '.';
         var LogUser = user;
         var LogTime = Date.now();
