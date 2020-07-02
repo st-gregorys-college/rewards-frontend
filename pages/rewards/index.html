@@ -29,6 +29,10 @@
         <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
         <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
 
+        <!-- GridStack -->
+        <script src="https://cdn.jsdelivr.net/npm/gridstack@1.1.1/dist/gridstack.all.js"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gridstack@1.1.1/dist/gridstack.min.css" />
+
         <!-- Local Styles -->
         <link rel="stylesheet" href="/assets/css/style.css">
         <link rel="stylesheet" href="style.css">
@@ -107,178 +111,245 @@
         </div>
     
         <!-- Rewards Wrapper -->
-        <div class="wrapper">
+        <div class="grid-stack" data-gs-animate="true">
 
-            <!-- Rewards Items -->
-            <div class="card rewards-cards" style="color: white; background-color: #edae12; text-shadow: 1px 1px 5px #333;">
-                <div class="card-body">
-                    <h5 class="card-title">VIP Gold Card</h5>
-                    <p class="card-text text-strong">1000 points</p>
-                </div>
-                <div class="card-body" style="margin-bottom: 0px; padding-bottom: 0;">
-                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('VIP Gold Card')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
-                </div>
-            </div>   
-
-            <div class="card rewards-cards">
-                <div class="card-body">
-                    <h5 class="card-title rewards-card-title">$5 Canteen Voucher</h5>
-                    <p class="card-text text-strong">75 points</p>
-                </div>
-                <div class="card-body">
-                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('$5 Canteen Voucher')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+            <!-- Rewards Grid Item -->
+            <div class="grid-stack-item" data-gs-width="3" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+                    <div class="card rewards-cards">
+                        <div class="card-body">
+                            <h5 class="card-title">VIP Gold Card</h5>
+                            <p class="card-text text-strong">1000 points</p>
+                            <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('vip-gold-card')">Redeem</button>
+                            <button type="button" class="info-button" onclick="rewardDescription('vip-gold-card')">?</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="card rewards-cards">
-                <div class="card-body">
-                    <h5 class="card-title rewards-card-title">College Logo Sticker</h5>
-                    <p class="card-text text-strong">50 points</p>
-                </div>
-                <div class="card-body">
-                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('College Laptop Sticker')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+
+            <!-- Rewards Grid Item -->
+            <div class="grid-stack-item" data-gs-width="3" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+                    <div class="card rewards-cards">
+                        <div class="card-body">
+                            <h5 class="card-title">$5 Canteen Voucher</h5>
+                            <p class="card-text text-strong">75 points</p>
+                            <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('$5-canteen-voucher')">Redeem</button>
+                            <button type="button" class="info-button" onclick="rewardDescription('$5-canteen-voucher')">?</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="card rewards-cards">
-                <div class="card-body">
-                    <h5 class="card-title rewards-card-title">Canteen Line Pass (1 week)</h5>
-                    <p class="card-text text-strong">60 points</p>
-                </div>
-                <div class="card-body">
-                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('Canteen Line Pass (1 week)')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
-                </div>
-            </div>
-
-            <div class="card rewards-cards">
-                <div class="card-body">
-                    <h5 class="card-title rewards-card-title">Menu Log Lunch</h5>
-                    <p class="card-text text-strong">200 points</p>
-                </div>
-                <div class="card-body">
-                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('Menu Log Lunch')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+            <!-- Rewards Grid Item -->
+            <div class="grid-stack-item" data-gs-width="3" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+                    <div class="card rewards-cards">
+                        <div class="card-body">
+                            <h5 class="card-title">St Greg's Logo Sticker</h5>
+                            <p class="card-text text-strong">50 points</p>
+                            <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('st-gregs-logo-sticker')">Redeem</button>
+                            <button type="button" class="info-button" onclick="rewardDescription('st-gregs-logo-sticker')">?</button>
+                            
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="card rewards-cards">
-                <div class="card-body">
-                    <h5 class="card-title rewards-card-title">$2 Printing Credits</h5>
-                    <p class="card-text text-strong">40 points</p>
-                </div>
-                <div class="card-body">
-                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('$2 Printing Credits')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
-                </div>
-            </div>
-
-            <div class="card rewards-cards">
-                <div class="card-body">
-                    <h5 class="card-title rewards-card-title">200 House points</h5>
-                    <p class="card-text text-strong">200 points</p>
-                </div>
-                <div class="card-body">
-                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('200 House points')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+            <!-- Rewards Grid Item -->
+            <div class="grid-stack-item" data-gs-width="3" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+                    <div class="card rewards-cards">
+                        <div class="card-body">
+                            <h5 class="card-title">Canteen Line Pass - 1 Week</h5>
+                            <p class="card-text text-strong">60 points</p>
+                            <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('canteen-line-pass-1-week')">Redeem</button>
+                            <button type="button" class="info-button" onclick="rewardDescription('canteen-line-pass-1-week')">?</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="card rewards-cards">
-                <div class="card-body"> 
-                    <h5 class="card-title rewards-card-title">St Greg's Stationary</h5>
-                    <p class="card-text text-strong">75 points</p>
-                </div>
-                <div class="card-body">
-                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('St Gregs Stationary')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
-                </div>
-            </div>
-
-            <div class="card rewards-cards">
-                <div class="card-body">
-                    <h5 class="card-title rewards-card-title">Vintage College Pin</h5>
-                    <p class="card-text text-strong">500 points</p>
-                </div>
-                <div class="card-body">
-                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('College Blazer Pin')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+            <!-- Rewards Grid Item -->
+            <div class="grid-stack-item" data-gs-width="3" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+                    <div class="card rewards-cards">
+                        <div class="card-body">
+                            <h5 class="card-title">Menu Log Lunch</h5>
+                            <p class="card-text text-strong">200 points</p>
+                            <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('menu-log-lunch')">Redeem</button>
+                            <button type="button" class="info-button" onclick="rewardDescription('menu-log-lunch')">?</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="card rewards-cards">
-                <div class="card-body">
-                    <h5 class="card-title rewards-card-title">St Greg's Water Bottle</h5>
-                    <p class="card-text text-strong">175 points</p>
-                </div>
-                <div class="card-body">
-                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('St Gregs College Water Bottle')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
-                </div>
-            </div>
-
-            <div class="card rewards-cards">
-                <div class="card-body">
-                    <img class="rewards-images" id="reward-headphones">
-                    <h5 class="card-title rewards-card-title">Wireless Headphones</h5>
-                    <p class="card-text text-strong">250 points</p>
-                </div>
-                <div class="card-body">
-                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('Wireless Headphones')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+            <!-- Rewards Grid Item -->
+            <div class="grid-stack-item" data-gs-width="3" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+                    <div class="card rewards-cards">
+                        <div class="card-body">
+                            <h5 class="card-title">$2 Printing Credits</h5>
+                            <p class="card-text text-strong">40 points</p>
+                            <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('$2-printing-credits')">Redeem</button>
+                            <button type="button" class="info-button" onclick="rewardDescription('$2-printing-credits')">?</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="card rewards-cards">
-                <div class="card-body">
-                    <h5 class="card-title rewards-card-title">College Vintage Rugby Jersey</h5>
-                    <p class="card-text text-strong">750 points</p>
-                </div>
-                <div class="card-body">
-                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('College Vintage Rugby Jersey')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
-                </div>
-            </div>
-
-            <div class="card rewards-cards">
-                <div class="card-body">
-                    <h5 class="card-title rewards-card-title">St Greg's Sports Equipment</h5>
-                    <p class="card-text text-strong">1000 points</p>
-                </div>
-                <div class="card-body">
-                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('St Gregs Sports Equipment')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+            <!-- Rewards Grid Item -->
+            <div class="grid-stack-item" data-gs-width="3" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+                    <div class="card rewards-cards">
+                        <div class="card-body">
+                            <h5 class="card-title">200 House Points</h5>
+                            <p class="card-text text-strong">200 points</p>
+                            <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('200-house-points')">Redeem</button>
+                            <button type="button" class="info-button" onclick="rewardDescription('200-house-points')">?</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="card rewards-cards">
-                <div class="card-body">
-                    <h5 class="card-title rewards-card-title">St Greg's Shaving Kit</h5>
-                    <p class="card-text text-strong">1000 points</p>
-                </div>
-                <div class="card-body">
-                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('St Gregs Shaving Kit')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
-                </div>
-            </div>
-
-            <div class="card rewards-cards">
-                <div class="card-body">
-                    <h5 class="card-title rewards-card-title">Gaming Mouse</h5>
-                    <p class="card-text text-strong">1750 points</p>
-                </div>
-                <div class="card-body">
-                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('Gaming Mouse')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+            <!-- Rewards Grid Item -->
+            <div class="grid-stack-item" data-gs-width="3" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+                    <div class="card rewards-cards">
+                        <div class="card-body">
+                            <h5 class="card-title">St Greg's Stationary</h5>
+                            <p class="card-text text-strong">75 points</p>
+                            <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('st-gregs-stationary')">Redeem</button>
+                            <button type="button" class="info-button" onclick="rewardDescription('st-gregs-stationary')">?</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="card rewards-cards" style="border: 2px solid gold;">
-                <div class="card-body">
-                    <h5 class="card-title rewards-card-title">$50 Event Cinema Tickets</h5>
-                    <p class="card-text text-strong">2000 points</p>
-                </div>
-                <div class="card-body">
-                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('$50 Event Cinema Tickets')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+            <!-- Rewards Grid Item -->
+            <div class="grid-stack-item" data-gs-width="3" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+                    <div class="card rewards-cards">
+                        <div class="card-body">
+                            <h5 class="card-title">St Greg's Vintage College Pin</h5>
+                            <p class="card-text text-strong">500 points</p>
+                            <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('st-gregs-vintage-college-pin')">Redeem</button>
+                            <button type="button" class="info-button" onclick="rewardDescription('st-gregs-vintage-college-pin')">?</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="card rewards-cards" style="border: 2px solid gold;">
-                <div class="card-body"> 
-                    <h5 class="card-title rewards-card-title">$50 JB HiFi Gift Card</h5>
-                    <p class="card-text text-strong" style="text-shadow: 1px 1px 5px #FFF;">2000 points</p>
+            <!-- Rewards Grid Item -->
+            <div class="grid-stack-item" data-gs-width="3" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+                    <div class="card rewards-cards">
+                        <div class="card-body">
+                            <h5 class="card-title">St Greg's Water Bottle</h5>
+                            <p class="card-text text-strong">175 points</p>
+                            <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('st-gregs-water-bottle')">Redeem</button>
+                            <button type="button" class="info-button" onclick="rewardDescription('st-gregs-water-bottle')">?</button>
+                        </div>
+                    </div>
                 </div>
-                <div class="card-body">
-                    <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('$50 JB Hifi Gift Card')" style="filter: drop-shadow(0 0 2px #333);">Redeem</button>
+            </div>
+
+            <!-- Rewards Grid Item -->
+            <div class="grid-stack-item" data-gs-width="3" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+                    <div class="card rewards-cards">
+                        <div class="card-body">
+                            <h5 class="card-title">Wireless Headphones</h5>
+                            <p class="card-text text-strong">250 points</p>
+                            <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('wireless-headphones')">Redeem</button>
+                            <button type="button" class="info-button" onclick="rewardDescription('wireless-headphones')">?</button>
+                        </div>
+                    </div>
                 </div>
+            </div>
+
+            <!-- Rewards Grid Item -->
+            <div class="grid-stack-item" data-gs-width="3" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+                    <div class="card rewards-cards">
+                        <div class="card-body">
+                            <h5 class="card-title">St Greg's Vintage Rugby Jersey</h5>
+                            <p class="card-text text-strong">750 points</p>
+                            <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('st-gregs-vintage-rugby-jersey')">Redeem</button>
+                            <button type="button" class="info-button" onclick="rewardDescription('st-gregs-vintage-rugby-jersey')">?</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rewards Grid Item -->
+            <div class="grid-stack-item" data-gs-width="3" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+                    <div class="card rewards-cards">
+                        <div class="card-body">
+                            <h5 class="card-title">St Greg's Sports Equipment</h5>
+                            <p class="card-text text-strong">1000 points</p>
+                            <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('st-gregs-sports-equipment')">Redeem</button>
+                            <button type="button" class="info-button" onclick="rewardDescription('st-gregs-sports-equipment')">?</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rewards Grid Item -->
+            <div class="grid-stack-item" data-gs-width="3" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+                    <div class="card rewards-cards">
+                        <div class="card-body">
+                            <h5 class="card-title">St Greg's Shaving Kit</h5>
+                            <p class="card-text text-strong">1000 points</p>
+                            <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('st-gregs-shaving-kit')">Redeem</button>
+                            <button type="button" class="info-button" onclick="rewardDescription('st-gregs-shaving-kit')">?</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rewards Grid Item -->
+            <div class="grid-stack-item" data-gs-width="3" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+                    <div class="card rewards-cards">
+                        <div class="card-body">
+                            <h5 class="card-title">Gaming Mouse</h5>
+                            <p class="card-text text-strong">1750 points</p>
+                            <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('gaming-mouse')">Redeem</button>
+                            <button type="button" class="info-button" onclick="rewardDescription('gaming-mouse')">?</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rewards Grid Item -->
+            <div class="grid-stack-item" data-gs-width="3" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+                    <div class="card rewards-cards">
+                        <div class="card-body">
+                            <h5 class="card-title">$50 Event Cinema Tickets</h5>
+                            <p class="card-text text-strong">2000 points</p>
+                            <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('$50-event-cinema-tickets')">Redeem</button>
+                            <button type="button" class="info-button" onclick="rewardDescription('$50-event-cinema-tickets')">?</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rewards Grid Item -->
+            <div class="grid-stack-item" data-gs-width="3" data-gs-height="3" data-gs-no-resize="true" data-gs-no-move="true">
+                <div class="grid-stack-item-content grid-item">
+                    <div class="card rewards-cards">
+                        <div class="card-body">
+                            <h5 class="card-title">$50 JB HiFi Gift Card</h5>
+                            <p class="card-text text-strong">2000 points</p>
+                            <button type="button" class="btn btn-primary btn-redeem" onclick="redeemReward('$50-jb-hifi-gift-card')">Redeem</button>
+                            <button type="button" class="info-button" onclick="rewardDescription('$50-jb-hifi-gift-card')">?</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -301,6 +372,30 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-primary" data-dismiss="modal" id="insufficientPointsModalOkayButton">Okay</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reward Description Modal Trigger -->
+        <button style="display: none" id="displayRewardDescriptionModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#rewardDescriptionModalCenter">Launch Modal</button>
+    
+        <!-- Reward Description Modal -->
+        <div class="modal fade" id="rewardDescriptionModalCenter" tabindex="-1" role="dialog" aria-labelledby="rewardDescriptionModalCenterTitle" aria-hidden="true" style="color: black;">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="rewardDescriptionModalLongTitle">Reward Description</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <h6 id="rewardDescriptionModalText"></h6>
+                        <h6 id="rewardDescriptionModalConfirmationText"></h6>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
                     </div>
                 </div>
             </div>
@@ -381,9 +476,12 @@
          <script src="/assets/js/global/user.js"></script>
          <script src="/assets/js/global/logging.js"></script>
 
+         <script src="/assets/js/grid/config.js"></script>
+
          <script src="/assets/js/authentication/redirect.js"></script>
          <script src="/assets/js/authentication/auth.js"></script>
 
          <script src="/assets/js/rewards/redeem.js"></script>
+         <script src="/assets/js/rewards/description.js"></script>
      </body>
  </html>

@@ -19,61 +19,57 @@ function redeemReward(reward) {
     writeToElement('insufficientPointsModalLongTitle', 'Redeem Rewards Outage');
     clickElement('displayInsufficientPointsModalButton');
 
-    // var currentPoints = 0;
-
-    // selectedReward = reward;
-
     // // Select points value
-    // if (reward == "VIP Gold Card") {
-    //     selectedRewardPoints = 1000;
+    // if (reward == "vip-gold-card") {
+    //     currentDescription = '1000';
 
-    // } else if (reward == "$5 Canteen Voucher") {
-    //     selectedRewardPoints = 75;
+    // } else if (reward == "$5-canteen-voucher") {
+    //     currentDescription = '75';
 
-    // } else if (reward == "College Laptop Sticker") {
-    //     selectedRewardPoints = 50;
+    // } else if (reward == "st-gregs-logo-sticker") {
+    //     currentDescription = '50';
         
-    // } else if (reward == "Canteen Line Pass (1 week)") {
-    //         selectedRewardPoints = 60;
+    // } else if (reward == "canteen-line-pass-1-week") {
+    //         currentDescription = '60';
 
-    // } else if (reward == "Lunch Detention Pass") {
-    //     selectedRewardPoints = 200;
+    // } else if (reward == "menu-log-lunch") {
+    //     currentDescription = '200';
 
-    // } else if (reward == "$2 Printing Credits") {
-    //     selectedRewardPoints = 40;
+    // } else if (reward == "$2-printing-credits") {
+    //     currentDescription = '40';
 
-    // } else if (reward == "200 House Points") {
-    //     selectedRewardPoints = 200;
+    // } else if (reward == "200-house-points") {
+    //     currentDescription = '200';
 
-    // } else if (reward == "St Gregs Stationary") {
-    //     selectedRewardPoints = 75;
+    // } else if (reward == "st-gregs-stationary") {
+    //     currentDescription = '75';
 
-    // } else if (reward == "College Blazer Pin") {
-    //     selectedRewardPoints = 500;
+    // } else if (reward == "st-gregs-vintage-college-pin") {
+    //     currentDescription = '500';
 
-    // } else if (reward == "St Gregs College Water Bottle") {
-    //     selectedRewardPoints = 175;
+    // } else if (reward == "st-gregs-water-bottle") {
+    //     currentDescription = '175';
 
-    // } else if (reward == "Wireless Headphones") {
-    //     selectedRewardPoints = 250;
+    // } else if (reward == "wireless-headphones") {
+    //     currentDescription = '250';
 
-    // } else if (reward == "College Vintage Rugby Jersey") {
-    //     selectedRewardPoints = 750;
+    // } else if (reward == "st-gregs-vintage-rugby-jersey") {
+    //     currentDescription = '750';
 
-    // } else if (reward == "St Gregs Sports Equipment") {
-    //     selectedRewardPoints = 1000;
+    // } else if (reward == "st-gregs-sports-equipment") {
+    //     currentDescription = '1000';
 
-    // } else if (reward == "St Gregs Grooming Kit") {
-    //     selectedRewardPoints = 1000;
+    // } else if (reward == "st-gregs-shaving-kit") {
+    //     currentDescription = '1000';
 
-    // } else if (reward == "Gaming Mouse") {
-    //     selectedRewardPoints = 1750;
+    // } else if (reward == "gaming-mouse") {
+    //     currentDescription = '1750';
 
-    // } else if (reward == "$50 Event Cinema Tickets") {
-    //     selectedRewardPoints = 2000;
+    // } else if (reward == "$50-event-cinema-tickets") {
+    //     currentDescription = '2000';
 
-    // } else if (reward == "$50 JB Hifi Gift Card") {
-    //     selectedRewardPoints = 2000;
+    // } else if (reward == "$50-jb-hifi-gift-card") {
+    //     currentDescription = '2000';
 
     // }
 
