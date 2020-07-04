@@ -34,17 +34,14 @@ function checkAuthentication() {
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
                             writeAuditLog(`User tried to access administration page`, getUser());
                             disableUser(getUser());
-                            redirectUser('/');
                     
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
                             writeAuditLog(`User tried to access green stamps page`, getUser());
                             disableUser(getUser());
-                            redirectUser('/');
                     
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
                             writeAuditLog(`User tried to access year coordinator page`, getUser());
                             disableUser(getUser());
-                            redirectUser('/');
 
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Profile') {
 

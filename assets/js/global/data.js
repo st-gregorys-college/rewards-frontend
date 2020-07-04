@@ -54,3 +54,7 @@ const convertTime12to24 = (time12h) => {
 
   return `${hours}:${minutes}`;
 }
+
+function firstLetterUpperCase(phrase) {
+  return phrase.toLowerCase().replace(/-/g, " ").split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+}

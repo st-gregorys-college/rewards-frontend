@@ -70,7 +70,3 @@ function rewardDescription(reward) {
 
     clickElement('displayRewardDescriptionModalButton');
 }
-
-function firstLetterUpperCase(phrase) {
-    return phrase.toLowerCase().replace(/-/g, " ").split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
-}

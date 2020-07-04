@@ -33,10 +33,24 @@ function getNotificationPermission() {
 }
 
 function setUserToken(token) {
-    firebase.database().ref(`Users/Students/${getUser()}`).update({
-        fcmToken: token
-    }).catch(error => {
-        console.log('messaging.js (line 38) - setUserToken(): ', error);
+    const uid = firebase.auth().currentUser.uid;
+
+    var settings = {
+        "url": "https://rewards.stgregs.nsw.edu.au/api/v1/token",
+        "method": "POST",
+        "timeout": 0,
+        "headers": {
+            "Authorization": `Bearer ${uid}`,
+            "Content-Type": "application/json"
+        },
+        "data": JSON.stringify({
+            "user": getUser(),
+            "token": token,
+        }),
+    };
+      
+    $.ajax(settings).done(function (response) {
+        console.log(response);
     });
 }
 

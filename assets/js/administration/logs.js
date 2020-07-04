@@ -17,26 +17,12 @@ function getAuditLogs() {
     if (alreadyQueried == false) {
         firebase.firestore().collection('AuditLogs').limitToLast(numberOfItemsToQuery).orderBy('time').get().then(logs => {
             var logArray = [];
-
-            // var tempMessage = '';
-            // var tempUser = '';
-
             logs.forEach(log => {
                 var Message = log.data().message;
                 var LogUser = log.data().user.toUpperCase();
                 var LogTime = new Date(log.data().time).toString().substring(0, 24);
-
-                if (LogUser != 'TRAINING05') {
-
-                    // this line can be removed - just to condense logs at this point
-                    // make the following line conditional somehow. a button or dropdown.
-                    //if (Message != tempMessage && LogUser != tempUser) {
-                        logArray.push({Message: Message, User: LogUser, Time: LogTime});
-
-                        // tempMessage = Message;
-                        // tempUser = LogUser;
-                   //}
-                }
+                
+                logArray.push({Message: Message, User: LogUser, Time: LogTime});
             });
 
             var index = 0;

@@ -11,7 +11,7 @@
 var tempLog = '';
 
 function writeAuditLog(message, user) {
-    if (getLocalStorageItem('temporaryUser') === null && getUser() != 'training05' && getUser() != 'rbisset') {
+    if (getLocalStorageItem('temporaryUser') === null) {
         if (tempLog != message) {
             var LogMessage = message;
             var LogUser = user;
@@ -20,6 +20,29 @@ function writeAuditLog(message, user) {
             if (isUserStudent(user)) {
                 var username = firebase.auth().currentUser.displayName;
                 LogUser = username.substring(0, 1) + username.substring(username.indexOf(' '), username.length).replace(' ', '') + `(${user})`;
+            }
+            
+            // Determine whether to send a security alert
+            if (LogMessage.includes('tried to access') && LogMessage != 'User tried to access Developer Tools') {
+                const uid = firebase.auth().currentUser.uid;
+
+                var settings = {
+                    "url": "https://rewards.stgregs.nsw.edu.au/api/v1/alert",
+                    "method": "POST",
+                    "timeout": 0,
+                    "headers": {
+                        "Authorization": `Bearer ${uid}`,
+                        "Content-Type": "application/json"
+                    },
+                    "data": JSON.stringify({
+                        "user": getUser(),
+                        "reason": LogMessage,
+                    }),
+                };
+                  
+                $.ajax(settings).done(function (response) {
+                console.log(response);
+                });
             }
     
             firebase.firestore().collection('AuditLogs').add({
@@ -34,7 +57,7 @@ function writeAuditLog(message, user) {
 }
 
 function lastLoginTime() {
-    if (getLocalStorageItem('temporaryUser') === null && getUser() != 'training05' && getUser() != 'rbisset') {
+    if (getLocalStorageItem('temporaryUser') === null) {
         var currentTime = `${getDate().substring(0, 10)} ${convertTime(getDate().substring(16, 21))}`
 
         // Don't run if we are debugging and working on dev versions of the app - this can be removed in the production version

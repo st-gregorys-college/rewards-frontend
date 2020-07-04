@@ -74,10 +74,23 @@ function deauthenticateUser() {
 function disableUser(user) {
     if (user != '') {
         if (isUserStudent(user)) {
-            firebase.database().ref(`Users/Students/${user}`).update({
-                disabled: true
-            }).then(() => {
-                writeAuditLog(`User disabled ${user}'s student account`, getUser());
+            const uid = firebase.auth().currentUser.uid;
+
+            var settings = {
+                "url": "https://rewards.stgregs.nsw.edu.au/api/v1/account",
+                "method": "POST",
+                "timeout": 0,
+                "headers": {
+                    "Authorization": `Bearer ${uid}`,
+                    "Content-Type": "application/json"
+                },
+                "data": JSON.stringify({
+                    "user": getUser(),
+                }),
+            };
+              
+            $.ajax(settings).done(function (response) {
+            console.log(response);
             });
         } else {
             firebase.database().ref(`Users/Staff/${user}`).update({
