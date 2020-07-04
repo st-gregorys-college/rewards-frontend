@@ -20,7 +20,7 @@ function homeroomButtonClick(homeroomId) {
     hideElement('navbar-underline');
     showElement('navbar-loader'); 
 
-    for (var i = 7; i < 13; i++) {
+    for (var i = 7; i <= 12; i++) {
         if (document.getElementById(`HR${i}-save-changes-button`).getAttribute('disabled') == null) {
             document.getElementById(`HR${i}-save-changes-button`).setAttribute('disabled', "")
             document.getElementById(`HR${i}-save-changes-button`).classList.remove('btn-success');
@@ -28,81 +28,68 @@ function homeroomButtonClick(homeroomId) {
         }
     }
 
-    // Get list of students in selected homeroom
-    firebase.database().ref(`/Users/Students/`).orderByChild('HomeRoom').equalTo(homeroomId).once('value', snapshot => {
-        var homeroomStudents = [];
+    const uid = firebase.auth().currentUser.uid;
 
-        var i = 0;
+    var settings = {
+        "url": "https://rewards.stgregs.nsw.edu.au/api/v1/homeroom",
+        "method": "POST",
+        "timeout": 0,
+        "headers": {
+            "Authorization": `Bearer ${uid}`,
+            "Content-Type": "application/json"
+        },
+        "data": JSON.stringify({
+            "code": homeroomId,
+            "user": getUser(),
+        }),
+    };
+      
+    $.ajax(settings).done(students => {
 
-        snapshot.forEach(element => {
-            homeroomStudents[i] = {FirstName: element.val().Name.substring(0, element.val().Name.indexOf(' ')), LastName: element.val().Name.substring(element.val().Name.indexOf(' '), element.val().Name.length), StudentNumber: element.val().StudentNumber, TotalPoints: element.val().TotalPoints};
-            i++;
-        });
-
-        // Get the number of students in the selected homeroom
-        numberOfStudents = i;
-
-        homeroomStudents.sort(sortArrayByKey('LastName'));
-
-        // Get the homeroom code
-        homeroomCode = snapshot.child(Object.keys(snapshot.val())[0]).val().HomeRoom;
-        yearGroup = snapshot.child(Object.keys(snapshot.val())[0]).val().YearGroup;
-
-        var index = 0;
-
-        // Clear all homeroom dropdowns
-        for (i = 7; i < 12 + 1; i++) {
-            hideElement(`year${i}-card`);
-        }
+        // Get initial values
+        homeroomCode = homeroomId;
+        yearGroup = homeroomId.split('HR')[0];
         
-        writeToElement(`year${yearGroup}-heading`, homeroomCode);
-        showElement(`year${yearGroup}-card`);
+        // Hide all homeroom selectors
+        for (i = 7; i <= 12; i++) {
+            hideElement(`year${i}-card`);
 
-        // Clear all homerooms other than the one selected
-        for (i = 7; i < 12 + 1; i++) {
-            if (yearGroup != i) {
+            if (i != yearGroup) {
                 hideElement(`year${i}-homerooms`);
             }
         }
 
+        // Clear students
         writeToElement(`year${yearGroup}-homeroom-students`, '');
 
-        // Load all students into html
-        homeroomStudents.forEach(student => {
-            firebase.database().ref(`Logs/Students/${student.StudentNumber}`).orderByChild('Reason').equalTo('Green Stamp').limitToLast(1).once('value', log => {
-                var lastGreenStampItem;
-                
-                if (log.val()) {
+        // Show homeroom panel and homeroom code
+        writeToElement(`year${yearGroup}-heading`, homeroomCode);
+        showElement(`year${yearGroup}-card`);
 
-                    // Get individual log item
-                    log.forEach(logItem => {
-                        lastGreenStampItem = logItem.val().Time.substring(0, 10);
-                    });
-                } else {
-                    lastGreenStampItem = null;
-                }
+        var index = 0;
 
-                var lastGreenStampTime = (lastGreenStampItem) ? lastGreenStampItem: 'N/A';
-                
-                document.getElementById(`year${yearGroup}-homeroom-students`).innerHTML +=
+        // Sort students via last name
+        students.sort(sortArrayByKey('LastName'));
 
-                `<div class="input-group-prepend student-item">
-                    <div style="position: relative; padding: 10px;">    
-                        <div class="studentName studentNameHover" onclick="loadStudentProfile(this.id)" id="student${index}" studentnumber="${student.StudentNumber}"><strong>${student.LastName + ' ' + student.FirstName}</strong> (${student.StudentNumber} - ${student.TotalPoints} points)</div>
-                        <div style="font-size: 12px; cursor: default;"><strong>Last Received: </strong>${lastGreenStampTime}</div>
-                    </div>
-                    <div class="input-group-prepend input-group-sm points-input-group">
-                        <button class="btn btn-secondary btn-sm modifier-buttons" style="border-top-right-radius: 0; border-bottom-right-radius: 0; box-shadow: none;" id="decreaseButton${index}" onclick="decreasePoints(this.id)">-</button>
-                        <input type="number" class="points-input-field" style="border-radius: 0; height: 30px; outline: none;" disabled value="0" id="pointsInput${index}">
-                        <button class="btn btn-primary btn-sm modifier-buttons" style="border-top-left-radius: 0; border-bottom-left-radius: 0; box-shadow: none;" id="increaseButton${index}" onclick="increasePoints(this.id)">+</button>
-                    </div>
-                </div>`
+        students.forEach(student => {
+            document.getElementById(`year${yearGroup}-homeroom-students`).innerHTML +=
 
-                index++;
-            });            
+            `<div class="input-group-prepend student-item">
+                <div style="position: relative; padding: 10px;">    
+                    <div class="studentName studentNameHover" onclick="loadStudentProfile(this.id)" id="student${index}" studentnumber="${student.StudentNumber}"><strong>${student.LastName + ' ' + student.FirstName}</strong> (${student.StudentNumber} - ${student.TotalPoints} points)</div>
+                    <div style="font-size: 12px; cursor: default;"><strong>Last Received: </strong>${student.LastGreenStamp}</div>
+                </div>
+                <div class="input-group-prepend input-group-sm points-input-group">
+                    <button class="btn btn-secondary btn-sm modifier-buttons" style="border-top-right-radius: 0; border-bottom-right-radius: 0; box-shadow: none;" id="decreaseButton${index}" onclick="decreasePoints(this.id)">-</button>
+                    <input type="number" class="points-input-field" style="border-radius: 0; height: 30px; outline: none;" disabled value="0" id="pointsInput${index}">
+                    <button class="btn btn-primary btn-sm modifier-buttons" style="border-top-left-radius: 0; border-bottom-left-radius: 0; box-shadow: none;" id="increaseButton${index}" onclick="increasePoints(this.id)">+</button>
+                </div>
+            </div>`
+
+            index++;
         });
 
-        // Hide page loader when students are loaded in
+         // Hide page loader when students are loaded in
         hideElement('navbar-loader');
     });
 }

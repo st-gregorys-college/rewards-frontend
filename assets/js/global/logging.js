@@ -57,21 +57,24 @@ function writeAuditLog(message, user) {
 }
 
 function lastLoginTime() {
-    if (getLocalStorageItem('temporaryUser') === null) {
-        var currentTime = `${getDate().substring(0, 10)} ${convertTime(getDate().substring(16, 21))}`
+    const currentTime = `${getDate().substring(0, 10)} ${convertTime(getDate().substring(16, 21))}`;
+    const uid = firebase.auth().currentUser.uid;
 
-        // Don't run if we are debugging and working on dev versions of the app - this can be removed in the production version
-        if (isUserStudent(getUser())) {
-            firebase.database().ref(`Users/Students/${getUser()}`).update({
-                lastLogon: currentTime
-            });
-
-        } else {
-            firebase.database().ref(`Users/Staff/${getUser()}`).update({
-                lastLogon: currentTime
-            });
-        }
-
-        writeAuditLog(`User loaded the dashboard`, getUser());
-    }
+    var settings = {
+        "url": "https://rewards.stgregs.nsw.edu.au/api/v1/time",
+        "method": "POST",
+        "timeout": 0,
+        "headers": {
+            "Authorization": `Bearer ${uid}`,
+            "Content-Type": "application/json"
+        },
+        "data": JSON.stringify({
+            "user": getUser(),
+            "time": currentTime,
+        }),
+    };
+      
+    $.ajax(settings).done(function (response) {
+        console.log(response);
+    });
 }
