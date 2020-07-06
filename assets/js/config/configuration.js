@@ -9,7 +9,7 @@
 //!  ------------------------------------------------------------------------------------------
 
 // Enable Firebase Emulator
-const developmentDatabase = '';
+const developmentDatabase = 'https://st-gregs-rewards-production-b8e0c.firebaseio.com/';
 const productionDatabase = 'https://st-gregs-rewards-production.firebaseio.com';
 
 // Firebase Config

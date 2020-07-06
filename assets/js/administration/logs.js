@@ -17,6 +17,7 @@ function getAuditLogs() {
     if (alreadyQueried == false) {
         firebase.firestore().collection('AuditLogs').limitToLast(numberOfItemsToQuery).orderBy('time').get().then(logs => {
             var logArray = [];
+            
             logs.forEach(log => {
                 var Message = log.data().message;
                 var LogUser = log.data().user.toUpperCase();
