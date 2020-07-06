@@ -60,21 +60,23 @@ function lastLoginTime() {
     const currentTime = `${getDate().substring(0, 10)} ${convertTime(getDate().substring(16, 21))}`;
     const uid = firebase.auth().currentUser.uid;
 
-    var settings = {
-        "url": "https://rewards.stgregs.nsw.edu.au/api/v1/time",
-        "method": "POST",
-        "timeout": 0,
-        "headers": {
-            "Authorization": `Bearer ${uid}`,
-            "Content-Type": "application/json"
-        },
-        "data": JSON.stringify({
-            "user": getUser(),
-            "time": currentTime,
-        }),
-    };
-      
-    $.ajax(settings).done(function (response) {
-        console.log(response);
-    });
+    if (getLocalStorageItem('temporaryUser') === null) {
+        var settings = {
+            "url": "https://rewards.stgregs.nsw.edu.au/api/v1/time",
+            "method": "POST",
+            "timeout": 0,
+            "headers": {
+                "Authorization": `Bearer ${uid}`,
+                "Content-Type": "application/json"
+            },
+            "data": JSON.stringify({
+                "user": getUser(),
+                "time": currentTime,
+            }),
+        };
+        
+        $.ajax(settings).done(function (response) {
+            console.log(response);
+        });
+    }
 }

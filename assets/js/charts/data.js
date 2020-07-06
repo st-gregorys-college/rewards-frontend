@@ -188,6 +188,7 @@ function getRecentPoints() {
                 writeToElement(`last10Points-${index}-Reason`, Reason);
                 writeToElement(`last10Points-${index}-Time`, Time);
 
+                setElementAttribute(`last10Points-${index}-Time`, 'fulltime', log.Time);
                 setElementAttribute(`last10Points-${index}-RecordedBy`, 'studentNumber', StudentNumber);
 
                 // Show last ten points item

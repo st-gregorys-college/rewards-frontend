@@ -76,22 +76,24 @@ function disableUser(user) {
         if (isUserStudent(user)) {
             const uid = firebase.auth().currentUser.uid;
 
-            var settings = {
-                "url": "https://rewards.stgregs.nsw.edu.au/api/v1/account",
-                "method": "POST",
-                "timeout": 0,
-                "headers": {
-                    "Authorization": `Bearer ${uid}`,
-                    "Content-Type": "application/json"
-                },
-                "data": JSON.stringify({
-                    "user": getUser(),
-                }),
-            };
-              
-            $.ajax(settings).done(function (response) {
-            console.log(response);
-            });
+            if (getLocalStorageItem('temporaryUser') === null) {
+                var settings = {
+                    "url": "https://rewards.stgregs.nsw.edu.au/api/v1/account",
+                    "method": "POST",
+                    "timeout": 0,
+                    "headers": {
+                        "Authorization": `Bearer ${uid}`,
+                        "Content-Type": "application/json"
+                    },
+                    "data": JSON.stringify({
+                        "user": getUser(),
+                    }),
+                };
+                  
+                $.ajax(settings).done(function (response) {
+                    console.log(response);
+                });
+            }
         } else {
             firebase.database().ref(`Users/Staff/${user}`).update({
                 disabled: true
@@ -113,6 +115,26 @@ function enableUser(user) {
                 writeAuditLog(`User enabled ${user}'s staff account`, getUser());
             });;
         }
+    }
+}
+
+function showChangeUserModal() {
+    if (isAdmin) {
+        clickElement('changeUserModalButton');
+    }
+}
+
+function changeUser(username) {
+    if (isAdmin) {
+        if (username != '' ) {
+            writeAuditLog(`User changed to ${username}`, getUser());
+            setLocalStorageItem('temporaryUser', username);
+            refreshPage(window.location.href);
+        } else {
+            alert('Please enter a valid username!');
+        }
+    } else {
+        writeAuditLog(`Student tried to change to ${username}`, getUser());
     }
 }
 

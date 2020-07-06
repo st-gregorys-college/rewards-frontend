@@ -92,23 +92,3 @@ function getRewards() {
        writeToElement('reasonsList', reasonsHTML);
     });
 }
-
-function showChangeUserModal() {
-    if (isAdmin) {
-        clickElement('changeUserModalButton');
-    }
-}
-
-function changeUser(username) {
-    if (isAdmin) {
-        if (username != '' ) {
-            writeAuditLog(`User changed to ${username}`, getUser());
-            setLocalStorageItem('temporaryUser', username);
-            refreshPage(window.location.href);
-        } else {
-            alert('Please enter a valid username!');
-        }
-    } else {
-        writeAuditLog(`Student tried to change to ${username}`, getUser());
-    }
-}

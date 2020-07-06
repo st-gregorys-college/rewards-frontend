@@ -164,6 +164,8 @@ function saveChanges(homeroomStudents) {
                 studentList[i] = {StudentNumber: studentNumber, Points: pointsValue};
             }
         }
+
+        const currentTime = getDate();
         
         studentList.forEach(element => {
             firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
@@ -176,7 +178,7 @@ function saveChanges(homeroomStudents) {
                         Staff: getUser(),
                         Student: snapshot.val().Name,
                         Points: element.Points,
-                        Time: getDate(),
+                        Time: currentTime,
                         Reason: 'Green Stamp',
                         StudentNumber: snapshot.val().StudentNumber
                     };
@@ -189,7 +191,7 @@ function saveChanges(homeroomStudents) {
         // Log once for the staff member
         firebase.database().ref(`Logs/Staff/${getUser()}`).push({
             Reason: 'Green Stamps',
-            Time: getDate(),
+            Time: currentTime,
             Points: 'N/A',
             Student: `Homeroom - ${homeroomCode}`,
             StudentNumber: 'N/A',

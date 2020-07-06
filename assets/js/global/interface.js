@@ -37,10 +37,6 @@ function displayUserPoints() {
         if (childUser.val() != null) {
             if (childUser.val().isAdministrator) {
                 writeToElement('userPoints', 'System Administrator');
-
-                if (getWindowTitle() == "St Greg's Rewards - Administration") {
-                    document.getElementById('dropdown-menu').innerHTML = '<a class="dropdown-item" href="#" onclick="showChangeUserModal()">Change User</a>' + document.getElementById('dropdown-menu').innerHTML;
-                }
             
             } else if (childUser.val().isAdministrator == false) {
                 writeToElement('userPoints', 'Staff');
@@ -214,7 +210,7 @@ function loadItemLists() {
                         <div id="last10Points-${i}-RecordedBy" class="col-3 truncate"></div>
                         <div id="last10Points-${i}-Reason" class="col-5 truncate"></div>
                         <div id="last10Points-${i}-Time" class="col-4 truncate"></div>
-                    </>
+                    </div>
                 </div>`
             );
     
@@ -236,7 +232,7 @@ function loadItemLists() {
                         <div id="last10Points-${i}-RecordedBy" class="col-3 truncate studentNameHover" onClick="loadStudentProfile('last10Points-${i}-RecordedBy')"></div>
                         <div id="last10Points-${i}-Reason" class="col-5 truncate"></div>
                         <div id="last10Points-${i}-Time" class="col-4 truncate"></div>
-                    </>
+                    </div>
                 </div>`
             );
         
@@ -269,7 +265,7 @@ function enableTotalsButton() {
         var yearGroup = user.val().YearGroup;
         var dropdown = document.getElementById('stageSelection');
   
-        // Change the selected dropdown item depending on the user's yeargroup
+        // Change the selected dropdown item depending on the user's year group
         if (yearGroup == 12 || yearGroup == 11) {
             dropdown.value = "6";
 
@@ -460,6 +456,41 @@ function loadStudentProfile(id) {
        
         clickElement('profileModalButton');
     
+    } else {
+        // Homeroom students
+        var homeroomCode = document.getElementById(id).innerText.split('Homeroom - ')[1];
+        var awardedTime = document.getElementById(id.substring(0, 15) + 'Time').getAttribute('fulltime');
+
+        // Get a list of the students who received green stamps
+        firebase.database().ref(`Logs/Greenstamps/${getUser()}`).orderByChild('Time').equalTo(awardedTime).once('value', logs => {
+            
+            // Clear existing values
+            writeToElement('homeroom-points-list', '');
+
+            if (logs.val()) {
+                writeToElement('homeroomModalText', `The following students in <strong>${homeroomCode}</strong> on <strong>${convertTime(awardedTime.substring(0, 10))}</strong> were awarded green stamps.`);
+                writeToElement('homeroomModalLongTitle', `Homeroom ${homeroomCode}`);
+
+                logs.forEach(log => {
+                    document.getElementById('homeroom-points-list').innerHTML += 
+                    `
+                    <div class="list-padding">
+                        <div class="topTen row">
+                            <div class="col-6 truncate"><strong>${log.val().Student}</strong> (${log.val().StudentNumber})</div>
+                            <div class="col-6 truncate">Points: <strong>${log.val().Points}</strong></div>
+                        </div>
+                    </div>
+                    `
+                });
+
+                clickElement('homeroomModalButton');
+            } else {
+                writeToElement('homeroomModalText', `The timing of logs do not match and cannot be retrieved from the database. This will be fixed for future greenstamps that are awarded. <br><br>If you require this data, please speak to IT.`);
+                writeToElement('homeroomModalLongTitle', `Cannot Retrieve Data`);
+
+                clickElement('homeroomModalButton');
+            }
+        });
     }
 }
 
