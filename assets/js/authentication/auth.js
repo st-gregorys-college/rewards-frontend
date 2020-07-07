@@ -53,6 +53,8 @@ function checkAuthentication() {
                 });
 
             } else {
+                lastLoginTime();
+
                 firebase.database().ref(`Users/Staff/${getUser()}`).on('value', user => {
                     
                     // Check if the staff member exists
@@ -70,7 +72,6 @@ function checkAuthentication() {
                             showElement('searchInterface');
                             loadSearchInterface();
                             loadDropdownItems();
-                            lastLoginTime();
                     
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
                             
@@ -110,7 +111,6 @@ function checkAuthentication() {
                                 showElement('searchInterface');
                                 loadSearchInterface();
                                 loadDropdownItems();
-                                lastLoginTime();
                         
                             } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
                                 
@@ -140,7 +140,6 @@ function checkAuthentication() {
                                 showElement('searchInterface');
                                 loadSearchInterface();
                                 loadDropdownItems();
-                                lastLoginTime();
                         
                             } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
                                 

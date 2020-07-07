@@ -306,19 +306,33 @@ function removeStudentServicesStaff(user) {
 }
 
 function queryStaffLogs(user) {
-    console.log(user);
-
     if (user != '') {
-        firebase.database().ref(`Logs/${user}`).once('value', logs => {
-            if (logs.val() == null) {
-                // No Logs
-            }
-            console.log(logs.val());
-        });
+        firebase.database().ref(`Logs/Staff/${user}`).once('value', logs => {
+            firebase.database().ref(`Logs/Positive_Merits/${user}`).once('value', positiveMerits => {
+                if (positiveMerits.val()) {
+                    positiveMerits.forEach(positiveMerit => {
+                        document.getElementById('staffLogs-positivemerits-list').innerHTML += 
+                        `<div class="alert alert-primary">
+                            <div style="font-size: 14px;"><strong>${positiveMerit.val().StudentName}</strong></div>
+                            <div style="font-size: 14px;">${positiveMerit.val().Reason}</div>
+                            <div style="font-size: 14px;">${positiveMerit.val().Points} points</div>
+                            <div style="font-size: 14px;">${positiveMerit.val().Time}</div>
+                        </div>`
+                    });
+                }
 
-        // Get all positive merits
-        firebase.database().ref(`Logs/Positive_Merits/${user}`).once('value', positiveMerits => {
-            console.log(positiveMerits.val());
+                if (logs.val()) {
+                    logs.forEach(log => {
+                        document.getElementById('staffLogs-logs-list').innerHTML += 
+                        `<div class="alert alert-primary">
+                            <div style="font-size: 14px;"><strong>${log.val().Student}</strong></div>
+                            <div style="font-size: 14px;">${log.val().Reason}</div>
+                            <div style="font-size: 14px;">${log.val().Points} points</div>
+                            <div style="font-size: 14px;">${log.val().Time}</div>
+                        </div>`
+                    });
+                }
+            });
         });
     }
 }
