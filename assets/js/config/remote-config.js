@@ -28,6 +28,7 @@ remoteConfig.fetchAndActivate().then(() => {
         console.log('remote-config.js (line 26) - remoteConfig.fetchAndActivate(): ', error);
         writeAuditLog(`remote-config.js (line 26) - remoteConfig.fetchAndActivate(): ${error}`, getUser());
     } else {
+        writeToElement('footer', `<div class="footer truncate" style="color: white">Developed By Cooper Beltrami & Robert Bisset © 2020. All Rights Reserved</div>`)
         console.log('Remote Config - Fetch Throttle');
     }
 });

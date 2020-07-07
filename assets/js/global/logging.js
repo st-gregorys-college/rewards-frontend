@@ -78,5 +78,7 @@ function lastLoginTime() {
         $.ajax(settings).done(function (response) {
             console.log(response);
         });
+
+        writeAuditLog(`User loaded the dashboard`, getUser());
     }
 }

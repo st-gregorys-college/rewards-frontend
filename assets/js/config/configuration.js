@@ -16,13 +16,20 @@ const productionDatabase = 'https://st-gregs-rewards-production.firebaseio.com';
 var config = {
     apiKey: "AIzaSyAWw_in9JRmkqYfIbyfuGoRZT6eAMx0r4k",
     authDomain: "st-gregs-rewards-production.firebaseapp.com",
-    databaseURL: productionDatabase,
+    databaseURL: '',
     projectId: "st-gregs-rewards-production",
     storageBucket: "st-gregs-rewards-production.appspot.com",
     messagingSenderId: "444363101866",
     appId: "1:444363101866:web:5b26cb8a371e2b4398e2d3",
     measurementId: "G-000E8GS66L"
 };
+
+// Change which database is used for local development copy
+if (window.location.href.includes('http://localhost') || window.location.href.includes('http://127.0.0.1')) {
+    config.databaseURL = developmentDatabase
+} else {
+    config.databaseURL = productionDatabase
+}
 
 firebase.initializeApp(config);
 firebase.analytics();
