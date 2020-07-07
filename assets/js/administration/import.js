@@ -151,7 +151,7 @@ function parseMeritContent(meritFile, sendEmail) {
   studentMerits.forEach(element => {
     var teacherFirstName = element.Teacher.replace(`'`, '').substring(element.Teacher.indexOf(' '), element.Teacher.length).toLowerCase().replace(' ', '');
     var teacherLastName = element.Teacher.replace(',', '').substring(0, element.Teacher.indexOf(' ')).toLowerCase().replace(' ', '');
-    var teacherCode = teacherFirstName.substring(0, 1) + teacherLastName.replace("'", ''); // Make sure to remove ' from names
+    var teacherCode = (teacherFirstName.substring(0, 1) + teacherLastName).replace("'", ''); // Make sure to remove ' from names
 
     firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
       var updatedPoints = snapshot.val().Points + positiveMeritWorth;

@@ -9,7 +9,7 @@
 //!  ------------------------------------------------------------------------------------------
 
 var alreadyQueried = false;
-const numberOfItemsToQuery = 250;
+const numberOfItemsToQuery = 100;
 
 function getAuditLogs() {
 
