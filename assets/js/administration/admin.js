@@ -307,6 +307,12 @@ function removeStudentServicesStaff(user) {
 
 function queryStaffLogs(user) {
     if (user != '') {
+
+        // Clear out existing values
+        writeToElement('staffLogs-positivemerits-list', '');
+        writeToElement('staffLogs-logs-list', '');
+
+        // Query all logs created by staff member
         firebase.database().ref(`Logs/Staff/${user}`).once('value', logs => {
             firebase.database().ref(`Logs/Positive_Merits/${user}`).once('value', positiveMerits => {
                 if (positiveMerits.val()) {
