@@ -76,7 +76,7 @@ function homeroomButtonClick(homeroomId) {
 
             `<div class="input-group-prepend student-item">
                 <div style="position: relative; padding: 10px;">    
-                    <div class="studentName studentNameHover" onclick="loadStudentProfile(this.id)" id="student${index}" studentnumber="${student.StudentNumber}"><strong>${student.LastName + ' ' + student.FirstName}</strong> (${student.StudentNumber} - ${student.TotalPoints} points)</div>
+                    <div class="studentName studentNameHover" onclick="loadStudentProfile(this.id)" id="student${index}" studentnumber="${student.StudentNumber}"><strong>${student.LastName + ' ' + student.FirstName}</strong> (${student.StudentNumber}) - ${student.TotalPoints} points</div>
                     <div style="font-size: 12px; cursor: default;"><strong>Last Received: </strong>${student.LastGreenStamp}</div>
                 </div>
                 <div class="input-group-prepend input-group-sm points-input-group">
