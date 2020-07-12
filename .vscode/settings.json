@@ -7,11 +7,13 @@
         "firestore",
         "gregs",
         "hifi",
+        "newuser",
         "recognised",
         "stgregs",
         "studentservices",
         "yearcoordinator",
         "yearcoordinators",
         "yeargroup"
-    ]
+    ],
+    "liveServer.settings.port": 5501
 }
