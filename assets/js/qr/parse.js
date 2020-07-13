@@ -30,7 +30,7 @@ function getStudentFromURL(qrData) {
                         var Reason = 'QR';
                         var Points = 1;
 
-                        // Get all the student student services staff memebers
+                        // Get all the student student services staff members
                         firebase.database().ref('Users/Staff/').once('value', staff => {
 
                             // Check each staff member to check if they are a student services staff
@@ -62,18 +62,18 @@ function getStudentFromURL(qrData) {
                                 StudentNumber: StudentNumber
                             };
 
-                            writeAuditLog(`QR code scanned for ${Name} (${studentNumber})`, getUser());
+                            writeAuditLog(`QR code scanned for ${Name} (${StudentNumber})`, getUser());
 
                             writeToModal(modalData);
                             updatePoints(1, StudentNumber, true);
                             writeLog(logData, false);
                         });
                     } else {
-                        writeAuditLog(`QR Code scanned for ${studentNumber} who does not exist!`, getUser());
+                        writeAuditLog(`QR Code scanned for ${StudentNumber} who does not exist!`, getUser());
                     }
                 });
             } else {
-                writeAuditLog(`QR Code scanned for ${studentNumber} by student`, getUser());
+                writeAuditLog(`QR Code scanned for ${StudentNumber} by student`, getUser());
                 window.location.href = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
             }
         }
