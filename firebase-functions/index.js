@@ -415,7 +415,7 @@ app.post('/account', (req, res) => {
                     if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
 
                         // Disable user account depending on the user type (student / staff)
-                        if (user.startsWith('5') || user.startsWith('6')) {
+                        if (user.startsWith('5') || user.startsWith('6') || user.startsWith('7')) {
                             admin.database().ref(`Users/Students/${user}/`).update({disabled: true}).then(() => {
                                 res.status(201).send(`Disabled ${user}'s Account Successfully!`);
                             });
@@ -617,7 +617,7 @@ app.post('/time', (req, res) => {
                     if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
 
                         // Disable user account depending on the user type (student / staff)
-                        if (user.startsWith('5') || user.startsWith('6')) {
+                        if (user.startsWith('5') || user.startsWith('6') || user.startsWith('7')) {
                             admin.database().ref(`Users/Students/${user}/`).update({lastLogon: time}).then(() => {
                                 res.status(201).send(`Updated Last Login Time!`);
                             });
@@ -974,7 +974,7 @@ app.post('/users/administrators/add', (req, res) => {
                     if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
                         
                         // Check if the user to change is a student
-                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false) {
+                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false && userToChange.startsWith('7') == false) {
                             admin.database().ref(`Users/Staff/${user}/isAdministrator`).once('value', administrator => {
                             
                                 // Make sure the user is an administrator
@@ -1034,7 +1034,7 @@ app.post('/users/administrators/remove', (req, res) => {
                     if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
                         
                         // Make sure the user to be changed is not a student
-                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false) {
+                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false && userToChange.startsWith('7') == false) {
                             admin.database().ref(`Users/Staff/${user}/isAdministrator`).once('value', administrator => {
                             
                                 // Make sure the user is an administrator
@@ -1095,7 +1095,7 @@ app.post('/users/yearcoordinator/add', (req, res) => {
                     if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
                         
                         // Check if the user to change is a student
-                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false) {
+                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false && userToChange.startsWith('7') == false) {
                             admin.database().ref(`Users/Staff/${user}/isAdministrator`).once('value', administrator => {
                             
                                 // Make sure the user is an administrator
@@ -1156,7 +1156,7 @@ app.post('/users/yearcoordinator/remove', (req, res) => {
                     if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
                         
                         // Make sure the user to be changed is not a student
-                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false) {
+                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false && userToChange.startsWith('7') == false) {
                             admin.database().ref(`Users/Staff/${user}/isAdministrator`).once('value', administrator => {
                             
                                 // Make sure the user is an administrator
@@ -1216,7 +1216,7 @@ app.post('/users/studentservices/add', (req, res) => {
                     if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
                         
                         // Check if the user to change is a student
-                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false) {
+                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false && userToChange.startsWith('7') == false) {
                             admin.database().ref(`Users/Staff/${user}/isAdministrator`).once('value', administrator => {
                             
                                 // Make sure the user is an administrator
@@ -1276,7 +1276,7 @@ app.post('/users/studentservices/remove', (req, res) => {
                     if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
                         
                         // Make sure the user to be changed is not a student
-                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false) {
+                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false && userToChange.startsWith('7') == false) {
                             admin.database().ref(`Users/Staff/${user}/isAdministrator`).once('value', administrator => {
                             
                                 // Make sure the user is an administrator

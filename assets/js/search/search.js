@@ -42,7 +42,7 @@ function searchForStudents() {
     } else {
 
         // Search using a student number
-        if (inputField.value.startsWith('5') || inputField.value.startsWith('6')) {
+        if (inputField.value.startsWith('5') || inputField.value.startsWith('6') || inputField.value.startsWith('7')) {
 
             // Iterate through each student
             allStudentRecords.forEach(student => {
