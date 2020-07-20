@@ -91,10 +91,20 @@ function redeemReward(reward) {
 }
 
 function redeemRewardConfirmed() {
+    const uid = firebase.auth().currentUser.uid;
+
     var settings = {
-        "url": `https://rewards.stgregs.nsw.edu.au/api/v1/rewards/${selectedReward},${getUser()}`,
-        "method": "PUT",
+        "url": `https://rewards.stgregs.nsw.edu.au/api/v1/rewards`,
+        "method": "POST",
         "timeout": 0,
+        "headers": {
+            "Authorization": `Bearer ${uid}`,
+            "Content-Type": "application/json"
+        },
+        "data": JSON.stringify({
+            "user": getUser(),
+            "reward": selectedReward,
+        }),
       };
       
     $.ajax(settings).done(function (response) {
