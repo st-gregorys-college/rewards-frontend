@@ -155,16 +155,10 @@ function saveChanges(homeroomStudents) {
         var studentList = [];
 
         for (var i = 0; i < numberOfStudents; i++) {
-            var studentElement = homeroomHtml[0].childNodes[i];
-            var elementID = studentElement.id;
+            var studentNumber = document.getElementById('student' + i).getAttribute('studentnumber');
+            var pointsValue = document.getElementById('pointsInput' + i).value;
 
-            if (elementID != undefined) {
-                var studentNumber =  studentElement.getAttribute('studentnumber');
-                var elementIndex = elementID.replace('student', '');
-                var pointsValue = document.getElementById('pointsInput' + elementIndex).value;
-
-                studentList[i] = {StudentNumber: studentNumber, Points: pointsValue};
-            }
+            studentList[i] = {StudentNumber: studentNumber, Points: pointsValue};
         }
 
         const currentTime = getDate();
