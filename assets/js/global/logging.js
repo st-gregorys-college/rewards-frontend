@@ -11,47 +11,58 @@
 var tempLog = '';
 
 function writeAuditLog(message, user) {
-    if (getLocalStorageItem('temporaryUser') === null) {
-        if (tempLog != message) {
-            var LogMessage = message;
-            var LogUser = user;
-            var LogTime = Date.now();
-    
-            if (isUserStudent(user)) {
-                var username = firebase.auth().currentUser.displayName;
-                LogUser = username.substring(0, 1) + username.substring(username.indexOf(' '), username.length).replace(' ', '') + `(${user})`;
-            }
-            
-            // Determine whether to send a security alert
-            if (LogMessage.includes('tried to access') && LogMessage != 'User tried to access Developer Tools') {
-                const uid = firebase.auth().currentUser.uid;
 
-                var settings = {
-                    "url": "https://rewards.stgregs.nsw.edu.au/api/v1/alert",
-                    "method": "POST",
-                    "timeout": 0,
-                    "headers": {
-                        "Authorization": `Bearer ${uid}`,
-                        "Content-Type": "application/json"
-                    },
-                    "data": JSON.stringify({
-                        "user": getUser(),
-                        "reason": LogMessage,
-                    }),
-                };
-                  
-                $.ajax(settings).done(function (response) {
-                    console.log(response);
+    //! Try and stop cristian/others from making audit logs, checks the length which they most of the time put as something shorter
+    if (message.length < 20) {
+        if (getLocalStorageItem('temporaryUser') === null) {
+            if (tempLog != message) {
+                var LogMessage = message;
+                var LogUser = user;
+                var LogTime = Date.now();
+        
+                if (isUserStudent(user)) {
+                    var username = firebase.auth().currentUser.displayName;
+                    LogUser = username.substring(0, 1) + username.substring(username.indexOf(' '), username.length).replace(' ', '') + `(${user})`;
+                }
+                
+                // Determine whether to send a security alert
+                //! if (LogMessage.includes('tried to access') && LogMessage != 'User tried to access Developer Tools') {
+    
+                // This should now create a security alert if a user attempts to access develop tools. This will be a false positive most of the time.
+                if (LogMessage.includes('tried to access')) {
+                    const uid = firebase.auth().currentUser.uid;
+    
+                    try {
+                        var settings = {
+                            "url": "https://rewards.stgregs.nsw.edu.au/api/v1/alert",
+                            "method": "POST",
+                            "timeout": 0,
+                            "headers": {
+                                "Authorization": `Bearer ${uid}`,
+                                "Content-Type": "application/json"
+                            },
+                            "data": JSON.stringify({
+                                "user": getUser(),
+                                "reason": LogMessage,
+                            }),
+                        };
+                          
+                        $.ajax(settings).done(function (response) {
+                            console.log(response);
+                        });
+                    } catch (error) {
+                        console.log(error);
+                    }
+                }
+        
+                firebase.firestore().collection('AuditLogs').add({
+                    message: LogMessage,
+                    user: LogUser,
+                    time: LogTime,
                 });
-            }
     
-            firebase.firestore().collection('AuditLogs').add({
-                message: LogMessage,
-                user: LogUser,
-                time: LogTime,
-            });
-
-            tempLog = message;
+                tempLog = message;
+            }
         }
     }
 }

@@ -128,7 +128,7 @@ exports.sendPositiveMeritEmails = functions.database.ref('Logs/Students/{student
             }
         });
     } else {
-        return 'Reason given was not of type Positve Merit.';
+        return 'Reason given was not of type Positive Merit.';
     }
 });
 

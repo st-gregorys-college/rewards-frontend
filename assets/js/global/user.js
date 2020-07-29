@@ -76,23 +76,27 @@ function disableUser(user) {
         if (isUserStudent(user)) {
             const uid = firebase.auth().currentUser.uid;
 
-            if (getLocalStorageItem('temporaryUser') === null) {
-                var settings = {
-                    "url": "https://rewards.stgregs.nsw.edu.au/api/v1/account",
-                    "method": "POST",
-                    "timeout": 0,
-                    "headers": {
-                        "Authorization": `Bearer ${uid}`,
-                        "Content-Type": "application/json"
-                    },
-                    "data": JSON.stringify({
-                        "user": getUser(),
-                    }),
-                };
-                  
-                $.ajax(settings).done(function (response) {
-                    console.log(response);
-                });
+            try {
+                if (getLocalStorageItem('temporaryUser') === null) {
+                    var settings = {
+                        "url": "https://rewards.stgregs.nsw.edu.au/api/v1/account",
+                        "method": "POST",
+                        "timeout": 0,
+                        "headers": {
+                            "Authorization": `Bearer ${uid}`,
+                            "Content-Type": "application/json"
+                        },
+                        "data": JSON.stringify({
+                            "user": getUser(),
+                        }),
+                    };
+                      
+                    $.ajax(settings).done(function (response) {
+                        console.log(response);
+                    });
+                }
+            } catch (error) {
+                console.log(error);
             }
         } else {
             firebase.database().ref(`Users/Staff/${user}`).update({

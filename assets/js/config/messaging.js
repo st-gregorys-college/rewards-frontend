@@ -36,23 +36,27 @@ function setUserToken(token) {
     if (getLocalStorageItem('temporaryUser') === null) {
         const uid = firebase.auth().currentUser.uid;
 
-        var settings = {
-            "url": "https://rewards.stgregs.nsw.edu.au/api/v1/token",
-            "method": "POST",
-            "timeout": 0,
-            "headers": {
-                "Authorization": `Bearer ${uid}`,
-                "Content-Type": "application/json"
-            },
-            "data": JSON.stringify({
-                "user": getUser(),
-                "token": token,
-            }),
-        };
-        
-        $.ajax(settings).done(function (response) {
-            console.log(response);
-        });
+        try {
+            var settings = {
+                "url": "https://rewards.stgregs.nsw.edu.au/api/v1/token",
+                "method": "POST",
+                "timeout": 0,
+                "headers": {
+                    "Authorization": `Bearer ${uid}`,
+                    "Content-Type": "application/json"
+                },
+                "data": JSON.stringify({
+                    "user": getUser(),
+                    "token": token,
+                }),
+            };
+            
+            $.ajax(settings).done(function (response) {
+                console.log(response);
+            });
+        } catch (error) {
+            console.log(error);
+        }
     }
 }
 

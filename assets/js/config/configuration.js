@@ -8,9 +8,9 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
-// Enable Firebase Emulator
-const developmentDatabase = 'https://st-gregs-rewards-production-b8e0c.firebaseio.com/';
-const productionDatabase = 'https://st-gregs-rewards-production.firebaseio.com';
+// Define database's
+const developmentDatabase = "https://st-greg's-rewards-production-b8e0c.firebaseio.com/";
+const productionDatabase = "https://st-greg's-rewards-production.firebaseio.com";
 
 // Firebase Config
 var config = {
@@ -34,7 +34,7 @@ if (window.location.href.includes('http://localhost') || window.location.href.in
 firebase.initializeApp(config);
 firebase.analytics();
 
-console.log('%c Using Inspect Element and trying to reverse engineer our code will be logged! Trying to access forbidden pages will disable your account. Don\'t be stupid, we will find out!', 'font-size: 18px; color: red; font-weight: 600;');
+console.log('%c Using Inspect Element and trying to reverse engineer our code will be logged! Trying to access forbidden pages will disable your account.', 'font-size: 18px; color: red; font-weight: 600;');
 
 window.oncontextmenu = function () {
     if (isUserStudent(getUser())) {
