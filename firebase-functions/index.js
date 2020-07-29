@@ -415,7 +415,7 @@ app.post('/account', (req, res) => {
                     if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
 
                         // Disable user account depending on the user type (student / staff)
-                        if (user.startsWith('5') || user.startsWith('6')) {
+                        if (user.startsWith('5') || user.startsWith('6') || user.startsWith('7')) {
                             admin.database().ref(`Users/Students/${user}/`).update({disabled: true}).then(() => {
                                 res.status(201).send(`Disabled ${user}'s Account Successfully!`);
                             });
@@ -617,7 +617,7 @@ app.post('/time', (req, res) => {
                     if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
 
                         // Disable user account depending on the user type (student / staff)
-                        if (user.startsWith('5') || user.startsWith('6')) {
+                        if (user.startsWith('5') || user.startsWith('6') || user.startsWith('7')) {
                             admin.database().ref(`Users/Students/${user}/`).update({lastLogon: time}).then(() => {
                                 res.status(201).send(`Updated Last Login Time!`);
                             });
@@ -769,7 +769,12 @@ app.post('/recent', (req, res) => {
                             var logItems = [];
                             
                             logs.forEach(log => {
-                                const staff = log.val().Staff;
+
+                                // Format staff
+                                const staffUsername = log.val().Staff;
+                                const staff = staffUsername.substring(0, 1).toUpperCase() + ' ' + staffUsername.substring(1, 2).toUpperCase() + staffUsername.substring(2, staffUsername.length).toLowerCase();
+
+                                // Format reason
                                 const reason = (log.val().Reason == 'Green Stamp') ? `${log.val().Reason} x${log.val().Points}` : log.val().Reason;
 
                                 // Format time
@@ -974,7 +979,7 @@ app.post('/users/administrators/add', (req, res) => {
                     if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
                         
                         // Check if the user to change is a student
-                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false) {
+                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false && userToChange.startsWith('7') == false) {
                             admin.database().ref(`Users/Staff/${user}/isAdministrator`).once('value', administrator => {
                             
                                 // Make sure the user is an administrator
@@ -1034,7 +1039,7 @@ app.post('/users/administrators/remove', (req, res) => {
                     if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
                         
                         // Make sure the user to be changed is not a student
-                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false) {
+                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false && userToChange.startsWith('7') == false) {
                             admin.database().ref(`Users/Staff/${user}/isAdministrator`).once('value', administrator => {
                             
                                 // Make sure the user is an administrator
@@ -1095,7 +1100,7 @@ app.post('/users/yearcoordinator/add', (req, res) => {
                     if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
                         
                         // Check if the user to change is a student
-                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false) {
+                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false && userToChange.startsWith('7') == false) {
                             admin.database().ref(`Users/Staff/${user}/isAdministrator`).once('value', administrator => {
                             
                                 // Make sure the user is an administrator
@@ -1140,46 +1145,50 @@ app.post('/users/yearcoordinator/remove', (req, res) => {
         const userToChange = req.body.yearcoordinator;
         const yearLevel = req.body.yearGroup;
 
-        // Check invalid authorization
-        if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
-            res.status(403).send('Unauthorised!');
-        } else {
-            const uid = req.headers.authorization.split('Bearer ')[1];
+        // Make sure year level is an integer
+        if (yearLevel.isInteger()) {
 
-            // Check if the uid is valid against firebase auth
-            admin.auth().getUser(uid).then(userRecord => {
+            // Check invalid authorization
+            if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
+                res.status(403).send('Unauthorised!');
+            } else {
+                const uid = req.headers.authorization.split('Bearer ')[1];
 
-                // Verify if the user with the associated uid exists
-                if (userRecord) {
+                // Check if the uid is valid against firebase auth
+                admin.auth().getUser(uid).then(userRecord => {
 
-                    // Check if the current uid userRecord matches the student number
-                    if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
-                        
-                        // Make sure the user to be changed is not a student
-                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false) {
-                            admin.database().ref(`Users/Staff/${user}/isAdministrator`).once('value', administrator => {
+                    // Verify if the user with the associated uid exists
+                    if (userRecord) {
+
+                        // Check if the current uid userRecord matches the student number
+                        if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
                             
-                                // Make sure the user is an administrator
-                                if (administrator.val()) {
-    
-                                    // Remove the selected user from the administrative users group
-                                    admin.database().ref(`Users/Staff/${userToChange}`).update({YearGroup: yearLevel}).then(() => {
-                                        res.status(200).send(`${userToChange} has been removed to the yearcoordinator users group!`);
-                                    });
-                                } else {
-                                    res.status(403).send('You must be administrator to modify the yearcoordinators group!');
-                                }
-                            });
+                            // Make sure the user to be changed is not a student
+                            if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false && userToChange.startsWith('7') == false) {
+                                admin.database().ref(`Users/Staff/${user}/isAdministrator`).once('value', administrator => {
+                                
+                                    // Make sure the user is an administrator
+                                    if (administrator.val()) {
+        
+                                        // Remove the selected user from the administrative users group
+                                        admin.database().ref(`Users/Staff/${userToChange}`).update({YearGroup: yearLevel}).then(() => {
+                                            res.status(200).send(`${userToChange} has been removed to the yearcoordinator users group!`);
+                                        });
+                                    } else {
+                                        res.status(403).send('You must be administrator to modify the yearcoordinators group!');
+                                    }
+                                });
+                            } else {
+                                res.status(403).send('A student cannot be removed from the yearcoordinators group as they are unable to be added in the first place!');
+                            }
                         } else {
-                            res.status(403).send('A student cannot be removed from the yearcoordinators group as they are unable to be added in the first place!');
+                            res.status(403).send('The supplied authentication token does not match the user creating the request!');
                         }
                     } else {
-                        res.status(403).send('The supplied authentication token does not match the user creating the request!');
+                        res.status(403).send('Unauthorised!');
                     }
-                } else {
-                    res.status(403).send('Unauthorised!');
-                }
-            });
+                });
+            }
         }
     } catch(error) {
         console.error(error);
@@ -1216,7 +1225,7 @@ app.post('/users/studentservices/add', (req, res) => {
                     if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
                         
                         // Check if the user to change is a student
-                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false) {
+                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false && userToChange.startsWith('7') == false) {
                             admin.database().ref(`Users/Staff/${user}/isAdministrator`).once('value', administrator => {
                             
                                 // Make sure the user is an administrator
@@ -1276,7 +1285,7 @@ app.post('/users/studentservices/remove', (req, res) => {
                     if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
                         
                         // Make sure the user to be changed is not a student
-                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false) {
+                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false && userToChange.startsWith('7') == false) {
                             admin.database().ref(`Users/Staff/${user}/isAdministrator`).once('value', administrator => {
                             
                                 // Make sure the user is an administrator

@@ -91,15 +91,28 @@ function redeemReward(reward) {
 }
 
 function redeemRewardConfirmed() {
+    const uid = firebase.auth().currentUser.uid;
+
     var settings = {
-        "url": `https://us-central1-st-gregs-rewards-production.cloudfunctions.net/redeemReward/${selectedReward},${getUser()}`,
-        "method": "PUT",
+        "url": `https://rewards.stgregs.nsw.edu.au/api/v1/rewards`,
+        "method": "POST",
         "timeout": 0,
+        "headers": {
+            "Authorization": `Bearer ${uid}`,
+            "Content-Type": "application/json"
+        },
+        "data": JSON.stringify({
+            "user": getUser(),
+            "reward": selectedReward,
+        }),
       };
       
     $.ajax(settings).done(function (response) {
         if (response == 'Redeemed Reward!') {
             document.getElementById('successAlert').style.display = "block";
+        } else if (response == 'An incorrect reward was provided!') {
+            alert('You are not permitted to change the price of rewards! This event was logged.');
+            writeAuditLog('User tried to change the price of a reward.', getUser());
         } else {
             alert('An unexpected error occurred! API Response: ' + response);
         }
