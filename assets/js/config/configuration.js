@@ -9,8 +9,8 @@
 //!  ------------------------------------------------------------------------------------------
 
 // Define database's
-const developmentDatabase = "https://st-greg's-rewards-production-b8e0c.firebaseio.com/";
-const productionDatabase = "https://st-greg's-rewards-production.firebaseio.com";
+const developmentDatabase = "https://st-gregs-rewards-production-b8e0c.firebaseio.com/";
+const productionDatabase = "https://st-gregs-rewards-production.firebaseio.com";
 
 // Firebase Config
 var config = {
