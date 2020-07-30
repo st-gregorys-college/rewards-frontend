@@ -56,8 +56,8 @@ function checkAuthentication() {
                 lastLoginTime();
 
                 firebase.database().ref(`Users/Staff/${getUser()}`).on('value', user => {
-                    console.log(user.val().disabled);
                     if (!user.val().disabled) {
+                        
                         // Check if the staff member exists
                         if (user.val() == null) {
                             
