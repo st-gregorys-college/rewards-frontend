@@ -552,7 +552,7 @@ app.post('/rewards', (req, res) => {
                     
                             var mailOptions = {
                                 from: 'St Greg\'s Rewards <rewards@stgregs.nsw.edu.au>',
-                                to: '63895@stgregs.nsw.edu.au',
+                                to: 'bvetrano@stgregs.nsw.edu.au',
                                 subject: `${name.substring(0, name.indexOf(' '))} has redeemed a reward!`,
                                 html: `Hi Mr Vetrano,</br>
                                 </br>
@@ -1299,6 +1299,60 @@ app.post('/users/studentservices/remove', (req, res) => {
                                     res.status(403).send('You must be administrator to modify the student services group!');
                                 }
                             });
+                        } else {
+                            res.status(403).send('A student cannot be removed from the student services group as they are unable to be added in the first place!');
+                        }
+                    } else {
+                        res.status(403).send('The supplied authentication token does not match the user creating the request!');
+                    }
+                } else {
+                    res.status(403).send('Unauthorised!');
+                }
+            });
+        }
+    } catch(error) {
+        console.error(error);
+        res.status(400).send(error);
+    }
+});
+
+
+//? ------------------------------------
+//?  ACTION AWARD
+//? ------------------------------------
+
+app.post('/yearcoordinator/action', (req, res) => {
+    res.set('Access-Control-Allow-Origin', '*');
+
+    try {
+        const user = req.body.user;
+        const userToAction = req.body.userToAction;
+        const meritId = req.body.meritId;
+
+        // Check invalid authorization
+        if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
+            res.status(403).send('Unauthorised!');
+        } else {
+            const uid = req.headers.authorization.split('Bearer ')[1];
+
+            // Check if the uid is valid against firebase auth
+            admin.auth().getUser(uid).then(userRecord => {
+
+                // Verify if the user with the associated uid exists
+                if (userRecord) {
+
+                    // Check if the current uid userRecord matches the user making the request
+                    if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
+                        
+                        // Make sure the user to be changed is a student
+                        if (userToAction.startsWith('5') == true || userToAction.startsWith('6') == true || userToAction.startsWith('7') == true) {
+
+                            firebase.database().ref(`Logs/Merits/${userToAction}/${meritId}/`).update({
+                                Actioned: true
+                            }).then(() => {
+                                res.status(200).send(`Merit for ${userToAction} has been actioned!`);
+                            });
+
                         } else {
                             res.status(403).send('A student cannot be removed from the student services group as they are unable to be added in the first place!');
                         }

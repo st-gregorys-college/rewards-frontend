@@ -319,10 +319,8 @@ function queryStaffLogs(user) {
                     positiveMerits.forEach(positiveMerit => {
                         document.getElementById('staffLogs-positivemerits-list').innerHTML += 
                         `<div class="alert alert-primary">
-                            <div style="font-size: 14px;"><strong>${positiveMerit.val().StudentName}</strong></div>
-                            <div style="font-size: 14px;">${positiveMerit.val().Reason}</div>
-                            <div style="font-size: 14px;">${positiveMerit.val().Points} points</div>
-                            <div style="font-size: 14px;">${positiveMerit.val().Time}</div>
+                            <div style="font-size: 14px;"><strong>${positiveMerit.val().StudentName}</strong> - ${positiveMerit.val().Reason} - ${positiveMerit.val().Points} points - ${positiveMerit.val().Time}
+                            </div>
                         </div>`
                     });
                 }
@@ -331,10 +329,8 @@ function queryStaffLogs(user) {
                     logs.forEach(log => {
                         document.getElementById('staffLogs-logs-list').innerHTML += 
                         `<div class="alert alert-primary">
-                            <div style="font-size: 14px;"><strong>${log.val().Student}</strong></div>
-                            <div style="font-size: 14px;">${log.val().Reason}</div>
-                            <div style="font-size: 14px;">${log.val().Points} points</div>
-                            <div style="font-size: 14px;">${log.val().Time}</div>
+                            <div style="font-size: 14px;"><strong>${positiveMerit.val().StudentName}</strong> - ${positiveMerit.val().Reason} - ${positiveMerit.val().Points} points - ${positiveMerit.val().Time}
+                            </div>
                         </div>`
                     });
                 }
