@@ -45,16 +45,11 @@ function isUserStudent(user) {
 }
 
 function createNewStaffMember(user) {
-    if (user == 'administrator') {
-        firebase.database().ref(`Users/Staff/${user.toLowerCase()}`).update({
-            isAdministrator: true,
-            YearCoordinator: 'All'
-        });
-    } else {
-        firebase.database().ref(`Users/Staff/${user.toLowerCase()}`).update({
-            isAdministrator: false,
-        });
-    }
+    console.log(user);
+
+    firebase.database().ref(`Users/Staff/${user.toLowerCase()}`).update({
+        isAdministrator: false,
+    });
 
     writeAuditLog(`New user has been created (${user.toLowerCase()})`, getUser());
 }

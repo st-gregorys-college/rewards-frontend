@@ -457,6 +457,8 @@ app.post('/alert', (req, res) => {
         } else {
             const uid = req.headers.authorization.split('Bearer ')[1];
 
+            // TODO: Add the students name, year group, and current profile
+
             // Check if the uid is valid against firebase auth
             admin.auth().getUser(uid).then(userRecord => {
 
@@ -465,7 +467,6 @@ app.post('/alert', (req, res) => {
 
                     // Check if the current uid userRecord matches the student number
                     if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
-
                         var mailOptions = {
                             from: 'St Greg\'s Rewards <rewards@stgregs.nsw.edu.au>',
                             to: '63895@stgregs.nsw.edu.au',
