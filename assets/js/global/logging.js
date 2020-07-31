@@ -13,7 +13,9 @@ var tempLog = '';
 function writeAuditLog(message, user) {
 
     //! Try and stop cristian/others from making audit logs, checks the length which they most of the time put as something shorter
-    if (message.length < 20) {
+    //! Make sure this function is only called when a student or staff member at making the request. Make sure this doesn't run at any other time.
+    
+    if (message.length > 20) {
         if (getLocalStorageItem('temporaryUser') === null) {
             if (tempLog != message) {
                 var LogMessage = message;

@@ -14,7 +14,7 @@ var isAdmin = false;
 function checkAuthentication() {
 
     // Make sure Firebase Authentication is active
-    firebase.auth().onAuthStateChanged(function(user) {
+    firebase.auth().onAuthStateChanged(user => {
         if (user) {
 
             // Check if user is a student or not
@@ -31,6 +31,7 @@ function checkAuthentication() {
                     
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
                             showRedeemButtons();
+
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
                             writeAuditLog(`User tried to access administration page`, getUser());
                             disableUser(getUser());
@@ -56,7 +57,7 @@ function checkAuthentication() {
                 lastLoginTime();
 
                 firebase.database().ref(`Users/Staff/${getUser()}`).on('value', user => {
-                    if (!user.val().disabled) {
+                if (user.val().disabled == false) {
                         
                         // Check if the staff member exists
                         if (user.val() == null) {
