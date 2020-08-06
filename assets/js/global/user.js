@@ -16,7 +16,7 @@ function getUser() {
     var username = firebase.auth().currentUser.email;
 
     if (getLocalStorageItem('temporaryUser')) {
-        if (username.startsWith('5') == false || username.startsWith('6') == false) {
+        if (username.startsWith('5') == false || username.startsWith('6') == false || username.startsWith('7') == false) {
             return getLocalStorageItem('temporaryUser').toLowerCase();
         }
     } else {
@@ -28,7 +28,7 @@ function getUserName() {
     var username = firebase.auth().currentUser.email;
 
     if (getLocalStorageItem('temporaryUser')) {
-        if (username.startsWith('5') == false || username.startsWith('6') == false) {
+        if (username.startsWith('5') == false || username.startsWith('6') == false || username.startsWith('7') == false) {
             return getLocalStorageItem('temporaryUser').toLowerCase();
         }
     } else {
