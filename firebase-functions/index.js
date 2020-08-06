@@ -1347,16 +1347,67 @@ app.post('/yearcoordinator/action', (req, res) => {
                     if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
                         
                         // Make sure the user to be changed is a student
-                        if (userToAction.startsWith('5') == true || userToAction.startsWith('6') == true || userToAction.startsWith('7') == true) {
+                        if (userToAction.toString().startsWith('5') == true || userToAction.toString().startsWith('6') == true || userToAction.toString().startsWith('7') == true) {
 
-                            firebase.database().ref(`Logs/Merits/${userToAction}/${meritId}/`).update({
+                            admin.database().ref(`Logs/Merits/${userToAction}/${meritId}/`).update({
                                 Actioned: true
                             }).then(() => {
                                 res.status(200).send(`Merit for ${userToAction} has been actioned!`);
                             });
 
                         } else {
-                            res.status(403).send('A student cannot be removed from the student services group as they are unable to be added in the first place!');
+                            res.status(403).send('A staff member cannot have their merit actioned!');
+                        }
+                    } else {
+                        res.status(403).send('The supplied authentication token does not match the user creating the request!');
+                    }
+                } else {
+                    res.status(403).send('Unauthorised!');
+                }
+            });
+        }
+    } catch(error) {
+        console.error(error);
+        res.status(400).send(error);
+    }
+});
+
+
+
+//? ------------------------------------
+//? GET LOWEST POINTS
+//? ------------------------------------
+
+app.post('/yearcoordinator/lowest', (req, res) => {
+    res.set('Access-Control-Allow-Origin', '*');
+
+    try {
+        const user = req.body.user;
+        const pointThreshold = req.body.pointThreshold;
+        const yearGroup = req.body.yearGroup;
+
+        // Check invalid authorization
+        if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
+            res.status(403).send('Unauthorised!');
+        } else {
+            const uid = req.headers.authorization.split('Bearer ')[1];
+
+            // Check if the uid is valid against firebase auth
+            admin.auth().getUser(uid).then(userRecord => {
+
+                // Verify if the user with the associated uid exists
+                if (userRecord) {
+
+                    // Check if the current uid userRecord matches the user making the request
+                    if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
+                        
+                        // Make sure the user to be changed is not a student
+                        if (user.toString().startsWith('5') == false || user.toString().startsWith('6') == false || user.toString().startsWith('7') == false) {
+
+                            // GET LOWEST MERITS
+
+                        } else {
+                            res.status(403).send('!');
                         }
                     } else {
                         res.status(403).send('The supplied authentication token does not match the user creating the request!');
