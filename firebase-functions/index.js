@@ -156,9 +156,16 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
 
         const numberOfMeritsToGiveOut = Math.floor((totalPoints - meritPoints) / 25);
         const yearCoordinatorEmail = `year${yearGroup}coordinator@stgregs.nsw.edu.au`;
+        
 
         // Determine if student is receiving an award
         if (numberOfMeritsToGiveOut > 0) {
+
+            // Update point totals
+            admin.database().ref(`Users/Students/${studentId}/`).update({
+                TotalAwards: totalAwards += numberOfMeritsToGiveOut,
+                MeritPoints: meritPoints += numberOfMeritsToGiveOut * 25
+            });
             
             // Check what last merit given was and give out merits based on numberOfMeritsToGiveOut
             var meritsToGiveOut = [];
@@ -184,12 +191,6 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
                     lastMeritAwardGiven = "Blue Merit";
                 }
             }
-
-            // Update point totals
-            admin.database().ref(`Users/Students/${studentId}/`).update({
-                TotalAwards: totalAwards += numberOfMeritsToGiveOut,
-                MeritPoints: meritPoints += numberOfMeritsToGiveOut * 25
-            });
 
             // Add these merits to the database
             meritsToGiveOut.forEach(merit => {

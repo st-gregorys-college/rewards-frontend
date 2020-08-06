@@ -60,7 +60,7 @@ function actionMerit(studentNumber) {
                 },
                 "data": JSON.stringify({
                     "user": getUser(),
-                    "userToChange": studentNumber,
+                    "userToAction": studentNumber,
                     "meritId": meritId
                 }),
             };
