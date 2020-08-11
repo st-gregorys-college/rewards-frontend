@@ -153,7 +153,7 @@ function parseMeritContent(meritFile, sendEmail) {
   studentMerits.sort(sortArrayByKey('StudentNumber'));
 
   // Keep track of the current students points
-  var counter = 0;
+  var counter = 1;
 
   // Assign points
   for (i = 0; i < studentMerits.length; i++) {
@@ -165,24 +165,24 @@ function parseMeritContent(meritFile, sendEmail) {
       firebase.database().ref(`Users/Students/${currentStudentNumber}`).once('value', snapshot => {
         var updatedPoints = snapshot.val().Points + counter * positiveMeritWorth;
         var updatedTotalPoints = snapshot.val().TotalPoints + counter * positiveMeritWorth;
+
+        console.log(studentMerits[i], snapshot.val().TotalPoints, updatedTotalPoints, "Counter: ", counter);
   
-        // Update the points with new value
+        // // Update the points with new value
         // firebase.database().ref(`Users/Students/${currentStudentNumber}`).update({
         //   Points: updatedPoints,
         //   TotalPoints: updatedTotalPoints
         // });
-
-        console.log(studentMerits[i], snapshot.val().TotalPoints ,updatedTotalPoints)
       });
       
-      counter = 0;
+      counter = 1;
       
     } else {
       counter ++;
     }
     
-    var teacherFirstName = element.Teacher.replace(`'`, '').substring(element.Teacher.indexOf(' '), element.Teacher.length).toLowerCase().replace(' ', '');
-    var teacherLastName = element.Teacher.replace(',', '').substring(0, element.Teacher.indexOf(' ')).toLowerCase().replace(' ', '');
+    var teacherFirstName = studentMerits[i].Teacher.replace(`'`, '').substring(studentMerits[i].Teacher.indexOf(' '), studentMerits[i].Teacher.length).toLowerCase().replace(' ', '');
+    var teacherLastName = studentMerits[i].Teacher.replace(',', '').substring(0, studentMerits[i].Teacher.indexOf(' ')).toLowerCase().replace(' ', '');
     var teacherCode = (teacherFirstName.substring(0, 1) + teacherLastName).replace("'", ''); // Make sure to remove ' from names
 
     // Get student name - lierally all this does and its costing us money :) unless we can get this from the sentral files and process the name
@@ -214,4 +214,5 @@ function parseMeritContent(meritFile, sendEmail) {
     // });
   }
 
-  document.getElementById('incorrect-input-error-merits').style = 'display: block; color: green; margin-bottom: 0px;';
+  document.getElementById('incorrect-input-error-merits').style = 'display: block; color: green; margin-bottom: 0px';
+}

@@ -62,7 +62,7 @@ exports.sendPushNotifications = functions.database.ref('Logs/Students/{studentId
                     title: notificationTitle,
                     body: notificationBody,
                     click_action: 'https://rewards.stgregs.nsw.edu.au/',
-                    icon: 'https://rewards.stgregs.nsw.edu.au/assets/img/notifications.png',  
+                    icon: 'https://rewards.stgregs.nsw.edu.au/assets/img/notifications.png',
                 }
             }
 
@@ -188,8 +188,8 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
 
             // Update point totals
             admin.database().ref(`Users/Students/${studentId}/`).update({
-                TotalAwards: totalAwards += numberOfMeritsToGiveOut,
-                MeritPoints: meritPoints += numberOfMeritsToGiveOut * 25
+                TotalAwards: totalAwards + numberOfMeritsToGiveOut,
+                MeritPoints: meritPoints + (numberOfMeritsToGiveOut * 25)
             });
             
             // Add these merits to the database
