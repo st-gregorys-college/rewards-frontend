@@ -168,11 +168,11 @@ function parseMeritContent(meritFile, sendEmail) {
 
         console.log(studentMerits[i], snapshot.val().TotalPoints, updatedTotalPoints, "Counter: ", counter);
   
-        // // Update the points with new value
-        // firebase.database().ref(`Users/Students/${currentStudentNumber}`).update({
-        //   Points: updatedPoints,
-        //   TotalPoints: updatedTotalPoints
-        // });
+        // Update the points with new value
+        firebase.database().ref(`Users/Students/${currentStudentNumber}`).update({
+          Points: updatedPoints,
+          TotalPoints: updatedTotalPoints
+        });
       });
       
       counter = 1;
@@ -185,33 +185,33 @@ function parseMeritContent(meritFile, sendEmail) {
     var teacherLastName = studentMerits[i].Teacher.replace(',', '').substring(0, studentMerits[i].Teacher.indexOf(' ')).toLowerCase().replace(' ', '');
     var teacherCode = (teacherFirstName.substring(0, 1) + teacherLastName).replace("'", ''); // Make sure to remove ' from names
 
-    // Get student name - lierally all this does and its costing us money :) unless we can get this from the sentral files and process the name
-    // firebase.database().ref(`Users/Students/${currentStudentNumber}`).once('value', snapshot => {
+    // Get student name - literally all this does and its costing us money :) unless we can get this from the sentral files and process the name
+    firebase.database().ref(`Users/Students/${currentStudentNumber}`).once('value', snapshot => {
   
-    //   firebase.database().ref(`Logs/Students/${currentStudentNumber}`).push({
-    //     Reason: "Positive Merit",
-    //     TeacherComment: studentMerits[i].TeacherMessage,
-    //     Subject: studentMerits[i].Subject,
-    //     Time: getDate(),
-    //     Points: positiveMeritWorth,
-    //     Staff: teacherCode,
-    //     StudentName: snapshot.val().Name,
-    //     StudentNumber: studentMerits[i].StudentNumber,
-    //     Emailed: sendEmail
-    //   });
+      firebase.database().ref(`Logs/Students/${currentStudentNumber}`).push({
+        Reason: "Positive Merit",
+        TeacherComment: studentMerits[i].TeacherMessage,
+        Subject: studentMerits[i].Subject,
+        Time: getDate(),
+        Points: positiveMeritWorth,
+        Staff: teacherCode,
+        StudentName: snapshot.val().Name,
+        StudentNumber: studentMerits[i].StudentNumber,
+        Emailed: sendEmail
+      });
 
-    //   firebase.database().ref(`Logs/Positive_Merits/${teacherCode}`).push({
-    //     Reason: "Positive Merit",
-    //     TeacherComment: studentMerits[i].TeacherMessage,
-    //     Subject: studentMerits[i].Subject,
-    //     Time: getDate(),
-    //     Points: positiveMeritWorth,
-    //     Staff: teacherCode,
-    //     StudentName: snapshot.val().Name,
-    //     StudentNumber: studentMerits[i].StudentNumber,
-    //     Emailed: sendEmail
-    //   });
-    // });
+      firebase.database().ref(`Logs/Positive_Merits/${teacherCode}`).push({
+        Reason: "Positive Merit",
+        TeacherComment: studentMerits[i].TeacherMessage,
+        Subject: studentMerits[i].Subject,
+        Time: getDate(),
+        Points: positiveMeritWorth,
+        Staff: teacherCode,
+        StudentName: snapshot.val().Name,
+        StudentNumber: studentMerits[i].StudentNumber,
+        Emailed: sendEmail
+      });
+    });
   }
 
   document.getElementById('incorrect-input-error-merits').style = 'display: block; color: green; margin-bottom: 0px';
