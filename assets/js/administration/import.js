@@ -144,51 +144,74 @@ function parseMeritContent(meritFile, sendEmail) {
   var fileData = meritFile.data;
   var studentMerits = [];
 
+  // Add data into an object
   for (i = 1; i < fileData.length -1; i++) {
     studentMerits.push({StudentNumber: fileData[i][0], Date: fileData[i][1], Subject: fileData[i][8], TeacherMessage: fileData[i][12], Teacher: fileData[i][17]});
   }
 
-  studentMerits.forEach(element => {
+  //Sort the Collated
+  studentMerits.sort(sortArrayByKey('StudentNumber'));
+
+  // Keep track of the current students points
+  var counter = 0;
+
+  // Assign points
+  for (i = 0; i < studentMerits.length; i++) {
+    var currentStudentNumber = studentMerits[i].StudentNumber;
+
+    if (studentMerits[i].StudentNumber != studentMerits[i + 1].StudentNumber) {
+
+      // Get the current student points
+      firebase.database().ref(`Users/Students/${currentStudentNumber}`).once('value', snapshot => {
+        var updatedPoints = snapshot.val().Points + counter * positiveMeritWorth;
+        var updatedTotalPoints = snapshot.val().TotalPoints + counter * positiveMeritWorth;
+  
+        // Update the points with new value
+        // firebase.database().ref(`Users/Students/${currentStudentNumber}`).update({
+        //   Points: updatedPoints,
+        //   TotalPoints: updatedTotalPoints
+        // });
+
+        console.log(studentMerits[i], snapshot.val().TotalPoints ,updatedTotalPoints)
+      });
+      
+      counter = 0;
+      
+    } else {
+      counter ++;
+    }
+    
     var teacherFirstName = element.Teacher.replace(`'`, '').substring(element.Teacher.indexOf(' '), element.Teacher.length).toLowerCase().replace(' ', '');
     var teacherLastName = element.Teacher.replace(',', '').substring(0, element.Teacher.indexOf(' ')).toLowerCase().replace(' ', '');
     var teacherCode = (teacherFirstName.substring(0, 1) + teacherLastName).replace("'", ''); // Make sure to remove ' from names
 
-    firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
-      var updatedPoints = snapshot.val().Points + positiveMeritWorth;
-      var updatedTotalPoints = snapshot.val().TotalPoints + positiveMeritWorth;
+    // Get student name - lierally all this does and its costing us money :) unless we can get this from the sentral files and process the name
+    // firebase.database().ref(`Users/Students/${currentStudentNumber}`).once('value', snapshot => {
+  
+    //   firebase.database().ref(`Logs/Students/${currentStudentNumber}`).push({
+    //     Reason: "Positive Merit",
+    //     TeacherComment: studentMerits[i].TeacherMessage,
+    //     Subject: studentMerits[i].Subject,
+    //     Time: getDate(),
+    //     Points: positiveMeritWorth,
+    //     Staff: teacherCode,
+    //     StudentName: snapshot.val().Name,
+    //     StudentNumber: studentMerits[i].StudentNumber,
+    //     Emailed: sendEmail
+    //   });
 
-      firebase.database().ref(`Users/Students/${element.StudentNumber}`).update({
-        Points: updatedPoints,
-        TotalPoints: updatedTotalPoints
-      });
+    //   firebase.database().ref(`Logs/Positive_Merits/${teacherCode}`).push({
+    //     Reason: "Positive Merit",
+    //     TeacherComment: studentMerits[i].TeacherMessage,
+    //     Subject: studentMerits[i].Subject,
+    //     Time: getDate(),
+    //     Points: positiveMeritWorth,
+    //     Staff: teacherCode,
+    //     StudentName: snapshot.val().Name,
+    //     StudentNumber: studentMerits[i].StudentNumber,
+    //     Emailed: sendEmail
+    //   });
+    // });
+  }
 
-      // Write database logs
-      firebase.database().ref(`Logs/Students/${element.StudentNumber}`).push({
-        Reason: "Positive Merit",
-        TeacherComment: element.TeacherMessage,
-        Subject: element.Subject,
-        Time: getDate(),
-        Points: positiveMeritWorth,
-        Staff: teacherCode,
-        StudentName: snapshot.val().Name,
-        StudentNumber: element.StudentNumber,
-        Emailed: sendEmail
-      });
-
-      firebase.database().ref(`Logs/Positive_Merits/${teacherCode}`).push({
-        Reason: "Positive Merit",
-        TeacherComment: element.TeacherMessage,
-        Subject: element.Subject,
-        Time: getDate(),
-        Points: positiveMeritWorth,
-        Staff: teacherCode,
-        StudentName: snapshot.val().Name,
-        StudentNumber: element.StudentNumber,
-        Emailed: sendEmail
-      });
-    });
-  });
-
-  document.getElementById('incorrect-input-error-merits').style = 'display: block; color: green; margin-bottom: 0px;'
-  document.getElementById('incorrect-input-error-merits').innerText = 'Positive Merits have been imported successfully!'
-}
+  document.getElementById('incorrect-input-error-merits').style = 'display: block; color: green; margin-bottom: 0px;';
