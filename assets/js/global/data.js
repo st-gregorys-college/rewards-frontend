@@ -35,6 +35,10 @@ function getDate() {
     return new Date().toString().substring(0, 24);
 }
 
+function getYear() {
+  return new Date().getFullYear();
+}
+
 function sortArrayByKey(key, order = 'asc') {
     return function innerSort(a, b) {
       if (!a.hasOwnProperty(key) || !b.hasOwnProperty(key)) {
@@ -74,4 +78,17 @@ const convertTime12to24 = (time12h) => {
 
 function firstLetterUpperCase(phrase) {
   return phrase.toLowerCase().replace(/-/g, " ").split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+}
+
+function synchroniseTotalPointsAndYearPoints() {
+  firebase.database().ref('Users/Students').once('value', snapshot => {
+    snapshot.forEach(student => {
+      var studentNumber = student.val().StudentNumber;
+      var totalPoints = student.val().TotalPoints;
+  
+      firebase.database().ref(`Users/Students/${studentNumber}/${getYear()}/`).update({
+        Points: totalPoints
+      });
+    });
+  });
 }

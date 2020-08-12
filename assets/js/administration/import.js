@@ -174,6 +174,11 @@ function parseMeritContent(meritFile, sendEmail) {
           Points: updatedPoints,
           TotalPoints: updatedTotalPoints
         });
+
+        // Update current year running total
+        firebase.database().ref(`Users/Students/${currentStudentNumber}/${getYear()}/`).update({
+          Points: updatedTotalPoints
+        });
       });
       
       counter = 1;
