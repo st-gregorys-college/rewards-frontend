@@ -108,8 +108,8 @@ function updatePoints(pointsValue, StudentNumber, isQR) {
             });
 
             // Update current year running total
-            firebase.database().ref(`Users/Students/${StudentNumber}/${getYear()}/`).update({
-                Points: updatedTotalPoints
+            firebase.database().ref(`Users/Students/${StudentNumber}`).update({
+                [getYear()]: updatedTotalPoints
             });
 
             if (isQR == true) {
@@ -140,8 +140,8 @@ function updateGreenStampPoints(pointsValue, StudentNumber) {
             });
 
             // Update current year running total
-            firebase.database().ref(`Users/Students/${StudentNumber}/${getYear()}/`).update({
-                Points: updatedTotalPoints
+            firebase.database().ref(`Users/Students/${StudentNumber}`).update({
+                [getYear()]: updatedTotalPoints
             });
         });
     } else {

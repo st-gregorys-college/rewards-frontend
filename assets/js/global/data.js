@@ -86,9 +86,26 @@ function synchroniseTotalPointsAndYearPoints() {
       var studentNumber = student.val().StudentNumber;
       var totalPoints = student.val().TotalPoints;
   
-      firebase.database().ref(`Users/Students/${studentNumber}/${getYear()}/`).update({
-        Points: totalPoints
+      firebase.database().ref(`Users/Students/${studentNumber}/`).update({
+        [getYear()]: totalPoints
       });
     });
+  });
+}
+
+function getCurrentYearsTopTen() {
+  firebase.database().ref('Users/Students').orderByChild(getYear().toString()).limitToLast(10).once('value', snapshot => {
+    var topTenStudents = [];
+    var index = 9;
+
+    snapshot.forEach(student => {
+      topTenStudents[index] = {Name: student.val().Name, Points: student.val()[getYear()], Year: student.val().YearGroup, StudentNumber: student.val().StudentNumber};
+
+      index--;
+    });
+
+    topTenStudents.sort(sortArrayByKey(getYear()));
+
+    console.log(topTenStudents);
   });
 }
