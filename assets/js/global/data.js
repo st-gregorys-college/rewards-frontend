@@ -14,6 +14,23 @@ firebase.database().ref('Items/PositiveMerit/Value').on('value', meritValue => {
     positiveMeritWorth = parseInt(meritValue.val());
 });
 
+var pointModifiers = [0, 0, 0, 0, 0, 0];
+
+function getPointModifiers() {
+  firebase.database().ref('Items/PointModifiers').on('value', snapshot => {
+    pointModifiers[0] = parseInt(snapshot.val().Year7);
+    pointModifiers[1] = parseInt(snapshot.val().Year8);
+    pointModifiers[2] = parseInt(snapshot.val().Year9);
+    pointModifiers[3] = parseInt(snapshot.val().Year10);
+    pointModifiers[4] = parseInt(snapshot.val().Year11);
+    pointModifiers[5] = parseInt(snapshot.val().Year12);
+
+    if (window.location.href.includes('/pages/administration')) {
+      loadPointModifiers();
+    }
+  });
+}
+
 function getDate() {
     return new Date().toString().substring(0, 24);
 }

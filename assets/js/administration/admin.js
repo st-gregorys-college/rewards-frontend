@@ -338,3 +338,34 @@ function queryStaffLogs(user) {
         });
     }
 }
+
+function updatePointModifiers() {
+    var error = false;
+    var numbers = [1, 2, 3];
+
+    // Error Checking
+    for (i = 7; i <= 12 && error != true; i++) {
+        var inputValue = parseInt(document.getElementById(`year${i}modifier`).value);
+        
+        if (numbers.includes(inputValue) == false) {
+            error = true;
+        }
+    }
+
+    // Update the values in database
+    if (error == false) {
+        firebase.database().ref('Items/PointModifiers').update({
+            Year7: parseInt(document.getElementById('year7modifier').value),
+            Year8: parseInt(document.getElementById('year8modifier').value),
+            Year9: parseInt(document.getElementById('year9modifier').value),
+            Year10: parseInt(document.getElementById('year10modifier').value),
+            Year11: parseInt(document.getElementById('year11modifier').value),
+            Year12: parseInt(document.getElementById('year12modifier').value)
+        });
+    
+        document.getElementById('pointmod-error').style = "display: block; color: green; margin-top: 16px;";
+    } else {
+        document.getElementById('pointmod-error').style = "display: block; color: red; margin-top: 16px;";
+        document.getElementById('pointmod-error').innerHTML = "You must enter a number more than 0 and less than 4!";
+    }
+}

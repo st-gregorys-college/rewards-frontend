@@ -347,6 +347,66 @@
                                 <p style="display: none" id="positive-merit-error">Undefined Error</p>
                             </div>
                         </div>
+
+                        <!-- Point Modifiers -->
+                        <div class="card card-panel">
+                            <div class="card-header card-title">Point Modifiers</div>
+                            <div class="card-body">
+                                <p class="card-text">Specify the amount a point should be multiplied by.</p>
+    
+                                <!-- Year 7 -->
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <p style="width: 70px; margin-top: 7px; margin-right: 10px;">Year 7</p>
+                                        <input type="text" class="form-control" id="year7modifier" style="border-radius: 4px;">
+                                    </div>
+                                </div>
+
+                                <!-- Year 8 -->
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <p style="width: 70px; margin-top: 7px; margin-right: 10px;">Year 8</p>
+                                        <input type="text" class="form-control" id="year8modifier" style="border-radius: 4px;">
+                                    </div>
+                                </div>
+
+                                <!-- Year 9 -->
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <p style="width: 70px; margin-top: 7px; margin-right: 10px;">Year 9</p>
+                                        <input type="text" class="form-control" id="year9modifier" style="border-radius: 4px;">
+                                    </div>
+                                </div>
+
+                                <!-- Year 10 -->
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <p style="width: 70px; margin-top: 7px; margin-right: 10px;">Year 10</p>
+                                        <input type="text" class="form-control" id="year10modifier" style="border-radius: 4px;">
+                                    </div>
+                                </div>
+
+                                <!-- Year 11 -->
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <p style="width: 70px; margin-top: 7px; margin-right: 10px;">Year 11</p>
+                                        <input type="text" class="form-control" id="year11modifier" style="border-radius: 4px;">
+                                    </div>
+                                </div>
+
+                                <!-- Year 12 -->
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <p style="width: 70px; margin-top: 7px; margin-right: 10px;">Year 12</p>
+                                        <input type="text" class="form-control" id="year12modifier" style="border-radius: 4px;">
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-primary" onclick="updatePointModifiers()">Save Changes</button>
+
+                                <p class="error message-green" style="color: green; margin-top: 16px;" id="pointmod-error">Successfully updated point modifiers.</p>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Rewards Page -->

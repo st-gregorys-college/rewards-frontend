@@ -73,6 +73,7 @@ function checkAuthentication() {
                             showElement('searchInterface');
                             loadSearchInterface();
                             loadDropdownItems();
+                            getPointModifiers()
                     
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
                             
@@ -80,8 +81,11 @@ function checkAuthentication() {
                             getRewards();
                             getAllStudents();
                             getAllStaff();
+                            getPointModifiers();
+                            loadPointModifiers();
                     
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
+                            getPointModifiers()
                             
                         } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
                             getStudents();
@@ -112,6 +116,7 @@ function checkAuthentication() {
                                 showElement('searchInterface');
                                 loadSearchInterface();
                                 loadDropdownItems();
+                                getPointModifiers()
                         
                             } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
                                 
@@ -121,7 +126,7 @@ function checkAuthentication() {
                                 }
                         
                             } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
-                                
+                                getPointModifiers()
                         
                             } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
                                 if (isYearCoordinator == false) {
@@ -141,6 +146,7 @@ function checkAuthentication() {
                                 showElement('searchInterface');
                                 loadSearchInterface();
                                 loadDropdownItems();
+                                getPointModifiers()
                         
                             } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
                                 
@@ -150,7 +156,7 @@ function checkAuthentication() {
                                 }
                         
                             } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
-                                
+                                getPointModifiers()
                         
                             } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
                                 if (isYearCoordinator == false) {

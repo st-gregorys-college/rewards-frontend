@@ -92,3 +92,12 @@ function getRewards() {
        writeToElement('reasonsList', reasonsHTML);
     });
 }
+
+function loadPointModifiers() {
+    document.getElementById('year7modifier').value = pointModifiers[0];
+    document.getElementById('year8modifier').value = pointModifiers[1];
+    document.getElementById('year9modifier').value = pointModifiers[2];
+    document.getElementById('year10modifier').value = pointModifiers[3];
+    document.getElementById('year11modifier').value = pointModifiers[4];
+    document.getElementById('year12modifier').value = pointModifiers[5];
+}

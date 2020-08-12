@@ -96,8 +96,11 @@ function updatePoints(pointsValue, StudentNumber, isQR) {
 
         // Get previous points value
         firebase.database().ref(`Users/Students/${StudentNumber}`).once('value', user => {
-            var updatedTotal = parseInt(user.val().Points) + parseInt(pointsValue);
-            var updatedTotalPoints = parseInt(user.val().TotalPoints) + parseInt(pointsValue);
+            var yearGroup = parseInt(user.val().YearGroup);
+            var pointMod = pointModifiers[yearGroup - 7];
+
+            var updatedTotal = parseInt(user.val().Points) + parseInt(pointsValue) * pointMod;
+            var updatedTotalPoints = parseInt(user.val().TotalPoints) + parseInt(pointsValue) * pointMod;
 
             firebase.database().ref(`Users/Students/${StudentNumber}`).update({
                 Points: updatedTotal,
@@ -120,9 +123,12 @@ function updateGreenStampPoints(pointsValue, StudentNumber) {
     //Get previous points value
     if (isUserStudent(getUser()) == false) {
         firebase.database().ref(`Users/Students/${StudentNumber}`).once('value', user => {
-            var updatedTotal = parseInt(user.val().Points) + parseInt(pointsValue);
-            var updatedTotalPoints = parseInt(user.val().TotalPoints) + parseInt(pointsValue);
-    
+            var yearGroup = parseInt(user.val().YearGroup);
+            var pointMod = pointModifiers[yearGroup - 7];
+
+            var updatedTotal = parseInt(user.val().Points) + parseInt(pointsValue) * pointMod;
+            var updatedTotalPoints = parseInt(user.val().TotalPoints) + parseInt(pointsValue) * pointMod;
+
             firebase.database().ref(`Users/Students/${StudentNumber}`).update({
                 Points: updatedTotal,
                 TotalPoints: updatedTotalPoints

@@ -11,7 +11,7 @@
 var homeroomCode = '';
 var yearGroup = '';
 
-const pointsThreshold = 50;
+const pointsThreshold = 20;
 
 function homeroomButtonClick(homeroomId) {
 

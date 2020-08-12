@@ -163,10 +163,11 @@ function parseMeritContent(meritFile, sendEmail) {
 
       // Get the current student points
       firebase.database().ref(`Users/Students/${currentStudentNumber}`).once('value', snapshot => {
-        var updatedPoints = snapshot.val().Points + counter * positiveMeritWorth;
-        var updatedTotalPoints = snapshot.val().TotalPoints + counter * positiveMeritWorth;
+        var yearGroup = parseInt(snapshot.val().YearGroup);
+        var pointMod = pointModifiers[yearGroup - 7];
 
-        console.log(studentMerits[i], snapshot.val().TotalPoints, updatedTotalPoints, "Counter: ", counter);
+        var updatedPoints = (snapshot.val().Points + counter * positiveMeritWorth) * pointMod;
+        var updatedTotalPoints = (snapshot.val().TotalPoints + counter * positiveMeritWorth) * pointMod;
   
         // Update the points with new value
         firebase.database().ref(`Users/Students/${currentStudentNumber}`).update({
