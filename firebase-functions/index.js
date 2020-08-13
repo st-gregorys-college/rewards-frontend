@@ -399,6 +399,7 @@ app.post('/account', (req, res) => {
 
     try {
         const user = req.body.user;
+        const userToDisable = req.body.userToDisable;
 
         // Check invalid authorization
         if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
@@ -416,13 +417,13 @@ app.post('/account', (req, res) => {
                     if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
 
                         // Disable user account depending on the user type (student / staff)
-                        if (user.startsWith('5') || user.startsWith('6') || user.startsWith('7')) {
-                            admin.database().ref(`Users/Students/${user}/`).update({disabled: true}).then(() => {
-                                res.status(201).send(`Disabled ${user}'s Account Successfully!`);
+                        if (userToDisable.startsWith('5') || userToDisable.startsWith('6') || userToDisable.startsWith('7')) {
+                            admin.database().ref(`Users/Students/${userToDisable}/`).update({disabled: true}).then(() => {
+                                res.status(201).send(`Disabled ${userToDisable}'s student account!`);
                             });
                         } else {
-                            admin.database().ref(`Users/Staff/${user}/`).update({disabled: true}).then(() => {
-                                res.status(201).send(`Disabled ${user}'s Account Successfully!`);
+                            admin.database().ref(`Users/Staff/${userToDisable}/`).update({disabled: true}).then(() => {
+                                res.status(201).send(`Disabled ${userToDisable}'s staff account!`);
                             });
                         }
                     } else {
