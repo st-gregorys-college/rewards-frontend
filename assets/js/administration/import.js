@@ -158,8 +158,12 @@ function parseMeritContent(meritFile, sendEmail) {
   // Assign points
   for (i = 0; i < studentMerits.length; i++) {
     var currentStudentNumber = studentMerits[i].StudentNumber;
+    // Keep track of whether we are on the last record so we don't try to access the last record +1
+    var lastRecord = 1
 
-    if (studentMerits[i].StudentNumber != studentMerits[i + 1].StudentNumber) {
+    if (i == studentMerits.length) lastRecord = 0
+
+    if (studentMerits[i].StudentNumber != studentMerits[i + lastRecord].StudentNumber) {
 
       // Get the current student points
       firebase.database().ref(`Users/Students/${currentStudentNumber}`).once('value', snapshot => {
