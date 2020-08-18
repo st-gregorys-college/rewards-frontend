@@ -45,7 +45,7 @@ function isUserStudent(user) {
 }
 
 function createNewStaffMember(user) {
-    console.log(user);
+    console.log('Creating New User: ', user);
 
     firebase.database().ref(`Users/Staff/${user.toLowerCase()}`).update({
         isAdministrator: false,

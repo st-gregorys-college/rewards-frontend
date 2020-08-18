@@ -97,9 +97,11 @@ exports.sendPositiveMeritEmails = functions.database.ref('Logs/Students/{student
         // Snapshot dat 
         const receivedBy = snapshot.after.val().Staff;
         const studentNumber = snapshot.after.val().StudentNumber;
-        const subject = (subject == '') ? 'Not Recorded' : snapshot.after.val().Subject;
+        const subject = snapshot.after.val().Subject;
         const teacherComment = snapshot.after.val().TeacherComment;
         const firstName = snapshot.after.val().StudentName.substring(0, snapshot.after.val().StudentName.indexOf(' '));
+
+        (subject == '') ? subject = 'Not Recorded' : null;
 
         // Create email template
         const mailOptions = {

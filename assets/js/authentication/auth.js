@@ -54,10 +54,11 @@ function checkAuthentication() {
                 });
 
             } else {
-                lastLoginTime();
-
+                // User is not a student - must be staff or administrator
                 firebase.database().ref(`Users/Staff/${getUser()}`).on('value', user => {
                     
+                    console.log(user.val())
+
                     // Check if the staff member exists
                     if (user.val() == null) {
                         
@@ -100,6 +101,8 @@ function checkAuthentication() {
                         isYearCoordinator = true;
                         userYearGroup = 'All';
 
+                        lastLoginTime();
+
                         // Check if user is a staff member
                     } else if (user.val().isAdministrator == false) {
                         isAdmin = false;
@@ -135,6 +138,8 @@ function checkAuthentication() {
                         
                                 getStudents();
                             }
+
+                            lastLoginTime();
                         
                             showElement('staff-link');
                         } else {
@@ -165,6 +170,8 @@ function checkAuthentication() {
                         
                                 getStudents();
                             }
+
+                            lastLoginTime();
                         
                             showElement('staff-link');
                         }
