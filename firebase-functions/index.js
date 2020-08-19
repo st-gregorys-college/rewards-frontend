@@ -161,7 +161,7 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
         
 
         // Determine if student is receiving an award
-        if (numberOfMeritsToGiveOut > 0) {
+        if (numberOfMeritsToGiveOut > 0 && meritPoints >= 75) {
             
             // Check what last merit given was and give out merits based on numberOfMeritsToGiveOut
             var meritsToGiveOut = [];
