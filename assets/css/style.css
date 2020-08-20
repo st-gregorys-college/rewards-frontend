@@ -523,9 +523,13 @@ body {
 
 }
 
-#searchInterface {
+.search-interface {
   margin: 10px;
   margin-bottom: 18px;
+}
+
+.multi-search-toggle {
+  float: right;
 }
 
 .grid-stack {

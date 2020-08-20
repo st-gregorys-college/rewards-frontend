@@ -57,8 +57,6 @@ function checkAuthentication() {
                 // User is not a student - must be staff or administrator
                 firebase.database().ref(`Users/Staff/${getUser()}`).on('value', user => {
                     
-                    console.log(user.val())
-
                     // Check if the staff member exists
                     if (user.val() == null) {
                         

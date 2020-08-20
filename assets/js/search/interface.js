@@ -95,3 +95,13 @@ function clearDropDowns() {
     clearStudentInformation();
     showAllStudents();
 }
+
+function showMultiSearch(showMulti) {
+  if (showMulti) {
+    document.getElementById('multiSearchInterface').style = "display: block";
+    document.getElementById('searchInterface').style = "display: none";
+  } else {
+    document.getElementById('multiSearchInterface').style = "display: none";
+    document.getElementById('searchInterface').style = "display: block";
+  }
+}
