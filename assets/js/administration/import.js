@@ -145,7 +145,7 @@ function parseMeritContent(meritFile, sendEmail) {
   var studentMerits = [];
 
   // Add data into an object
-  for (i = 1; i < fileData.length -1; i++) {
+  for (i = 1; i < fileData.length - 1; i++) {
     studentMerits.push({StudentNumber: fileData[i][0], Date: fileData[i][1], Subject: fileData[i][8], TeacherMessage: fileData[i][12], Teacher: fileData[i][17]});
   }
 
@@ -161,9 +161,9 @@ function parseMeritContent(meritFile, sendEmail) {
     // Keep track of whether we are on the last record so we don't try to access the last record +1
     var lastRecord = 1
 
-    if (i == studentMerits.length) lastRecord = 0
+    if (i == studentMerits.length - 1) lastRecord = 0
 
-    if (studentMerits[i].StudentNumber != studentMerits[i + lastRecord].StudentNumber) {
+    if (studentMerits[i].StudentNumber != studentMerits[i + lastRecord].StudentNumber || lastRecord == 0) {
 
       // Get the current student points
       firebase.database().ref(`Users/Students/${currentStudentNumber}`).once('value', snapshot => {
