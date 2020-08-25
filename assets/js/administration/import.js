@@ -224,5 +224,6 @@ function parseMeritContent(meritFile, sendEmail) {
     });
   }
 
+  document.getElementById('incorrect-input-error-merits').innerText = "Positive Merits imported successfully."
   document.getElementById('incorrect-input-error-merits').style = 'display: block; color: green; margin-bottom: 0px';
 }
