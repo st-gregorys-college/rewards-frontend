@@ -58,42 +58,57 @@ function confirmParse() {
 
 function parseString(parsedString) {
     var objectsLength = parsedString.length;
-    var studentData = []
+    var studentData = [];
+    var dataValid = true;
     
     // Starting at 1 to exclude headings
     for (i = 1; i < objectsLength - 1; i++) { 
       studentData[i] = {YearGroup: parsedString[i][0], HomeRoom: parsedString[i][1], Name: parsedString[i][2] + ' ' + parsedString[i][3], StudentNumber: parsedString[i][4]};
     }
 
+    // Data validation
     studentData.forEach(element => {
-      console.log(element);
-
-      firebase.database().ref(`Users/Students/${element.StudentNumber}/`).once('value', snapshot => {
-        if (snapshot.val() == null) {          
-          firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
-            YearGroup: element.YearGroup,
-            HomeRoom: element.HomeRoom,
-            Name: element.Name,
-            StudentNumber: element.StudentNumber,
-            Points: 0,
-            TotalPoints: 0,
-            MeritPoints: 0,
-            TotalAwards: 0,
-          });
-          
-        } else {          
-          firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
-            YearGroup: element.YearGroup,
-            HomeRoom: element.HomeRoom,
-            Name: element.Name,
-            StudentNumber: element.StudentNumber,
-          });
-        }
-      });
+      if (element.YearGroup.length > 2) dataValid = false
+      if (element.HomeRoom.length > 5) dataValid = false
+      if (element.Name.length < 5) dataValid = false
+      if (element.StudentNumber.length != 5) dataValid = false
     });
 
-    document.getElementById('incorrect-input-error').style = 'display: block; color: green; margin-bottom: 0px;';
-    document.getElementById('incorrect-input-error').innerText = 'Student homerooms have been imported successfully!';
+
+    if (dataValid) {
+      studentData.forEach(element => {
+        console.log(element);
+
+        firebase.database().ref(`Users/Students/${element.StudentNumber}/`).once('value', snapshot => {
+          if (snapshot.val() == null) {          
+            firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
+              YearGroup: element.YearGroup,
+              HomeRoom: element.HomeRoom,
+              Name: element.Name,
+              StudentNumber: element.StudentNumber,
+              Points: 0,
+              TotalPoints: 0,
+              MeritPoints: 0,
+              TotalAwards: 0,
+            });
+            
+          } else {          
+            firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
+              YearGroup: element.YearGroup,
+              HomeRoom: element.HomeRoom,
+              Name: element.Name,
+              StudentNumber: element.StudentNumber,
+            });
+          }
+        });
+      });
+
+      document.getElementById('incorrect-input-error').style = 'display: block; color: green; margin-bottom: 0px;';
+      document.getElementById('incorrect-input-error').innerText = 'Student homerooms have been imported successfully!';
+    } else {
+      document.getElementById('incorrect-input-error').style = 'display: block; color: red; margin-bottom: 0px;';
+      document.getElementById('incorrect-input-error').innerText = 'Data is not valid!';
+    }
 }
 
 function readMeritFile() {

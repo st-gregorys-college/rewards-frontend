@@ -129,7 +129,7 @@
                         <div class="card card-panel">
                             <div class="card-header card-title">Import Student</div>
                             <div class="card-body">
-                                <p class="card-text">Import student data from a <strong>Microsoft Excel (CSV)</strong> file. The file should include the students <strong>Student Number, Year Group, Full Name</strong> and <strong>Homeroom Code</strong>.</p>
+                                <p class="card-text">Import student data from a <strong>Microsoft Excel (CSV)</strong> file. The file should include the following headers <strong>Year Group, Home Room, First Name, Surname,</strong> and <strong>Student Number</strong>.</p>
                                 <div class="input-group">
                                     <div class="custom-file">
                                         <input type="file" class="custom-file-input" id="importFile" onchange="readFile()" accept=".csv">
@@ -496,7 +496,7 @@
                             <span aria-hidden="true">&times;</span>
                         </button>
                     </div>
-                <div class="modal-body">Are you sure you want to continue? Clicking on <b>Import Data</b> will update all student data within the database and is <strong>not reversible</strong>.</div>
+                <div class="modal-body">Are you sure you want to continue? Clicking on <strongb>Import Data</strong> will update student data within the database and is <strong>not reversible</strong>.</div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="uploadCancelled()">Cancel</button>
                         <button type="button" class="btn btn-primary" data-dismiss="modal" onclick="confirmParse()">Update Data</button>
