@@ -74,7 +74,6 @@ function parseString(parsedString) {
       if (element.StudentNumber.length != 5) dataValid = false
     });
 
-
     if (dataValid) {
       studentData.forEach(element => {
         console.log(element);
@@ -91,7 +90,6 @@ function parseString(parsedString) {
               MeritPoints: 0,
               TotalAwards: 0,
             });
-            
           } else {          
             firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
               YearGroup: element.YearGroup,
