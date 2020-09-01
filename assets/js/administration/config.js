@@ -101,3 +101,12 @@ function loadPointModifiers() {
     document.getElementById('year11modifier').value = pointModifiers[4];
     document.getElementById('year12modifier').value = pointModifiers[5];
 }
+
+// Populate the last date that the positive merit were imported.
+function writeLastImportDate(){
+    firebase.database().ref('/Logs/Positive_Merits_Imports').limitToLast(1).once('value', snapshot => {
+        writeToElement("last-import-positive-merits-date", "Last imported by " + snapshot.val()[Object.keys(snapshot.val())].Staff + " at "+ snapshot.val()[Object.keys(snapshot.val())].Time)
+    });
+}
+
+writeLastImportDate()
