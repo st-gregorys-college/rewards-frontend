@@ -96,20 +96,13 @@ function updatePoints(pointsValue, StudentNumber, isQR) {
 
         // Get previous points value
         firebase.database().ref(`Users/Students/${StudentNumber}`).once('value', user => {
-            var yearGroup = parseInt(user.val().YearGroup);
-            var pointMod = pointModifiers[yearGroup - 7];
-
-            var updatedTotal = parseInt(user.val().Points) + parseInt(pointsValue) * pointMod;
-            var updatedTotalPoints = parseInt(user.val().TotalPoints) + parseInt(pointsValue) * pointMod;
+            var pointMod = pointModifiers[parseInt(user.val().YearGroup) - 7]
+            var pointsToGive = parseInt(pointsValue) * pointMod
 
             firebase.database().ref(`Users/Students/${StudentNumber}`).update({
-                Points: updatedTotal,
-                TotalPoints: updatedTotalPoints
-            });
-
-            // Update current year running total
-            firebase.database().ref(`Users/Students/${StudentNumber}`).update({
-                [getYear()]: updatedTotalPoints
+                Points: firebase.database.ServerValue.increment(pointsToGive),
+                TotalPoints: firebase.database.ServerValue.increment(pointsToGive),
+                [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
             });
 
             if (isQR == true) {
@@ -128,21 +121,15 @@ function updateGreenStampPoints(pointsValue, StudentNumber) {
     //Get previous points value
     if (isUserStudent(getUser()) == false) {
         firebase.database().ref(`Users/Students/${StudentNumber}`).once('value', user => {
-            var yearGroup = parseInt(user.val().YearGroup);
-            var pointMod = pointModifiers[yearGroup - 7];
-
-            var updatedTotal = parseInt(user.val().Points) + parseInt(pointsValue) * pointMod;
-            var updatedTotalPoints = parseInt(user.val().TotalPoints) + parseInt(pointsValue) * pointMod;
+            var pointMod = pointModifiers[parseInt(user.val().YearGroup) - 7];
+            var pointsToGive = parseInt(pointsValue) * pointMod
 
             firebase.database().ref(`Users/Students/${StudentNumber}`).update({
-                Points: updatedTotal,
-                TotalPoints: updatedTotalPoints
+                Points: firebase.database.ServerValue.increment(pointsToGive),
+                TotalPoints: firebase.database.ServerValue.increment(pointsToGive),
+                [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
             });
 
-            // Update current year running total
-            firebase.database().ref(`Users/Students/${StudentNumber}`).update({
-                [getYear()]: updatedTotalPoints
-            });
         });
     } else {
         writeAuditLog(`User tried to access updateGreenStampPoints();`, getUser());

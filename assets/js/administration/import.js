@@ -89,6 +89,7 @@ function parseString(parsedString) {
               TotalPoints: 0,
               MeritPoints: 0,
               TotalAwards: 0,
+              [getYear()]: 0
             });
           } else {          
             firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
@@ -159,7 +160,7 @@ function parseMeritContent(meritFile, sendEmail) {
 
   // Add data into an object
   for (i = 1; i < fileData.length - 1; i++) {
-    studentMerits.push({StudentNumber: fileData[i][0], Date: fileData[i][1], Subject: fileData[i][8], TeacherMessage: fileData[i][12], Teacher: fileData[i][17]});
+    studentMerits.push({StudentNumber: fileData[i][0], Date: fileData[i][1], Subject: fileData[i][8], TeacherMessage: fileData[i][12], Teacher: fileData[i][17], Year: fileData[i][23], Name: fileData[i][19] + " " + fileData[i][18].toUpperCase()});
   }
 
   //Sort the Collated
@@ -170,7 +171,7 @@ function parseMeritContent(meritFile, sendEmail) {
 
   // Assign points
   for (i = 0; i < studentMerits.length; i++) {
-    var currentStudentNumber = studentMerits[i].StudentNumber;
+    var StudentNumber = studentMerits[i].StudentNumber;
     // Keep track of whether we are on the last record so we don't try to access the last record +1
     var lastRecord = 1
 
@@ -179,23 +180,13 @@ function parseMeritContent(meritFile, sendEmail) {
     if (studentMerits[i].StudentNumber != studentMerits[i + lastRecord].StudentNumber || lastRecord == 0) {
 
       // Get the current student points
-      firebase.database().ref(`Users/Students/${currentStudentNumber}`).once('value', snapshot => {
-        var yearGroup = parseInt(snapshot.val().YearGroup);
-        var pointMod = pointModifiers[yearGroup - 7];
+      var pointMod = pointModifiers[studentMerits[i].Year - 7];
+      var pointsToGive = counter * positiveMeritWorth * pointMod
 
-        var updatedPoints = (snapshot.val().Points + counter * positiveMeritWorth) * pointMod;
-        var updatedTotalPoints = (snapshot.val().TotalPoints + counter * positiveMeritWorth) * pointMod;
-  
-        // Update the points with new value
-        firebase.database().ref(`Users/Students/${currentStudentNumber}`).update({
-          Points: updatedPoints,
-          TotalPoints: updatedTotalPoints
-        });
-
-        // Update current year running total
-        firebase.database().ref(`Users/Students/${currentStudentNumber}`).update({
-          [getYear()]: updatedTotalPoints
-        });
+      firebase.database().ref(`Users/Students/${StudentNumber}`).update({
+        Points: firebase.database.ServerValue.increment(pointsToGive),
+        TotalPoints: firebase.database.ServerValue.increment(pointsToGive),
+        [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
       });
       
       counter = 1;
@@ -208,32 +199,28 @@ function parseMeritContent(meritFile, sendEmail) {
     var teacherLastName = studentMerits[i].Teacher.replace(',', '').substring(0, studentMerits[i].Teacher.indexOf(' ')).toLowerCase().replace(' ', '');
     var teacherCode = (teacherFirstName.substring(0, 1) + teacherLastName).replace("'", ''); // Make sure to remove ' from names
 
-    // Get student name - literally all this does and its costing us money :) unless we can get this from the sentral files and process the name
-    firebase.database().ref(`Users/Students/${currentStudentNumber}`).once('value', snapshot => {
-  
-      firebase.database().ref(`Logs/Students/${currentStudentNumber}`).push({
-        Reason: "Positive Merit",
-        TeacherComment: studentMerits[i].TeacherMessage,
-        Subject: studentMerits[i].Subject,
-        Time: getDate(),
-        Points: positiveMeritWorth,
-        Staff: teacherCode,
-        StudentName: snapshot.val().Name,
-        StudentNumber: studentMerits[i].StudentNumber,
-        Emailed: sendEmail
-      });
+    firebase.database().ref(`Logs/Students/${StudentNumber}`).push({
+      Reason: "Positive Merit",
+      TeacherComment: studentMerits[i].TeacherMessage,
+      Subject: studentMerits[i].Subject,
+      Time: getDate(),
+      Points: positiveMeritWorth,
+      Staff: teacherCode,
+      StudentName: studentMerits[i].Name,
+      StudentNumber: studentMerits[i].StudentNumber,
+      Emailed: sendEmail
+    });
 
-      firebase.database().ref(`Logs/Positive_Merits/${teacherCode}`).push({
-        Reason: "Positive Merit",
-        TeacherComment: studentMerits[i].TeacherMessage,
-        Subject: studentMerits[i].Subject,
-        Time: getDate(),
-        Points: positiveMeritWorth,
-        Staff: teacherCode,
-        StudentName: snapshot.val().Name,
-        StudentNumber: studentMerits[i].StudentNumber,
-        Emailed: sendEmail
-      });
+    firebase.database().ref(`Logs/Positive_Merits/${teacherCode}`).push({
+      Reason: "Positive Merit",
+      TeacherComment: studentMerits[i].TeacherMessage,
+      Subject: studentMerits[i].Subject,
+      Time: getDate(),
+      Points: positiveMeritWorth,
+      Staff: teacherCode,
+      StudentName: studentMerits[i].Name,
+      StudentNumber: studentMerits[i].StudentNumber,
+      Emailed: sendEmail
     });
   }
 
