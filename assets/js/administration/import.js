@@ -246,8 +246,8 @@ function readBulkRewardsFile() {
     if (uploadFile) {
       reader.readAsText(uploadFile, 'UTF-8');
   
-      reader.onload = meritFileLoaded;
-      reader.onerror = meritErrorHandler;
+      reader.onload = bulkRewardsFileLoaded;
+      reader.onerror = bulkRewardsErrorHandler;
     }
   } else {
     document.getElementById('incorrect-input-error-bulk-rewards').style = 'display: block; color: red; margin-bottom: 0px;';
@@ -275,26 +275,30 @@ function bulkRewardsFileLoaded(event) {
   }
 
   document.getElementById('bulkRewardsModalDescription').innerText = `${numberOfRewards} ${rewardsWording} will be processed.`;
-  document.getElementById('bulkRewardsModalDescription').click();
+  document.getElementById('bulkRewardsModalButton').click();
 }
 
 function parseBulkRewardsContent(csvFile) {
   var fileData = csvFile.data
   var studentMerits = []
   var dataValid = true
+  var failedLineNumber = 0
 
   // Add data into an object
   for (i = 1; i < fileData.length - 1 && dataValid; i++) {
     if (fileData[i][0].length != 5) dataValid = false
     if (fileData[i][1].length > 2) dataValid = false
-    if (fileData[i][3].length < 4 || fileData[i][3].includes(" ") ) dataValid = false
+    if (fileData[i][3].length < 4 || fileData[i][3].includes(" ")) dataValid = false
 
-    fileData[i][3].replace("'","")
+    if (dataValid == false) failedLineNumber = [i]
+
+    fileData[i][3] = fileData[i][3].replace("'","")
 
     studentMerits.push({StudentNumber: fileData[i][0], Points: fileData[i][1], Reason: fileData[i][2], Teacher: fileData[i][3]})
   }
 
   if (dataValid) {
+    console.log("Data is valid. Proceeding to add points")
     //Sort the Collated
     studentMerits.sort(sortArrayByKey('StudentNumber'))
 
@@ -304,6 +308,8 @@ function parseBulkRewardsContent(csvFile) {
     // Assign points
     for (i = 0; i < studentMerits.length; i++) {
       var StudentNumber = studentMerits[i].StudentNumber
+      var studentName = ""
+
       // Keep track of whether we are on the last record so we don't try to access (last record +1)
       var lastRecord = 1
 
@@ -311,23 +317,24 @@ function parseBulkRewardsContent(csvFile) {
 
       if (studentMerits[i].StudentNumber != studentMerits[i + lastRecord].StudentNumber || lastRecord == 0) {
 
-        // Get the current student points
-        var pointMod = pointModifiers[studentMerits[i].Year - 7]
-        var pointsToGive = counter * pointMod
+        // Get the current student year group
+        firebase.database().ref(`Users/Students/${studentMerits[i].StudentNumber}`).once('value', snapshot => {
+          studentName = snapshot.val().Name
+          var pointMod = pointModifiers[snapshot.val().YearGroup - 7]
+          var pointsToGive = counter * pointMod
 
-        firebase.database().ref(`Users/Students/${StudentNumber}`).update({
-          Points: firebase.database.ServerValue.increment(pointsToGive),
-          TotalPoints: firebase.database.ServerValue.increment(pointsToGive),
-          [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
+          firebase.database().ref(`Users/Students/${StudentNumber}`).update({
+            Points: firebase.database.ServerValue.increment(pointsToGive),
+            TotalPoints: firebase.database.ServerValue.increment(pointsToGive),
+            [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
+          });
+          
+          counter = 1
         });
         
-        counter = 1
-        
       } else {
-        counter ++
+        counter += studentMerits[i].Points
       }
-
-      firebase.database().ref(`Users/Students/${studentMerits[i].StudentNumber}`).once('value', snapshot => {
 
         firebase.database().ref(`Logs/Students/${studentMerits[i].StudentNumber}`).push({
           Reason: studentMerits[i].Reason,
@@ -340,18 +347,17 @@ function parseBulkRewardsContent(csvFile) {
           Reason: studentMerits[i].Reason,
           Time: getDate(),
           Points: studentMerits[i].Points,
-          Student: snapshot.val().Name,
+          Student: studentName,
           StudentNumber: studentMerits[i].StudentNumber,
         });
 
-      });
 
     }
 
-    document.getElementById('incorrect-input-error-merits').innerText = "Reward points imported successfully."
-    document.getElementById('incorrect-input-error-merits').style = 'display: block; color: green; margin-bottom: 0px'
+    document.getElementById('incorrect-input-error-bulk-rewards').innerText = "Reward points imported successfully."
+    document.getElementById('incorrect-input-error-bulk-rewards').style = 'display: block; color: green; margin-bottom: 0px'
   } else {
-    document.getElementById('incorrect-input-error-merits').innerText = "Reward points data is not valid!"
-    document.getElementById('incorrect-input-error-merits').style = 'display: block; color: red; margin-bottom: 0px'
+    document.getElementById('incorrect-input-error-bulk-rewards').innerText = `Reward points data is not valid! Please check line ${failedLineNumber}.`
+    document.getElementById('incorrect-input-error-bulk-rewards').style = 'display: block; color: red; margin-bottom: 0px'
   }
 }
