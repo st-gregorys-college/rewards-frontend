@@ -62,17 +62,14 @@ function parseString(parsedString) {
     var dataValid = true;
     
     // Starting at 1 to exclude headings
-    for (i = 1; i < objectsLength - 1; i++) { 
+    for (i = 1; i < objectsLength - 1 && dataValid; i++) { 
+      if (parsedString[i][0].length > 2) dataValid = false
+      if (parsedString[i][1].length > 4) dataValid = false
+      if ((parsedString[i][2] + ' ' + parsedString[i][3]).length < 5) dataValid = false
+      if (parsedString[i][4].length != 5) dataValid = false
+
       studentData[i] = {YearGroup: parsedString[i][0], HomeRoom: parsedString[i][1], Name: parsedString[i][2] + ' ' + parsedString[i][3], StudentNumber: parsedString[i][4]};
     }
-
-    // Data validation
-    studentData.forEach(element => {
-      if (element.YearGroup.length > 2) dataValid = false
-      if (element.HomeRoom.length > 5) dataValid = false
-      if (element.Name.length < 5) dataValid = false
-      if (element.StudentNumber.length != 5) dataValid = false
-    });
 
     if (dataValid) {
       studentData.forEach(element => {
@@ -151,7 +148,7 @@ function meritFileLoaded(event) {
   }
 
   document.getElementById('positiveMeritsModalDescription').innerText = `${numberOfMerits} ${meritWording} will be processed.`;
-  document.getElementById('postiveMeritsModalButton').click();
+  document.getElementById('positiveMeritsModalButton').click();
 }
 
 function parseMeritContent(meritFile, sendEmail) {
@@ -234,4 +231,127 @@ function parseMeritContent(meritFile, sendEmail) {
 
   document.getElementById('incorrect-input-error-merits').innerText = "Positive Merits imported successfully."
   document.getElementById('incorrect-input-error-merits').style = 'display: block; color: green; margin-bottom: 0px';
+}
+
+// Bulk Rewards
+function readBulkRewardsFile() {
+  const uploadFile = document.getElementById('importBulkRewards').files[0];
+  var reader = new FileReader();
+  
+  document.getElementById('bulkRewardsLabel').innerText = uploadFile.name;
+  document.getElementById('incorrect-input-error-bulk-rewards').style = 'display: none;';
+
+  // Check file type
+  if (uploadFile.name.includes('.csv')) {
+    if (uploadFile) {
+      reader.readAsText(uploadFile, 'UTF-8');
+  
+      reader.onload = meritFileLoaded;
+      reader.onerror = meritErrorHandler;
+    }
+  } else {
+    document.getElementById('incorrect-input-error-bulk-rewards').style = 'display: block; color: red; margin-bottom: 0px;';
+    document.getElementById('incorrect-input-error-bulk-rewards').innerText = 'Please import a CSV file, CSV file type supported only';
+  }
+}
+
+function bulkRewardsErrorHandler(event) {
+  if (event.target.error.name == 'NotReadableError') {
+    document.getElementById('incorrect-input-bulk-rewards').style = 'display: block; color: red; margin-bottom: 0px;';
+    document.getElementById('incorrect-input-bulk-rewards').innerText = 'File could not be read. Please make sure the file is in a .CSV format and data is in a readable format.';
+  }
+}
+
+function bulkRewardsFileLoaded(event) {
+  var fileString = event.target.result;
+  parsedString = Papa.parse(fileString);
+
+  var numberOfRewards = (parsedString.data.length - 1);
+
+  var rewardsWording = 'rewards';
+
+  if (numberOfRewards == 1) {
+    rewardsWording = 'reward';
+  }
+
+  document.getElementById('bulkRewardsModalDescription').innerText = `${numberOfRewards} ${rewardsWording} will be processed.`;
+  document.getElementById('bulkRewardsModalDescription').click();
+}
+
+function parseBulkRewardsContent(csvFile) {
+  var fileData = csvFile.data
+  var studentMerits = []
+  var dataValid = true
+
+  // Add data into an object
+  for (i = 1; i < fileData.length - 1 && dataValid; i++) {
+    if (fileData[i][0].length != 5) dataValid = false
+    if (fileData[i][1].length > 2) dataValid = false
+    if (fileData[i][3].length < 4 || fileData[i][3].includes(" ") ) dataValid = false
+
+    fileData[i][3].replace("'","")
+
+    studentMerits.push({StudentNumber: fileData[i][0], Points: fileData[i][1], Reason: fileData[i][2], Teacher: fileData[i][3]})
+  }
+
+  if (dataValid) {
+    //Sort the Collated
+    studentMerits.sort(sortArrayByKey('StudentNumber'))
+
+    // Keep track of the current students points
+    var counter = 1
+
+    // Assign points
+    for (i = 0; i < studentMerits.length; i++) {
+      var StudentNumber = studentMerits[i].StudentNumber
+      // Keep track of whether we are on the last record so we don't try to access (last record +1)
+      var lastRecord = 1
+
+      if (i == studentMerits.length - 1) lastRecord = 0
+
+      if (studentMerits[i].StudentNumber != studentMerits[i + lastRecord].StudentNumber || lastRecord == 0) {
+
+        // Get the current student points
+        var pointMod = pointModifiers[studentMerits[i].Year - 7]
+        var pointsToGive = counter * pointMod
+
+        firebase.database().ref(`Users/Students/${StudentNumber}`).update({
+          Points: firebase.database.ServerValue.increment(pointsToGive),
+          TotalPoints: firebase.database.ServerValue.increment(pointsToGive),
+          [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
+        });
+        
+        counter = 1
+        
+      } else {
+        counter ++
+      }
+
+      firebase.database().ref(`Users/Students/${studentMerits[i].StudentNumber}`).once('value', snapshot => {
+
+        firebase.database().ref(`Logs/Students/${studentMerits[i].StudentNumber}`).push({
+          Reason: studentMerits[i].Reason,
+          Time: getDate(),
+          Points: studentMerits[i].Points,
+          Staff: studentMerits[i].Teacher,
+        });
+
+        firebase.database().ref(`Logs/Staff/${studentMerits[i].Teacher}`).push({
+          Reason: studentMerits[i].Reason,
+          Time: getDate(),
+          Points: studentMerits[i].Points,
+          Student: snapshot.val().Name,
+          StudentNumber: studentMerits[i].StudentNumber,
+        });
+
+      });
+
+    }
+
+    document.getElementById('incorrect-input-error-merits').innerText = "Reward points imported successfully."
+    document.getElementById('incorrect-input-error-merits').style = 'display: block; color: green; margin-bottom: 0px'
+  } else {
+    document.getElementById('incorrect-input-error-merits').innerText = "Reward points data is not valid!"
+    document.getElementById('incorrect-input-error-merits').style = 'display: block; color: red; margin-bottom: 0px'
+  }
 }
