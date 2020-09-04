@@ -111,7 +111,7 @@
             <!-- Panel Header -->
             <div class="card-header">
                 <span class="card-title-text" id="search-title">Single Student Search</span>
-                <button class="multi-search-toggle btn btn-sm btn-primary" onclick="showMultiSearch(true)" style="display: none">Multi Search</button>
+                <button class="multi-search-toggle btn btn-sm btn-primary" onclick="showMultiSearch(true)" style="display: block">Multi Search</button>
                 <p class="card-text" id="search-description" style="margin: 0; margin-top: 6px;">Search for a student using their first name, last name or student number</p>
             </div>
 
@@ -157,7 +157,7 @@
                 <div class="form-row align-items-center" id="search-input">
                     <div class="col">
                         <div class="input-group">
-                            <input type="text" class="form-control student-search-input multi-student-search-input" id="inputFieldMulti" maxlength="30" oninput="searchForMultipleStudents()" placeholder="Student">
+                            <input type="text" class="form-control student-search-input multi-student-search-input" id="inputFieldMulti" maxlength="30" oninput="multiStudentSearch()" placeholder="Student">
 
                             <button class="btn btn-primary dropdown-toggle multi-reason-dropdown" type="button" id="multiReasonDropdownButton" data-toggle="dropdown">Select Reason</button>
                             <div class="dropdown-menu" id="reasonMultiDropdown">
@@ -169,7 +169,7 @@
                                 <a class="dropdown-item" href="#">Good Bloke Award</a>
                                 <a class="dropdown-item" href="#">Sports Merit</a>
                                 <a class="dropdown-item" href="#">Helping a Staff Member</a>
-                                <div class="dropdown-divider">S</div>
+                                <div class="dropdown-divider"></div>
                                 <a class="dropdown-item" href="#">Other</a>
                             </div>
                         </div>
@@ -188,13 +188,11 @@
                     <div id="multi-student-dropdown-4"></div>
                 </div>
 
-                <div class="selected-student-container" id="multi-student-selected">
-                    <div class="selected-student-item alert alert-primary"><strong>Jonathan BOMBARDIERE</strong> (60961/11)</div>
-                    <div class="selected-student-item alert alert-primary"><strong>Jonathan BOMBARDIERE</strong> (60961/11)</div>
-                    <div class="selected-student-item alert alert-primary"><strong>Jonathan BOMBARDIERE</strong> (60961/11)</div>
-                    <div class="selected-student-item alert alert-primary"><strong>Jonathan BOMBARDIERE</strong> (60961/11)</div>
-                    <div class="selected-student-item alert alert-primary"><strong>Jonathan BOMBARDIERE</strong> (60961/11)</div>
-                </div>
+                <div style="margin: 12px"></div>
+
+                <div class="selected-student-container" id="multi-student-selected"></div>
+
+                <button class="btn btn-success" style="margin-top: 12px;" id="saveMultiStudents" disabled>Save</button>
             </div>
         </div>
 

@@ -318,6 +318,18 @@ function loadSearchInterface() {
             </div>`
         );
 
+        // Multi Student Search Student Dropdowns
+        writeToElement(`multi-student-dropdown-${i}`,
+            `<div class="card collapse collapse-properties" id="multiStudentObject${i}" style="display: block;">
+                <div class="card-header" style="height: 46px; padding: 0px; border: none;">
+                    <div class="studentNameSelection studentNameHover" id="multiStudentName${i}" onclick="selectMultiStudent(this.id)"></div>
+                    <div class="student-search-buttons">
+                        <button class="profile-button btn btn-primary btn-sm" id="multiProfileButton${i}" onclick="loadStudentProfile('multiProfileButton${i}')">Profile</button>
+                    </div>
+                </div>
+            </div>`
+        );
+
         // Focus on the search input field
         document.getElementById('inputField').focus();
     }

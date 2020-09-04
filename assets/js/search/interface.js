@@ -46,6 +46,12 @@ function clearStudents() {
       document.getElementById('studentObject' + i).style = 'display: none';
     }
 }
+
+function clearStudentsMulti() {
+  for (i = 0; i < 5; i++) {
+    document.getElementById('multiStudentObject' + i).style = 'display: none';
+  }
+}
   
 function clearCoinInputs() {
     for (i = 0; i < 5; i++) {
@@ -104,4 +110,43 @@ function showMultiSearch(showMulti) {
     document.getElementById('multiSearchInterface').style = "display: none";
     document.getElementById('searchInterface').style = "display: block";
   }
+}
+
+var selectedStudents = [];
+var numberOfSelectedStudents = 0;
+
+function selectMultiStudent(id) {
+  let studentDescription = document.getElementById(id).innerText;
+  let studentName = studentDescription.substring(0, studentDescription.indexOf('('));
+  let studentInfo = studentDescription.substring(studentDescription.indexOf('('), studentDescription.length);
+  let studentNumber = studentInfo.substring(studentInfo.indexOf('(') + 1, studentInfo.indexOf('(') + 6);
+
+  // Check to see if the student is already selected
+  if (!selectedStudents.includes(studentInfo)) {
+    document.getElementById('multi-student-selected').innerHTML += `
+    <div class="selected-student-item alert alert-primary" studentNumber="${studentNumber}" id="selectedStudent${numberOfSelectedStudents}" onclick="removeSelectedStudent(this.id)"><strong>${studentName}</strong> ${studentInfo}</div>`;
+
+    selectedStudents.push(studentInfo);
+    numberOfSelectedStudents++;
+  }
+
+  if (selectedStudents.length == 0) {
+    document.getElementById('saveMultiStudents').removeAttribute('disabled');
+  } else {
+    document.getElementById('saveMultiStudents').setAttribute('disabled', 'true');
+  }
+}
+
+//TODO: Find some way to remove the selected student from the array
+function removeSelectedStudent(id) {
+  selectedStudents.forEach(student => {
+    if (student == S)
+  });
+  document.getElementById(id).remove();
+}
+
+function getAllSelectedStudents() {
+  let selectedStudentsList = document.getElementById('multi-student-selected');
+
+  console.log(selectedStudentsList);
 }
