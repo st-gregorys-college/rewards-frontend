@@ -105,6 +105,7 @@ function clearDropDowns() {
 function showMultiSearch(showMulti) {
   if (showMulti) {
     document.getElementById('multiSearchInterface').style = "display: block";
+    document.getElementById('inputFieldMulti').focus();
     document.getElementById('searchInterface').style = "display: none";
   } else {
     document.getElementById('multiSearchInterface').style = "display: none";
@@ -112,41 +113,73 @@ function showMultiSearch(showMulti) {
   }
 }
 
-var selectedStudents = [];
+var selectedStudents = {};
+var selectedReason = '';
 var numberOfSelectedStudents = 0;
 
 function selectMultiStudent(id) {
   let studentDescription = document.getElementById(id).innerText;
-  let studentName = studentDescription.substring(0, studentDescription.indexOf('('));
+  let studentName = studentDescription.substring(0, studentDescription.indexOf('(') - 1);
   let studentInfo = studentDescription.substring(studentDescription.indexOf('('), studentDescription.length);
   let studentNumber = studentInfo.substring(studentInfo.indexOf('(') + 1, studentInfo.indexOf('(') + 6);
+  let studentYearGroup = studentInfo.substring(studentInfo.indexOf('/') + 1, studentInfo.length - 1);
 
-  // Check to see if the student is already selected
-  if (!selectedStudents.includes(studentInfo)) {
+  if ((!(studentNumber in selectedStudents))) {
     document.getElementById('multi-student-selected').innerHTML += `
     <div class="selected-student-item alert alert-primary" studentNumber="${studentNumber}" id="selectedStudent${numberOfSelectedStudents}" onclick="removeSelectedStudent(this.id)"><strong>${studentName}</strong> ${studentInfo}</div>`;
 
-    selectedStudents.push(studentInfo);
-    numberOfSelectedStudents++;
-  }
+    document.getElementById('saveMultiStudents').style.display = 'block';
 
-  if (selectedStudents.length == 0) {
-    document.getElementById('saveMultiStudents').removeAttribute('disabled');
-  } else {
-    document.getElementById('saveMultiStudents').setAttribute('disabled', 'true');
+    selectedStudents[studentNumber] = {
+      Name: studentName,
+      YearGroup: studentYearGroup,
+    };
+
+    numberOfSelectedStudents++;
   }
 }
 
-//TODO: Find some way to remove the selected student from the array
 function removeSelectedStudent(id) {
-  selectedStudents.forEach(student => {
-    if (student == S)
-  });
+  let studentNumber = document.getElementById(id).getAttribute('studentNumber');
+
+  delete selectedStudents[studentNumber];
+
+  if (selectedStudents.length < 2) {
+    document.getElementById('saveMultiStudents').style.display = 'none';
+  }
+
   document.getElementById(id).remove();
 }
 
-function getAllSelectedStudents() {
-  let selectedStudentsList = document.getElementById('multi-student-selected');
+// TODO: Similar to the green stamps where you can open a view of all the students who received green stamps at that time, do the same thing for the multi-students
 
-  console.log(selectedStudentsList);
+//! This does not work for some reason. Students just get an absolute whack ton of points and im not sure why.... also seem to not do all of the students e.g. 14 students selected only 10 receive points 
+function saveMultiStudents() {
+  let studentNumbers = Object.keys(selectedStudents);
+
+  for (i = 0; i < studentNumbers.length; i++) {
+    let studentNumber = studentNumbers[i];
+    let studentName = selectedStudents[studentNumber].Name;
+    let studentYearGroup = selectedStudents[studentNumber].YearGroup;
+    let points = 1;
+
+    if (selectedReason == 'Flag Boy') {
+      points = 0.5;
+    }
+
+    // Log the awarded points and update then on the students profile
+    var logData = {
+        Staff: getUser(),
+        Student: studentName,
+        Points: points,
+        Time: getDate(),
+        Reason: selectedReason,
+        StudentNumber: studentNumber
+    };
+
+    console.table(logData);
+  }
+
+  document.getElementById('modalText').innerHTML = `${studentNumbers.length} students have received points for ${selectedReason}.`;
+  clickElement('displayModalButton');
 }

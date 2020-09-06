@@ -91,7 +91,6 @@ function savePoints(index) {
 }
 
 function updatePoints(pointsValue, StudentNumber, isQR) {
-    
     if (isUserStudent(getUser()) == false) {
 
         // Get previous points value

@@ -148,7 +148,7 @@ function checkAuthentication() {
                                 getStudentFromURL(window.location.href);
                                 showElement('searchInterface');
                                 loadSearchInterface();
-                                loadDropdownItems();
+                                loadDropdownItems('reasonDropdownMenu');
                                 getPointModifiers()
                         
                             } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {

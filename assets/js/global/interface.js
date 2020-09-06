@@ -279,56 +279,53 @@ function enableTotalsButton() {
 }
 
 function loadSearchInterface() {
-    // Load student 
     for (i = 0; i < 5; i ++) {
-        writeToElement(`student-dropdown-${i}`, 
-            `<div class="card collapse collapse-properties" id="studentObject${i}" style="display: block;">
-                <div class="card-header" style="height: 46px; padding: 0px; border: none;">
-                    <div class="studentNameSelection studentNameHover" id="studentName${i}" onclick="showDropDown(this.id.replace('studentName', ''))"></div>
-                    <div class="student-search-buttons">
-                        <button class="merit-button btn btn-primary btn-sm" style="margin-right: 10px; display: none;" id="meritButton${i}" onclick="showStudentMerit('meritButton${i}')">Merit</button>
-                        <button class="profile-button btn btn-primary btn-sm" id="profileButton${i}" onclick="loadStudentProfile('profileButton${i}')">Profile</button>
+        document.getElementById(`student-dropdown-${i}`).innerHTML += ` 
+        <div class="card collapse collapse-properties" id="studentObject${i}" style="display: block;">
+            <div class="card-header" style="height: 46px; padding: 0px; border: none;">
+                <div class="studentNameSelection studentNameHover" id="studentName${i}" onclick="showDropDown(this.id.replace('studentName', ''))"></div>
+                <div class="student-search-buttons">
+                    <button class="merit-button btn btn-primary btn-sm" style="margin-right: 10px; display: none;" id="meritButton${i}" onclick="showStudentMerit('meritButton${i}')">Merit</button>
+                    <button class="profile-button btn btn-primary btn-sm" id="profileButton${i}" onclick="loadStudentProfile('profileButton${i}')">Profile</button>
+                </div>
+            </div>
+            <div class="card-body" id="studentInformation${i}" style="display: none;">
+                <p class="card-text" style="margin-bottom: 8px; display: none;">Points:</p>
+                <div class="dropdown" style="display: none;"></div>
+                <button class="btn btn-primary dropdown-toggle" type="button" id="coinDropDown${i}" style="display: none;" data-toggle="dropdown">Point Selection</button>
+                <div class="dropdown-menu" id="coinDropdownMenu${i}"></div>
+                <div class="input-properties input-coin" id="coinDisplayInput${i}" style="display: none;">
+                    <div class="input-group mb-2">
+                        <div class="input-group-prepend">
+                            <div class="input-group-text">+</div>
+                        </div>
+                        <input type="number" class="form-control" id="coinInput${i}" max="50" placeholder="Other..." style="text-align: left; cursor: text;">
                     </div>
                 </div>
-                <div class="card-body" id="studentInformation${i}" style="display: none;">
-                    <p class="card-text" style="margin-bottom: 8px; display: none;">Points:</p>
-                    <div class="dropdown" style="display: none;"></div>
-                    <button class="btn btn-primary dropdown-toggle" type="button" id="coinDropDown${i}" style="display: none;" data-toggle="dropdown">Point Selection</button>
-                    <div class="dropdown-menu" id="coinDropdownMenu${i}"></div>
-                    <div class="input-properties input-coin" id="coinDisplayInput${i}" style="display: none;">
-                        <div class="input-group mb-2">
-                            <div class="input-group-prepend">
-                                <div class="input-group-text">+</div>
-                            </div>
-                            <input type="number" class="form-control" id="coinInput${i}" max="50" placeholder="Other..." style="text-align: left; cursor: text;">
+                <div style="padding-top: 0px;">
+                    <div>
+                        <button class="btn btn-primary dropdown-toggle" type="button" id="reasonDropDown${i}" data-toggle="dropdown">Select Reason</button>
+                        <div class="dropdown-menu" id="reasonDropdownMenu${i}">
+                            
                         </div>
                     </div>
-                    <div style="padding-top: 0px;">
-                        <div>
-                            <button class="btn btn-primary dropdown-toggle" type="button" id="reasonDropDown${i}" data-toggle="dropdown">Select Reason</button>
-                            <div class="dropdown-menu" id="reasonDropdownMenu${i}">
-                                
-                            </div>
-                        </div>
-                        <input class="form-control input-reason input-properties" type="text" id="reasonField${i}" placeholder="Other..." style="display: none;">
-                        <button class="btn btn-success btn-save" id="save${i}" style="margin-top: 15px;" onclick="savePoints(this.id.replace('save', ''))">Save</button>
-                        <p class="error" id="error-text-save" style="display: none;"></p>
-                    </div>
+                    <input class="form-control input-reason input-properties" type="text" id="reasonField${i}" placeholder="Other..." style="display: none;">
+                    <button class="btn btn-success btn-save" id="save${i}" style="margin-top: 15px;" onclick="savePoints(this.id.replace('save', ''))">Save</button>
+                    <p class="error" id="error-text-save" style="display: none;"></p>
                 </div>
-            </div>`
-        );
+            </div>
+        </div>`
 
         // Multi Student Search Student Dropdowns
-        writeToElement(`multi-student-dropdown-${i}`,
-            `<div class="card collapse collapse-properties" id="multiStudentObject${i}" style="display: block;">
-                <div class="card-header" style="height: 46px; padding: 0px; border: none;">
-                    <div class="studentNameSelection studentNameHover" id="multiStudentName${i}" onclick="selectMultiStudent(this.id)"></div>
-                    <div class="student-search-buttons">
-                        <button class="profile-button btn btn-primary btn-sm" id="multiProfileButton${i}" onclick="loadStudentProfile('multiProfileButton${i}')">Profile</button>
-                    </div>
+        document.getElementById(`multi-student-dropdown-${i}`).innerHTML += `
+        <div class="card collapse collapse-properties" id="multiStudentObject${i}" style="display: block;">
+            <div class="card-header" style="height: 46px; padding: 0px; border: none;">
+                <div class="studentNameSelection studentNameHover" id="multiStudentName${i}" onclick="selectMultiStudent(this.id)"></div>
+                <div class="student-search-buttons">
+                    <button class="profile-button btn btn-primary btn-sm" id="multiProfileButton${i}" onclick="loadStudentProfile('multiProfileButton${i}')">Profile</button>
                 </div>
-            </div>`
-        );
+            </div>
+        </div>`
 
         // Focus on the search input field
         document.getElementById('inputField').focus();
