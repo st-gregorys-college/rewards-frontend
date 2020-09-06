@@ -128,14 +128,16 @@ function selectMultiStudent(id) {
     document.getElementById('multi-student-selected').innerHTML += `
     <div class="selected-student-item alert alert-primary" studentNumber="${studentNumber}" id="selectedStudent${numberOfSelectedStudents}" onclick="removeSelectedStudent(this.id)"><strong>${studentName}</strong> ${studentInfo}</div>`;
 
-    document.getElementById('saveMultiStudents').style.display = 'block';
-
     selectedStudents[studentNumber] = {
       Name: studentName,
       YearGroup: studentYearGroup,
     };
 
     numberOfSelectedStudents++;
+  }
+
+  if (Object.keys(selectedStudents).length >= 2) {
+    document.getElementById('saveMultiStudents').style.display = 'block';
   }
 }
 
@@ -144,11 +146,11 @@ function removeSelectedStudent(id) {
 
   delete selectedStudents[studentNumber];
 
-  if (selectedStudents.length < 2) {
+  document.getElementById(id).remove();
+
+  if (Object.keys(selectedStudents).length < 2) {
     document.getElementById('saveMultiStudents').style.display = 'none';
   }
-
-  document.getElementById(id).remove();
 }
 
 // TODO: Similar to the green stamps where you can open a view of all the students who received green stamps at that time, do the same thing for the multi-students
