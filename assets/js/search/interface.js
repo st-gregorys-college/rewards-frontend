@@ -154,11 +154,8 @@ function removeSelectedStudent(id) {
 }
 
 // TODO: Similar to the green stamps where you can open a view of all the students who received green stamps at that time, do the same thing for the multi-students
-
-let allLogData = [];
-
-//! This does not work for some reason. Students just get an absolute whack ton of points and im not sure why.... also seem to not do all of the students e.g. 14 students selected only 10 receive points 
 function saveMultiStudents() {
+  let allLogData = [];
   let studentNumbers = Object.keys(selectedStudents);
 
   for (i = 0; i < studentNumbers.length; i++) {
@@ -183,7 +180,6 @@ function saveMultiStudents() {
     allLogData.push(logData);
   }
 
-  //! Functions are not here which use logData and update student point, it does not work!
   for (i = 0; i < studentNumbers.length; i++) {
     let studentNumber = studentNumbers[i];
     let points = 1;
@@ -197,6 +193,6 @@ function saveMultiStudents() {
   }
 
   document.getElementById('modalText').innerHTML = `${studentNumbers.length} students have received points for ${selectedReason}.`;
-  window.location.href = '/';
+  document.getElementById('modalOkayButton').setAttribute('onclick', 'refreshPage()');
   clickElement('displayModalButton');
 }

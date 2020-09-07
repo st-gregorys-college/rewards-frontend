@@ -121,6 +121,7 @@ function showChangeUserModal() {
 function changeUser(username) {
     if (isAdmin) {
         if (username != '' ) {
+            //!put some validation here
             writeAuditLog(`User changed to ${username}`, getUser());
             setLocalStorageItem('temporaryUser', username);
             refreshPage(window.location.href);
