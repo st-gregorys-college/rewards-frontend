@@ -15,126 +15,6 @@ const cors = require('cors')({origin: true});
 // Initialize Firebase
 admin.initializeApp();
 
-//? ------------------------------------
-//?  SETUP MAIL CREDENTIALS
-//? ------------------------------------
-
-let transporter = nodemailer.createTransport({
-    service: 'gmail',
-    auth: {
-        user: 'rewards@stgregs.nsw.edu.au',
-        pass: 'System32Microchip'
-    }
-});
-
-
-
-//? ------------------------------------
-//?  SEND PUSH NOTIFICATIONS
-//? ------------------------------------
-
-exports.sendPushNotifications = functions.database.ref('Logs/Students/{studentId}/{pushId}').onWrite((snapshot, context) => {
-    
-    // Context data
-    const studentId = context.params.studentId;
-   
-    // Snapshot data
-    const pointsMod = snapshot.after.val().Points;
-    const receivedBy = snapshot.after.val().Staff;
-    const reason = snapshot.after.val().Reason;
-
-    // Get student snapshot
-    admin.database().ref(`Users/Students/${studentId}`).once('value', studentSnapshot => {
-
-        // User messaging token
-        const fcmToken = studentSnapshot.val().fcmToken;
-
-        // Check if user has an fcm token
-        if (fcmToken != null) {
-
-            // Notification contents
-            const notificationTitle = `St Greg's Rewards`;
-            const notificationBody = (reason == 'Positive Merit') ? `You received a ${reason} from ${receivedBy}.` : `You received ${pointsMod} ${(parseInt(pointsMod) == 1) ? 'point' : 'points'} from ${receivedBy} for ${reason}.`
-
-            // Notification payload
-            const payload = {
-                notification: {
-                    title: notificationTitle,
-                    body: notificationBody,
-                    click_action: 'https://rewards.stgregs.nsw.edu.au/',
-                    icon: 'https://rewards.stgregs.nsw.edu.au/assets/img/notifications.png',
-                }
-            }
-
-            // Send push notification
-            return admin.messaging().sendToDevice(fcmToken, payload).then(response => {
-                return 'Notification Sent Successfully!'
-            }).catch(error => {
-                console.log(`Error Sending Notification: ${error}`);
-                return `An Error Occurred: ${error}`;
-            });
-        }else {
-            return 'Messaging Token Does Not Exist!';
-        }
-    });
-});
-
-
-
-//? ------------------------------------
-//?  POSITIVE MERIT EMAILS
-//? ------------------------------------
-
-exports.sendPositiveMeritEmails = functions.database.ref('Logs/Students/{studentId}/{pushId}').onWrite((snapshot, context) => {
-
-    // Context data
-    const studentId = context.params.studentId;
-    const reason = snapshot.after.val().Reason;
-
-    // Check if the log is a positive merit
-    if (reason  == 'Positive Merit') {
-
-        // Snapshot dat 
-        const receivedBy = snapshot.after.val().Staff;
-        const studentNumber = snapshot.after.val().StudentNumber;
-        const subject = snapshot.after.val().Subject;
-        const teacherComment = snapshot.after.val().TeacherComment;
-        const firstName = snapshot.after.val().StudentName.substring(0, snapshot.after.val().StudentName.indexOf(' '));
-
-        (subject == '') ? subject = 'Not Recorded' : null;
-
-        // Create email template
-        const mailOptions = {
-            from: 'St Greg\'s Rewards <rewards@stgregs.nsw.edu.au>',
-            to: `${studentNumber}@stgregs.nsw.edu.au`,
-            subject: 'Positive Merit Notification',
-            html: `Dear ${firstName},
-            </br></br>
-            <strong>${receivedBy}</strong> has recognised your positive efforts in <strong>${subject}</strong>.
-            </br></br>
-            Teacher's comment:
-            </br>
-            </strong>${teacherComment}</strong>
-            </br>
-            </br>
-            Regards,</br>
-            <a href="rewards.stgregs.nsw.edu.au">St Greg's Rewards</a>`
-        }
-
-        // Send email
-        return transporter.sendMail(mailOptions, (error, info) => {
-            if (error) {
-                console.log(error.toString());
-            } else {
-                console.log('Mail Sent!');
-            }
-        });
-    } else {
-        return 'Reason given was not of type Positive Merit.';
-    }
-});
-
-
 
 //? ------------------------------------
 //?  SEND MERIT NOTIFICATIONS
@@ -158,9 +38,8 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
         var totalAwards =  user.val().TotalAwards;
         var meritPoints = user.val().MeritPoints;
 
-        const numberOfMeritsToGiveOut = Math.floor((totalPoints - meritPoints) / 25);
+        const numberOfMeritsToGiveOut = Math.floor((yearPoints - meritPoints) / 25);
         const yearCoordinatorEmail = `year${yearGroup}coordinator@stgregs.nsw.edu.au`;
-        
 
         // Determine if student is receiving an award
         if (numberOfMeritsToGiveOut > 0 && meritPoints <= 75) {
