@@ -223,6 +223,25 @@ select {
 }
 
 .multi-student-search-input {
+    margin-top: 12px;
     margin-right: 10px;
     border-radius: 5px !important;
+    display: none;
+}
+
+.multi-student-dropdown {
+    margin: 8px;
+    margin-left: 0;
+}
+
+.multi-student-reason-input {
+    display: none;
+}
+
+.multi-reason-selector {
+    display: flex;
+}
+
+#saveMultiStudents {
+    display: none;
 }

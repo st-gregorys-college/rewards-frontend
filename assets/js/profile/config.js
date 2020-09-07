@@ -18,7 +18,7 @@ function getUserProfile() {
         var positiveMeritTotal = 0;
         var otherTotal = 0;
 
-        firebase.database().ref(`Logs/Students/${getUser()}`).once('value', logs => {
+        firebase.database().ref(`Logs/Students/${getUser()}`).limitToLast(100).once('value', logs => {
             logs.forEach(log => {
                 // Separate points for graph
                 var logReason = log.val().Reason;
@@ -55,7 +55,7 @@ function getUserProfile() {
         });
 
     } else {
-        firebase.database().ref(`Logs/Staff/${getUser()}`).once('value', logs => {
+        firebase.database().ref(`Logs/Staff/${getUser()}`).limitToLast(100).once('value', logs => {
             var greenStampTotal = 0;
             var positiveMeritTotal = 0;
             var otherTotal = 0;

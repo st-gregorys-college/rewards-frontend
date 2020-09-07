@@ -101,3 +101,64 @@ function searchForStudents() {
         }
     }
 }
+
+function multiStudentSearch() {
+    let index = 0;
+    let inputField = document.getElementById('inputFieldMulti');
+
+    // Reset Search Interface
+    returnedStudentCount = 0;
+    clearStudentsMulti();
+    
+    document.getElementById('multi-student-dropdowns').style.display = 'block';
+
+    if (!inputField.value.length == 0) {
+        if (inputField.value.startsWith('5') || inputField.value.startsWith('6') || inputField.value.startsWith('7')) {
+            allStudentRecords.forEach(student => {
+                if (student.StudentNumber.startsWith(inputField.value.toString())) {
+                    if (index < 5) {
+                        returnedSearchStudents[index] = {
+                            Name: student.Name,
+                            StudentNumber: student.StudentNumber,
+                            YearGroup: student.YearGroup,
+                        }
+                        returnedStudentCount++;
+
+                        writeToElement(`multiStudentName${index}`, `${student.Name} (${student.StudentNumber}/${student.YearGroup})`);
+                        setElementAttribute(`multiProfileButton${index}`, 'studentNumber', student.StudentNumber);
+
+                        showElement(`multiStudentObject${index}`);
+                    }
+
+                    index++;
+                }
+            });
+        } else {
+            allStudentRecords.forEach(student => {
+                let firstHalf = inputField.value.toLowerCase().substring(0, inputField.value.toLowerCase().indexOf(' '));
+                let secondHalf = inputField.value.toLowerCase().substring(inputField.value.toLowerCase().indexOf(' ') + 1, inputField.value.length);
+
+                if (student.FirstName.startsWith(firstHalf) && student.LastName.startsWith(secondHalf) || student.FirstName.startsWith(secondHalf) && student.LastName.startsWith(firstHalf)) {
+                    if (index < 5) {
+                        returnedSearchStudents[index] = {
+                            Name: student.Name,
+                            StudentNumber: student.StudentNumber,
+                            YearGroup: student.YearGroup,
+                        }
+                        returnedStudentCount++;
+
+                        writeToElement(`multiStudentName${index}`, `${student.Name} (${student.StudentNumber}/${student.YearGroup})`);
+                        setElementAttribute(`multiProfileButton${index}`, 'studentNumber', student.StudentNumber);
+
+                        showElement(`multiStudentObject${index}`);
+                    }
+
+                    index++;
+                }
+            });
+        }
+    } else {
+        // Produce Error
+        document.getElementById('multi-student-dropdowns').style.display = 'none';
+    }
+}

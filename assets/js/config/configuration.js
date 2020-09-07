@@ -48,6 +48,7 @@ document.onkeydown = function (e) {
      }
 }
 
+//! DON'T TOUCH THIS, THIS IS TEMP AND WILL BE IMPLEMENTED PROPERLY LATER.
 function userPresence() {
     // since I can connect from multiple devices or browser tabs, we store each connection instance separately
     // any time that connectionsRef's value is null (i.e. has no children) I am offline

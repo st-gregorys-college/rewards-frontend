@@ -32,3 +32,48 @@ firebase.database().ref('Users/Students/').once('value', students => {
 
     allStudentRecords.sort(sortArrayByKey('LastName'));
 });
+
+function multiStudentDropdown() {
+    let index = 0;
+
+    firebase.database().ref('Items/Reasons/').on('value', snapshot => {
+        document.getElementById('multiReasonDropdownMenu').innerHTML = '';
+
+        snapshot.forEach(reason => {
+            document.getElementById('multiReasonDropdownMenu').innerHTML += `<a class="dropdown-item" id="multiReasonItem${index}" style="cursor: pointer;" onclick="multiStudentDropdownClick(this.id)">${reason.val()}</a>`;
+        
+            index++;
+        });
+
+        document.getElementById('multiReasonDropdownMenu').innerHTML += `<div class="dropdown-divider"></div>`;
+        document.getElementById('multiReasonDropdownMenu').innerHTML += `<a class="dropdown-item" id="multiOtherReasonItem" style="cursor: pointer;">Other</a>`;
+
+        document.getElementById('multiOtherReasonItem').addEventListener('click', () => {
+            document.getElementById('multiReasonField').style.display = 'block';
+            document.getElementById('multiStudentBottom').style.display = "none";
+            document.getElementById('multiReasonDropDown').innerText = 'Reason: Other';
+        });
+    });
+}
+
+multiStudentDropdown();
+
+function multiStudentDropdownClick(id) {
+    document.getElementById('multiReasonField').style.display = 'none';
+    document.getElementById('multiStudentBottom').style.display = 'block';
+    document.getElementById('multiReasonDropDown').innerText = 'Reason: ' + document.getElementById(id).innerText;
+
+    selectedReason = document.getElementById(id).innerText;
+}
+
+function multiStudentOtherInput(id) {
+    let inputField = document.getElementById(id);
+
+    selectedReason = inputField.value;
+
+    if (inputField.value.length > 5) {
+        document.getElementById('multiStudentBottom').style.display = "block";
+    } else {
+        document.getElementById('multiStudentBottom').style.display = "none";
+    }
+}
