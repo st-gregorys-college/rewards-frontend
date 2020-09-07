@@ -23,7 +23,7 @@ let transporter = nodemailer.createTransport({
     service: 'gmail',
     auth: {
         user: 'rewards@stgregs.nsw.edu.au',
-        pass: 'System32Microchip'
+        pass: 'creds'
     }
 });
 
