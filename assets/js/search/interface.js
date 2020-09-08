@@ -155,8 +155,9 @@ function removeSelectedStudent(id) {
 
 // TODO: Similar to the green stamps where you can open a view of all the students who received green stamps at that time, do the same thing for the multi-students
 function saveMultiStudents() {
-  let allLogData = [];
   let studentNumbers = Object.keys(selectedStudents);
+
+  console.log('Number of Selected Students:', studentNumbers.length);
 
   for (i = 0; i < studentNumbers.length; i++) {
     let studentNumber = studentNumbers[i];
@@ -177,19 +178,13 @@ function saveMultiStudents() {
         StudentNumber: studentNumber
     };
 
-    allLogData.push(logData);
-  }
+    console.log(studentNumber, studentName);
 
-  for (i = 0; i < studentNumbers.length; i++) {
-    let studentNumber = studentNumbers[i];
-    let points = 1;
-
-    if (selectedReason == 'Flag Boy') {
-      points = 0.5;
-    }
-
-    writeLog(allLogData[i], false);
+    // Write the logs to database and update each students points
+    writeLog(logData, false);
     updatePoints(points, studentNumber, false);
+
+    console.log('Run Loop');
   }
 
   document.getElementById('modalText').innerHTML = `${studentNumbers.length} students have received points for ${selectedReason}.`;
