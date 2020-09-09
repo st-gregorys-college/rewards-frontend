@@ -162,11 +162,11 @@ function saveMultiStudents() {
   for (i = 0; i < studentNumbers.length; i++) {
     let studentNumber = studentNumbers[i];
     let studentName = selectedStudents[studentNumber].Name;
-    let points = 1;
+    let studentYearGroup = parseInt(selectedStudents[studentNumber].YearGroup);
 
-    if (selectedReason == 'Flag Boy') {
-      points = 0.5;
-    }
+    let points = 1 * pointModifiers[studentYearGroup - 7];
+
+    if (selectedReason == 'Flag Boy') points = 0.5 * pointMod;
 
     // Log the awarded points and update then on the students profile
     var logData = {
@@ -182,12 +182,15 @@ function saveMultiStudents() {
 
     // Write the logs to database and update each students points
     writeLog(logData, false);
-    updatePoints(points, studentNumber, false);
 
-    console.log('Run Loop');
+    firebase.database().ref(`Users/Students/${studentNumber}`).update({
+      Points: firebase.database.ServerValue.increment(points),
+      TotalPoints: firebase.database.ServerValue.increment(points),
+      [getYear()]: firebase.database.ServerValue.increment(points)
+    });
   }
 
-  document.getElementById('modalText').innerHTML = `${studentNumbers.length} students have received points for ${selectedReason}.`;
+  document.getElementById('modalText').innerHTML = `<strong>${studentNumbers.length} </strong>students have received points for <strong>${selectedReason}</strong>.`;
   document.getElementById('modalOkayButton').setAttribute('onclick', 'refreshPage()');
   clickElement('displayModalButton');
 }
