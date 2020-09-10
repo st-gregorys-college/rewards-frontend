@@ -37,6 +37,10 @@ The St Greg's Rewards system began development in December 2019. This system rec
 6. Run ``` firebase init``` and follow the prompts, selecting Hosting and Functions
 7. Run ``` firebase deploy --only hosting OR functions``` to deploy code to Firebase
 
+Visit the Firebase [CLI Reference Documentation](https://firebase.google.com/docs/cli#install-cli-windows) for more information for managing, viewing and deploying to Firebase projects from Windows.
+
+###
+
 ## Developed By
 - Cooper Beltrami
 - Robert Bisset
