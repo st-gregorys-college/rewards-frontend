@@ -45,12 +45,21 @@ The St Greg's Rewards system began development in December 2019. This system rec
 
 
 ## Continuous Integration Deployment
-When pushing and comitting new code to the repository, make sure that this is done in the correct branch. All code used for developed which shall not be included in the live version of the site should be pushed in the **development** branch or another branch specific to the feature. 
+When pushing and committing new code to the repository, make sure that this is done in the correct branch. All code used for developed which shall not be included in the live version of the site should be pushed in the **development** branch or another branch specific to the feature.
 
 When code for a new feature is to be deployed to the live site, the **development** branch must be merged into the **production** branch and then pushed to the repository. A Github Action will automatically deploy the code to Firebase Hosting and push it to the live site.
 
 
 # Documentation To Complete
+```javascript
+
+    // This is a test piece of code.
+    function firebaseHostingDeployment(somethingToParseIn) {
+        firebase.database().ref('Users/Students/63895').once('value', snapshot => {
+            console.log(snapshot.val());
+        });
+    }
+```
 
 
 ## File Structure
