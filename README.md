@@ -1,7 +1,10 @@
-# St Greg's Rewards
+# St Greg's Rewards Dashboard
 The St Greg's Rewards system began development in December 2019. This system record student achievements within the school environment, such as community service, green stamps or positive merits etc. This system will replace existing software and procedures to provide a new interface for awarding points to students and for students to redeem points in exchange for a reward.
 
-## To Do
+**System developed by Cooper Beltrami and Robert Bisset.**
+
+
+## Features and Updates to be Implemented
 - Student Import Redesign
 - Redevelop Authentication
 - Administrator Node Removal
@@ -28,7 +31,8 @@ The St Greg's Rewards system began development in December 2019. This system rec
 - Add Icons or Pictures to Rewards 
 - Fix Doubleup of Change User Administration Dropdown
 
-## Production Deployment
+
+## Manual Production Deployment
 1. Download and Install [NodeJs](https://nodejs.org/en/download/current/)
 2. Create a folder called 'Firebase'
 3. Open the Command Prompt and navigate to the location of the folder
@@ -37,10 +41,22 @@ The St Greg's Rewards system began development in December 2019. This system rec
 6. Run ``` firebase init``` and follow the prompts, selecting Hosting and Functions
 7. Run ``` firebase deploy --only hosting OR functions``` to deploy code to Firebase
 
-Visit the Firebase [CLI Reference Documentation](https://firebase.google.com/docs/cli#install-cli-windows) for more information for managing, viewing and deploying to Firebase projects from Windows.
+*Visit the Firebase [CLI Reference Documentation](https://firebase.google.com/docs/cli#install-cli-windows) for more information for managing, viewing and deploying to Firebase projects from Windows.*
 
-###
 
-## Developed By
-- Cooper Beltrami
-- Robert Bisset
+## Continuous Integration Deployment
+When pushing and comitting new code to the repository, make sure that this is done in the correct branch. All code used for developed which shall not be included in the live version of the site should be pushed in the **development** branch or another branch specific to the feature. 
+
+When code for a new feature is to be deployed to the live site, the **development** branch must be merged into the **production** branch and then pushed to the repository. A Github Action will automatically deploy the code to Firebase Hosting and push it to the live site.
+
+
+# Documentation To Complete
+
+
+## File Structure
+
+
+## File Description and Purpose
+
+
+## Function Description and Interaction
