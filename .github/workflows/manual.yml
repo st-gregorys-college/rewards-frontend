@@ -2,18 +2,21 @@ name: Firebase Hosting Deployment
 
 on:
   push:
-    branches:
-    - production
+    tags:
+      - production
 
 jobs:
-  main:
-    name: Build and Deploy
+  Firehase_Hosting_Deployment:
+
     runs-on: ubuntu-latest
+    
     steps:
-    - name: Deploy to Firebase
-      uses: doonstore/firebase-deploy@v1
-      with:
-        params: --only hosting
-      env:
-        FIREBASE_TOKEN: 1//0gUVm780AwLAGCgYIARAAGBASNwF-L9IrPwoI9zO8I4W2NiOSv4YEMAwFBx3vDt81wcqkZmDLhOQPDq_q3YScDwQmQQ3Jg_z7iwA
-        FIREBASE_PROJECT: st-gregs-rewards-production
+      - name: Checkout the repository
+        uses: actions/checkout@master
+      
+      - name: Deploy to Firebase
+        uses: w9jds/firebase-action@master
+        with:
+          args: deploy --only hosting
+        env:
+          FIREBASE_TOKEN: "1//0gUVm780AwLAGCgYIARAAGBASNwF-L9IrPwoI9zO8I4W2NiOSv4YEMAwFBx3vDt81wcqkZmDLhOQPDq_q3YScDwQmQQ3Jg_z7iwA" 
