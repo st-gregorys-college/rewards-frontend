@@ -1,12 +1,7 @@
 name: Firebase Hosting Deployment
 
 on:
-  push:
-    branches:
-      - production
-  pull_request:
-    branches:
-      - production
+  commit_comment: ProductionRelease
 
 jobs:
   Firebase_Hosting_Deployment:
