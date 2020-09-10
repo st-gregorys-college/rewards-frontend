@@ -3,7 +3,6 @@ The St Greg's Rewards system began development in December 2019. This system rec
 
 **System developed by Cooper Beltrami and Robert Bisset.**
 
-
 ## Features and Updates to be Implemented
 - Student Import Redesign
 - Redevelop Authentication
@@ -31,7 +30,6 @@ The St Greg's Rewards system began development in December 2019. This system rec
 - Add Icons or Pictures to Rewards 
 - Fix Doubleup of Change User Administration Dropdown
 
-
 ## Manual Production Deployment
 1. Download and Install [NodeJs](https://nodejs.org/en/download/current/)
 2. Create a folder called 'Firebase'
@@ -43,12 +41,10 @@ The St Greg's Rewards system began development in December 2019. This system rec
 
 *Visit the Firebase [CLI Reference Documentation](https://firebase.google.com/docs/cli#install-cli-windows) for more information for managing, viewing and deploying to Firebase projects from Windows.*
 
-
 ## Continuous Integration Deployment
 When pushing and committing new code to the repository, make sure that this is done in the correct branch. All code used for developed which shall not be included in the live version of the site should be pushed in the **development** branch or another branch specific to the feature.
 
 When code for a new feature is to be deployed to the live site, the **development** branch must be merged into the **production** branch and then pushed to the repository. A Github Action will automatically deploy the code to Firebase Hosting and push it to the live site.
-
 
 # Documentation To Complete
 ```javascript
@@ -64,8 +60,6 @@ When code for a new feature is to be deployed to the live site, the **developmen
 
 ## File Structure
 
-
 ## File Description and Purpose
-
 
 ## Function Description and Interaction
