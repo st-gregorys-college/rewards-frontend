@@ -2,11 +2,11 @@ name: Firebase Hosting Deployment
 
 on:
   push:
-    branches: 
-      - live
+    branches:
+      - production
   pull_request:
-    branches: 
-      - live
+    branches:
+      - production
 
 jobs:
   Firebase_Hosting_Deployment:
