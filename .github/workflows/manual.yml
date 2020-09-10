@@ -1,11 +1,13 @@
 name: Firebase Hosting Deployment
 
 on:
-  commit_comment: ProductionRelease
+  push:
+    branches: 
+      - production
 
 jobs:
   Firebase_Hosting_Deployment:
-
+    
     runs-on: ubuntu-latest
     
     steps:
