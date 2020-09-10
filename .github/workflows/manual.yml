@@ -6,7 +6,7 @@ on:
       - production
 
 jobs:
-  Firehase_Hosting_Deployment:
+  Firebase_Hosting_Deployment:
 
     runs-on: ubuntu-latest
     
@@ -19,4 +19,4 @@ jobs:
         with:
           args: deploy --only hosting
         env:
-          FIREBASE_TOKEN: "1//0gUVm780AwLAGCgYIARAAGBASNwF-L9IrPwoI9zO8I4W2NiOSv4YEMAwFBx3vDt81wcqkZmDLhOQPDq_q3YScDwQmQQ3Jg_z7iwA" 
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }};
