@@ -74,7 +74,40 @@ function parseString(parsedString) {
     }
 
     if (dataValid && fullImport) {
-      
+      // Run a full snapshot and store studentNumber in databaseStudentData
+      // Pop out any student numbers that exist in studentData from databaseStudentData
+      // Use databaseStudentData to change Archive to true for the user.
+
+      // Run same as below but using the local object instead of a database read.
+      // studentData.forEach(element => {
+      //   console.log(element);
+
+      //   firebase.database().ref(`Users/Students/${element.StudentNumber}/`).once('value', snapshot => {
+      //     if (snapshot.val() == null) {          
+      //       firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
+      //         YearGroup: element.YearGroup,
+      //         HomeRoom: element.HomeRoom,
+      //         Name: element.Name,
+      //         StudentNumber: element.StudentNumber,
+      //         Points: 0,
+      //         TotalPoints: 0,
+      //         MeritPoints: 0,
+      //         TotalAwards: 0,
+      //         [getYear()]: 0,
+      //         Archived: false,
+      //       });
+      //     } else {          
+      //       firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
+      //         YearGroup: element.YearGroup,
+      //         HomeRoom: element.HomeRoom,
+      //         Name: element.Name,
+      //         StudentNumber: element.StudentNumber,
+      //         Archived: false,
+      //       });
+      //     }
+      //   });
+      // });
+
     }
 
     if (dataValid && !fullImport) {
