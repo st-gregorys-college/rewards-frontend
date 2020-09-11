@@ -59,7 +59,9 @@ function confirmParse() {
 function parseString(parsedString) {
     var objectsLength = parsedString.length;
     var studentData = [];
+    var databaseStudentData = [];
     var dataValid = true;
+    var fullImport = false //! Change this to a document.getElement for a checkbox
     
     // Starting at 1 to exclude headings
     for (i = 1; i < objectsLength - 1 && dataValid; i++) { 
@@ -71,7 +73,12 @@ function parseString(parsedString) {
       studentData[i] = {YearGroup: parsedString[i][0], HomeRoom: parsedString[i][1], Name: parsedString[i][2] + ' ' + parsedString[i][3], StudentNumber: parsedString[i][4]};
     }
 
-    if (dataValid) {
+    if (dataValid && fullImport) {
+      
+    }
+
+    if (dataValid && !fullImport) {
+
       studentData.forEach(element => {
         console.log(element);
 
@@ -86,7 +93,8 @@ function parseString(parsedString) {
               TotalPoints: 0,
               MeritPoints: 0,
               TotalAwards: 0,
-              [getYear()]: 0
+              [getYear()]: 0,
+              Archived: false,
             });
           } else {          
             firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
@@ -94,6 +102,7 @@ function parseString(parsedString) {
               HomeRoom: element.HomeRoom,
               Name: element.Name,
               StudentNumber: element.StudentNumber,
+              Archived: false,
             });
           }
         });
@@ -105,6 +114,7 @@ function parseString(parsedString) {
       document.getElementById('incorrect-input-error').style = 'display: block; color: red; margin-bottom: 0px;';
       document.getElementById('incorrect-input-error').innerText = 'Data is not valid!';
     }
+
 }
 
 function readMeritFile() {
