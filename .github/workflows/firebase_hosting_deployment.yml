@@ -15,7 +15,7 @@ jobs:
       - name: Deploy to Firebase
         uses: w9jds/firebase-action@master
         with:
-          args: use ${{ secrets.FIREBASE_PROJECT }} deploy --token ${{ secrets.FIREBASE_TOKEN }} --only hosting
+          args: use ${{ secrets.FIREBASE_PROJECT }} --token ${{ secrets.FIREBASE_TOKEN }} deploy --only hosting
         env: 
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }};
           FIREBASE_PROJECT: ${{ secrets.FIREBASE_PROJECT }};
