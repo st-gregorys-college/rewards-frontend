@@ -2,12 +2,10 @@ name: Firebase Hosting Deployment
 
 on:
   push:
-    branches: 
-      - production
+    branches: production
 
 jobs:
-  Firebase_Hosting_Deployment:
-    
+  deploy:
     runs-on: ubuntu-latest
     
     steps:
@@ -17,7 +15,4 @@ jobs:
       - name: Deploy to Firebase
         uses: w9jds/firebase-action@master
         with:
-          args: deploy --only hosting
-        env:
-          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }};
-          FIREBASE_PROJECT: st-gregs-rewards-production
+          args: use ${{ secrets.FIREBASE_PROJECT }} deploy --token ${{ secrets.FIREBASE_TOKEN }} --only hosting
