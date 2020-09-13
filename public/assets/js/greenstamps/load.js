@@ -165,15 +165,16 @@ function saveChanges(homeroomStudents) {
         
         studentList.forEach(element => {
             firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
+                var pointMod = pointModifiers[snapshot.val().YearGroup - 7];
 
                 // Make sure the user is receiving points
                 if (element.Points != 0) {
-                    updateGreenStampPoints(element.Points, snapshot.val().StudentNumber);
+                    updateGreenStampPoints(element.Points * pointMod, snapshot.val().StudentNumber);
 
                     var logData = {
                         Staff: getUser(),
                         Student: snapshot.val().Name,
-                        Points: element.Points,
+                        Points: element.Points * pointMod,
                         Time: currentTime,
                         Reason: 'Green Stamp',
                         StudentNumber: snapshot.val().StudentNumber
