@@ -39,12 +39,16 @@ The St Greg's Rewards system began development in December 2019. This system rec
 6. Run ``` firebase init``` and follow the prompts, selecting Hosting and Functions
 7. Run ``` firebase deploy --only hosting OR functions``` to deploy code to Firebase
 
+***NOTE:** When manually deploying to Firebase you must ensure the firebase.json file is in the root directory. This file ensures the API's are pointed to the correct URL. (rewards.stgregs.nsw.edu.au/api/v1/\*\*). This file can can be downloaded [here](https://rewards.stgregs.nsw.edu.au/info/firebase.json).*
+
 *Visit the Firebase [CLI Reference Documentation](https://firebase.google.com/docs/cli#install-cli-windows) for more information for managing, viewing and deploying to Firebase projects from Windows.*
 
 ## Continuous Integration Deployment
 When pushing and committing new code to the repository, make sure that this is done in the correct branch. All code used for developed which shall not be included in the live version of the site should be pushed in the **development** branch or another branch specific to the feature.
 
 When code for a new feature is to be deployed to the live site, the **development** branch must be merged into the **production** branch and then pushed to the repository. A Github Action will automatically deploy the code to Firebase Hosting and push it to the live site.
+
+***NOTE:** Ensure that there is a FIREBASE_TOKEN set. This can be found in GitHub Settings/Secrets. To generate a new CI token run ```firebase login:ci```*
 
 ## Firebase Project Pricing
 Firebase is billed each month for usage over the free tier. The free tier is as follows:
@@ -109,14 +113,33 @@ function writeSetToDatabse() {
 }
 ```
 
+### Realtime Database Delete
+The following code deletes data at a specified node. Updating a key without any data will delete it entirely
+```javascript
+function writeUpdateToDatabase() {
+    firebase.database().ref('Database/Location').update({
+        // Do something
+    });
+}
+```
+
+The following code sets data at a specified node. If the key already exists the data will be updated, all keys which are not included in the set function will be removed.
+```javascript
+function writeSetToDatabse() {
+    firebase.database().ref('Database/Location').set({
+        // Do something
+    });
+}
+```
+
 ## Realtime Database Structure
 There are two databases for the project. One is used for production (**st-gregs-rewards-production**) and one for development (**st-gregs-rewards-production-b8e0c**). The development database is automatically set when the project runs on **localhost** or **127.0.0.1** addresses.</br></br>
 ***NOTE:** None of the Firebase Serverless Functions will run on the development database, nor will API's affect the development database. All Firebase Serverless Function and API's will modify and be triggered by the production database.*
 
 ```json
-st-gregs-rewards-production: {
-    Items: {
-        PointModifiers: {
+"st-gregs-rewards-production": {
+    "Items": {
+        "PointModifiers": {
             Year7: 1,
             Year8: 1,
             Year9: 1,
@@ -124,15 +147,15 @@ st-gregs-rewards-production: {
             Year11: 1,
             Year12: 1,
         },
-        PositiveMerit: {
+        "PositiveMerit": {
             Value: 3
         },
-        Reasons: {
+        "Reasons": {
             -M8crN9JpgWjzy-H4d_z: "Helping Another Student",
         }
     },
-    Logs: {
-        Greenstamps: {
+    "Logs": {
+        "Greenstamps": {
             rbisset: {
                 -MAhe2GZso3gz_EhTQR-: {
                     Points: "1",
@@ -143,7 +166,7 @@ st-gregs-rewards-production: {
                 }
             }
         },
-        Merits: {
+        "Merits": {
             63895: {
                 -ME54qmuzhXBEl2gtNE8: {
                     Actioned: true,
@@ -154,7 +177,7 @@ st-gregs-rewards-production: {
                 }
             }
         },
-        Positive_Merits: {
+        "Positive_Merits": {
             rbisset: {
                 Emailed: false,
                 Points: 3,
@@ -167,7 +190,7 @@ st-gregs-rewards-production: {
                 Time: "Thu Jun 18 2020 13:19:26",
             }
         },
-        Positive_Merit_Imports: {
+        "Positive_Merit_Imports": {
             -MGb8Gv3g-3jYrJmwZik: {
                 NumberOfMerits: 166,
                 PositiveMeritWorth: 3,
@@ -175,7 +198,7 @@ st-gregs-rewards-production: {
                 Time: "Mon Sep 07 2020 15:58:40",
             }
         },
-        Staff: {
+        "Staff": {
             rbisset: {
                 -MAhf6xnNZJshwqQC6H9: {
                     Points: "N/A",
@@ -193,7 +216,7 @@ st-gregs-rewards-production: {
                 }
             }
         },
-        Students: {
+        "Students": {
             63895: {
                 -MA4R5v8TygBVtVNxZMI: {
                     Emailed: false,
@@ -215,8 +238,8 @@ st-gregs-rewards-production: {
             }
         },
     },
-    Users: {
-        Students: {
+    "Users": {
+        "Students": {
             63895: {
                 2020: 23
                 fcmToken: "cVXx4QYF12jVCl4F0FHTzw:APA91bEvfDeAhFjyfKqD0qW9...",
@@ -232,7 +255,7 @@ st-gregs-rewards-production: {
                 profileUrl: "https://firebasestorage.com/st-gregs-rewards-...",
             }
         },
-        Staff: {
+        "Staff": {
             rbisset {
                 isAdministrator: true,
                 lastLogon: "Sat Sep 12 9:58 AM",
