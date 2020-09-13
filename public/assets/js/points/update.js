@@ -63,9 +63,11 @@ function savePoints(index) {
             }
         });
 
+        let pointMod = Points * pointModifiers[parseInt(YearGroup) - 7];
+
         var modalData = {
             StudentNumber: StudentNumber,
-            Points: Points,
+            Points: pointMod,
             YearGroup: YearGroup,
             Student: Name 
         };
@@ -73,7 +75,7 @@ function savePoints(index) {
         var logData = {
             Staff: getUser(),
             Student: Name,
-            Points: Points,
+            Points: pointMod,
             Time: getDate(),
             Reason: Reason,
             StudentNumber: StudentNumber
@@ -81,7 +83,7 @@ function savePoints(index) {
     
         if (error == false) {
             writeLog(logData, false);
-            updatePoints(1, StudentNumber, false);
+            updatePoints(Points, StudentNumber, false);
             writeToModal(modalData);
     
         } else {
@@ -95,8 +97,8 @@ function updatePoints(pointsValue, StudentNumber, isQR) {
 
         // Get previous points value
         firebase.database().ref(`Users/Students/${StudentNumber}`).once('value', user => {
-            var pointMod = pointModifiers[parseInt(user.val().YearGroup) - 7]
-            var pointsToGive = parseInt(pointsValue) * pointMod
+            var pointMod = pointModifiers[parseInt(user.val().YearGroup) - 7];
+            var pointsToGive = parseInt(pointsValue) * pointMod;
 
             firebase.database().ref(`Users/Students/${StudentNumber}`).update({
                 Points: firebase.database.ServerValue.increment(pointsToGive),

@@ -428,7 +428,7 @@ function loadStudentProfile(id) {
                         greenStampTotal += parseInt(log.val().Points);
 
                     } else {
-                        otherTotal += parseFloat(log.val().Points);                        
+                        otherTotal += parseFloat(log.val().Points);              
                     }
 
                     if ((log.val().Points).toString().includes('.')) {
