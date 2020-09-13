@@ -45,10 +45,12 @@ function getStudentFromURL(qrData) {
                                 }
                             });
 
+                            let pointMod = Points * pointModifiers[parseInt(YearGroup) - 7];
+
                             // Log the awarded points and update then on the students profile
                             var modalData = {
                                 StudentNumber: StudentNumber,
-                                Points: 1,
+                                Points: Points * pointMod,
                                 YearGroup: YearGroup,
                                 Student: Name
                             };
@@ -56,7 +58,7 @@ function getStudentFromURL(qrData) {
                             var logData = {
                                 Staff: getUser(),
                                 Student: Name,
-                                Points: Points,
+                                Points: Points * pointMod,
                                 Time: getDate(),
                                 Reason: Reason,
                                 StudentNumber: StudentNumber
@@ -65,7 +67,7 @@ function getStudentFromURL(qrData) {
                             writeAuditLog(`QR code scanned for ${Name} (${StudentNumber})`, getUser());
 
                             writeToModal(modalData);
-                            updatePoints(1, StudentNumber, true);
+                            updatePoints(Points, StudentNumber, true);
                             writeLog(logData, false);
                         });
                     } else {

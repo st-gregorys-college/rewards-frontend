@@ -49,10 +49,9 @@ function getUserProfile() {
                 `
                 + existingHTML;                
             });
-            firebase.database().ref(`Users/Students/${getUser()}/TotalPoints/`).once('value', points => {
-                updateProfileChart(positiveMeritTotal, greenStampTotal, otherTotal);
-                loadProfile(positiveMeritTotal, greenStampTotal, otherTotal, points.val());
-            });
+
+            updateProfileChart(positiveMeritTotal, greenStampTotal, otherTotal);
+            loadProfile(positiveMeritTotal, greenStampTotal, otherTotal);
         });
 
     } else {
@@ -93,16 +92,13 @@ function getUserProfile() {
                 + existingHTML;                
             });
 
-            firebase.database().ref(`Users/Students/${getUser()}/TotalPoints/`).once('value', points => {
-                updateProfileChart(parseInt(positiveMeritTotal), parseInt(greenStampTotal), parseInt(otherTotal));
-                loadProfile(positiveMeritTotal, greenStampTotal, otherTotal, points.val());
-            });
-            
+            updateProfileChart(parseInt(positiveMeritTotal), parseInt(greenStampTotal), parseInt(otherTotal));
+            loadProfile(positiveMeritTotal, greenStampTotal, otherTotal);            
         });
     }
 }
 
-function loadProfile(positiveMeritTotal, greenStampTotal, otherTotal, totalNumberOfPoints) {
+function loadProfile(positiveMeritTotal, greenStampTotal, otherTotal) {
 
     // Get a snapshot of the student
     if (isUserStudent(getUser())) { 
@@ -111,10 +107,8 @@ function loadProfile(positiveMeritTotal, greenStampTotal, otherTotal, totalNumbe
             var ProfilePicture = (snapshot.val().profileUrl) ? snapshot.val().profileUrl : '../../assets/img/user.png';
             var CurrentMerits = (snapshot.val().TotalAwards) ? snapshot.val().TotalAwards : 'No Awards';
 
-            // var Points = parseInt(positiveMeritTotal) + parseInt(greenStampTotal) + parseInt(otherTotal);
-    
             writeToElement('profile-name', NameLine);
-            writeToElement('profile-points', '<strong>Points: </strong>' + totalNumberOfPoints);
+            writeToElement('profile-points', '<strong>Points: </strong>' + snapshot.val().TotalPoints);
             writeToElement('profile-currentmerits', `<strong>Current Merits: </strong>${CurrentMerits}`);
         
             document.getElementById('profile-picture').setAttribute('src', ProfilePicture);
