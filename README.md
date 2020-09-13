@@ -75,6 +75,11 @@ The pay as you go billing is as follows:
 ## Standard Firebase Structure
 When reading and writing to the Realtime Database, objects and JSON strings can be updated or set and will be parsed into key object pairs automatically. Realtime Database reading and writing is asynchronous, all code to be run using data snapshotted must be within the function to ensure the value doesn't return undefined. All code within the function will be run in order, code outside the function can run in a different order depending on the position of the Firebase function compared to the rest of the code.
 
+### Realtime Database Backups
+Both the production and development databases and rules are set to backup every 24 hours and are compressed in a gzip format. Backups made more than 30 days prior will be automatically deleted.
+To restore the database to a backup follow the steps below:
+1. dd
+
 ### Realtime Database Read
 The following code reads data from a specified reference in the database. Once this code is run, the firebase listener is destroyed and cannot read again until it is called again.
 ```javascript
@@ -116,19 +121,17 @@ function writeSetToDatabse() {
 ### Realtime Database Delete
 The following code deletes data at a specified node. Updating a key without any data will delete it entirely
 ```javascript
-function writeUpdateToDatabase() {
+function deleteNullKeyFromDatabase() {
     firebase.database().ref('Database/Location').update({
-        // Do something
+        Key: undefined
     });
 }
 ```
 
-The following code sets data at a specified node. If the key already exists the data will be updated, all keys which are not included in the set function will be removed.
+The following code deletes a key specified within the database reference. All data within that node will be removed.
 ```javascript
-function writeSetToDatabse() {
-    firebase.database().ref('Database/Location').set({
-        // Do something
-    });
+function deleteKeyFromDatabase() {
+    firebase.database().ref('Database/Location/Key').delete();
 }
 ```
 
