@@ -49,7 +49,7 @@ function clearInputValue(elementID) {
 }
 
 function refreshPage() {
-    window.location.href = '/';
+    window.location.href = './';
 }
 
 function convertTime(time) {

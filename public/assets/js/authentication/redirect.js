@@ -92,9 +92,9 @@ function loginAuthRedirection() {
         // }
         // request.send(null);
 
-        redirectUser('/');
+        redirectUser('./');
     } else {
         removeLocalStorageItem('microsoftToken');
-        redirectUser('/');
+        redirectUser('./');
     }
 }
