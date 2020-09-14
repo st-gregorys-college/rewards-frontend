@@ -46,52 +46,6 @@ firebase.auth().onAuthStateChanged(user => {
 
 function loginAuthRedirection() {
     if (isUserStudent(getUser()) == false) {
-        // var token = getLocalStorageItem('microsoftToken');
-        // var request = new XMLHttpRequest;
-
-        // // Create a new XHR API request
-        // request.open("GET", "https://graph.microsoft.com/v1.0/me/photo/$value");
-        // request.setRequestHeader("Authorization", "Bearer " + token);
-        // request.responseType = "blob";
-
-        // // Execute XHR Request
-        // request.onload = function () {
-
-        //     // Resource does not exist
-        //     if (request.status === 404) {
-        //         setLocalStorageItem('microsoftToken', null);
-        //         redirectUser('/');
-        //     } else {
-
-        //         // Resource exists
-        //         if (request.readyState === 4 && request.status === 200) {
-        //             var reader = new FileReader();
-    
-        //             // Request loaded successfully
-        //             reader.onload = function () {
-
-        //                 // Save image in Firebase Storage
-        //                 firebase.storage().ref(`staff-profile-pictures/${getUser()}.jpg`).put(request.response).then(snapshot => {
-        //                     snapshot.ref.getDownloadURL().then(downloadUrl => {
-                                
-        //                         // Update user's profile
-        //                         firebase.auth().currentUser.updateProfile({
-        //                             photoURL: downloadUrl
-        //                         }).then(() => {
-        //                             removeLocalStorageItem('microsoftToken');
-        //                             redirectUser('/');
-        //                         }).catch(error => {
-        //                             console.log('redirect.js (line 85) - loginAuthRedirection(): ', error);
-        //                         });
-        //                     });
-        //                 });
-        //             }
-        //             reader.readAsDataURL(request.response);
-        //         }
-        //     }
-        // }
-        // request.send(null);
-
         redirectUser('../../');
     } else {
         removeLocalStorageItem('microsoftToken');
