@@ -30,45 +30,57 @@ function getStudentFromURL(qrData) {
                         var Reason = 'QR';
                         var Points = 1;
 
-                        // Get all the student student services staff members
-                        firebase.database().ref('Users/Staff/').once('value', staff => {
+                        var pointModifications = [0, 0, 0, 0, 0, 0];
 
-                            // Check each staff member to check if they are a student services staff
-                            staff.forEach(staff => {
-                                if (staff.val().StudentServices) {
-                                    // Change the reason depending on the year group
-                                    if (getUser() == staff.key) {
-                                        if (YearGroup == '8') {
-                                            Reason = "Office Boy";
+                        firebase.database().ref('Items/PointModifiers').once('value', pointModifiers => {
+
+                            pointModifications[0] = parseInt(pointModifiers.val().Year7);
+                            pointModifications[1] = parseInt(pointModifiers.val().Year8);
+                            pointModifications[2] = parseInt(pointModifiers.val().Year9);
+                            pointModifications[3] = parseInt(pointModifiers.val().Year10);
+                            pointModifications[4] = parseInt(pointModifiers.val().Year11);
+                            pointModifications[5] = parseInt(pointModifiers.val().Year12);
+
+                            // Get all the student student services staff members
+                            firebase.database().ref('Users/Staff/').once('value', staff => {
+
+                                // Check each staff member to check if they are a student services staff
+                                staff.forEach(staff => {
+                                    if (staff.val().StudentServices) {
+                                        // Change the reason depending on the year group
+                                        if (getUser() == staff.key) {
+                                            if (YearGroup == '8') {
+                                                Reason = "Office Boy";
+                                            }
                                         }
                                     }
-                                }
+                                });
+
+                                let pointMod = Points * pointModifications[parseInt(YearGroup) - 7];
+
+                                // Log the awarded points and update then on the students profile
+                                var modalData = {
+                                    StudentNumber: StudentNumber,
+                                    Points: Points * pointMod,
+                                    YearGroup: YearGroup,
+                                    Student: Name
+                                };
+                            
+                                var logData = {
+                                    Staff: getUser(),
+                                    Student: Name,
+                                    Points: Points * pointMod,
+                                    Time: getDate(),
+                                    Reason: Reason,
+                                    StudentNumber: StudentNumber
+                                };
+
+                                writeAuditLog(`QR code scanned for ${Name} (${StudentNumber})`, getUser());
+
+                                writeToModal(modalData);
+                                updatePoints(Points, StudentNumber, true);
+                                writeLog(logData, false);
                             });
-
-                            let pointMod = Points * pointModifiers[parseInt(YearGroup) - 7];
-
-                            // Log the awarded points and update then on the students profile
-                            var modalData = {
-                                StudentNumber: StudentNumber,
-                                Points: Points * pointMod,
-                                YearGroup: YearGroup,
-                                Student: Name
-                            };
-                        
-                            var logData = {
-                                Staff: getUser(),
-                                Student: Name,
-                                Points: Points * pointMod,
-                                Time: getDate(),
-                                Reason: Reason,
-                                StudentNumber: StudentNumber
-                            };
-
-                            writeAuditLog(`QR code scanned for ${Name} (${StudentNumber})`, getUser());
-
-                            writeToModal(modalData);
-                            updatePoints(Points, StudentNumber, true);
-                            writeLog(logData, false);
                         });
                     } else {
                         writeAuditLog(`QR Code scanned for ${StudentNumber} who does not exist!`, getUser());
