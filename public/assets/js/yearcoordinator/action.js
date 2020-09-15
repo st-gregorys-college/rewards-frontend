@@ -47,34 +47,12 @@ function getMerits() {
 function actionMerit(studentNumber) {
     var meritId = document.getElementById(studentNumber).getAttribute('meritId');
 
-    const uid = firebase.auth().currentUser.uid;
-
-        try {
-            var settings = {
-                "url": "https://rewards.stgregs.nsw.edu.au/api/v1/yearcoordinator/action",
-                "method": "POST",
-                "timeout": 0,
-                "headers": {
-                    "Authorization": `Bearer ${uid}`,
-                    "Content-Type": "application/json"
-                },
-                "data": JSON.stringify({
-                    "user": getUser(),
-                    "userToAction": studentNumber,
-                    "meritId": meritId
-                }),
-            };
-            
-            $.ajax(settings).done(function (response) {
-                console.log(response);
-            });
-        } catch (error) {
-            console.log(error);
-        }
-
-    writeAuditLog(`User actioned a merit for ${studentNumber}`, getUser())
+    firebase.database().ref(`Logs/Merits/${studentNumber}/${meritId}/`).update({
+        Actioned: true
+    }).then(() => {
+        writeAuditLog(`User actioned a merit for ${studentNumber}`, getUser())
+    });
 }
-
 
 function unactionMerit(studentNumber) {
     var meritId = document.getElementById(studentNumber).getAttribute('meritId');
