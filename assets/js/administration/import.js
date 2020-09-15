@@ -64,9 +64,9 @@ function parseString(parsedString) {
     var fullImport = false //! Change this to a document.getElement for a checkbox
     
     // Starting at 1 to exclude headings
-    for (i = 1; i < objectsLength - 1 && dataValid; i++) { 
+    for (i = 1; i < objectsLength && dataValid; i++) { 
       if (parsedString[i][0].length > 2) dataValid = false
-      if (parsedString[i][1].length > 4) dataValid = false
+      if (parsedString[i][1].length < 4) dataValid = false
       if ((parsedString[i][2] + ' ' + parsedString[i][3]).length < 5) dataValid = false
       if (parsedString[i][4].length != 5) dataValid = false
 
@@ -111,6 +111,8 @@ function parseString(parsedString) {
     }
 
     if (dataValid && !fullImport) {
+
+      console.log("data is valid")
 
       studentData.forEach(element => {
         console.log(element);
@@ -244,7 +246,7 @@ function parseMeritContent(meritFile, sendEmail) {
       TeacherComment: studentMerits[i].TeacherMessage,
       Subject: studentMerits[i].Subject,
       Time: getDate(),
-      Points: positiveMeritWorth,
+      Points: positiveMeritWorth * pointMod,
       Staff: teacherCode,
       StudentName: studentMerits[i].Name,
       StudentNumber: studentMerits[i].StudentNumber,
