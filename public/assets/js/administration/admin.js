@@ -369,3 +369,32 @@ function updatePointModifiers() {
         document.getElementById('pointmod-error').innerHTML = "You must enter a number more than 0 and less than 4!";
     }
 }
+
+function generateStudentsWithIncorrectPoints() {
+
+    // Get all students from the database
+    firebase.database().ref('Users/Students/').once('value', students => {
+
+        let numberOfStudentsWithIncorrectPoints = 0;
+
+        // Use the snapshot of all students and iterate through them
+        students.forEach(student => {
+            let totalLogPoints = 0;
+            let totalProfilePoints = student.val().TotalPoints;
+
+            // Get a list of the students logs information
+            firebase.database().ref(`Logs/Students/${student.val().StudentNumber}`).once('value', logs => {
+
+                // Iterate through the students logs and tally a total
+                logs.forEach(log => {
+                    totalLogPoints += parseInt(log.val().Points);
+                });
+
+                if (totalLogPoints != totalProfilePoints) {
+                    console.log(numberOfStudentsWithIncorrectPoints + '. --  ' + student.val().Name + ' has ' + student.val().TotalPoints + ' profile points and ' + totalLogPoints + ' log points.');
+                    numberOfStudentsWithIncorrectPoints++;
+                }
+            });
+        });
+    });
+}

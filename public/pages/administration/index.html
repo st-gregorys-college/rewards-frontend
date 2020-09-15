@@ -353,6 +353,25 @@
                                 <p class="error" id="student-query-error">Undefined Error</p>
                             </div>
                         </div>
+
+                        <!-- Student Point Inconsistency Query -->
+                        <div class="card card-panel">
+                            <div class="card-header card-title">Student Points Inconsistency Query</div>
+                            <div class="card-body">
+                                <p class="card-text">Returns a list of students to <strong>developer console</strong> who have points in their profile which do not match up with the number of points they have for their logs.</p>
+            
+                                <div class="input-group mb-3">
+                                    <button class="btn btn-danger" style="border-radius: 4px;" onclick="generateStudentsWithIncorrectPoints()">Query Students</button>
+                                </div>
+                                
+                                <div class="row">
+                                    <div id="staffLogs-positivemerits-list" class="col-6"></div>
+                                    <div id="staffLogs-logs-list" class="col-6"></div>
+                                </div>
+            
+                                <p class="error" id="student-query-error">Undefined Error</p>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Add & Remove Page -->
