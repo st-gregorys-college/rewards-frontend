@@ -70,28 +70,30 @@ function writeAuditLog(message, user) {
 }
 
 function lastLoginTime() {
-    const currentTime = `${getDate().substring(0, 10)} ${convertTime(getDate().substring(16, 21))}`;
-    const uid = firebase.auth().currentUser.uid;
+    console.trace();
 
-    if (getLocalStorageItem('temporaryUser') === null) {
-        var settings = {
-            "url": "https://rewards.stgregs.nsw.edu.au/api/v1/time",
-            "method": "POST",
-            "timeout": 0,
-            "headers": {
-                "Authorization": `Bearer ${uid}`,
-                "Content-Type": "application/json"
-            },
-            "data": JSON.stringify({
-                "user": getUser(),
-                "time": currentTime,
-            }),
-        };
+    // const currentTime = `${getDate().substring(0, 10)} ${convertTime(getDate().substring(16, 21))}`;
+    // const uid = firebase.auth().currentUser.uid;
+
+    // if (getLocalStorageItem('temporaryUser') === null) {
+    //     var settings = {
+    //         "url": "https://rewards.stgregs.nsw.edu.au/api/v1/time",
+    //         "method": "POST",
+    //         "timeout": 0,
+    //         "headers": {
+    //             "Authorization": `Bearer ${uid}`,
+    //             "Content-Type": "application/json"
+    //         },
+    //         "data": JSON.stringify({
+    //             "user": getUser(),
+    //             "time": currentTime,
+    //         }),
+    //     };
         
-        $.ajax(settings).done(function (response) {
-            console.log(response);
-        });
+    //     $.ajax(settings).done(function (response) {
+    //         console.log(response);
+    //     });
 
-        writeAuditLog(`User loaded the dashboard`, getUser());
-    }
+    //     writeAuditLog(`User loaded the dashboard`, getUser());
+    // }
 }

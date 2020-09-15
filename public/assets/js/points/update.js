@@ -123,7 +123,7 @@ function updateGreenStampPoints(pointsValue, StudentNumber) {
     if (isUserStudent(getUser()) == false) {
         firebase.database().ref(`Users/Students/${StudentNumber}`).once('value', user => {
             var pointMod = pointModifiers[parseInt(user.val().YearGroup) - 7];
-            var pointsToGive = parseInt(pointsValue) * pointMod
+            var pointsToGive = parseInt(pointsValue) * pointMod;
 
             firebase.database().ref(`Users/Students/${StudentNumber}`).update({
                 Points: firebase.database.ServerValue.increment(pointsToGive),

@@ -49,7 +49,7 @@ function checkAuthentication() {
                         }
 
                     } else {
-                        redirectUser('/pages/login/');
+                        redirectUser('../../pages/login/');
                     }
                 });
 
