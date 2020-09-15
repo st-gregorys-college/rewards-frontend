@@ -66,8 +66,8 @@ function checkAuthentication() {
                         // Check if user is an administrator
                     } else if (user.val().isAdministrator) {
                         document.getElementById('dropdown-menu').innerHTML = `
-                            <div class="dropdown-divider"></div>
-                            <a class="dropdown-item" href="#" onclick="showChangeUserModal()">Change User</a>` 
+                            <a class="dropdown-item" href="#" onclick="showChangeUserModal()">Change User</a>
+                            <div class="dropdown-divider"></div>` 
                             
                             + document.getElementById('dropdown-menu').innerHTML;
                         
