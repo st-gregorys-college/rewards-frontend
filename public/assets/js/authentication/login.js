@@ -32,3 +32,35 @@ function loginWithMicrosoft() {
         console.log('login.js (line 30) - loginWithMicrosoft(): ', error);
     });
 }
+
+function showMicrosoftLogin(showMicrosoft) {
+    let microsoftLogin = document.getElementsByClassName('center-container')[0];
+    let adminLogin = document.getElementsByClassName('center-container')[1];
+
+    if (showMicrosoft) {
+        microsoftLogin.style = "display: block";
+        adminLogin.style = "display: none";
+    } else {
+        microsoftLogin.style = "display: none";
+        adminLogin.style = "display: block";
+    }
+}
+
+function localAdminLogin() {
+    let emailField = document.getElementsByTagName('input')[0];
+    let passwordField = document.getElementsByTagName('input')[1];
+    let emailString = "@stgregs.nsw.edu.au";
+
+    firebase.auth().signInWithEmailAndPassword(emailField.value + emailString, passwordField.value).then(user => {
+        
+        // Update user profile
+        firebase.auth().currentUser.updateProfile({
+            email: user.email + emailString,
+            displayName: emailField.value
+        }).then(error => {
+            console.log('login.js (line 60) - localAdminLogin(): ', error);
+        });
+    }).catch(error => {
+        console.log('login.js (line 63) - localAdminLogin(): ', error);
+    });
+}

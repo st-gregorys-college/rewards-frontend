@@ -45,13 +45,13 @@ function isUserStudent(user) {
 }
 
 function createNewStaffMember(user) {
-    console.log('Creating New User: ', user);
+    let administrator = (user.toLowerCase() == 'administrator') ? true : false;
 
     firebase.database().ref(`Users/Staff/${user.toLowerCase()}`).update({
-        isAdministrator: false,
+        isAdministrator: administrator,
+    }).then(() => {
+        writeAuditLog(`New user has been created (${user.toLowerCase()})`, getUser());
     });
-
-    writeAuditLog(`New user has been created (${user.toLowerCase()})`, getUser());
 }
 
 function logOut() {
@@ -121,10 +121,15 @@ function showChangeUserModal() {
 function changeUser(username) {
     if (isAdmin) {
         if (username != '' ) {
-            //!put some validation here
-            writeAuditLog(`User changed to ${username}`, getUser());
-            setLocalStorageItem('temporaryUser', username);
-            refreshPage(window.location.href);
+            
+            // Make sure the user exists in the database
+            firebase.database().ref(`Users/Staff/${username}`).once('value', user => {
+                if (user.val()) {
+                    writeAuditLog(`User changed to ${username}`, getUser());
+                    setLocalStorageItem('temporaryUser', username);
+                    refreshPage(window.location.href);
+                }
+            });
         } else {
             alert('Please enter a valid username!');
         }
@@ -134,6 +139,7 @@ function changeUser(username) {
 }
 
 function revertUserBack() {
+    writeAuditLog(`User reverted back to their base profile.`, getUser());
     removeLocalStorageItem('temporaryUser');
     refreshPage(window.location.href);
 }

@@ -65,7 +65,11 @@ function checkAuthentication() {
 
                         // Check if user is an administrator
                     } else if (user.val().isAdministrator) {
-                        document.getElementById('dropdown-menu').innerHTML = '<a class="dropdown-item" href="#" onclick="showChangeUserModal()">Change User</a>' + document.getElementById('dropdown-menu').innerHTML;
+                        document.getElementById('dropdown-menu').innerHTML = `
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="#" onclick="showChangeUserModal()">Change User</a>` 
+                            
+                            + document.getElementById('dropdown-menu').innerHTML;
                         
                         if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
                             getStudentFromURL(window.location.href);

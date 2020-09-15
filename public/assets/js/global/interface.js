@@ -60,7 +60,11 @@ function displayUserPoints() {
 
     // Show revert back to default user dropdown item
     if (getLocalStorageItem('temporaryUser')) {
-        document.getElementById('dropdown-menu').innerHTML = '<a class="dropdown-item" href="#" onclick="revertUserBack()">Revert User</a>' + document.getElementById('dropdown-menu').innerHTML;
+        document.getElementById('dropdown-menu').innerHTML = `
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="#" onclick="revertUserBack()">Revert User</a>` 
+
+        + document.getElementById('dropdown-menu').innerHTML;
     }
 }
 
