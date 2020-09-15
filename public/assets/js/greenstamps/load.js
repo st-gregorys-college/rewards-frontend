@@ -169,7 +169,7 @@ function saveChanges(homeroomStudents) {
 
                 // Make sure the user is receiving points
                 if (element.Points != 0) {
-                    updateGreenStampPoints(element.Points * pointMod, snapshot.val().StudentNumber);
+                    updateGreenStampPoints(element.Points, snapshot.val().StudentNumber);
 
                     var logData = {
                         Staff: getUser(),
