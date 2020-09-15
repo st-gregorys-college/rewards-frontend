@@ -59,19 +59,61 @@ function confirmParse() {
 function parseString(parsedString) {
     var objectsLength = parsedString.length;
     var studentData = [];
+    var databaseStudentData = [];
     var dataValid = true;
+    var fullImport = false //! Change this to a document.getElement for a checkbox
     
     // Starting at 1 to exclude headings
-    for (i = 1; i < objectsLength - 1 && dataValid; i++) { 
+    for (i = 1; i < objectsLength && dataValid; i++) { 
       if (parsedString[i][0].length > 2) dataValid = false
-      if (parsedString[i][1].length > 4) dataValid = false
+      if (parsedString[i][1].length < 4) dataValid = false
       if ((parsedString[i][2] + ' ' + parsedString[i][3]).length < 5) dataValid = false
       if (parsedString[i][4].length != 5) dataValid = false
 
       studentData[i] = {YearGroup: parsedString[i][0], HomeRoom: parsedString[i][1], Name: parsedString[i][2] + ' ' + parsedString[i][3], StudentNumber: parsedString[i][4]};
     }
 
-    if (dataValid) {
+    if (dataValid && fullImport) {
+      // Run a full snapshot and store studentNumber in databaseStudentData
+      // Pop out any student numbers that exist in studentData from databaseStudentData
+      // Use databaseStudentData to change Archive to true for the user.
+
+      // Run same as below but using the local object instead of a database read.
+      // studentData.forEach(element => {
+      //   console.log(element);
+
+      //   firebase.database().ref(`Users/Students/${element.StudentNumber}/`).once('value', snapshot => {
+      //     if (snapshot.val() == null) {          
+      //       firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
+      //         YearGroup: element.YearGroup,
+      //         HomeRoom: element.HomeRoom,
+      //         Name: element.Name,
+      //         StudentNumber: element.StudentNumber,
+      //         Points: 0,
+      //         TotalPoints: 0,
+      //         MeritPoints: 0,
+      //         TotalAwards: 0,
+      //         [getYear()]: 0,
+      //         Archived: false,
+      //       });
+      //     } else {          
+      //       firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
+      //         YearGroup: element.YearGroup,
+      //         HomeRoom: element.HomeRoom,
+      //         Name: element.Name,
+      //         StudentNumber: element.StudentNumber,
+      //         Archived: false,
+      //       });
+      //     }
+      //   });
+      // });
+
+    }
+
+    if (dataValid && !fullImport) {
+
+      console.log("data is valid")
+
       studentData.forEach(element => {
         console.log(element);
 
@@ -86,7 +128,8 @@ function parseString(parsedString) {
               TotalPoints: 0,
               MeritPoints: 0,
               TotalAwards: 0,
-              [getYear()]: 0
+              [getYear()]: 0,
+              Archived: false,
             });
           } else {          
             firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
@@ -94,6 +137,7 @@ function parseString(parsedString) {
               HomeRoom: element.HomeRoom,
               Name: element.Name,
               StudentNumber: element.StudentNumber,
+              Archived: false,
             });
           }
         });
@@ -105,6 +149,7 @@ function parseString(parsedString) {
       document.getElementById('incorrect-input-error').style = 'display: block; color: red; margin-bottom: 0px;';
       document.getElementById('incorrect-input-error').innerText = 'Data is not valid!';
     }
+
 }
 
 function readMeritFile() {

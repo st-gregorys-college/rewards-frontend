@@ -393,6 +393,16 @@ function generateStudentsWithIncorrectPoints() {
                 if (totalLogPoints != totalProfilePoints) {
                     console.log(numberOfStudentsWithIncorrectPoints + '. --  ' + student.val().Name + ' has ' + student.val().TotalPoints + ' profile points and ' + totalLogPoints + ' log points.');
                     numberOfStudentsWithIncorrectPoints++;
+
+                    var pointsToGive = totalLogPoints - student.val().TotalPoints
+
+                    firebase.database().ref(`Users/Students/${student.val().StudentNumber}`).update({
+                        Points: firebase.database.ServerValue.increment(pointsToGive),
+                        TotalPoints: firebase.database.ServerValue.increment(pointsToGive),
+                        [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
+                    });
+
+                    console.log(`${pointsToGive} points given to ${student.val().Name}`)
                 }
             });
         });
