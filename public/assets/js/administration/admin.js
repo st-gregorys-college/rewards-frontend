@@ -369,3 +369,21 @@ function updatePointModifiers() {
         document.getElementById('pointmod-error').innerHTML = "You must enter a number more than 0 and less than 4!";
     }
 }
+
+function showFullImportConfirmation() {
+    document.getElementById('full-importer-confirmation').style.display = "block";
+    document.getElementById('fake-full-import').style.display = "none";
+    document.getElementById('full-import').style.display = "block";
+}
+
+function fullImportConfirmationChecks() {
+    if (document.getElementById('full-importer-confirmation-text').value == 'yes'){
+        //confirmParse(true)
+        // Hide the modal
+        $('#exampleModalCenter').modal('hide');
+    } else {
+        document.getElementById('full-import-error-text').style.display = "block"
+        document.getElementById('full-import-error-text').innerHTML = "<strong>Error: Please enter yes to confirm.</strong>"
+        console.log(document.getElementById('full-importer-confirmation-text').value)
+    }
+}
