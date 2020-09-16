@@ -4,17 +4,13 @@ The St Greg's Rewards system began development in December 2019. This system rec
 **System developed by Cooper Beltrami and Robert Bisset.**
 
 ## Features and Updates to be Implemented
-- Student Import Redesign
 - Redevelop Authentication
 - Administrator Node Removal
-- Fix Awards
-- Student Archiving
 - Administration Analytics
+- Fix Awards Error Checking
 - Student Profile Picture Automatic Deletion
-- Local Administrator Login
 - Change Dashboard to API's
 - Rework Functionality to Integrate Junior School
-- Revert Merit Actioning
 - Dark Mode
 - User Settings Page
 - User Profile Page
@@ -27,8 +23,7 @@ The St Greg's Rewards system began development in December 2019. This system rec
 - Show the Current Positive Merit Value and Changelog
 - Add Dialog to Remove Reward Fields
 - Sorting and Filtering for Audit Logs
-- Add Icons or Pictures to Rewards 
-- Fix Doubleup of Change User Administration Dropdown
+- Add Icons or Pictures to Rewards
 
 ## Manual Production Deployment
 1. Download and Install [NodeJs](https://nodejs.org/en/download/current/)
@@ -76,9 +71,15 @@ The pay as you go billing is as follows:
 When reading and writing to the Realtime Database, objects and JSON strings can be updated or set and will be parsed into key object pairs automatically. Realtime Database reading and writing is asynchronous, all code to be run using data snapshotted must be within the function to ensure the value doesn't return undefined. All code within the function will be run in order, code outside the function can run in a different order depending on the position of the Firebase function compared to the rest of the code.
 
 ### Realtime Database Backups
-Both the production and development databases and rules are set to backup every 24 hours and are compressed in a gzip format. Backups made more than 30 days prior will be automatically deleted.
-To restore the database to a backup follow the steps below:
-1. dd
+Both the production and development databases and rules are set to backup every 24 hours and are compressed in a gzip format. Backups made more than 30 days prior will be automatically deleted.</br>
+To restore the database to a backup follow the steps below. **NOTE: This will overwrite all existing data!**:
+1. Navigate to the Realtime Database from the left side menu
+2. Click on the 'Backups' tab in the top navigation bar
+3. Click on the link which is most relevant to the day of backup you want to restore
+4. Unzip the folder to extract a .json file. Eg. ```2020-09-16T18:54:24Z_st-gregs-rewards-production_data.json```
+5. Navigate to the 'Data' tag in the top navigation bar. **Ensuring you are in root node!**
+6. Click the menu (3 vertical dots) on the right side and click 'Import JSON'
+7. Select the .json file and click the 'Import' button
 
 ### Realtime Database Read
 The following code reads data from a specified reference in the database. Once this code is run, the firebase listener is destroyed and cannot read again until it is called again.
