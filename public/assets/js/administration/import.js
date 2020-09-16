@@ -10,7 +10,7 @@
 
 function uploadCancelled() {
     // Refresh page in case user wants to try again
-    document.location.href = '/pages/administration/'
+    document.location.href = './../../pages/administration/'
 }
   
 function readFile() {
