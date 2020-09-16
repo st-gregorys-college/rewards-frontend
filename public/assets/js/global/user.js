@@ -128,6 +128,8 @@ function changeUser(username) {
                     writeAuditLog(`User changed to ${username}`, getUser());
                     setLocalStorageItem('temporaryUser', username);
                     refreshPage(window.location.href);
+                } else {
+                    alert(`${username} does not exist in the database. Make sure the user has previously logged in or exists in Microsoft AD.`);
                 }
             });
         } else {
