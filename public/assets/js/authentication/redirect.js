@@ -39,7 +39,7 @@ firebase.auth().onAuthStateChanged(user => {
         }
     } else {
         if (document.title != "St Greg\'s Rewards - Login") {
-            redirectUser('./pages/login');
+            redirectUser('./../../../pages/login');
         }
     }
 });
