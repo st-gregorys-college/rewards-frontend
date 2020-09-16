@@ -52,16 +52,15 @@ function importConfirmation() {
     document.getElementById('displayModalButton').click()
 }
 
-function confirmParse() {
-  parseString(parsedString.data)
+function confirmParse(fullImport) {
+  parseString(parsedString.data, fullImport)
 }
 
-function parseString(parsedString) {
+function parseString(parsedString, fullImport) {
     var objectsLength = parsedString.length;
     var studentData = [];
     var databaseStudentData = [];
     var dataValid = true;
-    var fullImport = false //! Change this to a document.getElement for a checkbox
     
     // Starting at 1 to exclude headings
     for (i = 1; i < objectsLength && dataValid; i++) { 
@@ -74,45 +73,56 @@ function parseString(parsedString) {
     }
 
     if (dataValid && fullImport) {
-      // Run a full snapshot and store studentNumber in databaseStudentData
-      // Pop out any student numbers that exist in studentData from databaseStudentData
-      // Use databaseStudentData to change Archive to true for the user.
 
-      // Run same as below but using the local object instead of a database read.
-      // studentData.forEach(element => {
-      //   console.log(element);
+      // Put each student number in to databaseStudentData for local processing with no more reads.
+      firebase.database().ref('Users/Students/').once('value', students => {
+        students.forEach(student => {
+          databaseStudentData.push(student.val().StudentNumber)
+        });
+      });
 
-      //   firebase.database().ref(`Users/Students/${element.StudentNumber}/`).once('value', snapshot => {
-      //     if (snapshot.val() == null) {          
-      //       firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
-      //         YearGroup: element.YearGroup,
-      //         HomeRoom: element.HomeRoom,
-      //         Name: element.Name,
-      //         StudentNumber: element.StudentNumber,
-      //         Points: 0,
-      //         TotalPoints: 0,
-      //         MeritPoints: 0,
-      //         TotalAwards: 0,
-      //         [getYear()]: 0,
-      //         Archived: false,
-      //       });
-      //     } else {          
-      //       firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
-      //         YearGroup: element.YearGroup,
-      //         HomeRoom: element.HomeRoom,
-      //         Name: element.Name,
-      //         StudentNumber: element.StudentNumber,
-      //         Archived: false,
-      //       });
-      //     }
-      //   });
-      // });
+      studentData.forEach(element => {
+        if (databaseStudentData.contains(element.StudentNumber)) {          
+          firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
+            YearGroup: element.YearGroup,
+            HomeRoom: element.HomeRoom,
+            Name: element.Name,
+            StudentNumber: element.StudentNumber,
+            Archived: false
+          });
 
+          // Remove user from databaseStudentData
+          databaseStudentData.splice(databaseStudentData.indexOf(element.StudentNumber),1)
+          
+        } else {          
+          firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
+            YearGroup: element.YearGroup,
+            HomeRoom: element.HomeRoom,
+            Name: element.Name,
+            StudentNumber: element.StudentNumber,
+            Points: 0,
+            TotalPoints: 0,
+            MeritPoints: 0,
+            TotalAwards: 0,
+            [getYear()]: 0,
+            Archived: false
+          });
+          console.log(`${element.StudentNumber} has been created as a new user.`)
+        }
+      });
+
+      // Archive any students left in databaseStudentData.
+      databaseStudentData.forEach(element => {
+        firebase.database().ref(`Users/Students/${element}/`).update({
+          Archived: true
+        });
+        console.log(`${element} has been archived.`)
+      });
     }
 
     if (dataValid && !fullImport) {
 
-      console.log("data is valid")
+      console.log("Data is valid.")
 
       studentData.forEach(element => {
         console.log(element);
