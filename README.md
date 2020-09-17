@@ -144,125 +144,125 @@ There are two databases for the project. One is used for production (**st-gregs-
 "st-gregs-rewards-production": {
     "Items": {
         "PointModifiers": {
-            Year7: 1,
-            Year8: 1,
-            Year9: 1,
-            Year10: 1,
-            Year11: 1,
-            Year12: 1,
+            "Year7": 1,
+            "Year8": 1,
+            "Year9": 1,
+            "Year10": 1,
+            "Year11": 1,
+            "Year12": 1,
         },
         "PositiveMerit": {
-            Value: 3
+            "Value": 3
         },
         "Reasons": {
-            -M8crN9JpgWjzy-H4d_z: "Helping Another Student",
+            "-M8crN9JpgWjzy-H4d_z": "Helping Another Student",
         }
     },
     "Logs": {
         "Greenstamps": {
-            rbisset: {
-                -MAhe2GZso3gz_EhTQR-: {
-                    Points: "1",
-                    Reason: "Green Stamp",
-                    Student: "Cooper BELTRAMI",
-                    StudentNumber: "63895",
-                    Time: "Fri Jun 26 2020 08:45:23",
+            "rbisset": {
+                "-MAhe2GZso3gz_EhTQR-": {
+                    "Points": "1",
+                    "Reason": "Green Stamp",
+                    "Student": "Cooper BELTRAMI",
+                    "StudentNumber": "63895",
+                    "Time": "Fri Jun 26 2020 08:45:23",
                 }
             }
         },
         "Merits": {
-            63895: {
-                -ME54qmuzhXBEl2gtNE8: {
-                    Actioned: true,
-                    Merit: "Blue Merit",
-                    Name: "Cooper BELTRAMI",
-                    StudentNumber: "63895",
-                    Time: "Fri Aug 07 2020 09:24:51",
+            "63895": {
+                "-ME54qmuzhXBEl2gtNE8": {
+                    "Actioned": true,
+                    "Merit": "Blue Merit",
+                    "Name": "Cooper BELTRAMI",
+                    "StudentNumber": "63895",
+                    "Time": "Fri Aug 07 2020 09:24:51",
                 }
             }
         },
         "Positive_Merits": {
-            rbisset: {
-                Emailed: false,
-                Points: 3,
-                Reason: "Positive Merit",
-                Staff: "rbisset",
-                StudentName: "Cooper BELTRAMI",
-                StudentNumber: "63895",
-                Subject: "English",
-                TeacherComment: "Submitting Practice Essay.!",
-                Time: "Thu Jun 18 2020 13:19:26",
+            "rbisset": {
+                "Emailed": false,
+                "Points": 3,
+                "Reason": "Positive Merit",
+                "Staff": "rbisset",
+                "StudentName": "Cooper BELTRAMI",
+                "StudentNumber": "63895",
+                "Subject": "English",
+                "TeacherComment": "Submitting Practice Essay.!",
+                "Time": "Thu Jun 18 2020 13:19:26",
             }
         },
         "Positive_Merit_Imports": {
-            -MGb8Gv3g-3jYrJmwZik: {
-                NumberOfMerits: 166,
-                PositiveMeritWorth: 3,
-                Staff: "Robert Bisset",
-                Time: "Mon Sep 07 2020 15:58:40",
+            "-MGb8Gv3g-3jYrJmwZik": {
+                "NumberOfMerits": 166,
+                "PositiveMeritWorth": 3,
+                "Staff": "Robert Bisset",
+                "Time": "Mon Sep 07 2020 15:58:40",
             }
         },
         "Staff": {
-            rbisset: {
-                -MAhf6xnNZJshwqQC6H9: {
-                    Points: "N/A",
-                    Reason: "Green Stamps",
-                    Student: "Homeroom - 12HRB",
-                    StudentNumber: "N/A",
-                    Time: "Fri Jun 26 2020 08:50:04",
+            "rbisset": {
+                "-MAhf6xnNZJshwqQC6H9": {
+                    "Points": "N/A",
+                    "Reason": "Green Stamps",
+                    "Student": "Homeroom - 12HRB",
+                    "StudentNumber": "N/A",
+                    "Time": "Fri Jun 26 2020 08:50:04",
                 },
-                --MDD6xV6LOLMDUEmatET: {
-                    Points: 1,
-                    Reason: "Community Service",
-                    Student: "Cooper BELTRAMI",
-                    StudentNumber: "63895",
-                    Time: "Mon Jul 27 2020 12:35:19",
+                "--MDD6xV6LOLMDUEmatET": {
+                    "Points": 1,
+                    "Reason": "Community Service",
+                    "Student": "Cooper BELTRAMI",
+                    "StudentNumber": "63895",
+                    "Time": "Mon Jul 27 2020 12:35:19",
                 }
             }
         },
         "Students": {
-            63895: {
-                -MA4R5v8TygBVtVNxZMI: {
-                    Emailed: false,
-                    Points: 3,
-                    Reason: "Positive Merit",
-                    Staff: "rbisset",
-                    StudentName: "Cooper BELTRAMI",
-                    StudentNumber: "63895",
-                    Subject: "Software Design & Development",
-                    TeacherComment: "Great work in class!",
-                    Time: "Thu Jun 18 2020 13:19:39",
+            "63895": {
+                "-MA4R5v8TygBVtVNxZMI": {
+                    "Emailed": false,
+                    "Points": 3,
+                    "Reason": "Positive Merit",
+                    "Staff": "rbisset",
+                    "StudentName": "Cooper BELTRAMI",
+                    "StudentNumber": "63895",
+                    "Subject": "Software Design & Development",
+                    "TeacherComment": "Great work in class!",
+                    "Time": "Thu Jun 18 2020 13:19:39",
                 },
-                -MAhjsxmybOAYlDx0eV3: {
-                    Points: "1",
-                    Reason: "Green Stamp",
-                    Staf: "rbisset",
-                    Time: "Fri Jun 26 2020 09:10:53",
+                "-MAhjsxmybOAYlDx0eV3": {
+                    "Points": "1",
+                    "Reason": "Green Stamp",
+                    "Staff": "rbisset",
+                    "Time": "Fri Jun 26 2020 09:10:53",
                 }
             }
         },
     },
     "Users": {
         "Students": {
-            63895: {
-                2020: 23
-                fcmToken: "cVXx4QYF12jVCl4F0FHTzw:APA91bEvfDeAhFjyfKqD0qW9...",
-                HomeRoom: "12HRB",
-                lastLogon: "Tue Aug 11 11:59 AM",
-                MeritPoints: 0,
-                Name: "Cooper BELTRAMI",
-                Points: 23,
-                StudentNumber: "63896",
-                TotalAwards: 0,
-                TotalPoints: 23,
-                YearGroup: "12",
-                profileUrl: "https://firebasestorage.com/st-gregs-rewards-...",
+            "63895": {
+                "2020": 23,
+                "fcmToken": "cVXx4QYF12jVCl4F0FHTzw:APA91bEvfDeAhFjyfKqD0qW9...",
+                "HomeRoom": "12HRB",
+                "lastLogon": "Tue Aug 11 11:59 AM",
+                "MeritPoints": 0,
+                "Name": "Cooper BELTRAMI",
+                "Points": 23,
+                "StudentNumber": "63896",
+                "TotalAwards": 0,
+                "TotalPoints": 23,
+                "YearGroup": "12",
+                "profileUrl": "https://firebasestorage.com/st-gregs-rewards-...",
             }
         },
         "Staff": {
-            rbisset {
-                isAdministrator: true,
-                lastLogon: "Sat Sep 12 9:58 AM",
+            "rbisset" {
+                "isAdministrator": true,
+                "lastLogon": "Sat Sep 12 9:58 AM",
             }
         }
     }
@@ -310,7 +310,9 @@ Read : **Unrestricted**
 - Items/PositiveMerit/
 - Items/Reasons/
 
+## Project File Structure
+
+
 # Documentation To Complete
-## File Structure
 ## File Description and Purpose
 ## Function Description and Interaction
