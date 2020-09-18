@@ -378,9 +378,10 @@ function showFullImportConfirmation() {
 
 function fullImportConfirmationChecks() {
     if (document.getElementById('full-importer-confirmation-text').value == 'yes'){
-        //confirmParse(true)
-        // Hide the modal
-        $('#exampleModalCenter').modal('hide');
+        confirmParse(true)
+        console.log("Completed.")
+        //Hide the modal
+        //$('#exampleModalCenter').modal('hide');
     } else {
         document.getElementById('full-import-error-text').style.display = "block"
         document.getElementById('full-import-error-text').innerHTML = "<strong>Error: Please enter yes to confirm.</strong>"

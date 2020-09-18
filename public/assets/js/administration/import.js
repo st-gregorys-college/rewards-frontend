@@ -82,7 +82,7 @@ function parseString(parsedString, fullImport) {
       });
 
       studentData.forEach(element => {
-        if (databaseStudentData.contains(element.StudentNumber)) {          
+        if (databaseStudentData.includes(element.StudentNumber)) {          
           firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
             YearGroup: element.YearGroup,
             HomeRoom: element.HomeRoom,
@@ -152,7 +152,8 @@ function parseString(parsedString, fullImport) {
           }
         });
       });
-
+    
+    
       document.getElementById('incorrect-input-error').style = 'display: block; color: green; margin-bottom: 0px;';
       document.getElementById('incorrect-input-error').innerText = 'Student homerooms have been imported successfully!';
     } else {
