@@ -90,6 +90,8 @@ function disableUser(user) {
                     writeAuditLog(response, getUser());
 
                     console.log(response);
+
+                    window.location.href = './../../pages/login/';
                 });
             }
         } catch (error) {
@@ -120,18 +122,28 @@ function showChangeUserModal() {
 
 function changeUser(username) {
     if (isAdmin) {
-        if (username != '' ) {
-            
-            // Make sure the user exists in the database
-            firebase.database().ref(`Users/Staff/${username}`).once('value', user => {
-                if (user.val()) {
-                    writeAuditLog(`User changed to ${username}`, getUser());
-                    setLocalStorageItem('temporaryUser', username);
-                    refreshPage(window.location.href);
-                } else {
-                    alert(`${username} does not exist in the database. Make sure the user has previously logged in or exists in Microsoft AD.`);
-                }
-            });
+        if (username != '') {
+            if (isUserStudent(username)) {
+                firebase.database().ref(`Users/Students/${username}`).once('value', user => {
+                    if (user.val()) {
+                        writeAuditLog(`User changed to ${username}`, getUser());
+                        setLocalStorageItem('temporaryUser', username);
+                        refreshPage(window.location.href);
+                    } else {
+                        alert(`${username} does not exist in the database. Make sure the user has previously logged in or exists in Microsoft AD.`);
+                    }
+                });
+            } else {
+                firebase.database().ref(`Users/Staff/${username}`).once('value', user => {
+                    if (user.val()) {
+                        writeAuditLog(`User changed to ${username}`, getUser());
+                        setLocalStorageItem('temporaryUser', username);
+                        refreshPage(window.location.href);
+                    } else {
+                        alert(`${username} does not exist in the database. Make sure the user has previously logged in or exists in Microsoft AD.`);
+                    }
+                });
+            }
         } else {
             alert('Please enter a valid username!');
         }
