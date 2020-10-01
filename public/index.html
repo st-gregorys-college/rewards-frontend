@@ -110,7 +110,7 @@
             <!-- Panel Header -->
             <div class="card-header">
                 <span class="card-title-text" id="search-title">Single Student Search</span>
-                <button class="multi-search-toggle btn btn-sm btn-primary" onclick="showMultiSearch(true)" style="display: block">Multi Search</button>
+                <button class="multi-search-toggle btn btn-sm btn-primary" onclick="showMultiSearch(true)" style="display: none">Multi Search</button>
                 <p class="card-text" id="search-description" style="margin: 0; margin-top: 6px;">Search for a student using their first name, last name or student number</p>
             </div>
 
@@ -154,14 +154,14 @@
                 
                 <!-- Reason Selector -->
                 <div class="multi-reason-selector">
-                    <button class="btn btn-primary dropdown-toggle multi-student-dropdown" type="button" id="multiReasonDropDown" data-toggle="dropdown" disabled>Select Reason</button>
+                    <button class="btn btn-primary dropdown-toggle multi-student-dropdown" type="button" id="multiReasonDropDown" data-toggle="dropdown">Select Reason</button>
                     <div class="dropdown-menu" id="multiReasonDropdownMenu"></div>
                     <input class="form-control input-reason input-properties multi-student-reason-input" type="text" id="multiReasonField" oninput="multiStudentOtherInput(this.id)" placeholder="Other...">
                 </div>
 
                 <div>We are experiencing some issues with Multi Student Search. Sorry for the inconvenience.</div>
 
-                <div id="multiStudentBottom" style="display: none;">
+                <div id="multiStudentBottom" style="display: block;">
 
                     <!-- Student Search Input -->
                     <input type="text" class="form-control student-search-input multi-student-search-input" style="display: block;" id="inputFieldMulti" maxlength="30" oninput="multiStudentSearch()" placeholder="Student">

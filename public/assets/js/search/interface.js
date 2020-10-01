@@ -156,6 +156,7 @@ function removeSelectedStudent(id) {
 // TODO: Similar to the green stamps where you can open a view of all the students who received green stamps at that time, do the same thing for the multi-students
 function saveMultiStudents() {
   let studentNumbers = Object.keys(selectedStudents);
+  let currentYear = getYear();
 
   console.log('Number of Selected Students:', studentNumbers.length);
 
@@ -164,9 +165,9 @@ function saveMultiStudents() {
     let studentName = selectedStudents[studentNumber].Name;
     let studentYearGroup = parseInt(selectedStudents[studentNumber].YearGroup);
 
-    let points = 1 * pointModifiers[studentYearGroup - 7];
+    let points = pointModifiers[studentYearGroup - 7];
 
-    if (selectedReason == 'Flag Boy') points = 0.5 * pointMod;
+    if (selectedReason == 'Flag Boy') points = 0.5 * pointModifiers[studentYearGroup - 7];
 
     // Log the awarded points and update then on the students profile
     var logData = {
@@ -182,6 +183,22 @@ function saveMultiStudents() {
 
     // Write the logs to database and update each students points
     writeLog(logData, false);
+
+    console.log(`Logs written for ${studentNumber}, ${studentName}`)
+
+    // firebase.database().ref(`Users/Students/${studentNumber}`).once('value', user => {
+    //   var updatedTotal = parseInt(user.val().Points) + parseInt(points);
+    //   var updatedTotalPoints = parseInt(user.val().TotalPoints) + parseInt(points);
+    //   var updatedYearPoints = parseInt(user.val()[currentYear]) + parseInt(points);
+
+    //   firebase.database().ref(`Users/Students/${studentNumber}`).update({
+    //       Points: updatedTotal,
+    //       TotalPoints: updatedTotalPoints,
+    //       [getYear()]: updatedYearPoints
+    //   });
+    // });
+
+    console.log(`Points written for ${studentNumber}, ${studentName}`)
 
     firebase.database().ref(`Users/Students/${studentNumber}`).update({
       Points: firebase.database.ServerValue.increment(points),
