@@ -14,16 +14,20 @@ function savePoints(index) {
     var YearGroup = returnedSearchStudents[index].YearGroup;
 
     var Reason = '';
-    var Points = 1;
+    var Points = 0;
 
     var error = false;    
 
     // Determine where to get the reason input from
     if (document.getElementById(`reasonDropDown${index}`).innerText == 'Other') {
         Reason = document.getElementById(`reasonField${index}`).value;
-
     } else {
         Reason = document.getElementById(`reasonDropDown${index}`).innerText.replace('Reason: ', '');
+    }
+
+    if (document.getElementById(`coinInput${index}`).value > 0 && document.getElementById(`coinInput${index}`).value < 16) {
+        Points = document.getElementById(`coinInput${index}`).value;
+        Reason = Reason + " x" + Points
     }
 
     // Data Validation
@@ -32,64 +36,97 @@ function savePoints(index) {
 
         writeToElement('modalErrorText', `Please enter a reason longer than 5 characters.`);
         document.getElementById(`reasonField${index}`).style.borderColor = "red";
-
     } else if (Reason == "Select Reason") { 
         error = true;
 
         writeToElement('modalErrorText', `Please enter a valid reason.`);
         document.getElementById(`reasonDropDown${index}`).style.borderColor = "red";
-
     } else if (Reason == "") {
         error = true;
 
         document.getElementById(`reasonDropDown${index}`).style.borderColor = "#007bff";
         document.getElementById(`reasonField${index}`).style.borderColor = "red";
+    }
+    
+    if (Points < 1 || Points > 15) {
+        error = true;
 
+        writeToElement('modalErrorText', `Please enter a valid points value`);
+        document.getElementById(`coinInput${index}`).style.borderColor = "red";
     }
 
+    //! Trialling without this. Requested by DSherd, as we are showing the option to change point value instead.
+    //! The commented code below can be removed if this trial is successful.
     // Get all the student student services staff memebers
-    firebase.database().ref('Users/Staff/').once('value', staff => {
+    // firebase.database().ref('Users/Staff/').once('value', staff => {
 
-        // Check each staff member to check if they are a student services staff
-        staff.forEach(staff => {
-            if (staff.val().StudentServices) {
+    //     // Check each staff member to check if they are a student services staff
+    //     staff.forEach(staff => {
+    //         if (staff.val().StudentServices) {
 
-                // Change the reason depending on the year group
-                if (getUser() == staff.key) {
-                    if (YearGroup == '9' && Reason == 'Flag Boy') {
-                        Points = 0.5;
-                    }
-                }
-            }
-        });
+    //             // Change the reason depending on the year group
+    //             if (getUser() == staff.key) {
+    //                 if (YearGroup == '9' && Reason == 'Flag Boy') {
+    //                     Points = 0.5;
+    //                 }
+    //             }
+    //         }
+    //     });
 
-        let pointMod = Points * pointModifiers[parseInt(YearGroup) - 7];
+    //     let pointMod = Points * pointModifiers[parseInt(YearGroup) - 7];
 
-        var modalData = {
-            StudentNumber: StudentNumber,
-            Points: pointMod,
-            YearGroup: YearGroup,
-            Student: Name 
-        };
+    //     var modalData = {
+    //         StudentNumber: StudentNumber,
+    //         Points: pointMod,
+    //         YearGroup: YearGroup,
+    //         Student: Name 
+    //     };
     
-        var logData = {
-            Staff: getUser(),
-            Student: Name,
-            Points: pointMod,
-            Time: getDate(),
-            Reason: Reason,
-            StudentNumber: StudentNumber
-        };
+    //     var logData = {
+    //         Staff: getUser(),
+    //         Student: Name,
+    //         Points: pointMod,
+    //         Time: getDate(),
+    //         Reason: Reason,
+    //         StudentNumber: StudentNumber
+    //     };
     
-        if (error == false) {
-            writeLog(logData, false);
-            updatePoints(Points, StudentNumber, false);
-            writeToModal(modalData);
+    //     if (error == false) {
+    //         writeLog(logData, false);
+    //         updatePoints(Points, StudentNumber, false);
+    //         writeToModal(modalData);
     
-        } else {
-            clickElement('displayErrorModalButton');
-        }
-    });    
+    //     } else {
+    //         clickElement('displayErrorModalButton');
+    //     }
+    // });
+    
+    let pointMod = Points * pointModifiers[parseInt(YearGroup) - 7];
+
+    var modalData = {
+        StudentNumber: StudentNumber,
+        Points: pointMod,
+        YearGroup: YearGroup,
+        Student: Name 
+    };
+
+    var logData = {
+        Staff: getUser(),
+        Student: Name,
+        Points: pointMod,
+        Time: getDate(),
+        Reason: Reason,
+        StudentNumber: StudentNumber
+    };
+
+    if (error == false) {
+        writeLog(logData, false);
+        updatePoints(Points, StudentNumber, false);
+        writeToModal(modalData);
+
+    } else {
+        clickElement('displayErrorModalButton');
+    }
 }
 
 function updatePoints(pointsValue, StudentNumber, isQR) {

@@ -294,7 +294,7 @@ function loadSearchInterface() {
                 </div>
             </div>
             <div class="card-body" id="studentInformation${i}" style="display: none;">
-                <p class="card-text" style="margin-bottom: 8px; display: none;">Points:</p>
+                <p class="card-text" id="points-text" style="margin-bottom: 8px; display: none;">Points:</p>
                 <div class="dropdown" style="display: none;"></div>
                 <button class="btn btn-primary dropdown-toggle" type="button" id="coinDropDown${i}" style="display: none;" data-toggle="dropdown">Point Selection</button>
                 <div class="dropdown-menu" id="coinDropdownMenu${i}"></div>
@@ -303,7 +303,7 @@ function loadSearchInterface() {
                         <div class="input-group-prepend">
                             <div class="input-group-text">+</div>
                         </div>
-                        <input type="number" class="form-control" id="coinInput${i}" max="50" placeholder="Other..." style="text-align: left; cursor: text;">
+                        <input type="number" class="form-control" id="coinInput${i}" max="15" style="text-align: left; cursor: text;" value="1">
                     </div>
                 </div>
                 <div style="padding-top: 0px;">
@@ -319,6 +319,11 @@ function loadSearchInterface() {
                 </div>
             </div>
         </div>`
+
+        if (getUser() == 'dsherd' || getUser() == 'rbisset'){
+            showElement("points-text");
+            showElement(`coinDisplayInput${i}`)
+        }
 
         // Multi Student Search Student Dropdowns
         document.getElementById(`multi-student-dropdown-${i}`).innerHTML += `
