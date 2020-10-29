@@ -155,7 +155,7 @@ function parseString(parsedString, fullImport) {
     
     
       document.getElementById('incorrect-input-error').style = 'display: block; color: green; margin-bottom: 0px;';
-      document.getElementById('incorrect-input-error').innerText = 'Student homerooms have been imported successfully!';
+      document.getElementById('incorrect-input-error').innerText = 'Student data has been imported successfully!';
     } else {
       document.getElementById('incorrect-input-error').style = 'display: block; color: red; margin-bottom: 0px;';
       document.getElementById('incorrect-input-error').innerText = 'Data is not valid!';
