@@ -1,358 +1,246 @@
-//? ------------------------------------
-//?  IMPORT DEPENDENCIES
-//? ------------------------------------
-
 const functions = require('firebase-functions');
-const admin = require('firebase-admin');
-const nodemailer = require('nodemailer');
+const firebase = require('firebase-admin');
+const nodeMailer = require('nodemailer');
 const express = require('express');
-const bodyParser = require('body-parser');
-const { json } = require('body-parser');
+const cors = require('cors');
 
-// Enable CORS
-const cors = require('cors')({origin: true});
+firebase.initializeApp();
 
-// Initialize Firebase
-admin.initializeApp();
-
-//? ------------------------------------
-//?  SETUP MAIL CREDENTIALS
-//? ------------------------------------
-
-let transporter = nodemailer.createTransport({
+const REWARDS_URL = 'https://rewards.stgregs.nsw.edu.au';
+const MAIL_TRANSPORT = nodeMailer.createTransport({
     service: 'gmail',
     auth: {
-        user: 'rewards@stgregs.nsw.edu.au',
-        pass: 'creds'
-    }
+        user: process.env.MAIL_ADDRESS,
+        pass: process.env.MAIL_CREDENTIALS,
+    },
 });
-
-
 
 //? ------------------------------------
 //?  SEND PUSH NOTIFICATIONS
 //? ------------------------------------
-
-exports.sendPushNotifications = functions.database.ref('Logs/Students/{studentId}/{pushId}').onWrite((snapshot, context) => {
-    
-    // Context data
-    const studentId = context.params.studentId;
-   
-    // Snapshot data
-    const pointsMod = snapshot.after.val().Points;
+exports.pushNotifications = functions.database.ref('Logs/Students/{studentID}/{pushID}').onWrite(async (snapshot, context) => {
+	const pointMod = snapshot.after.val().Points;
     const receivedBy = snapshot.after.val().Staff;
     const reason = snapshot.after.val().Reason;
 
-    // Get student snapshot
-    admin.database().ref(`Users/Students/${studentId}`).once('value', studentSnapshot => {
+	try {
+		// Get student info
+		const student = await firebase.database().ref(`Users/Students/${context.params.studentID}`).once('value');
 
-        // User messaging token
-        const fcmToken = studentSnapshot.val().fcmToken;
+		// Check if user has token
+		if (student.val().fcmToken == null) return;
 
-        // Check if user has an fcm token
-        if (fcmToken != null) {
+		// Setup notification
+		const title = 'St Greg\'s Rewards';
+		const body = (reason == 'Positive Merit')
+			? `You received a ${reason} from ${receivedBy}.`
+			: `You received ${pointMod} ${parseInt(pointMod) == 1 ? 'point' : 'points'} from ${receivedBy} for ${reason}`;
 
-            // Notification contents
-            const notificationTitle = `St Greg's Rewards`;
-            const notificationBody = (reason == 'Positive Merit') ? `You received a ${reason} from ${receivedBy}.` : `You received ${pointsMod} ${(parseInt(pointsMod) == 1) ? 'point' : 'points'} from ${receivedBy} for ${reason}.`
+		const payload = {
+			notification: {
+				title: title,
+				body: body,
+				click_action: REWARDS_URL,
+				icon: `${REWARDS_URL}/assets/img/notifications.png`,
+			},
+		};
 
-            // Notification payload
-            const payload = {
-                notification: {
-                    title: notificationTitle,
-                    body: notificationBody,
-                    click_action: 'https://rewards.stgregs.nsw.edu.au/',
-                    icon: 'https://rewards.stgregs.nsw.edu.au/assets/img/notifications.png',
-                }
-            }
-
-            // Send push notification
-            return admin.messaging().sendToDevice(fcmToken, payload).then(response => {
-                return 'Notification Sent Successfully!'
-            }).catch(error => {
-                console.log(`Error Sending Notification: ${error}`);
-                return `An Error Occurred: ${error}`;
-            });
-        }else {
-            return 'Messaging Token Does Not Exist!';
-        }
-    });
+		// Send notification
+		await firebase.messaging().sendToDevice(student.val().fcmToken, payload);
+	} catch (error) {
+		return error;
+	}
 });
-
 
 
 //? ------------------------------------
 //?  POSITIVE MERIT EMAILS
 //? ------------------------------------
+exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{pushID}').onWrite(async (snapshot, context) => {
+	const logReason = snapshot.after.val().Reason
+	
+	// Is log a positive merit
+	if (!logReason == 'Positive Merit') return;
 
-exports.sendPositiveMeritEmails = functions.database.ref('Logs/Students/{studentId}/{pushId}').onWrite((snapshot, context) => {
+	const receivedBy = snapshot.after.val().Staff;
+	const studentNumber = snapshot.after.val().StudentNumber;
+	const subject = snapshot.after.val().Subject;
+	const teacherComment = snapshot.after.val().TeacherComment;
+	const firstName = snapshot.after.val().StudentName.substring(0, snapshot.after.val().StudentName.indexOf(' '));
 
-    // Context data
-    const studentId = context.params.studentId;
-    const reason = snapshot.after.val().Reason;
+	// Format subject
+	subject == '' ? subject == 'Not Recorded' : null;
 
-    // Check if the log is a positive merit
-    if (reason  == 'Positive Merit') {
+	// Create email template
+	const mailOptions = {
+		from: `St Greg\'s Rewards <${process.env.EMAIL_ADDRESS}>`,
+		to: `${studentNumber}@stgregs.nsw.edu.au`,
+		subject: 'Positive Merit Notification',
+		html: `Dear ${firstName},
+		</br>
+		</br>
+		<strong>${receivedBy}</strong> has recognised your positive efforts in <strong>${subject}</strong>.
+		</br>
+		</br>
+		Teacher's comment:
+		</br>
+		</strong>${teacherComment}</strong>
+		</br>
+		</br>
+		Regards,
+		</br>
+		<a href="${REWARDS_URL}">St Greg's Rewards</a>`
+	};
 
-        // Snapshot dat 
-        const receivedBy = snapshot.after.val().Staff;
-        const studentNumber = snapshot.after.val().StudentNumber;
-        const subject = snapshot.after.val().Subject;
-        const teacherComment = snapshot.after.val().TeacherComment;
-        const firstName = snapshot.after.val().StudentName.substring(0, snapshot.after.val().StudentName.indexOf(' '));
-
-        (subject == '') ? subject = 'Not Recorded' : null;
-
-        // Create email template
-        const mailOptions = {
-            from: 'St Greg\'s Rewards <rewards@stgregs.nsw.edu.au>',
-            to: `${studentNumber}@stgregs.nsw.edu.au`,
-            subject: 'Positive Merit Notification',
-            html: `Dear ${firstName},
-            </br></br>
-            <strong>${receivedBy}</strong> has recognised your positive efforts in <strong>${subject}</strong>.
-            </br></br>
-            Teacher's comment:
-            </br>
-            </strong>${teacherComment}</strong>
-            </br>
-            </br>
-            Regards,</br>
-            <a href="rewards.stgregs.nsw.edu.au">St Greg's Rewards</a>`
-        }
-
-        // Send email
-        return transporter.sendMail(mailOptions, (error, info) => {
-            if (error) {
-                console.log(error.toString());
-            } else {
-                console.log('Mail Sent!');
-            }
-        });
-    } else {
-        return 'Reason given was not of type Positive Merit.';
-    }
+	// Send email
+	return MAIL_TRANSPORT.sendMail(mailOptions, (error, info) => {
+		if (!error) return info;
+		return error;
+	});
 });
-
 
 
 //? ------------------------------------
 //?  SEND MERIT NOTIFICATIONS
 //? ------------------------------------
+exports.meritNotifications = functions.database.ref('Users/Students/{studentID}/TotalPoints').onUpdate(async (snapshot, context) => {
+    const studentID = context.params.studentID;
 
-exports.sendMeritNotifications = functions.database.ref('Users/Students/{studentId}/TotalPoints').onUpdate((snapshot, context) => {
+	// Get student info
+	const student = await firebase.database().ref(`Users/Students/${studentID}`).once('value');
 
-    // Context data 
-    const studentId = context.params.studentId;
-    
+	const studentName = student.val().Name;
+	const firstName = studentName.substring(0, studentName.indexOf(' '));
+	const yearGroup = student.val().YearGroup;
 
-    admin.database().ref(`Users/Students/${studentId}`).once('value', user => {
+	const yearPoints = student.val()[new Date.getFullYear];
+	const totalAwards =  student.val().TotalAwards;
+	const meritPoints = student.val().MeritPoints;
 
-        // Snapshot data
-        const year = (new Date.getFullYear)
-        const yearPoints = user.val()[year];
-        const studentName = user.val().Name;
-        const firstName = studentName.substring(0, studentName.indexOf(' '));
-        const yearGroup = user.val().YearGroup;
+	const meritsToGiveOut = Math.floor(yearPoints - meritPoints / 25);
+	const coordinatorEmail = `year${yeargroup}coordinator@stgregs.nsw.edu.au`;
 
-        var totalAwards =  user.val().TotalAwards;
-        var meritPoints = user.val().MeritPoints;
+	// Does student need a merit
+	if (!meritsToGiveOut > 0 && !meritPoints <=75) return;
 
-        const numberOfMeritsToGiveOut = Math.floor((yearPoints - meritPoints) / 25);
-        const yearCoordinatorEmail = `year${yearGroup}coordinator@stgregs.nsw.edu.au`;
+	const meritsList = [];
+	const lastMerit;
 
-        // Determine if student is receiving an award
-        if (numberOfMeritsToGiveOut > 0 && meritPoints <= 75) {
-            
-            // Check what last merit given was and give out merits based on numberOfMeritsToGiveOut
-            var meritsToGiveOut = [];
-            var lastMeritAwardGiven;
+	// Calculate which merits to give out
+	if ((totalAwards % 3) == 0) lastMeritAwardGiven = "Maroon Merit";
+	if ((totalAwards % 3) == 1) lastMeritAwardGiven = "Blue Merit";
+	if ((totalAwards % 3) == 2) lastMeritAwardGiven = "White Merit";
 
-            // Calculate which merits to give out next based on previous merit
-            if ((totalAwards % 3) == 0) lastMeritAwardGiven = "Maroon Merit";
-            if ((totalAwards % 3) == 1) lastMeritAwardGiven = "Blue Merit";
-            if ((totalAwards % 3) == 2) lastMeritAwardGiven = "White Merit";
+	// Determine merits to give out
+	for (let i = 1; i <= numberOfMeritsToGiveOut; i++) {
+		if (lastMerit == 'Blue Merit') return
+			meritsList.push('White Merit');
+			lastMerit = 'White Merit';
 
-            // Figure out how many we need to give out and of what type.
-            for (i = 1; i <= numberOfMeritsToGiveOut; i++) {
-                if (lastMeritAwardGiven == "Blue Merit") {
-                    meritsToGiveOut.push("White Merit");
-                    lastMeritAwardGiven = "White Merit";
-                    
-                } else if (lastMeritAwardGiven == "White Merit") {
-                    meritsToGiveOut.push("Maroon Merit");
-                    lastMeritAwardGiven = "Maroon Merit";
+		if (lastMerit == 'White Merit') return
+			meritsList.push('Maroon Merit');
+			lastMerit = 'Maroon Merit';
+			
+		if (lastMerit == 'Maroon Merit') return
+			meritsList.push('Blue Merit');
+			lastMerit = 'Blue Merit';
+	}
 
-                } else if (lastMeritAwardGiven == "Maroon Merit") {
-                    meritsToGiveOut.push("Blue Merit");
-                    lastMeritAwardGiven = "Blue Merit";
-                }
-            }
+	// Update merit point totals
+	await firebase.database().ref(`Users/Students/${studentID}`).update({
+		TotalAwards: totalAwards + meritsToGiveOut,
+		MeritPoints: meritPoints + meritsToGiveOut * 25,
+	});
 
-            // Update point totals
-            admin.database().ref(`Users/Students/${studentId}/`).update({
-                TotalAwards: totalAwards + numberOfMeritsToGiveOut,
-                MeritPoints: meritPoints + (numberOfMeritsToGiveOut * 25)
-            });
-            
-            // Add these merits to the database
-            meritsToGiveOut.forEach(merit => {
-                admin.database().ref(`Logs/Merits/${studentId}/`).push({
-                    Name: studentName,
-                    Merit: merit,
-                    Time: new Date(new Date().getTime() + 10 * 3600 * 1000).toString().replace( / GMT$/, "" ).substring(0, 24),
-                    Actioned: false,
-                    StudentNumber: studentId,
-                });
-            });
+	// TODO: Make single object containing all merits and push once
+	let meritText = '';
 
-            // Send one email containing all of the merits
-            var meritText = "";
+	// Add merits to database
+	meritsList.forEach(merit => {
+		await firebase.database().ref(`Logs/Merits/${studentID}`).push({
+			Name: studentName,
+			Merit: merit,
+			Time: new Date(new Date().getTime() + 10 * 3600 * 1000).toString().replace( / GMT$/, "" ).substring(0, 24),
+			Actioned: false,
+			StudentNumber: studentID,
+		});
 
-            meritsToGiveOut.forEach(merit => {
-                meritText += ` - ${merit}</br>`
-            });
-            
-            var mailOptions = {
-                from: 'St Greg\'s Rewards <rewards@stgregs.nsw.edu.au>',
-                to: `${studentId}@stgregs.nsw.edu.au`,
-                cc: yearCoordinatorEmail,
-                subject: `Award Notification`,
-                html: `Hi ${firstName},
-                </br>
-                </br>
-                Congratulations, you have earned the following merit awards:</br>
-                ${meritText}
-                </br>
-                Regards,
-                </br>
-                <a href="https://rewards.stgregs.nsw.edu.au">St Greg's Rewards</a>`
-            }
+		meritText += `- ${merit}</br>`;
+	});
 
-            // Send the email
-            return transporter.sendMail(mailOptions, (error, info) => {
-                if (error) {
-                    console.log(error);
-                    return 'Merit Email Failed To Send!';
-                } else {
-                    console.log('Merit Email Successfully Sent!');
-                    return 'Merit Email Successfully Sent!';
-                }
-            });
-        } else {
-            return 'Student Does Not Require A Merit!';
-        }
-    });
+	const mailOptions = {
+		from: `St Greg\'s Rewards <${process.env.EMAIL_ADDRESS}>`,
+		to: `${studentID}@stgregs.nsw.edu.au`,
+		cc: yearCoordinatorEmail,
+		subject: `Merit Award Notification`,
+		html: `Hi ${firstName},
+		</br>
+		</br>
+		Congratulations, you have earned the following merit awards:
+		</br>
+		${meritText}
+		</br>
+		Regards,
+		</br>
+		<a href="${REWARDS_URL}">St Greg's Rewards</a>`
+	};
+
+	return MAIL_TRANSPORT.sendMail(mailOptions, (error, info) => {
+		if (!error) return info;
+		return error;
+	});
 });
 
-//? ------------------------------------
-//?  DETERMINE REWARD PRICING
-//? ------------------------------------
-
-function determineRewardPrice(reward) {
-    if (reward == "vip-gold-card") {
-        return 1000;
-
-    } else if (reward == "$5-canteen-voucher") {
-        return 75;
-
-    } else if (reward == "st-gregs-logo-sticker") {
-        return 50;
-        
-    } else if (reward == "canteen-line-pass-1-week") {
-        return 60;
-
-    } else if (reward == "menu-log-lunch") {
-        return 200;
-
-    } else if (reward == "$2-printing-credits") {
-        return 40;
-
-    } else if (reward == "200-house-points") {
-        return 200;
-
-    } else if (reward == "st-gregs-stationary") {
-        return 75;
-
-    } else if (reward == "st-gregs-vintage-college-pin") {
-        return 500;
-
-    } else if (reward == "st-gregs-water-bottle") {
-        return 175;
-
-    } else if (reward == "wireless-headphones") {
-        return 250;
-
-    } else if (reward == "st-gregs-vintage-rugby-jersey") {
-        return 750;
-
-    } else if (reward == "st-gregs-sports-equipment") {
-        return 1000;
-
-    } else if (reward == "st-gregs-shaving-kit") {
-        return 1000;
-
-    } else if (reward == "gaming-mouse") {
-        return 1750;
-
-    } else if (reward == "$50-event-cinema-tickets") {
-        return 2000;
-
-    } else if (reward == "$50-jb-hifi-gift-card") {
-        return 2000;
-
-    }
-}
 
 //? ------------------------------------
 //?  CONVERT 24 TO 12 HOUR TIME
 //? ------------------------------------
-
 function convertTime(time) {
-    // Check correct time format and split into components
     time = time.toString().match(/^([01]\d|2[0-3])(:)([0-5]\d)(:[0-5]\d)?$/) || [time];
   
     if (time.length > 1) {
-      time = time.slice(1);  // Remove full string match value
+      time = time.slice(1);
       
-      time[5] = + time[0] < 12 ? ' AM' : ' PM'; // Set AM/PM
-      time[0] = + time[0] % 12 || 12; // Adjust hours
+      time[5] = + time[0] < 12 ? ' AM' : ' PM';
+      time[0] = + time[0] % 12 || 12;
     }
     
-    return time.join (''); // return adjusted time or original string
-  }
-
-
-
-//? ----------------------------------------------------------------------
-//?  HTTPS API ENDPOINT
-//? ----------------------------------------------------------------------
-
-const app = express();
-const main = express();
-
-// Configure API
-main.use(cors);
-main.use('/api/v1', app);
-main.use(bodyParser.json());
-main.set('Access-Control-Allow-Origin', '*');
-main.use(bodyParser.urlencoded({ extended: false }));
-
-// Export the API name, this will be passed as a main parameter
-exports.webApi = functions.https.onRequest(main);
-
+    return time.join ('');
+}
 
 
 //? ------------------------------------
-//?  UPDATE USER MESSAGING TOKEN
+//?  API ENDPOINT
 //? ------------------------------------
+const api = express();
 
-app.post('/token', (req, res) => {
-    res.set('Access-Control-Allow-Origin', '*');
+// Endpoint configuration
+api.use(cors);
+api.use('/api/v1', api);
 
+exports.webApi = functions.https.onRequest(api);
+
+
+function validAuth(headers) {
+	const authHeaders = headers.authorization;
+
+	
+}
+
+function verifyUser(headers) {
+
+}
+
+
+//? ------------------------------------
+//?  UPDATE MESSAGING TOKEN
+//? ------------------------------------
+api.post('/token', (req, res) => {
     try {
-        const user = req.body.user;
-        const token = req.body.token;
+        const user = req.query.user;
+		const token = req.query.token;
+		
+		if (!validAuth(req.headers)) return;
 
         // Check invalid authorization
         if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
@@ -396,8 +284,7 @@ app.post('/token', (req, res) => {
 //? ------------------------------------
 
 app.post('/account', (req, res) => {
-    res.set('Access-Control-Allow-Origin', '*');
-
+    
     try {
         const user = req.body.user;
         const userToDisable = req.body.userToDisable;
@@ -448,8 +335,7 @@ app.post('/account', (req, res) => {
 //? ------------------------------------
 
 app.post('/alert', (req, res) => {
-    res.set('Access-Control-Allow-Origin', '*');
-
+    
     try {
         const user = req.body.user;
         const reason = req.body.reason;
@@ -516,8 +402,7 @@ app.post('/alert', (req, res) => {
 //? ------------------------------------
 
 app.post('/rewards', (req, res) => {
-    res.set('Access-Control-Allow-Origin', '*');
-
+    
     try {
         const userId = req.body.user;
         const reward = req.body.reward;
@@ -599,8 +484,7 @@ app.post('/rewards', (req, res) => {
 //? ------------------------------------
 
 app.post('/time', (req, res) => {
-    res.set('Access-Control-Allow-Origin', '*');
-
+    
     try {
         const user = req.body.user;
         const time = req.body.time;
@@ -651,8 +535,7 @@ app.post('/time', (req, res) => {
 //? ------------------------------------
 
 app.post('/homeroom', (req, res) => {
-    res.set('Access-Control-Allow-Origin', '*');
-
+    
     try {
         const homeroomCode = req.body.code;
         const user = req.body.user;
@@ -747,8 +630,7 @@ app.post('/homeroom', (req, res) => {
 //? ------------------------------------
 
 app.post('/recent', (req, res) => {
-    res.set('Access-Control-Allow-Origin', '*');
-
+    
     try {
         const numberOfRecords = req.body.records;
         const user = req.body.user;
@@ -814,8 +696,7 @@ app.post('/recent', (req, res) => {
 //? ------------------------------------
 
 app.post('/distribution', (req, res) => {
-    res.set('Access-Control-Allow-Origin', '*');
-
+    
     try {
         const user = req.body.user;
 
@@ -880,8 +761,7 @@ app.post('/distribution', (req, res) => {
 //? ------------------------------------
 
 app.post('/yeargroup', (req, res) => {
-    res.set('Access-Control-Allow-Origin', '*');
-
+    
     try {
         const user = req.body.user;
 
@@ -961,8 +841,7 @@ app.post('/yeargroup', (req, res) => {
 //? ------------------------------------
 
 app.post('/users/administrators/add', (req, res) => {
-    res.set('Access-Control-Allow-Origin', '*');
-
+    
     try {
         const user = req.body.user;
         const userToChange = req.body.admin;
@@ -1021,8 +900,7 @@ app.post('/users/administrators/add', (req, res) => {
 //? ------------------------------------
 
 app.post('/users/administrators/remove', (req, res) => {
-    res.set('Access-Control-Allow-Origin', '*');
-
+    
     try {
         const user = req.body.user;
         const userToChange = req.body.admin;
@@ -1081,8 +959,7 @@ app.post('/users/administrators/remove', (req, res) => {
 //? ------------------------------------
 
 app.post('/users/yearcoordinator/add', (req, res) => {
-    res.set('Access-Control-Allow-Origin', '*');
-
+    
     try {
         const user = req.body.user;
         const userToChange = req.body.yearcoordinator;
@@ -1142,8 +1019,7 @@ app.post('/users/yearcoordinator/add', (req, res) => {
 //? ------------------------------------
 
 app.post('/users/yearcoordinator/remove', (req, res) => {
-    res.set('Access-Control-Allow-Origin', '*');
-
+    
     try {
         const user = req.body.user;
         const userToChange = req.body.yearcoordinator;
@@ -1207,8 +1083,7 @@ app.post('/users/yearcoordinator/remove', (req, res) => {
 //? ------------------------------------
 
 app.post('/users/studentservices/add', (req, res) => {
-    res.set('Access-Control-Allow-Origin', '*');
-
+    
     try {
         const user = req.body.user;
         const userToChange = req.body.studentservices;
@@ -1267,8 +1142,7 @@ app.post('/users/studentservices/add', (req, res) => {
 //? ------------------------------------
 
 app.post('/users/studentservices/remove', (req, res) => {
-    res.set('Access-Control-Allow-Origin', '*');
-
+    
     try {
         const user = req.body.user;
         const userToChange = req.body.studentservices;
@@ -1326,8 +1200,7 @@ app.post('/users/studentservices/remove', (req, res) => {
 //? ------------------------------------
 
 app.post('/yearcoordinator/action', (req, res) => {
-    res.set('Access-Control-Allow-Origin', '*');
-
+    
     try {
         const user = req.body.user;
         const userToAction = req.body.userToAction;
@@ -1381,8 +1254,7 @@ app.post('/yearcoordinator/action', (req, res) => {
 //? ------------------------------------
 
 app.post('/yearcoordinator/lowest', (req, res) => {
-    res.set('Access-Control-Allow-Origin', '*');
-
+    
     try {
         const user = req.body.user;
         const pointThreshold = req.body.pointThreshold;
