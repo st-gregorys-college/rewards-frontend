@@ -2,11 +2,14 @@ const functions = require('firebase-functions');
 const firebase = require('firebase-admin');
 const nodeMailer = require('nodemailer');
 const express = require('express');
+const fs = require('fs').promises;
 const cors = require('cors');
 
 firebase.initializeApp();
 
+const STUDENT_MATCH = [5, 6 ,7];
 const REWARDS_URL = 'https://rewards.stgregs.nsw.edu.au';
+
 const MAIL_TRANSPORT = nodeMailer.createTransport({
     service: 'gmail',
     auth: {
@@ -118,7 +121,7 @@ exports.meritNotifications = functions.database.ref('Users/Students/{studentID}/
 	const meritPoints = student.val().MeritPoints;
 
 	const meritsToGiveOut = Math.floor(yearPoints - meritPoints / 25);
-	const coordinatorEmail = `year${yeargroup}coordinator@stgregs.nsw.edu.au`;
+	const coordinatorEmail = `year${yearGroup}coordinator@stgregs.nsw.edu.au`;
 
 	// Does student need a merit
 	if (!meritsToGiveOut > 0 && !meritPoints <=75) return;
@@ -127,9 +130,9 @@ exports.meritNotifications = functions.database.ref('Users/Students/{studentID}/
 	const lastMerit;
 
 	// Calculate which merits to give out
-	if ((totalAwards % 3) == 0) lastMeritAwardGiven = "Maroon Merit";
-	if ((totalAwards % 3) == 1) lastMeritAwardGiven = "Blue Merit";
-	if ((totalAwards % 3) == 2) lastMeritAwardGiven = "White Merit";
+	if ((totalAwards % 3) == 0) lastMerit = "Maroon Merit";
+	if ((totalAwards % 3) == 1) lastMerit = "Blue Merit";
+	if ((totalAwards % 3) == 2) lastMerit = "White Merit";
 
 	// Determine merits to give out
 	for (let i = 1; i <= numberOfMeritsToGiveOut; i++) {
@@ -171,7 +174,7 @@ exports.meritNotifications = functions.database.ref('Users/Students/{studentID}/
 	const mailOptions = {
 		from: `St Greg\'s Rewards <${process.env.EMAIL_ADDRESS}>`,
 		to: `${studentID}@stgregs.nsw.edu.au`,
-		cc: yearCoordinatorEmail,
+		cc: coordinatorEmail,
 		subject: `Merit Award Notification`,
 		html: `Hi ${firstName},
 		</br>
@@ -220,260 +223,187 @@ api.use('/api/v1', api);
 
 exports.webApi = functions.https.onRequest(api);
 
+function isUserStudent(username) {
+	if (!STUDENT_MATCH.includes(username.substring(0, 1))) return false;
+
+	return true;
+}
 
 function validAuth(headers) {
 	const authHeaders = headers.authorization;
 
-	
+	// Invalid auth header
+	if (!authHeaders) return false;
+	if (!authHeaders.startsWith('Bearer ')) return false;	
 }
 
-function verifyUser(headers) {
+async function validUser(headers, username) {
+	const uid = headers.authorization.split('Bearer ')[1];
 
+	// Check uid against firebase auth
+	const user = await firebase.auth().getUser(uid);
+	const studentNumber = user.email.split('@')[0];
+
+	// Invalid user
+	if (!user) return false;
+	if (studentNumber != username) return false;
+
+	return true;
 }
-
 
 //? ------------------------------------
 //?  UPDATE MESSAGING TOKEN
 //? ------------------------------------
-api.post('/token', (req, res) => {
+api.post('/user/token', async (req, res) => {
     try {
-        const user = req.query.user;
+        const originUser = req.query.originUser;
 		const token = req.query.token;
 		
-		if (!validAuth(req.headers)) return;
+		if (!validAuth(req.headers)) return res.status(400);
+		if (!isUserStudent(originUser)) return res.status(400);
+		if (!validUser(req.headers, originUser)) return res.status(400);
 
-        // Check invalid authorization
-        if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
-            res.status(403).send('Unauthorised!');
-        } else {
-            const uid = req.headers.authorization.split('Bearer ')[1];
-            
-            // Check if the uid is valid against firebase auth
-            admin.auth().getUser(uid).then(userRecord => {
-
-                // Verify the user with the associated uid exists
-                if (userRecord) {
-
-                    // Check if the current uid userRecord matches the student number
-                    if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
-
-                        // Update students messaging token
-                        admin.database().ref(`Users/Students/${user}/`).update({fcmToken: token}).then(() => {
-                            res.status(201).send('Updated Token Successfully!');
-                        }).catch(error => {
-                            res.status(403).send(JSON.stringify(error));
-                        });
-                    } else {
-                        res.status(403).send('The supplied authentication token does not match the user creating the request!');
-                    }
-                } else {
-                    res.status(403).send('Unauthorised!');
-                }
-            });
-        }
-    } catch(error) {
-        console.error(error);
-        res.status(400).send(error);
+		// Update user's messaging token
+        await firebase.database().ref(`Users/Students/${originUser}`).update({ fcmToken: token });
+    } catch (error) {
+        res.status(400);
     }
 });
-
-
 
 //? ------------------------------------
 //?  DISABLE USER ACCOUNT
 //? ------------------------------------
-
-app.post('/account', (req, res) => {
-    
+api.post('/user/disable', async (req, res) => {
     try {
-        const user = req.body.user;
-        const userToDisable = req.body.userToDisable;
+        const originUser = req.query.originUser;
+		const disableUser = req.query.disableUser;
+		
+		if (!validAuth(req.headers)) return res.status(400);
+		if (!validUser(req.headers, originUser)) return res.status(400);
 
-        // Check invalid authorization
-        if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
-            res.status(403).send('Unauthorised!');
-        } else {
-            const uid = req.headers.authorization.split('Bearer ')[1];
+		if (isUserStudent(disableUser)) return
+			await firebase.database().ref(`Users/Students/${disableUser}`).update({ disabled: true });
 
-            // Check if the uid is valid against firebase auth
-            admin.auth().getUser(uid).then(userRecord => {
-
-                // Verify if the user with the associated uid exists
-                if (userRecord) {
-
-                    // Check if the current uid userRecord matches the student number
-                    if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
-
-                        // Disable user account depending on the user type (student / staff)
-                        if (userToDisable.startsWith('5') || userToDisable.startsWith('6') || userToDisable.startsWith('7')) {
-                            admin.database().ref(`Users/Students/${userToDisable}/`).update({disabled: true}).then(() => {
-                                res.status(201).send(`Disabled ${userToDisable}'s student account!`);
-                            });
-                        } else {
-                            admin.database().ref(`Users/Staff/${userToDisable}/`).update({disabled: true}).then(() => {
-                                res.status(201).send(`Disabled ${userToDisable}'s staff account!`);
-                            });
-                        }
-                    } else {
-                        res.status(403).send('The supplied authentication token does not match the user creating the request!');
-                    }
-                } else {
-                    res.status(403).send('Unauthorised!');
-                }
-            })
-        }
-    } catch(error) {
-        console.error(error);
-        res.status(400).send(error);
+		if (!isUserStudent(disableUser)) return
+			await firebase.database().ref(`Users/Staff/${disableUser}`).update({ disabled: true });
+    } catch (error) {
+        res.status(400);
     }
 });
 
+//? ------------------------------------
+//?  ENABLE USER ACCOUNT
+//? ------------------------------------
+api.post('/user/enable', async (req, res) => {
+    try {
+        const originUser = req.query.originUser;
+		const enableUser = req.query.enableUser;
+		
+		if (!validAuth(req.headers)) return res.status(400);
+		if (!validUser(req.headers, originUser)) return res.status(400);
 
+		if (isUserStudent(enableUser)) return
+			await firebase.database().ref(`Users/Students/${enableUser}/disabled`).remove();
+
+		if (!isUserStudent(enableUser)) return
+			await firebase.database().ref(`Users/Staff/${enableUser}/disabled`).remove();
+    } catch (error) {
+        res.status(400);
+    }
+});
 
 //? ------------------------------------
 //?  SEND SECURITY ALERT
 //? ------------------------------------
-
-app.post('/alert', (req, res) => {
-    
+api.post('/security/alert', async (req, res) => {
     try {
-        const user = req.body.user;
-        const reason = req.body.reason;
+        const originUser = req.query.originUser;
+		const alertReason = req.query.reason;
+		
+		if (!validAuth(req.headers)) return res.status(400);
+		if (!validUser(req.headers, originUser)) return res.status(400);
 
-        // Check invalid authorization
-        if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
-            res.status(403).send('Unauthorised!');
-        } else {
-            const uid = req.headers.authorization.split('Bearer ')[1];
-
-            // TODO: Add the students name, year group, and current profile
-
-            // Check if the uid is valid against firebase auth
-            admin.auth().getUser(uid).then(userRecord => {
-
-                // Verify if the user with the associated uid exists
-                if (userRecord) {
-
-                    // Check if the current uid userRecord matches the student number
-                    if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
-                        var mailOptions = {
-                            from: 'St Greg\'s Rewards <rewards@stgregs.nsw.edu.au>',
-                            to: '63895@stgregs.nsw.edu.au',
-                            subject: `Rewards Security Alert`,
-                            html: `A security alert has been triggered!
-                            </br>
-                            </br>
-                            <strong>User:</strong> ${user}
-                            </br>
-                            <strong>Reason:</strong> ${reason}
-                            </br>
-                            </br>
-                            Regards,
-                            </br>
-                            St Greg's Rewards`
-                        }
-                    
-                        return transporter.sendMail(mailOptions, (error, info) => {
-                            if (error) {
-                                console.error(error);
-                                return res.status(400).send('Error Occurred While Trying To Send Security Alert Email!');
-                            } else {
-                                return res.status(200).send('Security Alert Sent Successfully!');
-                            }
-                        });
-                    } else {
-                        res.status(403).send('The supplied authentication token does not match the user creating the request!');
-                    }
-                } else {
-                    res.status(403).send('Unauthorised!');
-                }
-            });
-        }
-    } catch(error) {
-        console.error(error);
-        res.status(400).send(error);
+		const mailOptions = {
+			from: `St Greg\'s Rewards <${process.env.EMAIL_ADDRESS}>`,
+			to: '63895@stgregs.nsw.edu.au',
+			subject: `Rewards Security Alert`,
+			html: `A security alert has been triggered!
+			</br>
+			</br>
+			<strong>User: </strong>${originUser}
+			</br>
+			<strong>Reason: </strong>${alertReason}
+			</br>
+			</br>
+			Regards,
+			</br>
+			<a href="${REWARDS_URL}">St Greg's Rewards</a>`
+		};
+	
+		return MAIL_TRANSPORT.sendMail(mailOptions, (error, info) => {
+			if (error) return res.status(400);
+			return res.status(200);
+		});
+    } catch (error) {
+        res.status(400);
     }
 });
-
-
 
 //? ------------------------------------
 //?  REDEEM REWARDS
 //? ------------------------------------
-
-app.post('/rewards', (req, res) => {
-    
+api.post('/reward/redeem', async (req, res) => {
     try {
-        const userId = req.body.user;
-        const reward = req.body.reward;
+		const originUser = req.query.originUser;
+		const reward = req.query.reward;
+		
+		if (!validAuth(req.headers)) return res.status(400);
+		if (!isUserStudent(originUser)) return res.status(400);
+		if (!validUser(req.headers, originUser)) return res.status(400);
 
-        // Check invalid authorization
-        if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
-            res.status(403).send('Unauthorised!');
-        } else {
-            const uid = req.headers.authorization.split('Bearer ')[1];
+		// Get user display name, points and rewards cost list
+		const { displayName: userName } = await firebase.auth().getUser(originUser);
+		const firstName = userName.substring(0, userName.indexOf(' '));
+		const userPoints = await firebase.database().ref(`Users/Students/${originUser}/Points`).once('value');
+		const rewardsList = await fs.readFile('rewards.json');
 
-            // Check if the uid is valid against firebase auth
-            admin.auth().getUser(uid).then(userRecord => {
+		// Update users points
+		await firebase.database().ref(`Users/Students/${originUser}`).update({ Points: parseInt(userPoints) - parseInt(rewardsList[reward]) });
 
-                // Verify if the user with the associated uid exists
-                if (userRecord) {
+		// Create reward log
+		await firebase.database().ref(`Logs/RedeemedRewards/${originUser}`).push({
+			Time: new Date(new Date().getTime() + 10 * 3600 * 1000).toString().replace( / GMT$/, "" ).substring(0, 24),
+			Name: userName,
+			Reward: reward,
+			Actioned: false,
+		});
 
-                    // Check if the current uid userRecord matches the student number
-                    if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
-                        
-                        // Update user points, take points away and update student's balance
-                        admin.database().ref(`Users/Students/${userId}`).once('value', user => {
-                            const name = user.val().Name;
+		const mailOptions = {
+			from: `St Greg\'s Rewards <${process.env.EMAIL_ADDRESS}>`,
+			to: 'bvetrano@stgregs.nsw.edu.au',
+			subject: `${firstName} has redeemed a reward!`,
+			html: `Hi Mr Vetrano,
+			</br>
+			</br>
+			<strong>${userName} (${originUser})</strong> has redeemed the reward <strong>${reward}</strong>.
+			</br>
+			</br>
+			Let them know when you have actioned their request. </br>
+			<a href="mailto:${originUser}@stgregs.nsw.edu.au">${originUser}@stgregs.nsw.edu.au</a>
+			</br>
+			</br>
+			</br>
+			Regards,
+			</br>
+			<a href="${REWARDS_URL}">St Greg's Rewards</a>`
+		}
 
-                            // Update students points with the updated value after purchasing reward
-                            admin.database().ref(`Users/Students/${userId}`).update({
-                                Points: parseInt(user.val().Points) - parseInt(determineRewardPrice(reward))
-                            });
-                    
-                            // Create reward log when student redeems a reward
-                            admin.database().ref(`Logs/RedeemedRewards/${userId}`).push({
-                                Time: new Date(new Date().getTime() + 10 * 3600 * 1000).toString().replace( / GMT$/, "" ).substring(0, 24),
-                                Name: name,
-                                Reward: reward,
-                                Actioned: false,
-                            });
-                    
-                            var mailOptions = {
-                                from: 'St Greg\'s Rewards <rewards@stgregs.nsw.edu.au>',
-                                to: 'bvetrano@stgregs.nsw.edu.au',
-                                subject: `${name.substring(0, name.indexOf(' '))} has redeemed a reward!`,
-                                html: `Hi Mr Vetrano,</br>
-                                </br>
-                                <strong>${name} (${userId})</strong> has redeemed the reward <strong>${reward}</strong>.</br></br>
-                                Let them know when you have actioned their request. </br>
-                                <a href="mailto:${userId}@stgregs.nsw.edu.au">${userId}@stgregs.nsw.edu.au</a></br>
-                                </br>
-                                </br>
-                                Regards,</br>
-                                <a href="rewards.stgregs.nsw.edu.au">St Greg's Rewards</a>`
-                            }
-                    
-                            return transporter.sendMail(mailOptions, (error, info) => {
-                                if (error) {
-                                    console.error(error);
-                                    return res.status(400).send(JSON.stringify(error));
-                                } else {
-                                    return res.status(200).send('Successfully Redeemed Reward!');
-                                }
-                            });
-                        });
-                    } else {
-                        res.status(403).send('The supplied authentication token does not match the user creating the request!');
-                    }
-                } else {
-                    res.status(403).send('Unauthorised!');
-                }
-            });
-        }
-    } catch(error) {
-        console.error(error);
-        res.status(400).send(error);
+		return MAIL_TRANSPORT.sendMail(mailOptions, (error, info) => {
+			if (!error) return info;
+			return error;
+		});
+    } catch (error) {
+        res.status(400);
     }
 });
 
