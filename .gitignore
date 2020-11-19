@@ -1,0 +1,14 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependency directories
+node_modules/
+
+# Stores VSCode editor settings
+/.vscode
+
+# dotenv environment variables file
+.env
+.env.test
