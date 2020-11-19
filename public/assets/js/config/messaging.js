@@ -38,17 +38,12 @@ function setUserToken(token) {
 
         try {
             var settings = {
-                "url": "https://australia-southeast1-st-gregs-rewards-production.cloudfunctions.net/webApi/api/v1/token",
+                "url": `https://rewards.stgregs.nsw.edu.au/api/v1/user/token?originUser${getUser()}&token=${token}`,
                 "method": "POST",
                 "timeout": 0,
                 "headers": {
                     "Authorization": `Bearer ${uid}`,
-                    "Content-Type": "application/json"
                 },
-                "data": JSON.stringify({
-                    "user": getUser(),
-                    "token": token,
-                }),
             };
             
             $.ajax(settings).done(function (response) {
