@@ -393,11 +393,11 @@ api.post('/user/time', async (req, res) => {
 		if (!validAuth(req.headers)) return res.status(400).send('Error');
 		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
 		
-		if (!isStudent(origin)) return
+		if (!isStudent(originUser)) return
 			firebase.database().ref(`Users/Staff/${originUser}`).update({ lastLogon: time });
 			res.status(200);
 
-		if (isStudent(origin)) return
+		if (isStudent(originUser)) return
 			firebase.database().ref(`Users/Students/${originUser}`).update({ lastLogon: time });
 			res.status(200).send('Success!');
     } catch (error) {

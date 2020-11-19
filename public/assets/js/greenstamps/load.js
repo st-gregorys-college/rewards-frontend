@@ -31,7 +31,7 @@ function homeroomButtonClick(homeroomId) {
 
     var settings = {
         "url": `https://australia-southeast1-st-gregs-rewards-production.cloudfunctions.net/webApi/api/v1/homerooms/${homeroomId}/students/?originUser=${getUser()}`,
-        "method": "POST",
+        "method": "GET",
         "timeout": 0,
         "headers": {
             "Authorization": `Bearer ${uid}`,
