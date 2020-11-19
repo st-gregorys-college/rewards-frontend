@@ -4,18 +4,25 @@ const nodeMailer = require('nodemailer');
 const express = require('express');
 const fs = require('fs').promises;
 const cors = require('cors');
+require('dotenv').config();
 
-firebase.initializeApp();
+const STUDENT_MATCH = ["5", "6" ,"7"];
+const REWARDS_URL = process.env.REWARDS_URL;
+const EMAIL_ADDRESS = process.env.REWARDS_EMAIL_ADDRESS;
 
-const STUDENT_MATCH = [5, 6 ,7];
-const REWARDS_URL = 'https://rewards.stgregs.nsw.edu.au';
-
-const MAIL_TRANSPORT = nodeMailer.createTransport({
+let mailTransport = nodeMailer.createTransport({
     service: 'gmail',
     auth: {
-        user: process.env.MAIL_ADDRESS,
-        pass: process.env.MAIL_CREDENTIALS,
+        user: process.env.REWARDS_EMAIL_ADDRESS,
+        pass: process.env.REWARDS_EMAIL_CREDENTIALS,
     },
+});
+
+const serviceAccount = require('./serviceAccount.json');
+
+firebase.initializeApp({
+	credential: firebase.credential.cert(serviceAccount),
+	databaseURL: 'https://st-gregs-rewards-production.firebaseio.com',
 });
 
 //? ------------------------------------
@@ -49,12 +56,11 @@ exports.pushNotifications = functions.database.ref('Logs/Students/{studentID}/{p
 		};
 
 		// Send notification
-		await firebase.messaging().sendToDevice(student.val().fcmToken, payload);
+		return await firebase.messaging().sendToDevice(student.val().fcmToken, payload);
 	} catch (error) {
 		return error;
 	}
 });
-
 
 //? ------------------------------------
 //?  POSITIVE MERIT EMAILS
@@ -76,7 +82,7 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 
 	// Create email template
 	const mailOptions = {
-		from: `St Greg\'s Rewards <${process.env.EMAIL_ADDRESS}>`,
+		from: `St Greg\'s Rewards <${EMAIL_ADDRESS}>`,
 		to: `${studentNumber}@stgregs.nsw.edu.au`,
 		subject: 'Positive Merit Notification',
 		html: `Dear ${firstName},
@@ -96,7 +102,7 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 	};
 
 	// Send email
-	return MAIL_TRANSPORT.sendMail(mailOptions, (error, info) => {
+	return mailTransport.sendMail(mailOptions, (error, info) => {
 		if (!error) return info;
 		return error;
 	});
@@ -127,7 +133,7 @@ exports.meritNotifications = functions.database.ref('Users/Students/{studentID}/
 	if (!meritsToGiveOut > 0 && !meritPoints <=75) return;
 
 	const meritsList = [];
-	const lastMerit;
+	const lastMerit = null;
 
 	// Calculate which merits to give out
 	if ((totalAwards % 3) == 0) lastMerit = "Maroon Merit";
@@ -159,7 +165,7 @@ exports.meritNotifications = functions.database.ref('Users/Students/{studentID}/
 	let meritText = '';
 
 	// Add merits to database
-	meritsList.forEach(merit => {
+	meritsList.forEach(async merit => {
 		await firebase.database().ref(`Logs/Merits/${studentID}`).push({
 			Name: studentName,
 			Merit: merit,
@@ -172,7 +178,7 @@ exports.meritNotifications = functions.database.ref('Users/Students/{studentID}/
 	});
 
 	const mailOptions = {
-		from: `St Greg\'s Rewards <${process.env.EMAIL_ADDRESS}>`,
+		from: `St Greg\'s Rewards <${EMAIL_ADDRESS}>`,
 		to: `${studentID}@stgregs.nsw.edu.au`,
 		cc: coordinatorEmail,
 		subject: `Merit Award Notification`,
@@ -188,7 +194,7 @@ exports.meritNotifications = functions.database.ref('Users/Students/{studentID}/
 		<a href="${REWARDS_URL}">St Greg's Rewards</a>`
 	};
 
-	return MAIL_TRANSPORT.sendMail(mailOptions, (error, info) => {
+	return mailTransport.sendMail(mailOptions, (error, info) => {
 		if (!error) return info;
 		return error;
 	});
@@ -216,15 +222,40 @@ function convertTime(time) {
 //?  API ENDPOINT
 //? ------------------------------------
 const api = express();
+const main = express();
 
 // Endpoint configuration
-api.use(cors);
-api.use('/api/v1', api);
+main.use(cors());
+main.use('/api/v1', api);
+main.set('Allow-Control-Allow-Origin', '*');
 
-exports.webApi = functions.https.onRequest(api);
+//! Local API Testing
+// main.listen(3000, () => {
+// 	console.log('HTTP Endpoint Listening on Port 3000');
+// });
 
-function isUserStudent(username) {
+exports.webApi = functions.region('australia-southeast1').https.onRequest(main);
+
+//! TESTING API ENDPOINT
+api.get('/testing', (req, res) => {
+    try {
+		res.status(200).send('Success!');
+    } catch (error) {
+		console.log(error);
+        res.status(400).send('Error');
+    }
+});
+
+function isStudent(username) {
 	if (!STUDENT_MATCH.includes(username.substring(0, 1))) return false;
+	
+	return true;
+}
+
+async function isAdmin(username) {
+	const isAdmin = (await firebase.database().ref(`Users/Staff/${username}/isAdministrator`).once('value')).val();
+
+	if (!isAdmin) return false;
 
 	return true;
 }
@@ -234,7 +265,9 @@ function validAuth(headers) {
 
 	// Invalid auth header
 	if (!authHeaders) return false;
-	if (!authHeaders.startsWith('Bearer ')) return false;	
+	if (!authHeaders.startsWith('Bearer ')) return false;
+
+	return true;
 }
 
 async function validUser(headers, username) {
@@ -252,79 +285,19 @@ async function validUser(headers, username) {
 }
 
 //? ------------------------------------
-//?  UPDATE MESSAGING TOKEN
-//? ------------------------------------
-api.post('/user/token', async (req, res) => {
-    try {
-        const originUser = req.query.originUser;
-		const token = req.query.token;
-		
-		if (!validAuth(req.headers)) return res.status(400);
-		if (!isUserStudent(originUser)) return res.status(400);
-		if (!validUser(req.headers, originUser)) return res.status(400);
-
-		// Update user's messaging token
-        await firebase.database().ref(`Users/Students/${originUser}`).update({ fcmToken: token });
-    } catch (error) {
-        res.status(400);
-    }
-});
-
-//? ------------------------------------
-//?  DISABLE USER ACCOUNT
-//? ------------------------------------
-api.post('/user/disable', async (req, res) => {
-    try {
-        const originUser = req.query.originUser;
-		const disableUser = req.query.disableUser;
-		
-		if (!validAuth(req.headers)) return res.status(400);
-		if (!validUser(req.headers, originUser)) return res.status(400);
-
-		if (isUserStudent(disableUser)) return
-			await firebase.database().ref(`Users/Students/${disableUser}`).update({ disabled: true });
-
-		if (!isUserStudent(disableUser)) return
-			await firebase.database().ref(`Users/Staff/${disableUser}`).update({ disabled: true });
-    } catch (error) {
-        res.status(400);
-    }
-});
-
-//? ------------------------------------
-//?  ENABLE USER ACCOUNT
-//? ------------------------------------
-api.post('/user/enable', async (req, res) => {
-    try {
-        const originUser = req.query.originUser;
-		const enableUser = req.query.enableUser;
-		
-		if (!validAuth(req.headers)) return res.status(400);
-		if (!validUser(req.headers, originUser)) return res.status(400);
-
-		if (isUserStudent(enableUser)) return
-			await firebase.database().ref(`Users/Students/${enableUser}/disabled`).remove();
-
-		if (!isUserStudent(enableUser)) return
-			await firebase.database().ref(`Users/Staff/${enableUser}/disabled`).remove();
-    } catch (error) {
-        res.status(400);
-    }
-});
-
-//? ------------------------------------
 //?  SEND SECURITY ALERT
 //? ------------------------------------
-api.post('/security/alert', async (req, res) => {
+api.post('/action/securityalert', async (req, res) => {
     try {
         const originUser = req.query.originUser;
 		const alertReason = req.query.reason;
 		
-		if (!validAuth(req.headers)) return res.status(400);
-		if (!validUser(req.headers, originUser)) return res.status(400);
+		if (!originUser || !alertReason) return res.status(400).send('Error');
+		if (!validAuth(req.headers)) return res.status(400).send('Error');
+		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
 
 		const mailOptions = {
-			from: `St Greg\'s Rewards <${process.env.EMAIL_ADDRESS}>`,
+			from: `St Greg\'s Rewards <${EMAIL_ADDRESS}>`,
 			to: '63895@stgregs.nsw.edu.au',
 			subject: `Rewards Security Alert`,
 			html: `A security alert has been triggered!
@@ -340,26 +313,27 @@ api.post('/security/alert', async (req, res) => {
 			<a href="${REWARDS_URL}">St Greg's Rewards</a>`
 		};
 	
-		return MAIL_TRANSPORT.sendMail(mailOptions, (error, info) => {
-			if (error) return res.status(400);
-			return res.status(200);
-		});
+		await mailTransport.sendMail(mailOptions);
+
+		res.status(200).send('Success!');
     } catch (error) {
-        res.status(400);
+		console.log(error);
+        res.status(400).send('Error');
     }
 });
 
 //? ------------------------------------
 //?  REDEEM REWARDS
 //? ------------------------------------
-api.post('/reward/redeem', async (req, res) => {
+api.post('/action/redeemreward', async (req, res) => {
     try {
 		const originUser = req.query.originUser;
 		const reward = req.query.reward;
-		
-		if (!validAuth(req.headers)) return res.status(400);
-		if (!isUserStudent(originUser)) return res.status(400);
-		if (!validUser(req.headers, originUser)) return res.status(400);
+
+		if (!originUser || !reward) return res.status(400).send('Error');
+		if (!validAuth(req.headers)) return res.status(400).send('Error');
+		if (!isStudent(originUser)) return res.status(400).send('Error');
+		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
 
 		// Get user display name, points and rewards cost list
 		const { displayName: userName } = await firebase.auth().getUser(originUser);
@@ -379,8 +353,8 @@ api.post('/reward/redeem', async (req, res) => {
 		});
 
 		const mailOptions = {
-			from: `St Greg\'s Rewards <${process.env.EMAIL_ADDRESS}>`,
-			to: 'bvetrano@stgregs.nsw.edu.au',
+			from: `St Greg\'s Rewards <${EMAIL_ADDRESS}>`,
+			to: '63895@stgregs.nsw.edu.au',
 			subject: `${firstName} has redeemed a reward!`,
 			html: `Hi Mr Vetrano,
 			</br>
@@ -398,831 +372,413 @@ api.post('/reward/redeem', async (req, res) => {
 			<a href="${REWARDS_URL}">St Greg's Rewards</a>`
 		}
 
-		return MAIL_TRANSPORT.sendMail(mailOptions, (error, info) => {
-			if (!error) return info;
-			return error;
-		});
+		await mailTransport.sendMail(mailOptions);
+
+		res.status(200).send('Success!');
     } catch (error) {
-        res.status(400);
+		console.log(error);
+        res.status(400).send('Error');
     }
 });
-
-
 
 //? ------------------------------------
 //?  UPDATE LAST VISITED TIME
 //? ------------------------------------
-
-app.post('/time', (req, res) => {
-    
+api.post('/user/time', async (req, res) => {
     try {
-        const user = req.body.user;
-        const time = req.body.time;
+        const originUser = req.query.originUser;
+		const time = req.query.time;
+		
+		if (!originUser || !time) return res.status(400).send('Error');
+		if (!validAuth(req.headers)) return res.status(400).send('Error');
+		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
+		
+		if (!isStudent(origin)) return
+			firebase.database().ref(`Users/Staff/${originUser}`).update({ lastLogon: time });
+			res.status(200);
 
-        // Check invalid authorization
-        if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
-            res.status(403).send('Unauthorised!');
-        } else {
-            const uid = req.headers.authorization.split('Bearer ')[1];
-
-            // Check if the uid is valid against firebase auth
-            admin.auth().getUser(uid).then(userRecord => {
-
-                // Verify if the user with the associated uid exists
-                if (userRecord) {
-
-                    // Check if the current uid userRecord matches the student number
-                    if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
-
-                        // Disable user account depending on the user type (student / staff)
-                        if (user.startsWith('5') || user.startsWith('6') || user.startsWith('7')) {
-                            admin.database().ref(`Users/Students/${user}/`).update({lastLogon: time}).then(() => {
-                                res.status(201).send(`Updated Last Login Time!`);
-                            });
-                        } else {
-                            admin.database().ref(`Users/Staff/${user}/`).update({lastLogon: time}).then(() => {
-                                res.status(201).send(`Updated Last Login Time!`);
-                            });
-                        }
-                    } else {
-                        res.status(403).send('The supplied authentication token does not match the user creating the request!');
-                    }
-                } else {
-                    res.status(403).send('Unauthorised!');
-                }
-            });
-        }
-    } catch(error) {
-        console.error(error);
-        res.status(400).send(error);
+		if (isStudent(origin)) return
+			firebase.database().ref(`Users/Students/${originUser}`).update({ lastLogon: time });
+			res.status(200).send('Success!');
+    } catch (error) {
+		console.log(error);
+        res.status(400).send('Error');
     }
 });
 
-
-
+//TODO: REFACTOR THIS CODE
 //? ------------------------------------
 //?  GET HOMEROOM STUDENTS
 //? ------------------------------------
-
-app.post('/homeroom', (req, res) => {
-    
+api.get('/homerooms/:homeroomID/students', async (req, res) => {
     try {
-        const homeroomCode = req.body.code;
-        const user = req.body.user;
+        const originUser = req.query.originUser;
+		const homeroomID = req.params.homeroomID;
 
-        // Check invalid authorization
-        if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
-            res.status(403).send('Unauthorised!');
-        } else {
-            const uid = req.headers.authorization.split('Bearer ')[1];
+		if (!originUser || !homeroomID) return res.status(400).send('Error');
+		if (!validAuth(req.headers)) return res.status(400).send('Error');
+		if (isStudent(originUser)) return res.status(400).send('Error');
+		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
+	
+		// Get students in homeroom
+		const homeroomStudents = await firebase.database().ref(`Users/Students`).orderByChild('HomeRoom').equalTo(homeroomID).once('value');
 
-            // Check if the uid is valid against firebase auth
-            admin.auth().getUser(uid).then(userRecord => {
+		// Make sure there are students in the homeroom
+		if (!homeroomStudents.val()) return res.status(400).send('Error');
 
-                // Verify if the user with the associated uid exists
-                if (userRecord) {
+		// Get students in particular homeroom
+		firebase.database().ref('Users/Students/').orderByChild('HomeRoom').equalTo(homeroomID).once('value', students => {
+			var homeroomStudents = [];
 
-                    // Check if the current uid userRecord matches the student number
-                    if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
+			// Check if homeroom contains students
+			if (!students.val()) return res.status(400).send('Error');
+			
+			let index = 0;
+			let studentListLength = Object.keys(students.val()).length - 1;
 
-                        // Make sure the homeroom has data
-                        if (homeroomCode) {
+			// Iterate through all students
+			students.forEach(student => {
+				const FirstName = student.val().Name.split(' ')[0];
+				const LastName = student.val().Name.substring(student.val().Name.indexOf(' '));
+				const StudentNumber = student.val().StudentNumber;
+				const TotalPoints = student.val().TotalPoints;
 
-                            // Get students in particular homeroom
-                            admin.database().ref('Users/Students/').orderByChild('HomeRoom').equalTo(homeroomCode).once('value', students => {
-                                var homeroomStudents = [];
-                
-                                // Make sure students exist
-                                if (students.val()) {
-                
-                                    var index = 0;
-                                    var studentListLength = Object.keys(students.val()).length - 1;
-                
-                                    // Iterate through all students
-                                    students.forEach(student => {
-                                        const FirstName = student.val().Name.substring(0, student.val().Name.indexOf(' '));
-                                        const LastName = student.val().Name.substring(student.val().Name.indexOf(' '), student.val().Name.length);
-                                        const StudentNumber = student.val().StudentNumber;
-                                        const TotalPoints = student.val().TotalPoints;
-                
-                                        admin.database().ref(`Logs/Students/${StudentNumber}`).orderByChild('Reason').equalTo('Green Stamp').limitToLast(1).once('value', log => {
-                                            var lastGreenStampTime = '';
-                
-                                            if (log.val()) {
-                                                log.forEach(logTime => {
-                                                    lastGreenStampTime = logTime.val().Time.substring(0, 10);
-                                                });
-                                            } else {
-                                                lastGreenStampTime = null;
-                                            }
-                
-                                            homeroomStudents[index] = {
-                                                FirstName: FirstName,
-                                                LastName: LastName,
-                                                StudentNumber: StudentNumber,
-                                                TotalPoints: TotalPoints,
-                                                LastGreenStamp: (lastGreenStampTime) ? lastGreenStampTime : 'N/A',
-                                            };
-                
-                                            // If there are no more students
-                                            if (index == studentListLength) {
-                                                res.status(200).send(homeroomStudents);
-                                            }
-                
-                                            index++;
-                                        });
-                                    });
-                                } else {
-                                    res.status(400).send(`No students were present in homeroom ${homeroomCode}!`);
-                                }
-                            });
-                        } else{
-                            res.status(400).send('Homeroom code not supplied!');
-                        }
-                    } else {
-                        res.status(403).send('The supplied authentication token does not match the user creating the request!');
-                    }
-                } else {
-                    res.status(403).send('Unauthorised!');
-                }
-            });
-        }
-    } catch(error) {
-        console.error(error);
-        res.status(400).send(error);
+				firebase.database().ref(`Logs/Students/${StudentNumber}`).orderByChild('Reason').equalTo('Green Stamp').limitToLast(1).once('value', log => {
+					let lastGreenStampTime = log.val() ? log.val()[Object.keys(log.val())[0]].Time.substring(0, 10) : 'N/A';
+
+					homeroomStudents[index] = {
+						FirstName: FirstName,
+						LastName: LastName,
+						StudentNumber: StudentNumber,
+						TotalPoints: TotalPoints,
+						LastGreenStamp: lastGreenStampTime,
+					};
+
+					// If there are no more students
+					if (index == studentListLength) {
+						res.status(200).send(homeroomStudents);
+					}
+
+					index++;
+				});
+			});
+		});
+    } catch (error) {
+		console.log(error);
+        res.status(400).send('Error');
     }
 });
 
+// //? ------------------------------------
+// //?  GET RECENT POINTS
+// //? ------------------------------------
+// api.get('/points/recent', async (req, res) => {
+//     try {
+// 		const originUser = req.query.originUser;
+// 		const numberOfRecords = req.query.records;
+		
+// 		if (!originUser || !numberOfRecords) return res.status(400).send('Error');
+// 		if (!validAuth(req.headers)) return res.status(400).send('Error');
+// 		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
+		
+// 		const studentLogs = await (await firebase.database().ref(`Logs/Students/${originUser}`).limitToLast(numberOfRecords).once('value')).val();
+// 		const logItems = [];
 
+// 		studentLogs.map(log => {
+// 			const staffUsername = `${log.Staff.substring(0, 1).toUpperCase()} ${log.Staff.substring(1, 2).toUpperCase()}${log.Staff.substring(2).toLowerCase()}`;
+// 			const reason = log.Reason == 'Green Stamp' ? `${log.Reason} x${log.Points}` : log.Reason;
 
-//? ------------------------------------
-//?  GET RECENT POINTS
-//? ------------------------------------
+// 			const day = log.val().Time.substring(8, 10);
+// 			const month = log.val().Time.substring(4, 7);
+// 			const shortTime = convertTime(log.val().Time.substring(16, 21));
+// 			const fullTime = `${day} ${month} - ${shortTime}`;
 
-app.post('/recent', (req, res) => {
-    
-    try {
-        const numberOfRecords = req.body.records;
-        const user = req.body.user;
+// 			logItems.push({
+// 				Staff: staffUsername,
+// 				Reason: reason,
+// 				Time: fullTime,
+// 			});
+// 		});
 
-        // Check invalid authorization
-        if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
-            res.status(403).send('Unauthorised!');
-        } else {
-            const uid = req.headers.authorization.split('Bearer ')[1];
-
-            // Check if the uid is valid against firebase auth
-            admin.auth().getUser(uid).then(userRecord => {
-
-                // Verify if the user with the associated uid exists
-                if (userRecord) {
-
-                    // Check if the current uid userRecord matches the student number
-                    if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
-
-                        // Get * amount of last student logs
-                        admin.database().ref(`Logs/Students/${user}`).limitToLast(numberOfRecords).once('value', logs => {
-                            var logItems = [];
-                            
-                            logs.forEach(log => {
-
-                                // Format staff
-                                const staffUsername = log.val().Staff;
-                                const staff = staffUsername.substring(0, 1).toUpperCase() + ' ' + staffUsername.substring(1, 2).toUpperCase() + staffUsername.substring(2, staffUsername.length).toLowerCase();
-
-                                // Format reason
-                                const reason = (log.val().Reason == 'Green Stamp') ? `${log.val().Reason} x${log.val().Points}` : log.val().Reason;
-
-                                // Format time
-                                const day = log.val().Time.substring(8, 10);
-                                const month = log.val().Time.substring(4, 7);
-                                const shortTime = convertTime(log.val().Time.substring(16, 21));
-
-                                const fullTime = `${day} ${month} - ${shortTime}`;
-
-                                logItems.push({Staff: staff, Reason: reason, Time: fullTime});
-                            });
-
-                            res.status(200).send(logItems);
-                        });
-                    } else {
-                        res.status(403).send('The supplied authentication token does not match the user creating the request!');
-                    }
-                } else {
-                    res.status(403).send('Unauthorised!');
-                }
-            });
-        }
-    } catch(error) {
-        console.error(error);
-        res.status(400).send(error);
-    }
-});
-
-
+// 		res.status(200).send(logItems);
+//     } catch (error) {
+// 		console.log(error);
+//         res.status(400).send('Error');
+//     }
+// });
 
 //? ------------------------------------
 //?  GET RECENT POINTS DISTRIBUTION
 //? ------------------------------------
-
-app.post('/distribution', (req, res) => {
-    
+api.get('/points/distribution', async (req, res) => {
     try {
-        const user = req.body.user;
+		const originUser = req.query.originUser;
+		
+		if (!originUser) return res.status(400).send('Error');
+		if (!validAuth(req.headers)) return res.status(400).send('Error');
+		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
+		
+		// Add up types of points
+		const studentLogs = await firebase.database().ref(`Logs/Students/${originUser}`).once('value');
+		let pointsDistribution = { greenStamps: 0, positiveMerits: 0, other: 0 };
 
-        // Check invalid authorization
-        if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
-            res.status(403).send('Unauthorised!');
-        } else {
-            const uid = req.headers.authorization.split('Bearer ')[1];
+		studentLogs.forEach(log => {
+			if (log.val().Reason == 'Green Stamp') pointsDistribution.greenStamps += parseInt(log.val().Points);
+			if (log.val().Reason == 'Positive Merit') pointsDistribution.positiveMerits += parseInt(log.val().Points);
+			
+			pointsDistribution.other += Math.floor(parseFloat(log.val().Points));
+		});
 
-            // Check if the uid is valid against firebase auth
-            admin.auth().getUser(uid).then(userRecord => {
-
-                // Verify if the user with the associated uid exists
-                if (userRecord) {
-
-                    // Check if the current uid userRecord matches the student number
-                    if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
-
-                        // Iterate through all logs and add types of points together
-                        admin.database().ref(`Logs/Students/${user}`).once('value', logs => {
-                            var pointsDistribution = {greenStamp: 0, positiveMerit: 0, other: 0};
-
-                            // Add up totals
-                            logs.forEach(log => {
-                                if (log.val().Reason == 'Green Stamp') {
-                                    pointsDistribution.greenStamp += parseInt(log.val().Points);
-
-                                } else if (log.val().Reason == 'Positive Merit') {
-                                    pointsDistribution.positiveMerit += parseInt(log.val().Points);
-
-                                } else {
-                                    pointsDistribution.other += parseInt(log.val().Points);
-
-                                }
-                            });
-
-                            // Remove 0.5 from student's profile
-                            if (pointsDistribution.other.toString().includes('.')) {
-                                parseFloat(pointsDistribution.other) - 0.5;
-                            }
-
-                            res.status(200).send(pointsDistribution);
-                        });
-                    } else {
-                        res.status(403).send('The supplied authentication token does not match the user creating the request!');
-                    }
-                } else {
-                    res.status(403).send('Unauthorised!');
-                }
-            });
-        }
-    } catch(error) {
-        console.error(error);
-        res.status(400).send(error);
+		res.status(200).send(pointsDistribution);
+    } catch (error) {
+		console.log(error);
+        res.status(400).send('Error');
     }
 });
-
-
 
 //? ------------------------------------
 //?  GET YEAR GROUP TOTALS
 //? ------------------------------------
-
-app.post('/yeargroup', (req, res) => {
-    
+api.get('/points/yeargroups', async (req, res) => {
     try {
-        const user = req.body.user;
+		const originUser = req.query.originUser;
+		
+		if (!originUser) return res.status(400).send('Error');
+		if (!validAuth(req.headers)) return res.status(400).send('Error');
+		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
+		
+		const students = await firebase.database().ref(`Users/Students`).once('value');
+		let yearGroupTotals = { Year7: 0, Year8: 0, Year9: 0, Year10: 0, Year11: 0, Year12: 0 };
 
-        // Check invalid authorization
-        if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
-            res.status(403).send('Unauthorised!');
-        } else {
-            const uid = req.headers.authorization.split('Bearer ')[1];
+		students.forEach(student => {
+			yearGroupTotals[`Year${student.val().YearGroup}`] += Math.floor(parseFloat(student.val().TotalPoints));
+		});
 
-            // Check if the uid is valid against firebase auth
-            admin.auth().getUser(uid).then(userRecord => {
-
-                // Verify if the user with the associated uid exists
-                if (userRecord) {
-
-                    // Check if the current uid userRecord matches the student number
-                    if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
-
-                        // Iterate through all logs and add types of points together
-                        admin.database().ref('Users/Students/').once('value', students => {
-                            var yearGroupTotals = {Year7: 0, Year8: 0, Year9: 0, Year10: 0, Year11: 0, Year12: 0};
-
-                            students.forEach(student => {
-                                if (student.val().YearGroup == "7") yearGroupTotals.Year7 += student.val().TotalPoints;
-                                if (student.val().YearGroup == "8") yearGroupTotals.Year8  += student.val().TotalPoints;
-                                if (student.val().YearGroup == "9") yearGroupTotals.Year9  += student.val().TotalPoints;
-                                if (student.val().YearGroup == "10") yearGroupTotals.Year10  += student.val().TotalPoints;
-                                if (student.val().YearGroup == "11") yearGroupTotals.Year11  += student.val().TotalPoints;
-                                if (student.val().YearGroup == "12") yearGroupTotals.Year12  += student.val().TotalPoints;
-                            });
-
-                            // Round points the the last full point
-                            if (yearGroupTotals.Year7.toString().includes('.')) {
-                                yearGroupTotals.Year7 = parseFloat(yearGroupTotals.Year7) - 0.5;
-                            }
-
-                            if (yearGroupTotals.Year8.toString().includes('.')) {
-                                yearGroupTotals.Year8 = parseFloat(yearGroupTotals.Year8) - 0.5;
-                            }
-
-                            if (yearGroupTotals.Year9.toString().includes('.')) {
-                                yearGroupTotals.Year9 = parseFloat(yearGroupTotals.Year9) - 0.5;
-                            }
-
-                            if (yearGroupTotals.Year10.toString().includes('.')) {
-                                yearGroupTotals.Year10 = parseFloat(yearGroupTotals.Year10) - 0.5;
-                            }
-
-                            if (yearGroupTotals.Year11.toString().includes('.')) {
-                                yearGroupTotals.Year11 = parseFloat(yearGroupTotals.Year11) - 0.5;
-                            }
-
-                            if (yearGroupTotals.Year12.toString().includes('.')) {
-                                yearGroupTotals.Year12 = parseFloat(yearGroupTotals.Year12) - 0.5;
-                            }
-
-                            res.status(200).send(yearGroupTotals);
-                        });
-                    } else {
-                        res.status(403).send('The supplied authentication token does not match the user creating the request!');
-                    }
-                } else {
-                    res.status(403).send('Unauthorised!');
-                }
-            });
-        }
-    } catch(error) {
-        console.error(error);
-        res.status(400).send(error);
+		res.status(200).send(yearGroupTotals);
+    } catch (error) {
+		console.log(error);
+        res.status(400).send('Error');
     }
 });
 
-
-
 //? ------------------------------------
-//?  ADD ADMINISTRATOR
+//?  UPDATE MESSAGING TOKEN
 //? ------------------------------------
-
-app.post('/users/administrators/add', (req, res) => {
-    
+api.post('/user/token', async (req, res) => {
     try {
-        const user = req.body.user;
-        const userToChange = req.body.admin;
+        const originUser = req.query.originUser;
+		const token = req.query.token;
+		
+		if (!originUser || !token) return res.status(400).send('Error');
+		if (!validAuth(req.headers)) return res.status(400).send('Error');
+		if (!isStudent(originUser)) return res.status(400).send('Error');
+		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
+		
+		// Update user's messaging token
+		await firebase.database().ref(`Users/Students/${originUser}`).update({ fcmToken: token });
 
-        // Check invalid authorization
-        if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
-            res.status(403).send('Unauthorised!');
-        } else {
-            const uid = req.headers.authorization.split('Bearer ')[1];
-
-            // Check if the uid is valid against firebase auth
-            admin.auth().getUser(uid).then(userRecord => {
-
-                // Verify if the user with the associated uid exists
-                if (userRecord) {
-
-                    // Check if the current uid userRecord matches the student number
-                    if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
-                        
-                        // Check if the user to change is a student
-                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false && userToChange.startsWith('7') == false) {
-                            admin.database().ref(`Users/Staff/${user}/isAdministrator`).once('value', administrator => {
-                            
-                                // Make sure the user is an administrator
-                                if (administrator.val()) {
-    
-                                    // Add the user to the administrative users group
-                                    admin.database().ref(`Users/Staff/${userToChange}`).update({isAdministrator: true}).then(() => {
-                                        res.status(200).send(`${userToChange} has been added to the administrative users group!`);
-                                    });
-                                } else {
-                                    res.status(403).send('You must be administrator to modify the administrator group!');
-                                }
-                            });
-                        } else {
-                            res.status(403).send('You are unable to add a student to the administrative group!');
-                        }
-                    } else {
-                        res.status(403).send('The supplied authentication token does not match the user creating the request!');
-                    }
-                } else {
-                    res.status(403).send('Unauthorised!');
-                }
-            });
-        }
-    } catch(error) {
-        console.error(error);
-        res.status(400).send(error);
+		res.status(200).send('Success!');
+    } catch (error) {
+		console.log(error);
+        res.status(400).send('Error');
     }
 });
 
-
-
 //? ------------------------------------
-//?  REMOVE ADMINISTRATOR
+//?  ENABLE/DISABLE USER ACCOUNT
 //? ------------------------------------
-
-app.post('/users/administrators/remove', (req, res) => {
-    
+api.post('/user/disable', async (req, res) => {
     try {
-        const user = req.body.user;
-        const userToChange = req.body.admin;
+        const originUser = req.query.originUser;
+		const disableUser = req.query.disableUser;
+		
+		if (!originUser || !disableUser) return res.status(400).send('Error');
+		if (!validAuth(req.headers)) return res.status(400).send('Error');
+		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
 
-        // Check invalid authorization
-        if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
-            res.status(403).send('Unauthorised!');
-        } else {
-            const uid = req.headers.authorization.split('Bearer ')[1];
+		if (isStudent(disableUser)) return
+			await firebase.database().ref(`Users/Students/${disableUser}`).update({ disabled: true });
+			res.status(200).send('Success!');
 
-            // Check if the uid is valid against firebase auth
-            admin.auth().getUser(uid).then(userRecord => {
-
-                // Verify if the user with the associated uid exists
-                if (userRecord) {
-
-                    // Check if the current uid userRecord matches the student number
-                    if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
-                        
-                        // Make sure the user to be changed is not a student
-                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false && userToChange.startsWith('7') == false) {
-                            admin.database().ref(`Users/Staff/${user}/isAdministrator`).once('value', administrator => {
-                            
-                                // Make sure the user is an administrator
-                                if (administrator.val()) {
-    
-                                    // Remove the selected user from the administrative users group
-                                    admin.database().ref(`Users/Staff/${userToChange}`).update({isAdministrator: false}).then(() => {
-                                        res.status(200).send(`${userToChange} has been removed to the administrative users group!`);
-                                    });
-                                } else {
-                                    res.status(403).send('You must be administrator to modify the administrator group!');
-                                }
-                            });
-                        } else {
-                            res.status(403).send('A student cannot be removed from the administrator group as they are unable to be added in the first place!');
-                        }
-                    } else {
-                        res.status(403).send('The supplied authentication token does not match the user creating the request!');
-                    }
-                } else {
-                    res.status(403).send('Unauthorised!');
-                }
-            });
-        }
-    } catch(error) {
-        console.error(error);
-        res.status(400).send(error);
+		if (!isStudent(disableUser)) return
+			await firebase.database().ref(`Users/Staff/${disableUser}`).update({ disabled: true });
+			res.status(200).send('Success!');
+    } catch (error) {
+		console.log(error);
+        res.status(400).send('Error');
     }
 });
 
-
-
-//? ------------------------------------
-//?  ADD YEAR COORDINATOR
-//? ------------------------------------
-
-app.post('/users/yearcoordinator/add', (req, res) => {
-    
+api.post('/user/enable', async (req, res) => {
     try {
-        const user = req.body.user;
-        const userToChange = req.body.yearcoordinator;
-        const yearLevel = req.body.yeargroup;
+        const originUser = req.query.originUser;
+		const enableUser = req.query.enableUser;
+		
+		if (!originUser || !enableUser) return res.status(400).send('Error');
+		if (!validAuth(req.headers)) return res.status(400).send('Error');
+		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
 
-        // Check invalid authorization
-        if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
-            res.status(403).send('Unauthorised!');
-        } else {
-            const uid = req.headers.authorization.split('Bearer ')[1];
+		if (isStudent(enableUser)) return
+			await firebase.database().ref(`Users/Students/${enableUser}/disabled`).remove();
+			res.status(200);
 
-            // Check if the uid is valid against firebase auth
-            admin.auth().getUser(uid).then(userRecord => {
-
-                // Verify if the user with the associated uid exists
-                if (userRecord) {
-
-                    // Check if the current uid userRecord matches the student number
-                    if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
-                        
-                        // Check if the user to change is a student
-                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false && userToChange.startsWith('7') == false) {
-                            admin.database().ref(`Users/Staff/${user}/isAdministrator`).once('value', administrator => {
-                            
-                                // Make sure the user is an administrator
-                                if (administrator.val()) {
-    
-                                    // Add the user to the administrative users group
-                                    admin.database().ref(`Users/Staff/${userToChange}`).update({YearCoordinator: yearLevel}).then(() => {
-                                        res.status(200).send(`${userToChange} has been added to the yearcoordinators users group!`);
-                                    });
-                                } else {
-                                    res.status(403).send('You must be administrator to modify the yearcoordinators group!');
-                                }
-                            });
-                        } else {
-                            res.status(403).send('You are unable to add a student to the yearcoordinators group!');
-                        }
-                    } else {
-                        res.status(403).send('The supplied authentication token does not match the user creating the request!');
-                    }
-                } else {
-                    res.status(403).send('Unauthorised!');
-                }
-            });
-        }
-    } catch(error) {
-        console.error(error);
-        res.status(400).send(error);
+		if (!isStudent(enableUser)) return
+			await firebase.database().ref(`Users/Staff/${enableUser}/disabled`).remove();
+			res.status(200);
+    } catch (error) {
+		console.log(error);
+        res.status(400).send('Error');
     }
 });
 
-
-
 //? ------------------------------------
-//?  REMOVE YEAR COODINATOR
+//?  ADD/REMOVE USERS TO GROUPS
 //? ------------------------------------
-
-app.post('/users/yearcoordinator/remove', (req, res) => {
-    
+api.post('/user/administrator/add', async (req, res) => {
     try {
-        const user = req.body.user;
-        const userToChange = req.body.yearcoordinator;
-        const yearLevel = req.body.yearGroup;
+		const originUser = req.query.originUser;
+		const userToChange = req.query.admin;
 
-        // Make sure year level is an integer
-        if (yearLevel.isInteger()) {
+		if (!originUser || !userToChange) return res.status(400).send('Error');
+		if (!validAuth(req.headers)) return res.status(400).send('Error');
+		if (! await isAdmin(originUser)) return res.status(400).send('Error');
+		if (isStudent(userToChange)) return res.status(400).send('Error');
+		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
 
-            // Check invalid authorization
-            if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
-                res.status(403).send('Unauthorised!');
-            } else {
-                const uid = req.headers.authorization.split('Bearer ')[1];
+		await firebase.database().ref(`Users/Staff/${userToChange}`).update({ isAdministrator: true });
 
-                // Check if the uid is valid against firebase auth
-                admin.auth().getUser(uid).then(userRecord => {
-
-                    // Verify if the user with the associated uid exists
-                    if (userRecord) {
-
-                        // Check if the current uid userRecord matches the student number
-                        if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
-                            
-                            // Make sure the user to be changed is not a student
-                            if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false && userToChange.startsWith('7') == false) {
-                                admin.database().ref(`Users/Staff/${user}/isAdministrator`).once('value', administrator => {
-                                
-                                    // Make sure the user is an administrator
-                                    if (administrator.val()) {
-        
-                                        // Remove the selected user from the administrative users group
-                                        admin.database().ref(`Users/Staff/${userToChange}`).update({YearGroup: yearLevel}).then(() => {
-                                            res.status(200).send(`${userToChange} has been removed to the yearcoordinator users group!`);
-                                        });
-                                    } else {
-                                        res.status(403).send('You must be administrator to modify the yearcoordinators group!');
-                                    }
-                                });
-                            } else {
-                                res.status(403).send('A student cannot be removed from the yearcoordinators group as they are unable to be added in the first place!');
-                            }
-                        } else {
-                            res.status(403).send('The supplied authentication token does not match the user creating the request!');
-                        }
-                    } else {
-                        res.status(403).send('Unauthorised!');
-                    }
-                });
-            }
-        }
-    } catch(error) {
-        console.error(error);
-        res.status(400).send(error);
+		res.status(200).send('Success!');
+    } catch (error) {
+		console.log(error);
+        res.status(400).send('Error');
     }
 });
 
-
-
-//? ------------------------------------
-//?  ADD STUDENT SERVICES
-//? ------------------------------------
-
-app.post('/users/studentservices/add', (req, res) => {
-    
+api.post('/user/administrator/remove', async (req, res) => {
     try {
-        const user = req.body.user;
-        const userToChange = req.body.studentservices;
+		const originUser = req.query.originUser;
+		const userToChange = req.query.admin;
 
-        // Check invalid authorization
-        if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
-            res.status(403).send('Unauthorised!');
-        } else {
-            const uid = req.headers.authorization.split('Bearer ')[1];
+		if (!originUser || !userToChange) return res.status(400).send('Error');
+		if (!validAuth(req.headers)) return res.status(400).send('Error');
+		if (! await isAdmin(originUser)) return res.status(400).send('Error');
+		if (isStudent(userToChange)) return res.status(400).send('Error');
+		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
 
-            // Check if the uid is valid against firebase auth
-            admin.auth().getUser(uid).then(userRecord => {
+		await firebase.database().ref(`Users/Staff/${userToChange}/isAdministrator`).remove();
 
-                // Verify if the user with the associated uid exists
-                if (userRecord) {
-
-                    // Check if the current uid userRecord matches the student number
-                    if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
-                        
-                        // Check if the user to change is a student
-                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false && userToChange.startsWith('7') == false) {
-                            admin.database().ref(`Users/Staff/${user}/isAdministrator`).once('value', administrator => {
-                            
-                                // Make sure the user is an administrator
-                                if (administrator.val()) {
-    
-                                    // Add the user to the administrative users group
-                                    admin.database().ref(`Users/Staff/${userToChange}`).update({StudentServices: true}).then(() => {
-                                        res.status(200).send(`${userToChange} has been added to the student services users group!`);
-                                    });
-                                } else {
-                                    res.status(403).send('You must be administrator to modify the student services group!');
-                                }
-                            });
-                        } else {
-                            res.status(403).send('You are unable to add a student to the student services group!');
-                        }
-                    } else {
-                        res.status(403).send('The supplied authentication token does not match the user creating the request!');
-                    }
-                } else {
-                    res.status(403).send('Unauthorised!');
-                }
-            });
-        }
-    } catch(error) {
-        console.error(error);
-        res.status(400).send(error);
+		res.status(200).send('Success!');
+    } catch (error) {
+		console.log(error);
+        res.status(400).send('Error');
     }
 });
 
-
-
-//? ------------------------------------
-//?  REMOVE STUDENT SERVICES
-//? ------------------------------------
-
-app.post('/users/studentservices/remove', (req, res) => {
-    
+api.post('/user/yearcoordinator/add', async (req, res) => {
     try {
-        const user = req.body.user;
-        const userToChange = req.body.studentservices;
+		const originUser = req.query.originUser;
+		const userToChange = req.query.yearCoordinator;
+		const yearLevel = req.query.yearGroup;
 
-        // Check invalid authorization
-        if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
-            res.status(403).send('Unauthorised!');
-        } else {
-            const uid = req.headers.authorization.split('Bearer ')[1];
+		if (!originUser || !userToChange || !yearLevel) return res.status(400).send('Error');
+		if (!isNaN(yearLevel)) return res.status(400).send('Error');
+		if (!validAuth(req.headers)) return res.status(400).send('Error');
+		if (!isAdmin(originUser)) return res.status(400).send('Error');
+		if (isStudent(userToChange)) return res.status(400).send('Error');
+		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
 
-            // Check if the uid is valid against firebase auth
-            admin.auth().getUser(uid).then(userRecord => {
+		await firebase.database().ref(`Users/Staff/${userToChange}`).update({ YearCoordinator: yearLevel });
 
-                // Verify if the user with the associated uid exists
-                if (userRecord) {
-
-                    // Check if the current uid userRecord matches the student number
-                    if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
-                        
-                        // Make sure the user to be changed is not a student
-                        if (userToChange.startsWith('5') == false && userToChange.startsWith('6') == false && userToChange.startsWith('7') == false) {
-                            admin.database().ref(`Users/Staff/${user}/isAdministrator`).once('value', administrator => {
-                            
-                                // Make sure the user is an administrator
-                                if (administrator.val()) {
-    
-                                    // Remove the selected user from the administrative users group
-                                    admin.database().ref(`Users/Staff/${userToChange}/StudentServices`).remove().then(() => {
-                                        res.status(200).send(`${userToChange} has been removed to the student services users group!`);
-                                    });
-                                } else {
-                                    res.status(403).send('You must be administrator to modify the student services group!');
-                                }
-                            });
-                        } else {
-                            res.status(403).send('A student cannot be removed from the student services group as they are unable to be added in the first place!');
-                        }
-                    } else {
-                        res.status(403).send('The supplied authentication token does not match the user creating the request!');
-                    }
-                } else {
-                    res.status(403).send('Unauthorised!');
-                }
-            });
-        }
-    } catch(error) {
-        console.error(error);
-        res.status(400).send(error);
+		res.status(200).send('Success!');
+    } catch (error) {
+		console.log(error);
+        res.status(400).send('Error');
     }
 });
 
+api.post('/user/yearcoordinator/remove', async (req, res) => {
+    try {
+		const originUser = req.query.originUser;
+		const userToChange = req.query.yearCoordinator;
+
+		if (!originUser || !userToChange) return res.status(400).send('Error');
+		if (!validAuth(req.headers)) return res.status(400).send('Error');
+		if (!isAdmin(originUser)) return res.status(400).send('Error');
+		if (isStudent(userToChange)) return res.status(400).send('Error');
+		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
+
+		await firebase.database().ref(`Users/Staff/${userToChange}/YearCoordinator`).remove();
+
+		res.status(200).send('Success!');
+    } catch (error) {
+		console.log(error);
+        res.status(400).send('Error');
+    }
+});
+
+api.post('/user/studentservices/add', async (req, res) => {
+    try {
+		const originUser = req.query.originUser;
+		const userToChange = req.query.studentServices;
+
+		if (!originUser || !userToChange) return res.status(400).send('Error');
+		if (!validAuth(req.headers)) return res.status(400).send('Error');
+		if (! await isAdmin(originUser)) return res.status(400).send('Error');
+		if (isStudent(userToChange)) return res.status(400).send('Error');
+		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
+
+		await firebase.database().ref(`Users/Staff/${userToChange}/`).update({ StudentServices: true });
+
+		res.status(200).send('Success!');
+    } catch (error) {
+		console.log(error);
+        res.status(400).send('Error');
+    }
+});
+
+api.post('/user/studentservices/remove', async (req, res) => {
+    try {
+		const originUser = req.query.originUser;
+		const userToChange = req.query.studentServices;
+
+		if (!originUser || !userToChange) return res.status(400).send('Error');
+		if (!validAuth(req.headers)) return res.status(400).send('Error');
+		if (! await isAdmin(originUser)) return res.status(400).send('Error');
+		if (isStudent(userToChange)) return res.status(400).send('Error');
+		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
+
+		await firebase.database().ref(`Users/Staff/${userToChange}/StudentServices`).remove();
+
+		res.status(200).send('Success!');
+    } catch (error) {
+		console.log(error);
+        res.status(400).send('Error');
+    }
+});
 
 //? ------------------------------------
 //?  ACTION AWARD
 //? ------------------------------------
-
-app.post('/yearcoordinator/action', (req, res) => {
-    
+api.post('/action/meritaward', async (req, res) => {
     try {
-        const user = req.body.user;
-        const userToAction = req.body.userToAction;
-        const meritId = req.body.meritId;
+		const originUser = req.query.originUser;
+		const actionUser = req.query.actionUser;
+		const meritID = req.query.meritID;
 
-        // Check invalid authorization
-        if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
-            res.status(403).send('Unauthorised!');
-        } else {
-            const uid = req.headers.authorization.split('Bearer ')[1];
+		if (!originUser || !actionUser || !meritID) return res.status(400).send('Error');
+		if (!validAuth(req.headers)) return res.status(400).send('Error');
+		if (isStudent(originUser)) return res.status(400).send('Error');
+		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
 
-            // Check if the uid is valid against firebase auth
-            admin.auth().getUser(uid).then(userRecord => {
+		await firebase.database().ref(`Logs/Merits/${actionUser}/${meritID}`).update({ Actioned: true });
 
-                // Verify if the user with the associated uid exists
-                if (userRecord) {
-
-                    // Check if the current uid userRecord matches the user making the request
-                    if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
-                        
-                        // Make sure the user to be changed is a student
-                        if (userToAction.toString().startsWith('5') == true || userToAction.toString().startsWith('6') == true || userToAction.toString().startsWith('7') == true) {
-
-                            admin.database().ref(`Logs/Merits/${userToAction}/${meritId}/`).update({
-                                Actioned: true
-                            }).then(() => {
-                                res.status(200).send(`Merit for ${userToAction} has been actioned!`);
-                            });
-
-                        } else {
-                            res.status(403).send('A staff member cannot have their merit actioned!');
-                        }
-                    } else {
-                        res.status(403).send('The supplied authentication token does not match the user creating the request!');
-                    }
-                } else {
-                    res.status(403).send('Unauthorised!');
-                }
-            });
-        }
-    } catch(error) {
-        console.error(error);
-        res.status(400).send(error);
+		res.status(200).send('Success!');
+    } catch (error) {
+		console.log(error);
+        res.status(400).send('Error');
     }
 });
 
-
-
-//? ------------------------------------
-//? GET LOWEST POINTS
-//? ------------------------------------
-
-app.post('/yearcoordinator/lowest', (req, res) => {
-    
-    try {
-        const user = req.body.user;
-        const pointThreshold = req.body.pointThreshold;
-        const yearGroup = req.body.yearGroup;
-
-        // Check invalid authorization
-        if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
-            res.status(403).send('Unauthorised!');
-        } else {
-            const uid = req.headers.authorization.split('Bearer ')[1];
-
-            // Check if the uid is valid against firebase auth
-            admin.auth().getUser(uid).then(userRecord => {
-
-                // Verify if the user with the associated uid exists
-                if (userRecord) {
-
-                    // Check if the current uid userRecord matches the user making the request
-                    if (userRecord.email.substring(0, userRecord.email.indexOf('@')) == user) {
-                        
-                        // Make sure the user to be changed is not a student
-                        if (user.toString().startsWith('5') == false || user.toString().startsWith('6') == false || user.toString().startsWith('7') == false) {
-
-                            // GET LOWEST MERITS
-
-                        } else {
-                            res.status(403).send('!');
-                        }
-                    } else {
-                        res.status(403).send('The supplied authentication token does not match the user creating the request!');
-                    }
-                } else {
-                    res.status(403).send('Unauthorised!');
-                }
-            });
-        }
-    } catch(error) {
-        console.error(error);
-        res.status(400).send(error);
-    }
-});
+// ! -----------------------------------
+// !	CUSTOM USER CLAIMS
+// ! -----------------------------------

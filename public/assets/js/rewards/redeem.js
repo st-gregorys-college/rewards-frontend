@@ -94,17 +94,12 @@ function redeemRewardConfirmed() {
     const uid = firebase.auth().currentUser.uid;
 
     var settings = {
-        "url": `https://rewards.stgregs.nsw.edu.au/api/v1/rewards`,
+        "url": `https://rewards.stgregs.nsw.edu.au/api/v1/action/redeemreward/?originUser${getUser()}&reward=${selectedReward}`,
         "method": "POST",
         "timeout": 0,
         "headers": {
             "Authorization": `Bearer ${uid}`,
-            "Content-Type": "application/json"
         },
-        "data": JSON.stringify({
-            "user": getUser(),
-            "reward": selectedReward,
-        }),
       };
       
     $.ajax(settings).done(function (response) {
