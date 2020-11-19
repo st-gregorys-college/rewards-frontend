@@ -30,7 +30,7 @@ function homeroomButtonClick(homeroomId) {
     const uid = firebase.auth().currentUser.uid;
 
     var settings = {
-        "url": "https://rewards.stgregs.nsw.edu.au/api/v1/homeroom",
+        "url": "https://australia-southeast1-st-gregs-rewards-production.cloudfunctions.net/webApi/api/v1/homeroom",
         "method": "POST",
         "timeout": 0,
         "headers": {

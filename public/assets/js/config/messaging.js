@@ -38,7 +38,7 @@ function setUserToken(token) {
 
         try {
             var settings = {
-                "url": "https://rewards.stgregs.nsw.edu.au/api/v1/token",
+                "url": "https://australia-southeast1-st-gregs-rewards-production.cloudfunctions.net/webApi/api/v1/token",
                 "method": "POST",
                 "timeout": 0,
                 "headers": {

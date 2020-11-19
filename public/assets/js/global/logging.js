@@ -36,7 +36,7 @@ function writeAuditLog(message, user) {
     
                     try {
                         var settings = {
-                            "url": "https://rewards.stgregs.nsw.edu.au/api/v1/alert",
+                            "url": "https://australia-southeast1-st-gregs-rewards-production.cloudfunctions.net/webApi/api/v1/alert",
                             "method": "POST",
                             "timeout": 0,
                             "headers": {
@@ -75,7 +75,7 @@ function lastLoginTime() {
 
     if (getLocalStorageItem('temporaryUser') === null) {
         var settings = {
-            "url": "https://rewards.stgregs.nsw.edu.au/api/v1/time",
+            "url": "https://australia-southeast1-st-gregs-rewards-production.cloudfunctions.net/webApi/api/v1/time",
             "method": "POST",
             "timeout": 0,
             "headers": {
