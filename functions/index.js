@@ -75,7 +75,7 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 	const studentNumber = snapshot.after.val().StudentNumber;
 	const subject = snapshot.after.val().Subject;
 	const teacherComment = snapshot.after.val().TeacherComment;
-	const firstName = snapshot.after.val().StudentName.substring(0, snapshot.after.val().StudentName.indexOf(' '));
+	const firstName = snapshot.after.val().Name.substring(0, snapshot.after.val().Name.indexOf(' '));
 
 	// Format subject
 	subject == '' ? subject == 'Not Recorded' : null;
@@ -122,7 +122,7 @@ exports.meritNotifications = functions.database.ref('Users/Students/{studentID}/
 	const firstName = studentName.substring(0, studentName.indexOf(' '));
 	const yearGroup = student.val().YearGroup;
 
-	const yearPoints = student.val()[new Date.getFullYear];
+	const yearPoints = student.val()[new Date.getFullYear()];
 	const totalAwards =  student.val().TotalAwards;
 	const meritPoints = student.val().MeritPoints;
 
