@@ -36,17 +36,12 @@ function writeAuditLog(message, user) {
     
                     try {
                         var settings = {
-                            "url": "https://rewards.stgregs.nsw.edu.au/api/v1/alert",
+                            "url": `https://australia-southeast1-st-gregs-rewards-production.cloudfunctions.net/webApi/api/v1/action/securityalert?originUser=${getUser()}&reason=${LogMessage}`,
                             "method": "POST",
                             "timeout": 0,
                             "headers": {
                                 "Authorization": `Bearer ${uid}`,
-                                "Content-Type": "application/json"
                             },
-                            "data": JSON.stringify({
-                                "user": getUser(),
-                                "reason": LogMessage,
-                            }),
                         };
                           
                         $.ajax(settings).done(function (response) {
@@ -75,17 +70,12 @@ function lastLoginTime() {
 
     if (getLocalStorageItem('temporaryUser') === null) {
         var settings = {
-            "url": "https://rewards.stgregs.nsw.edu.au/api/v1/time",
+            "url": `https://australia-southeast1-st-gregs-rewards-production.cloudfunctions.net/webApi/api/v1/user/time/?originUser=${getUser()}&time=${currentTime}`,
             "method": "POST",
             "timeout": 0,
             "headers": {
                 "Authorization": `Bearer ${uid}`,
-                "Content-Type": "application/json"
             },
-            "data": JSON.stringify({
-                "user": getUser(),
-                "time": currentTime,
-            }),
         };
         
         $.ajax(settings).done(function (response) {
