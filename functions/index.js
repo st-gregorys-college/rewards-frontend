@@ -149,7 +149,7 @@ exports.sendMeritNotifications = functions.database.ref('Users/Students/{student
     admin.database().ref(`Users/Students/${studentId}`).once('value', user => {
 
         // Snapshot data
-        const year = (new Date.getFullYear)
+        const year = new Date().getFullYear();
         const yearPoints = user.val()[year];
         const studentName = user.val().Name;
         const firstName = studentName.substring(0, studentName.indexOf(' '));
