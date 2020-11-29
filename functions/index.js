@@ -271,7 +271,7 @@ async function returnError(res, error) {
 //? ------------------------------------
 api.get('/version', (req, res) => {
     try {
-		res.status(200).send('');
+		res.status(200).send('Version 6.7.2');
     } catch (error) {
 		console.error(error);
         res.status(400).send('Error');
@@ -426,7 +426,7 @@ api.get('/homerooms/:homeroomID/students', async (req, res) => {
 		let studentListLength = Object.keys(homeroomStudents.val()).length - 1;
 
 		// Iterate through all students
-		homeroomStudents.forEach(student => {
+		homeroomStudents.forEach(async student => {
 			const FirstName = student.val().Name.split(' ')[0];
 			const LastName = student.val().Name.substring(student.val().Name.indexOf(' '));
 			const StudentNumber = student.val().StudentNumber;
