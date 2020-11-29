@@ -94,7 +94,7 @@ function redeemRewardConfirmed() {
     const uid = firebase.auth().currentUser.uid;
 
     var settings = {
-        "url": `https://australia-southeast1-st-gregs-rewards-production.cloudfunctions.net/webApi/api/v1/action/redeemreward/?originUser${getUser()}&reward=${selectedReward}`,
+        "url": `https://rewards.stgregs.nsw.edu.au/api/v1/action/redeemreward/?originUser${getUser()}&reward=${selectedReward}`,
         "method": "POST",
         "timeout": 0,
         "headers": {

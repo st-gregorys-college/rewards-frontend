@@ -414,40 +414,53 @@ api.get('/homerooms/:homeroomID/students', async (req, res) => {
 		if (isStudent(originUser)) return returnError(res, 'Staff Only Request');
 		if (! await validUser(req.headers, originUser)) returnError(res, 'Authentication Mismatch');
 	
-		// Get students in homeroom
-		const homeroomStudents = await firebase.database().ref(`Users/Students`).orderByChild('HomeRoom').equalTo(homeroomID).once('value');
+		// Get students in particular homeroom
+		firebase.database().ref('Users/Students/').orderByChild('HomeRoom').equalTo(homeroomID).once('value', students => {
+			var homeroomStudents = [];
 
-		// Make sure there are students in the homeroom
-		if (!homeroomStudents.val()) return returnError(res, 'Invalid Homeroom');
+			// Make sure students exist
+			if (students.val()) {
 
-		var studentList = [];
-		
-		let index = 0;
-		let studentListLength = Object.keys(homeroomStudents.val()).length - 1;
+				var index = 0;
+				var studentListLength = Object.keys(students.val()).length - 1;
 
-		// Iterate through all students
-		homeroomStudents.forEach(async student => {
-			const FirstName = student.val().Name.split(' ')[0];
-			const LastName = student.val().Name.substring(student.val().Name.indexOf(' '));
-			const StudentNumber = student.val().StudentNumber;
-			const TotalPoints = student.val().TotalPoints;
+				// Iterate through all students
+				students.forEach(student => {
+					const FirstName = student.val().Name.substring(0, student.val().Name.indexOf(' '));
+					const LastName = student.val().Name.substring(student.val().Name.indexOf(' '), student.val().Name.length);
+					const StudentNumber = student.val().StudentNumber;
+					const TotalPoints = student.val().TotalPoints;
 
-			const lastGreenStamp = await firebase.database().ref(`Logs/Students/${StudentNumber}`).orderByChild('Reason').equalTo('Green Stamp').limitToLast(1).once('value');
+					firebase.database().ref(`Logs/Students/${StudentNumber}`).orderByChild('Reason').equalTo('Green Stamp').limitToLast(1).once('value', log => {
+						var lastGreenStampTime = '';
 
-			let lastGreenStampTime = lastGreenStamp.val() ? lastGreenStamp.val()[Object.keys(lastGreenStamp.val())[0]].Time.substring(0, 10) : 'N/A';
+						if (log.val()) {
+							log.forEach(logTime => {
+								lastGreenStampTime = logTime.val().Time.substring(0, 10);
+							});
+						} else {
+							lastGreenStampTime = null;
+						}
 
-			studentList[index] = {
-				FirstName: FirstName,
-				LastName: LastName,
-				StudentNumber: StudentNumber,
-				TotalPoints: TotalPoints,
-				LastGreenStamp: lastGreenStampTime,
-			};
+						homeroomStudents[index] = {
+							FirstName: FirstName,
+							LastName: LastName,
+							StudentNumber: StudentNumber,
+							TotalPoints: TotalPoints,
+							LastGreenStamp: (lastGreenStampTime) ? lastGreenStampTime : 'N/A',
+						};
 
-			// If there are no more students
-			if (index == studentListLength) return res.status(200).send(studentList);
+						// If there are no more students
+						if (index == studentListLength) {
+							res.status(200).send(homeroomStudents);
+						}
 
-			index++;
+						index++;
+					});
+				});
+			} else {
+				returnError(res, 'No students exist in homeroom');
+			}
 		});
     } catch (error) {
 		returnError(res, error.message);
