@@ -271,7 +271,7 @@ async function returnError(res, error) {
 //? ------------------------------------
 api.get('/version', (req, res) => {
     try {
-		res.status(200).send('Version 6.7.2');
+		res.status(200).send('Version 6.7.3');
     } catch (error) {
 		console.error(error);
         res.status(400).send('Error');
@@ -453,44 +453,6 @@ api.get('/homerooms/:homeroomID/students', async (req, res) => {
 		returnError(res, error.message);
     }
 });
-
-// //? ------------------------------------
-// //?  GET RECENT POINTS
-// //? ------------------------------------
-// api.get('/points/recent', async (req, res) => {
-//     try {
-// 		const originUser = req.query.originUser;
-// 		const numberOfRecords = req.query.records;
-		
-// 		if (!originUser || !numberOfRecords) return res.status(400).send('Error');
-// 		if (!validAuth(req.headers)) return res.status(400).send('Error');
-// 		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
-		
-// 		const studentLogs = await (await firebase.database().ref(`Logs/Students/${originUser}`).limitToLast(numberOfRecords).once('value')).val();
-// 		const logItems = [];
-
-// 		studentLogs.map(log => {
-// 			const staffUsername = `${log.Staff.substring(0, 1).toUpperCase()} ${log.Staff.substring(1, 2).toUpperCase()}${log.Staff.substring(2).toLowerCase()}`;
-// 			const reason = log.Reason == 'Green Stamp' ? `${log.Reason} x${log.Points}` : log.Reason;
-
-// 			const day = log.val().Time.substring(8, 10);
-// 			const month = log.val().Time.substring(4, 7);
-// 			const shortTime = convertTime(log.val().Time.substring(16, 21));
-// 			const fullTime = `${day} ${month} - ${shortTime}`;
-
-// 			logItems.push({
-// 				Staff: staffUsername,
-// 				Reason: reason,
-// 				Time: fullTime,
-// 			});
-// 		});
-
-// 		res.status(200).send(logItems);
-//     } catch (error) {
-// 		console.log(error);
-//         res.status(400).send('Error');
-//     }
-// });
 
 //? ------------------------------------
 //?  GET RECENT POINTS DISTRIBUTION
@@ -758,3 +720,9 @@ api.post('/action/meritaward', async (req, res) => {
 // ! -----------------------------------
 // !	CUSTOM USER CLAIMS
 // ! -----------------------------------
+//TODO: 5 levels of authentication
+//? : - System Administrator
+//? : - Administrator
+//? : - Year Coordinator
+//? : - Staff
+//? : - Student
