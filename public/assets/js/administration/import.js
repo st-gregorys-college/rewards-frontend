@@ -214,6 +214,8 @@ function parseMeritContent(meritFile, sendEmail) {
   // Assign points
   for (i = 0; i < studentMerits.length; i++) {
     var StudentNumber = studentMerits[i].StudentNumber;
+    var pointMod = pointModifiers[studentMerits[i].Year - 7];
+    
     // Keep track of whether we are on the last record so we don't try to access the last record +1
     var lastRecord = 1
 
@@ -221,8 +223,6 @@ function parseMeritContent(meritFile, sendEmail) {
 
     if (studentMerits[i].StudentNumber != studentMerits[i + lastRecord].StudentNumber || lastRecord == 0) {
 
-      // Get the current student points
-      var pointMod = pointModifiers[studentMerits[i].Year - 7];
       var pointsToGive = counter * positiveMeritWorth * pointMod
 
       firebase.database().ref(`Users/Students/${StudentNumber}`).update({
