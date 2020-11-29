@@ -260,7 +260,7 @@ There are two databases for the project. One is used for production (**st-gregs-
             }
         },
         "Staff": {
-            "rbisset" {
+            "rbisset": {
                 "isAdministrator": true,
                 "lastLogon": "Sat Sep 12 9:58 AM",
             }

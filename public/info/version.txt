@@ -1,6 +1,0 @@
-data: {
-    version: "6.4.2",
-    changelog: {
-        ""
-    }
-}
