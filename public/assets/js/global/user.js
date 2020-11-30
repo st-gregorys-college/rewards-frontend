@@ -73,7 +73,7 @@ function disableUser(user) {
         try {
             if (getLocalStorageItem('temporaryUser') === null) {
                 var settings = {
-                    "url": "https://rewards.stgregs.nsw.edu.au/api/v1/account",
+                    "url": `https://rewards.stgregs.nsw.edu.au/api/v1/user/disable?originUser=${getUser()}`,
                     "method": "POST",
                     "timeout": 0,
                     "headers": {

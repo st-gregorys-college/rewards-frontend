@@ -81,7 +81,7 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 	const studentNumber = snapshot.after.val().StudentNumber;
 	const subject = snapshot.after.val().Subject || 'Not Recorded';
 	const teacherComment = snapshot.after.val().TeacherComment;
-	const firstName = snapshot.after.val().Name.split(' ')[0];
+	const firstName = snapshot.after.val().StudentName.split(' ')[0];
 
 	// Create email template
 	const mailOptions = {
@@ -136,7 +136,7 @@ exports.meritNotifications = functions.database.ref('Users/Students/{studentID}/
 	if (!meritsToGiveOut > 0 && !meritPoints <= 75) return;
 
 	const meritsList = [];
-	const lastMerit = null;
+	let lastMerit = null;
 
 	// Calculate which merits to give out
 	if ((totalAwards % 3) == 0) lastMerit = "Maroon Merit";
