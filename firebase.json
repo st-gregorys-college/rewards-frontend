@@ -7,13 +7,15 @@
 			"**/node_modules/**",
 			"**/functions/**"
 		],
-		"rewrites": [{
-			"source": "/api/v1/**", 
-			"function": "API"
-		},
-		{
-			"source": "/admin",
-			"destination": "/pages/administration"
-		}]
+		"rewrites": [
+			{
+				"source": "/api/v1/**", 
+				"function": "API"
+			},
+			{
+				"source": "/admin/",
+				"destination": "/pages/administration/index.html"
+			}
+		]
 	}
 }
