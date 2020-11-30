@@ -10,11 +10,10 @@
 		"rewrites": [{
 			"source": "/api/v1/**", 
 			"function": "API"
-		}],
-		"redirects": [{
+		},
+		{
 			"source": "/admin",
-			"destination": "/pages/administration",
-			"type": 301
+			"destination": "/pages/administration"
 		}]
 	}
 }
