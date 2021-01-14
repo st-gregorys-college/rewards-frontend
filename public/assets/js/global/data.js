@@ -25,8 +25,6 @@ function getPointModifiers() {
     pointModifiers[4] = parseInt(snapshot.val().Year11);
     pointModifiers[5] = parseInt(snapshot.val().Year12);
 
-    console.log(pointModifiers);
-
     if (window.location.href.includes('/pages/administration')) {
       loadPointModifiers();
     }

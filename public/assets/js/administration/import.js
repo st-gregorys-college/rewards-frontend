@@ -8,6 +8,14 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
+// Add previous and current year to archive year dropdown
+const currentYear = new Date().getFullYear();
+
+document.getElementById('archive-year').innerHTML += `
+  <option value="${currentYear - 1}">${currentYear - 1}</option>
+  <option value="${currentYear}">${currentYear}</option>
+`;
+
 function uploadCancelled() {
     // Refresh page in case user wants to try again
     document.location.href = './../../pages/administration/'
@@ -57,13 +65,13 @@ function confirmParse(fullImport) {
 }
 
 function parseString(parsedString, fullImport) {
-    var objectsLength = parsedString.length;
+    var objectsLength = parsedString.length - 1;
     var studentData = [];
     var databaseStudentData = [];
     var dataValid = true;
-    
+
     // Starting at 1 to exclude headings
-    for (i = 1; i < objectsLength && dataValid; i++) { 
+    for (i = 1; i < objectsLength && dataValid; i++) {
       if (parsedString[i][0].length > 2) dataValid = false
       if (parsedString[i][1].length < 4) dataValid = false
       if ((parsedString[i][2] + ' ' + parsedString[i][3]).length < 5) dataValid = false
@@ -74,50 +82,58 @@ function parseString(parsedString, fullImport) {
 
     if (dataValid && fullImport) {
 
-      // Put each student number in to databaseStudentData for local processing with no more reads.
-      firebase.database().ref('Users/Students/').once('value', students => {
-        students.forEach(student => {
-          databaseStudentData.push(student.val().StudentNumber)
-        });
-      });
+      // No year is selected 
+      if (document.getElementById("archive-year").value != "0") {
 
-      studentData.forEach(element => {
-        if (databaseStudentData.includes(element.StudentNumber)) {          
-          firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
-            YearGroup: element.YearGroup,
-            HomeRoom: element.HomeRoom,
-            Name: element.Name,
-            StudentNumber: element.StudentNumber,
-            Archived: false
+        // Put each student number in to databaseStudentData for local processing with no more reads.
+        firebase.database().ref('Users/Students/').once('value', students => {
+          students.forEach(student => {
+            databaseStudentData.push(student.val().StudentNumber)
           });
-
-          // Remove user from databaseStudentData
-          databaseStudentData.splice(databaseStudentData.indexOf(element.StudentNumber),1)
-          
-        } else {          
-          firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
-            YearGroup: element.YearGroup,
-            HomeRoom: element.HomeRoom,
-            Name: element.Name,
-            StudentNumber: element.StudentNumber,
-            Points: 0,
-            TotalPoints: 0,
-            MeritPoints: 0,
-            TotalAwards: 0,
-            [getYear()]: 0,
-            Archived: false
-          });
-          console.log(`${element.StudentNumber} has been created as a new user.`)
-        }
-      });
-
-      // Archive any students left in databaseStudentData.
-      databaseStudentData.forEach(element => {
-        firebase.database().ref(`Users/Students/${element}/`).update({
-          Archived: true
         });
-        console.log(`${element} has been archived.`)
-      });
+
+        studentData.forEach(element => {
+          if (databaseStudentData.includes(element.StudentNumber)) {          
+            firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
+              YearGroup: element.YearGroup,
+              HomeRoom: element.HomeRoom,
+              Name: element.Name,
+              StudentNumber: element.StudentNumber,
+              Archived: false
+            });
+
+            // Remove user from databaseStudentData
+            databaseStudentData.splice(databaseStudentData.indexOf(element.StudentNumber),1)
+            
+          } else {          
+            firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
+              YearGroup: element.YearGroup,
+              HomeRoom: element.HomeRoom,
+              Name: element.Name,
+              StudentNumber: element.StudentNumber,
+              Points: 0,
+              TotalPoints: 0,
+              MeritPoints: 0,
+              TotalAwards: 0,
+              [getYear()]: 0,
+              Archived: false
+            });
+            console.log(`${element.StudentNumber} has been created as a new user.`)
+          }
+        });
+
+        // Archive any students left in databaseStudentData.
+        databaseStudentData.forEach(element => {
+          firebase.database().ref(`Users/Students/${element}/`).update({
+            Archived: true,
+            YearGroup: document.getElementById('archive-year').value
+          });
+          console.log(`${element} has been archived.`)
+        });
+      } else {
+        document.getElementById('full-import-error-text').style.display = "block"
+        document.getElementById('full-import-error-text').innerHTML = "<strong>Error: Please select an archive year.</strong>";
+      }
     }
 
     if (dataValid && !fullImport) {
