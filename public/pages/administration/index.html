@@ -532,11 +532,21 @@
                             <span aria-hidden="true">&times;</span>
                         </button>
                     </div>
-                <div class="modal-body">Are you sure you want to continue? Clicking on <strongb>Import Data</strong> will update student data within the database and is <strong>not reversible</strong>.</div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="uploadCancelled()">Cancel</button>
-                        <button type="button" class="btn btn-primary" data-dismiss="modal" onclick="confirmParse()">Update Data</button>
+                <div class="modal-body">Are you sure you want to continue? Clicking on <strong>Update Data</strong> will update student data within the database and is <strong>not reversible</strong>.</br>
+                    Clicking <strong>Full Import</strong> will overwrite existing information from the CSV and archive any users that are not in the CSV.<p>
+                    <div id="full-importer-confirmation" style="display: none;"> <strong>Please type yes and click Full Import again to start the import.</strong></p>
+                        <input id="full-importer-confirmation-text" type="text" class="form-control mb-3" placeholder="yes">
+                        <select id="archive-year" class="form-control">
+                            <option value="0" selected hidden>Select Year</option>
+                        </select>
+                        <p id="full-import-error-text" style="display: none; color: red; font-size: 13px"></p>
                     </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="uploadCancelled()">Cancel</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" onclick="confirmParse(false)">Update Data</button>
+                    <button type="button" class="btn btn-danger" onclick="showFullImportConfirmation()" id="fake-full-import">Full Import</button>
+                    <button type="button" class="btn btn-danger" onclick="fullImportConfirmationChecks()" style="display: none;" id="full-import">Full Import</button>
                 </div>
             </div>
         </div>

@@ -373,38 +373,57 @@ function updatePointModifiers() {
 function generateStudentsWithIncorrectPoints() {
 
     // Get all students from the database
-    firebase.database().ref('Users/Students/').once('value', students => {
+	firebase.database().ref('Users/Students/').once('value', students => {
 
-        let numberOfStudentsWithIncorrectPoints = 0;
+		let numberOfStudentsWithIncorrectPoints = 0;
 
-        // Use the snapshot of all students and iterate through them
-        students.forEach(student => {
-            let totalLogPoints = 0;
-            let totalProfilePoints = student.val().TotalPoints;
+		// Use the snapshot of all students and iterate through them
+		students.forEach(student => {
+			let totalLogPoints = 0;
+			let totalProfilePoints = student.val().TotalPoints;
 
-            // Get a list of the students logs information
-            firebase.database().ref(`Logs/Students/${student.val().StudentNumber}`).once('value', logs => {
+			// Get a list of the students logs information
+			firebase.database().ref(`Logs/Students/${student.val().StudentNumber}`).once('value', logs => {
 
-                // Iterate through the students logs and tally a total
-                logs.forEach(log => {
-                    totalLogPoints += parseInt(log.val().Points);
-                });
+				// Iterate through the students logs and tally a total
+				logs.forEach(log => {
+					totalLogPoints += parseInt(log.val().Points);
+				});
 
-                if (totalLogPoints != totalProfilePoints) {
-                    console.log(numberOfStudentsWithIncorrectPoints + '. --  ' + student.val().Name + ' has ' + student.val().TotalPoints + ' profile points and ' + totalLogPoints + ' log points.');
-                    numberOfStudentsWithIncorrectPoints++;
+				if (totalLogPoints != totalProfilePoints) {
+					console.log(numberOfStudentsWithIncorrectPoints + '. --  ' + student.val().Name + ' has ' + student.val().TotalPoints + ' profile points and ' + totalLogPoints + ' log points.');
+					numberOfStudentsWithIncorrectPoints++;
 
-                    var pointsToGive = totalLogPoints - student.val().TotalPoints
+					var pointsToGive = totalLogPoints - student.val().TotalPoints
 
-                    firebase.database().ref(`Users/Students/${student.val().StudentNumber}`).update({
-                        Points: firebase.database.ServerValue.increment(pointsToGive),
-                        TotalPoints: firebase.database.ServerValue.increment(pointsToGive),
-                        [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
-                    });
+					firebase.database().ref(`Users/Students/${student.val().StudentNumber}`).update({
+						Points: firebase.database.ServerValue.increment(pointsToGive),
+						TotalPoints: firebase.database.ServerValue.increment(pointsToGive),
+						[getYear()]: firebase.database.ServerValue.increment(pointsToGive)
+					});
 
-                    console.log(`${pointsToGive} points given to ${student.val().Name}`)
-                }
-            });
-        });
-    });
+					console.log(`${pointsToGive} points given to ${student.val().Name}`)
+				}
+			});
+		});
+	});
+}
+
+function showFullImportConfirmation() {
+    document.getElementById('full-importer-confirmation').style.display = "block";
+    document.getElementById('fake-full-import').style.display = "none";
+    document.getElementById('full-import').style.display = "block";
+}
+
+function fullImportConfirmationChecks() {
+    if (document.getElementById('full-importer-confirmation-text').value == 'yes'){
+        confirmParse(true)
+        console.log("Completed.")
+        //Hide the modal
+        //$('#exampleModalCenter').modal('hide');
+    } else {
+        document.getElementById('full-import-error-text').style.display = "block"
+        document.getElementById('full-import-error-text').innerHTML = "<strong>Error: Please enter yes to confirm.</strong>"
+        console.log(document.getElementById('full-importer-confirmation-text').value)
+    }
 }
