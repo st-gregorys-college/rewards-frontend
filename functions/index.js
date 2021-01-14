@@ -144,7 +144,7 @@ exports.meritNotifications = functions.database.ref('Users/Students/{studentID}/
 	if ((totalAwards % 3) == 2) lastMerit = "White Merit";
 
 	// Determine merits to give out
-	for (let i = 1; i <= numberOfMeritsToGiveOut; i++) {
+	for (let i = 1; i <= meritsToGiveOut; i++) {
 		if (lastMerit == 'Blue Merit')
 			return meritsList.push('White Merit'), lastMerit = 'White Merit';
 
@@ -388,12 +388,12 @@ api.post('/user/time', async (req, res) => {
 		if (!validAuth(req.headers)) return returnError(res, 'Authentication Failed');
 		if (! await validUser(req.headers, originUser)) returnError(res, 'Authentication Mismatch');
 		
-		if (!isStudent(originUser))
-			return firebase.database().ref(`Users/Staff/${originUser}`).update({ lastLogon: time }),
+		if (isStudent(originUser))
+			return firebase.database().ref(`Users/Student/${originUser}`).update({ lastLogon: time }),
 			res.status(200).send('Success');
 
-		if (isStudent(originUser))
-			return firebase.database().ref(`Users/Students/${originUser}`).update({ lastLogon: time }),
+		if (!isStudent(originUser))
+			return firebase.database().ref(`Users/Staff/${originUser}`).update({ lastLogon: time }),
 			res.status(200).send('Success');
     } catch (error) {
 		returnError(res, error.message);

@@ -4,7 +4,7 @@
 //!  St Gregory's College Rewards System
 //!
 //!  Developed by Cooper Beltrami and Robert Bisset
-//!  Copyright (c) 2020 Cooper Beltrami & Robert Bisset. All Rights Reserved
+//!  Copyright (c) 2020-2021 Cooper Beltrami & Robert Bisset. All Rights Reserved
 //!
 //!  ------------------------------------------------------------------------------------------
 
@@ -223,7 +223,7 @@ function parseMeritContent(meritFile, sendEmail) {
 
     if (studentMerits[i].StudentNumber != studentMerits[i + lastRecord].StudentNumber || lastRecord == 0) {
 
-      var pointsToGive = counter * positiveMeritWorth * pointMod
+      var pointsToGive = counter * positiveMeritValue * pointMod
 
       firebase.database().ref(`Users/Students/${StudentNumber}`).update({
         Points: firebase.database.ServerValue.increment(pointsToGive),
@@ -245,8 +245,8 @@ function parseMeritContent(meritFile, sendEmail) {
       Reason: "Positive Merit",
       TeacherComment: studentMerits[i].TeacherMessage,
       Subject: studentMerits[i].Subject,
-      Time: getDate(),
-      Points: positiveMeritWorth * pointMod,
+      Time: getTime(),
+      Points: positiveMeritValue * pointMod,
       Staff: teacherCode,
       StudentName: studentMerits[i].Name,
       StudentNumber: studentMerits[i].StudentNumber,
@@ -257,8 +257,8 @@ function parseMeritContent(meritFile, sendEmail) {
       Reason: "Positive Merit",
       TeacherComment: studentMerits[i].TeacherMessage,
       Subject: studentMerits[i].Subject,
-      Time: getDate(),
-      Points: positiveMeritWorth * pointMod,
+      Time: getTime(),
+      Points: positiveMeritValue * pointMod,
       Staff: teacherCode,
       StudentName: studentMerits[i].Name,
       StudentNumber: studentMerits[i].StudentNumber,
@@ -268,8 +268,8 @@ function parseMeritContent(meritFile, sendEmail) {
   }
   
   firebase.database().ref(`Logs/Positive_Merits_Imports/`).push({
-    Time: getDate(),
-    PositiveMeritWorth: positiveMeritWorth,
+    Time: getTime(),
+    positiveMeritValue: positiveMeritValue,
     NumberOfMerits: studentMerits.length,
     Staff: getUserName(),
   });
@@ -383,14 +383,14 @@ function parseBulkRewardsContent(csvFile) {
 
         firebase.database().ref(`Logs/Students/${studentMerits[i].StudentNumber}`).push({
           Reason: studentMerits[i].Reason,
-          Time: getDate(),
+          Time: getTime(),
           Points: studentMerits[i].Points,
           Staff: studentMerits[i].Teacher,
         });
 
         firebase.database().ref(`Logs/Staff/${studentMerits[i].Teacher}`).push({
           Reason: studentMerits[i].Reason,
-          Time: getDate(),
+          Time: getTime(),
           Points: studentMerits[i].Points,
           Student: studentName,
           StudentNumber: studentMerits[i].StudentNumber,

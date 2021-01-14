@@ -4,7 +4,7 @@
 //!  St Gregory's College Rewards System
 //!
 //!  Developed by Cooper Beltrami and Robert Bisset
-//!  Copyright (c) 2020 Cooper Beltrami & Robert Bisset. All Rights Reserved
+//!  Copyright (c) 2020-2021 Cooper Beltrami & Robert Bisset. All Rights Reserved
 //!
 //!  ------------------------------------------------------------------------------------------
 
@@ -22,29 +22,29 @@ function checkAuthentication() {
                 firebase.database().ref(`Users/Students/${getUser()}/disabled`).on('value', user => {
                     if (user.val() == null) {
                         
-                        if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
+                        if (document.title == 'St Greg\'s Rewards - Dashboard') {
                             enableTotalsButton();
                             getStudentFromURL(window.location.href);
                             changeStageChallengeDropdown();
                             enableNotifications();
                             lastLoginTime();
                     
-                        } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
+                        } else if (document.title == 'St Greg\'s Rewards - Rewards') {
                             showRedeemButtons();
 
-                        } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
+                        } else if (document.title == 'St Greg\'s Rewards - Administration') {
                             writeAuditLog(`User tried to access administration page`, getUser());
                             disableUser(getUser());
                     
-                        } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
+                        } else if (document.title == 'St Greg\'s Rewards - Green Stamps') {
                             writeAuditLog(`User tried to access green stamps page`, getUser());
                             disableUser(getUser());
                     
-                        } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
+                        } else if (document.title == 'St Greg\'s Rewards - Year Coordinator') {
                             writeAuditLog(`User tried to access year coordinator page`, getUser());
                             disableUser(getUser());
 
-                        } else if (getWindowTitle() == 'St Greg\'s Rewards - Profile') {
+                        } else if (document.title == 'St Greg\'s Rewards - Profile') {
 
                         }
 
@@ -71,26 +71,26 @@ function checkAuthentication() {
                             
                             + document.getElementById('dropdown-menu').innerHTML;
                         
-                        if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
+                        if (document.title == 'St Greg\'s Rewards - Dashboard') {
                             getStudentFromURL(window.location.href);
                             showElement('searchInterface');
                             loadSearchInterface();
                             loadDropdownItems();
                             getPointModifiers()
                     
-                        } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
+                        } else if (document.title == 'St Greg\'s Rewards - Rewards') {
                             
-                        } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
+                        } else if (document.title == 'St Greg\'s Rewards - Administration') {
                             getRewards();
                             getAllStudents();
                             getAllStaff();
                             getPointModifiers();
                             loadPointModifiers();
                     
-                        } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
+                        } else if (document.title == 'St Greg\'s Rewards - Green Stamps') {
                             getPointModifiers()
                             
-                        } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
+                        } else if (document.title == 'St Greg\'s Rewards - Year Coordinator') {
                             getStudents();
 
                         }
@@ -116,24 +116,24 @@ function checkAuthentication() {
                             isYearCoordinator = true;
                             userYearGroup = user.val().YearCoordinator;
 
-                            if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
+                            if (document.title == 'St Greg\'s Rewards - Dashboard') {
                                 getStudentFromURL(window.location.href);
                                 showElement('searchInterface');
                                 loadSearchInterface();
                                 loadDropdownItems();
                                 getPointModifiers()
                         
-                            } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
+                            } else if (document.title == 'St Greg\'s Rewards - Rewards') {
                                 
-                            } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
+                            } else if (document.title == 'St Greg\'s Rewards - Administration') {
                                 if (isAdmin == false) {
                                     redirectUser('./');
                                 }
                         
-                            } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
+                            } else if (document.title == 'St Greg\'s Rewards - Green Stamps') {
                                 getPointModifiers()
                         
-                            } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
+                            } else if (document.title == 'St Greg\'s Rewards - Year Coordinator') {
                                 if (isYearCoordinator == false) {
                                     redirectUser('./');
                                 }
@@ -148,24 +148,24 @@ function checkAuthentication() {
                             hideElement('yearcoordinator-link');
                             isYearCoordinator = false;
 
-                            if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
+                            if (document.title == 'St Greg\'s Rewards - Dashboard') {
                                 getStudentFromURL(window.location.href);
                                 showElement('searchInterface');
                                 loadSearchInterface();
                                 loadDropdownItems('reasonDropdownMenu');
                                 getPointModifiers()
                         
-                            } else if (getWindowTitle() == 'St Greg\'s Rewards - Rewards') {
+                            } else if (document.title == 'St Greg\'s Rewards - Rewards') {
                                 
-                            } else if (getWindowTitle() == 'St Greg\'s Rewards - Administration') {
+                            } else if (document.title == 'St Greg\'s Rewards - Administration') {
                                 if (isAdmin == false) {
                                     redirectUser('./');
                                 }
                         
-                            } else if (getWindowTitle() == 'St Greg\'s Rewards - Green Stamps') {
+                            } else if (document.title == 'St Greg\'s Rewards - Green Stamps') {
                                 getPointModifiers()
                         
-                            } else if (getWindowTitle() == 'St Greg\'s Rewards - Year Coordinator') {
+                            } else if (document.title == 'St Greg\'s Rewards - Year Coordinator') {
                                 if (isYearCoordinator == false) {
                                     redirectUser('./');
                                 }
@@ -182,13 +182,13 @@ function checkAuthentication() {
             }
 
             // Functions to be run at load
-            if (getWindowTitle() == 'St Greg\'s Rewards - Dashboard') {
+            if (document.title == 'St Greg\'s Rewards - Dashboard') {
                 loadItemLists();
                 populateTopTen();
                 getYearGroupTotals();
                 getRecentPoints();
                 
-            } else if (getWindowTitle() == 'St Greg\'s Rewards - Profile') {
+            } else if (document.title == 'St Greg\'s Rewards - Profile') {
                 loadUserName();
                 getUserProfile();
             }

@@ -12,6 +12,3 @@ node_modules/
 # dotenv environment variables file
 .env
 .env.test
-
-# Remove ServiceAccount.json
-/functions/serviceAccount.json

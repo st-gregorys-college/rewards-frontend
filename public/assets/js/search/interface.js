@@ -4,7 +4,7 @@
 //!  St Gregory's College Rewards System
 //!
 //!  Developed by Cooper Beltrami and Robert Bisset
-//!  Copyright (c) 2020 Cooper Beltrami & Robert Bisset. All Rights Reserved
+//!  Copyright (c) 2020-2021 Cooper Beltrami & Robert Bisset. All Rights Reserved
 //!
 //!  ------------------------------------------------------------------------------------------
 
@@ -174,7 +174,7 @@ function saveMultiStudents() {
         Staff: getUser(),
         Student: studentName,
         Points: points,
-        Time: getDate(),
+        Time: getTime(),
         Reason: selectedReason,
         StudentNumber: studentNumber
     };

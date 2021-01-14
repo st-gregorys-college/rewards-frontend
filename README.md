@@ -197,7 +197,7 @@ There are two databases for the project. One is used for production (**st-gregs-
         "Positive_Merit_Imports": {
             "-MGb8Gv3g-3jYrJmwZik": {
                 "NumberOfMerits": 166,
-                "PositiveMeritWorth": 3,
+                "positiveMeritValue": 3,
                 "Staff": "Robert Bisset",
                 "Time": "Mon Sep 07 2020 15:58:40",
             }

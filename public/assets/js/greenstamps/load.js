@@ -4,7 +4,7 @@
 //!  St Gregory's College Rewards System
 //!
 //!  Developed by Cooper Beltrami and Robert Bisset
-//!  Copyright (c) 2020 Cooper Beltrami & Robert Bisset. All Rights Reserved
+//!  Copyright (c) 2020-2021 Cooper Beltrami & Robert Bisset. All Rights Reserved
 //!
 //!  ------------------------------------------------------------------------------------------
 
@@ -156,7 +156,7 @@ function saveChanges(homeroomStudents) {
             studentList[i] = {StudentNumber: studentNumber, Points: pointsValue};
         }
 
-        const currentTime = getDate();
+        const currentTime = getTime();
         
         studentList.forEach(element => {
             firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {

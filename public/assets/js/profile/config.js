@@ -4,7 +4,7 @@
 //!  St Gregory's College Rewards System
 //!
 //!  Developed by Cooper Beltrami and Robert Bisset
-//!  Copyright (c) 2020 Cooper Beltrami & Robert Bisset. All Rights Reserved
+//!  Copyright (c) 2020-2021 Cooper Beltrami & Robert Bisset. All Rights Reserved
 //!
 //!  ------------------------------------------------------------------------------------------
 
@@ -25,7 +25,7 @@ function getUserProfile() {
 
                 // Sort each log item depending on their the reason points
                 if (logReason == 'Positive Merit') {
-                    positiveMeritTotal += positiveMeritWorth;
+                    positiveMeritTotal += positiveMeritValue;
 
                 } else if (logReason == 'Green Stamp') {
                     greenStampTotal += parseInt(log.val().Points);
@@ -64,7 +64,7 @@ function getUserProfile() {
 
                 // Sort each log item depending on their the reason points
                 if (logReason == 'Positive Merit') {
-                    positiveMeritTotal += positiveMeritWorth;
+                    positiveMeritTotal += positiveMeritValue;
 
                 } else if (logReason == 'Green Stamp') {
                     greenStampTotal += parseInt(log.val().Points);

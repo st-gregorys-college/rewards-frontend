@@ -4,7 +4,7 @@
 //!  St Gregory's College Rewards System
 //!
 //!  Developed by Cooper Beltrami and Robert Bisset
-//!  Copyright (c) 2020 Cooper Beltrami & Robert Bisset. All Rights Reserved
+//!  Copyright (c) 2020-2021 Cooper Beltrami & Robert Bisset. All Rights Reserved
 //!
 //!  ------------------------------------------------------------------------------------------ 
 
@@ -65,12 +65,11 @@ function writeAuditLog(message, user) {
 }
 
 function lastLoginTime() {
-    const currentTime = `${getDate().substring(0, 10)} ${convertTime(getDate().substring(16, 21))}`;
     const uid = firebase.auth().currentUser.uid;
 
     if (getLocalStorageItem('temporaryUser') === null) {
         var settings = {
-            "url": `https://rewards.stgregs.nsw.edu.au/api/v1/user/time/?originUser=${getUser()}&time=${currentTime}`,
+            "url": `https://rewards.stgregs.nsw.edu.au/api/v1/user/time/?originUser=${getUser()}&time=${getTime()}`,
             "method": "POST",
             "timeout": 0,
             "headers": {

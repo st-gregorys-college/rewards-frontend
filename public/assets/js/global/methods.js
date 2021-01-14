@@ -4,7 +4,7 @@
 //!  St Gregory's College Rewards System
 //!
 //!  Developed by Cooper Beltrami and Robert Bisset
-//!  Copyright (c) 2020 Cooper Beltrami & Robert Bisset. All Rights Reserved
+//!  Copyright (c) 2020-2021 Cooper Beltrami & Robert Bisset. All Rights Reserved
 //!
 //!  ------------------------------------------------------------------------------------------
 
@@ -36,10 +36,6 @@ function getLocalStorageItem(key) {
     return window.localStorage.getItem(key)
 }
 
-function getWindowTitle() {
-    return document.title;
-}
-
 function setElementAttribute(elementID, key, value) {
     document.getElementById(elementID).setAttribute(key, value);
 }
@@ -53,15 +49,41 @@ function refreshPage() {
 }
 
 function convertTime(time) {
-    // Check correct time format and split into components
     time = time.toString().match(/^([01]\d|2[0-3])(:)([0-5]\d)(:[0-5]\d)?$/) || [time];
   
     if (time.length > 1) {
-      time = time.slice(1);  // Remove full string match value
+      time = time.slice(1);
       
-      time[5] = + time[0] < 12 ? ' AM' : ' PM'; // Set AM/PM
-      time[0] = + time[0] % 12 || 12; // Adjust hours
+      time[5] = + time[0] < 12 ? ' AM' : ' PM';
+      time[0] = + time[0] % 12 || 12;
     }
     
-    return time.join (''); // return adjusted time or original string
-  }
+    return time.join('');
+}
+
+async function userType() {
+	const { claims: userClaims } = await firebase.auth().currentUser.getIdTokenResult();
+	const userAuthLevels = ['student', 'staff', 'admin', 'sysadmin', 'yearco', 'studsvcs'];
+
+	userAuthLevels.forEach(authLevel => {
+		// return the type of user
+	});
+}
+
+async function isStudent() {
+	const tokenResult = await firebase.auth().currentUser.getIdTokenResult();
+
+	console.log(tokenResult.claims.student);
+}
+
+function isStaff() {
+	
+}
+
+function isAdmin() {
+	
+}
+
+function isSysAdmin() {
+	
+}

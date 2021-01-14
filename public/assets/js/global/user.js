@@ -4,16 +4,17 @@
 //!  St Gregory's College Rewards System
 //!
 //!  Developed by Cooper Beltrami and Robert Bisset
-//!  Copyright (c) 2020 Cooper Beltrami & Robert Bisset. All Rights Reserved
+//!  Copyright (c) 2020-2021 Cooper Beltrami & Robert Bisset. All Rights Reserved
 //!
 //!  ------------------------------------------------------------------------------------------
 
+//TODO: Remove this function
 function redirectUser(destination) {
     window.location.href = destination;
 }
 
 function getUser() {
-    var username = firebase.auth().currentUser.email;
+    const username = firebase.auth().currentUser.email;
 
     if (getLocalStorageItem('temporaryUser')) {
         if (!isUserStudent(username)) {
