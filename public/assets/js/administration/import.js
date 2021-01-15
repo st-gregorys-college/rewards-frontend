@@ -280,7 +280,7 @@ function parseMeritContent(meritFile, sendEmail) {
       Emailed: sendEmail
     });
 
-    firebase.database().ref(`Logs/Positive_Merits/${teacherCode}`).push({
+    firebase.database().ref(`Logs/PositiveMerits/${teacherCode}`).push({
       Reason: "Positive Merit",
       TeacherComment: studentMerits[i].TeacherMessage,
       Subject: studentMerits[i].Subject,
@@ -294,7 +294,7 @@ function parseMeritContent(meritFile, sendEmail) {
 
   }
   
-  firebase.database().ref(`Logs/Positive_Merits_Imports/`).push({
+  firebase.database().ref(`Logs/PositiveMeritImports/`).push({
     Time: getTime(),
     positiveMeritValue: positiveMeritValue,
     NumberOfMerits: studentMerits.length,

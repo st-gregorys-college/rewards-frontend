@@ -480,7 +480,7 @@ function loadStudentProfile(id) {
         var awardedTime = document.getElementById(id.substring(0, 15) + 'Time').getAttribute('fulltime');
 
         // Get a list of the students who received green stamps
-        firebase.database().ref(`Logs/Greenstamps/${getUser()}`).orderByChild('Time').equalTo(awardedTime).once('value', logs => {
+        firebase.database().ref(`Logs/GreenStamps/${getUser()}`).orderByChild('Time').equalTo(awardedTime).once('value', logs => {
             
             // Clear existing values
             writeToElement('homeroom-points-list', '');

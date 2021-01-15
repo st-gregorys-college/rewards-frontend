@@ -199,7 +199,7 @@ function writeLog(logData, greenStamps) {
                 Staff: logData.Staff
             });
     
-            firebase.database().ref(`Logs/Greenstamps/${getUser()}`).push({
+            firebase.database().ref(`Logs/GreenStamps/${getUser()}`).push({
                 Reason: logData.Reason,
                 Time: logData.Time,
                 Points: logData.Points,

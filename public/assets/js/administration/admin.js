@@ -314,7 +314,7 @@ function queryStaffLogs(user) {
 
         // Query all logs created by staff member
         firebase.database().ref(`Logs/Staff/${user}`).once('value', logs => {
-            firebase.database().ref(`Logs/Positive_Merits/${user}`).once('value', positiveMerits => {
+            firebase.database().ref(`Logs/PositiveMerits/${user}`).once('value', positiveMerits => {
                 if (positiveMerits.val()) {
                     positiveMerits.forEach(positiveMerit => {
                         document.getElementById('staffLogs-positivemerits-list').innerHTML += 
@@ -426,4 +426,59 @@ function fullImportConfirmationChecks() {
         document.getElementById('full-import-error-text').innerHTML = "<strong>Error: Please enter yes to confirm.</strong>"
         console.log(document.getElementById('full-importer-confirmation-text').value)
     }
+}
+
+async function testing() {
+	const students = await firebase.database().ref('/Users/Students/').once('value');
+
+	const convertTime12to24 = (time12h) => {
+		const [time, modifier] = time12h.split(' ');
+		let [hours, minutes] = time.split(':');
+	  
+		if (hours === '12') {
+		  hours = '00';
+		}
+	  
+		if (modifier === 'PM') {
+		  hours = parseInt(hours, 10) + 12;
+		}
+	  
+		return `${hours}:${minutes}`;
+	}
+
+	function epoch (date) {
+		return Date.parse(date)
+	}
+
+	students.forEach(user => {
+		const student = user.val();
+
+		if (!student.lastLogon) return;
+
+		const hour24time = convertTime12to24(student.lastLogon.substring(11));
+
+        // Mon Jun 08 2020 16:47:00 GMT+11
+		const timestamp = epoch(student.lastLogon.substring(0, 10) + ` 2020 ${hour24time} GMT+11`)
+
+		const updatedStudent = {
+			FCMToken: student.fcmToken || null,
+			HomeRoom: student.HomeRoom,
+			LastLogin: timestamp,
+			MeritPoints: student.MeritPoints,
+			Name: student.Name,
+			Points: student.Points,
+			StudentNumber: student.StudentNumber,
+			TotalAwards: student.TotalAwards,
+			TotalPoints: student.TotalPoints,
+			YearGroup: student.YearGroup,
+			ProfileURL: student.profileUrl,
+			YearPoints: {
+				2020: student["2020"],
+			}
+		};
+
+		console.log(updatedStudent.Name, updatedStudent.LastLogin);
+
+		firebase.database().ref(`/Users/Students/${student.StudentNumber}/`).set(updatedStudent);
+	});
 }

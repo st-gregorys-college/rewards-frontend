@@ -104,7 +104,7 @@ function loadPointModifiers() {
 
 // Populate the last date that the positive merit were imported.
 function writeLastImportDate(){
-    firebase.database().ref('/Logs/Positive_Merits_Imports').limitToLast(1).once('value', snapshot => {
+    firebase.database().ref('/Logs/PositiveMeritImports').limitToLast(1).once('value', snapshot => {
         writeToElement("last-import-positive-merits-date", "Last imported by " + snapshot.val()[Object.keys(snapshot.val())].Staff + " at "+ snapshot.val()[Object.keys(snapshot.val())].Time)
     });
 }
