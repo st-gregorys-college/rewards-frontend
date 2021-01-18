@@ -23,6 +23,14 @@ function checkAuthentication() {
                     if (user.val() == null) {
                         
                         if (document.title == 'St Greg\'s Rewards - Dashboard') {
+                            //! TEMP --------------------------------------------------------
+                            const adminUsers = ['administrator', 'rbisset', 'training05'];
+
+                            if (!getUser().includes(adminUsers)) {
+                                return firebase.auth().signOut();
+                            }
+                            //! TEMP --------------------------------------------------------
+
                             enableTotalsButton();
                             getStudentFromURL(window.location.href);
                             changeStageChallengeDropdown();
