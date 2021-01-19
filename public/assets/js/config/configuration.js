@@ -8,15 +8,14 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
-// Define database's
-const developmentDatabase = "https://st-gregs-rewards-production-b8e0c.firebaseio.com/";
-const productionDatabase = "https://st-gregs-rewards-production.firebaseio.com";
+const DEV_DATABASE = "https://st-gregs-rewards-production-b8e0c.firebaseio.com/";
+const API_URL = 'https://rewards.stgregs.nsw.edu.au/api/v1';
+const USER_AUTH_LEVELS = ['staff', 'sysadmin', 'admin', 'yearco', 'studsvcs', 'student', 'disabled'];
 
-// Firebase Config
-var config = {
+let FIREBASE_CONFIG = {
     apiKey: "AIzaSyAWw_in9JRmkqYfIbyfuGoRZT6eAMx0r4k",
     authDomain: "st-gregs-rewards-production.firebaseapp.com",
-    databaseURL: '',
+    databaseURL: 'https://st-gregs-rewards-production.firebaseio.com',
     projectId: "st-gregs-rewards-production",
     storageBucket: "st-gregs-rewards-production.appspot.com",
     messagingSenderId: "444363101866",
@@ -24,54 +23,67 @@ var config = {
     measurementId: "G-000E8GS66L"
 };
 
-// Change which database is used for local development copy
-if (window.location.href.includes('http://localhost') || window.location.href.includes('http://127.0.0.1')) {
-    config.databaseURL = developmentDatabase
+if (['localhost', '127.0.0.1'].includes(window.location.hostname)) {
+    FIREBASE_CONFIG.databaseURL = DEV_DATABASE;
+    console.log('%c LOCAL TESTING ENVIRONMENT ACTIVE!', 'color: orange; font-size: 16px;');
 } else {
-    config.databaseURL = productionDatabase
+    console.log('%c This action has been logged!.', 'color: red; font-size: 16px;');
 }
 
-firebase.initializeApp(config);
+firebase.initializeApp(FIREBASE_CONFIG);
 firebase.analytics();
 
-console.log('%c Using Inspect Element and trying to reverse engineer our code will be logged! Trying to access forbidden pages will disable your account.', 'font-size: 18px; color: red; font-weight: 600;');
+async function enablePushNotifications() {
+    if (!isMobile()) {
+        await firebase.messaging().requestPermission();
+        const token = await firebase.messaging().getToken();
 
-window.oncontextmenu = function () {
-    if (isUserStudent(getUser())) {
-        writeAuditLog(`User tried to access Developer Tools`, getUser());
+        postRequest(`/user/token?originUser=${getUser()}&token=${token}`);
     }
 }
 
-document.onkeydown = function (e) {
-     if (window.event.keyCode == 123 || e.button == 2 && isUserStudent(getUser())) {
-        writeAuditLog(`User tried to access Developer Tools`, getUser());
-     }
+firebase.messaging().onMessage(payload => {
+    console.log(payload);
+
+    writeToElement('exampleModalLongTitle', 'You Received Points!');
+    writeToElement('modalText', `${payload.notification.body}`);
+    showElement('modalOkayButton');
+  
+    clickElement('displayModalButton');
+});
+
+function isMobile() {
+    return isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 }
 
-//! DON'T TOUCH THIS, THIS IS TEMP AND WILL BE IMPLEMENTED PROPERLY LATER.
-function userPresence() {
-    // since I can connect from multiple devices or browser tabs, we store each connection instance separately
-    // any time that connectionsRef's value is null (i.e. has no children) I am offline
-    var myConnectionsRef = firebase.database().ref(`Users/Staff/${getUser()}`);
+function postRequest(path) {
+    const uid = firebase.auth().currentUser.uid;
+    const url = API_URL + path;
 
-    // stores the timestamp of my last disconnect (the last time I was seen online)
-    var lastOnlineRef = firebase.database().ref(`Users/Staff/${getUser()}/lastOnline`);
+    axios({
+        method: 'POST',
+        url: url,
+        headers: {
+          Authorization: 'Bearer ' + uid
+        }
+    });
+}
 
-    var connectedRef = firebase.database().ref('.info/connected');
-    connectedRef.on('value', function(snap) {
-    if (snap.val() === true) {
-        // We're connected (or reconnected)! Do anything here that should happen only if online (or on reconnect)
-        var con = myConnectionsRef.push();
+function setFooter() {
+    const remoteConfig = firebase.remoteConfig();
 
-        // When I disconnect, remove this device
-        con.onDisconnect().remove();
+    remoteConfig.settings = {
+        minimumFetchIntervalMillis: 60000
+    };
 
-        // Add this device to my connections list
-        // this value could contain info about the device or a timestamp too
-        con.set(true);
+    remoteConfig.defaultConfig = ({
+        'version': 'Developed By Cooper Beltrami & Robert Bisset © 2020. All Rights Reserved'
+    });
 
-        // When I disconnect, update the last time I was seen online
-        lastOnlineRef.onDisconnect().set(firebase.database.ServerValue.TIMESTAMP);
-    }
+    remoteConfig.fetchAndActivate().then(() => {
+        const footer = document.getElementById('footer');
+
+        footer.innerHTML = `
+            <div class="footer truncate" style="color: white">${remoteConfig.getString('version')}</div>`;
     });
 }
