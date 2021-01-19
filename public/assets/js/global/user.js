@@ -92,7 +92,7 @@ function disableUser(user) {
 
                     console.log(response);
 
-                    window.location.href = '/login/';
+                    window.location.href = './../../pages/login/';
                 });
             }
         } catch (error) {

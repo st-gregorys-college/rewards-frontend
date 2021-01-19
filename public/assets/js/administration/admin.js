@@ -428,57 +428,57 @@ function fullImportConfirmationChecks() {
     }
 }
 
-// async function testing() {
-// 	const students = await firebase.database().ref('/Users/Students/').once('value');
+async function testing() {
+	const students = await firebase.database().ref('/Users/Students/').once('value');
 
-// 	const convertTime12to24 = (time12h) => {
-// 		const [time, modifier] = time12h.split(' ');
-// 		let [hours, minutes] = time.split(':');
+	const convertTime12to24 = (time12h) => {
+		const [time, modifier] = time12h.split(' ');
+		let [hours, minutes] = time.split(':');
 	  
-// 		if (hours === '12') {
-// 		  hours = '00';
-// 		}
+		if (hours === '12') {
+		  hours = '00';
+		}
 	  
-// 		if (modifier === 'PM') {
-// 		  hours = parseInt(hours, 10) + 12;
-// 		}
+		if (modifier === 'PM') {
+		  hours = parseInt(hours, 10) + 12;
+		}
 	  
-// 		return `${hours}:${minutes}`;
-// 	}
+		return `${hours}:${minutes}`;
+	}
 
-// 	function epoch (date) {
-// 		return Date.parse(date)
-// 	}
+	function epoch (date) {
+		return Date.parse(date)
+	}
 
-// 	students.forEach(user => {
-// 		const student = user.val();
+	students.forEach(user => {
+		const student = user.val();
 
-// 		if (!student.lastLogon) return;
+		if (!student.lastLogon) return;
 
-// 		const hour24time = convertTime12to24(student.lastLogon.substring(11));
+		const hour24time = convertTime12to24(student.lastLogon.substring(11));
 
-//         // Mon Jun 08 2020 16:47:00 GMT+11
-// 		const timestamp = epoch(student.lastLogon.substring(0, 10) + ` 2020 ${hour24time} GMT+11`)
+        // Mon Jun 08 2020 16:47:00 GMT+11
+		const timestamp = epoch(student.lastLogon.substring(0, 10) + ` 2020 ${hour24time} GMT+11`)
 
-// 		const updatedStudent = {
-// 			FCMToken: student.fcmToken || null,
-// 			HomeRoom: student.HomeRoom,
-// 			LastLogin: timestamp,
-// 			MeritPoints: student.MeritPoints,
-// 			Name: student.Name,
-// 			Points: student.Points,
-// 			StudentNumber: student.StudentNumber,
-// 			TotalAwards: student.TotalAwards,
-// 			TotalPoints: student.TotalPoints,
-// 			YearGroup: student.YearGroup,
-// 			ProfileURL: student.profileUrl,
-// 			YearPoints: {
-// 				2020: student["2020"],
-// 			}
-// 		};
+		const updatedStudent = {
+			FCMToken: student.fcmToken || null,
+			HomeRoom: student.HomeRoom,
+			LastLogin: timestamp,
+			MeritPoints: student.MeritPoints,
+			Name: student.Name,
+			Points: student.Points,
+			StudentNumber: student.StudentNumber,
+			TotalAwards: student.TotalAwards,
+			TotalPoints: student.TotalPoints,
+			YearGroup: student.YearGroup,
+			ProfileURL: student.profileUrl,
+			YearPoints: {
+				2020: student["2020"],
+			}
+		};
 
-// 		console.log(updatedStudent.Name, updatedStudent.LastLogin);
+		console.log(updatedStudent.Name, updatedStudent.LastLogin);
 
-// 		firebase.database().ref(`/Users/Students/${student.StudentNumber}/`).set(updatedStudent);
-// 	});
-// }
+		firebase.database().ref(`/Users/Students/${student.StudentNumber}/`).set(updatedStudent);
+	});
+}

@@ -413,7 +413,7 @@ function loadStudentProfile(id) {
             var NameLine = `${snapshot.val().Name} (${snapshot.val().StudentNumber})`;
             var Notifications = `<strong>Notifications: </strong>${(snapshot.val().fcmToken) ? 'Enabled' : 'Disabled'}`;
             var YearGroup = `<strong>Year: </strong> ${snapshot.val().YearGroup}`;
-            var ProfilePicture = (snapshot.val().profileUrl) ? snapshot.val().profileUrl : '/assets/img/user.png';
+            var ProfilePicture = (snapshot.val().profileUrl) ? snapshot.val().profileUrl : '../../assets/img/user.png';
             var LastLogon = (snapshot.val().lastLogon) ? `<strong>Logon: </strong>${snapshot.val().lastLogon}` : '<strong>Logon: </strong>No Prior Logins';
     
             // Get snapshot of the user's logs

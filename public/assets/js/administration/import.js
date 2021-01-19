@@ -18,7 +18,7 @@ document.getElementById('archive-year').innerHTML += `
 
 function uploadCancelled() {
     // Refresh page in case user wants to try again
-    document.location.href = '/administration/'
+    document.location.href = './../../pages/administration/'
 }
   
 function readFile() {

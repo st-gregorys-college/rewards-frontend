@@ -13,8 +13,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <!-- Meta Images -->
-        <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-        <link type="image/png" rel="icon" href="/assets/img/favicon.png">
+        <link rel="apple-touch-icon" href="../../assets/images/apple-touch-icon.png">
+        <link type="image/x-icon" rel="icon" href="../../assets/img/favicon.png">
 
         <!-- Title -->
         <title>St Greg's Rewards - Year Coordinator</title>
@@ -34,19 +34,19 @@
         <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@0.7.0"></script>
 
         <!-- Local Styles -->
-        <link rel="stylesheet" href="/assets/css/global.css">
-        <link rel="stylesheet" href="/assets/css/yearcoordinator.css">
+        <link rel="stylesheet" href="../../assets/css/style.css">
+        <link rel="stylesheet" href="./style.css">
 
         <!-- GridStack -->
         <script src="https://cdn.jsdelivr.net/npm/gridstack@1.1.1/dist/gridstack.all.js"></script>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gridstack@1.1.1/dist/gridstack.min.css" />
      </head>
      
-     <body onload="verifyAuthentication()">
+     <body onload="checkAuthentication()">
          
         <!-- Navbar -->
         <nav class="navbar navbar-expand-lg navbar-dark" style="min-height: 55px;"> 
-            <img class="d-inline-block align-top navbar-logo" src="/assets/img/logo.png">
+            <img class="d-inline-block align-top navbar-logo" src="../../assets/img/logo.png">
             <a class="navbar-brand">Year Coordinators</a>
 
             <!-- Collapsed Navbar -->
@@ -60,19 +60,19 @@
                 <!-- Leftside Navbar Items -->
                 <ul class="navbar-nav mr-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="/">Dashboard</a>
+                        <a class="nav-link" href="../../">Home</a>
                     </li>
                     <li class="nav-item admin-link" id="staff-link">
-                        <a class="nav-link" href="/greenstamps/">Green Stamps</a>
+                        <a class="nav-link" href="../../pages/greenstamps/">Green Stamps</a>
                     </li>
                     <li class="nav-item admin-link active" id="yearcoordinator-link">
-                        <a class="nav-link" href="/yearcoordinator/">Year Coordinators</a>
+                        <a class="nav-link" href="../../pages/yearcoordinator/">Year Coordinators</a>
                     </li>
                     <li class="nav-item admin-link" id="admin-link">
-                        <a class="nav-link" href="/administration/">Administration</a>
+                        <a class="nav-link" href="../../pages/administration/">Administration</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/rewards/">Rewards</a>
+                        <a class="nav-link" href="../../pages/rewards/">Rewards</a>
                     </li>
                 </ul>
 
@@ -87,6 +87,7 @@
                         <a class="avatar" id="user-profile-avatar" data-toggle="dropdown">&nbsp</a>
 
                         <div class="dropdown-menu dropdown-menu-right" id="dropdown-menu">
+                            <!-- <a class="dropdown-item" href="/pages/profile">Profile</a> -->
                             <div class="dropdown-divider"></div>
                             <a class="dropdown-item" onclick="deauthenticateUser()" href="#">Log Out</a>
                         </div>
@@ -298,27 +299,27 @@
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-functions.js"></script>
 
          <!-- Local Scripts -->
-         <script src="/assets/js/global/logging.js"></script>
+         <script src="../../assets/js/global/logging.js"></script>
          
-         <script src="/assets/js/config/configuration.js"></script>
+         <script src="../../assets/js/config/configuration.js"></script>
 
-         <script src="/assets/js/global/interface.js"></script>
-         <script src="/assets/js/global/methods.js"></script>
-         <script src="/assets/js/global/data.js"></script>
-         <script src="/assets/js/global/user.js"></script>
-         <script src="/assets/js/global/logging.js"></script>
+         <script src="../../assets/js/global/interface.js"></script>
+         <script src="../../assets/js/global/methods.js"></script>
+         <script src="../../assets/js/global/data.js"></script>
+         <script src="../../assets/js/global/user.js"></script>
+         <script src="../../assets/js/global/logging.js"></script>
 
+         <script src="../../assets/js/authentication/redirect.js"></script>
+         <script src="../../assets/js/authentication/auth.js"></script>
          
-         <script src="/assets/js/authentication/auth.js"></script>
-         
-         <script src="/assets/js/charts/config.js"></script>
-         <script src="/assets/js/charts/data.js"></script>
-         <script src="/assets/js/charts/profile.js"></script>
+         <script src="../../assets/js/charts/config.js"></script>
+         <script src="../../assets/js/charts/data.js"></script>
+         <script src="../../assets/js/charts/profile.js"></script>
 
-         <script src="/assets/js/grid/config.js"></script>
+         <script src="../../assets/js/grid/config.js"></script>
 
-         <script src="/assets/js/yearcoordinator/config.js"></script>
-         <script src="/assets/js/yearcoordinator/action.js"></script>
-         <script src="/assets/js/yearcoordinator/yearcoordinator.js"></script>
+         <script src="../../assets/js/yearcoordinator/config.js"></script>
+         <script src="../../assets/js/yearcoordinator/action.js"></script>
+         <script src="../../assets/js/yearcoordinator/yearcoordinator.js"></script>
      </body>
  </html>

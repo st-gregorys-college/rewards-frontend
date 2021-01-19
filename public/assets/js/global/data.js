@@ -22,7 +22,7 @@ function getPointModifiers() {
 		});
 
 		//TODO: Move and refactor this function to when the admin page is loaded
-		if (window.location.href.includes('/administration')) {
+		if (window.location.href.includes('/pages/administration')) {
 			loadPointModifiers();
 		}
 	});

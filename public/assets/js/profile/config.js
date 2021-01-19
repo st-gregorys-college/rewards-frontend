@@ -104,7 +104,7 @@ function loadProfile(positiveMeritTotal, greenStampTotal, otherTotal) {
     if (isUserStudent(getUser())) { 
         firebase.database().ref(`Users/Students/${getUser()}/`).once('value', snapshot => {
             var NameLine = `${snapshot.val().Name} (${snapshot.val().StudentNumber})`;
-            var ProfilePicture = (snapshot.val().profileUrl) ? snapshot.val().profileUrl : '/assets/img/user.png';
+            var ProfilePicture = (snapshot.val().profileUrl) ? snapshot.val().profileUrl : '../../assets/img/user.png';
             var CurrentMerits = (snapshot.val().TotalAwards) ? snapshot.val().TotalAwards : 'No Awards';
 
             writeToElement('profile-name', NameLine);
