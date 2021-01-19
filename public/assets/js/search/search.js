@@ -28,77 +28,63 @@ function resetSearchInterface() {
 }
 
 function searchForStudents() {
-    var index = 0;
-    var inputField = document.getElementById('inputField');
-
+    const input = document.getElementById('inputField');
+    
     resetSearchInterface();
     
-    if (inputField.value.length == 0) {
-        
-        // Produce error
-        document.getElementById('error-text-search').style = "display: block; margin-bottom: 0;";
-        writeToElement('error-text-search', 'Please enter a correct search query.');
+    // Input is clear
+    if (!input.value) return;
 
+    if (!isNaN(input.value)) {
+        let index = 0;
+
+        allStudentRecords.forEach(student => {
+            if (!student.StudentNumber.startsWith(input.value.toString())) return;
+            if (index >= 5) return;
+
+            returnedSearchStudents[index] = {
+                Name: student.Name,
+                StudentNumber: student.StudentNumber,
+                YearGroup: student.YearGroup
+            };
+
+            returnedStudentCount++;
+
+            writeToElement(`studentName${index}`, `${student.Name} (${student.StudentNumber}/${student.YearGroup})`);
+            setElementAttribute(`profileButton${index}`, 'studentNumber', student.StudentNumber);
+            showElement(`studentObject${index}`);
+
+            index++;
+        });
     } else {
+        let index = 0;
 
-        // Search using a student number
-        if (inputField.value.startsWith('5') || inputField.value.startsWith('6') || inputField.value.startsWith('7')) {
+        allStudentRecords.forEach(student => {
+            const lowerInput = input.value.toLowerCase();
 
-            // Iterate through each student
-            allStudentRecords.forEach(student => {
+            const half1 = lowerInput.substring(0, lowerInput.indexOf(' '));
+            const half2 = lowerInput.substring(lowerInput.indexOf(' ') + 1);
 
-                // Compare input with each student number
-                if (student.StudentNumber.startsWith(inputField.value.toString())) {
-                    
-                    // Allow a max of 5 students to be returned at any one time
-                    if (index < 5) {
-                        returnedSearchStudents[index] = {Name: student.Name, StudentNumber: student.StudentNumber, YearGroup: student.YearGroup};
-                        returnedStudentCount ++;
-                        
-                        // Show students in student dropdowns
-                        writeToElement(`studentName${index}`, `${student.Name} (${student.StudentNumber}/${student.YearGroup})`);
-                        setElementAttribute(`profileButton${index}`, 'studentNumber', student.StudentNumber);
-                        
-                        // Show student dropdown
-                        showElement(`studentObject${index}`);
-                    }
+            if (student.FirstName.startsWith(half1) && student.LastName.startsWith(half2) ||
+                student.FirstName.startsWith(half2) && student.LastName.startsWith(half1))
+                {
+                    if (index >= 5) return;
+
+                    returnedSearchStudents[index] = {
+                        Name: student.Name,
+                        StudentNumber: student.StudentNumber,
+                        YearGroup: student.YearGroup
+                    };
+
+                    returnedStudentCount++;
+
+                    writeToElement(`studentName${index}`, `${student.Name} (${student.StudentNumber}/${student.YearGroup})`);
+                    setElementAttribute(`profileButton${index}`, 'studentNumber', student.StudentNumber);
+                    showElement(`studentObject${index}`);
 
                     index++;
                 }
-            });
-        } else {
-            
-            // Iterate through each student
-            allStudentRecords.forEach(student => {
-
-                // Two ways of presenting the name, last - first and first - last
-                var studentName1 = `${student.FirstName} ${student.LastName}`;
-                var studentName2 = `${student.LastName} ${student.FirstName}`;
-
-                // Split the input field contents into two halfs, first name and last name
-                var firstHalf = inputField.value.toLowerCase().substring(0, inputField.value.toLowerCase().indexOf(' '));
-                var secondHalf = inputField.value.toLowerCase().substring(inputField.value.toLowerCase().indexOf(' ') + 1, inputField.value.length);
-
-                // Compare input with each student name
-                if (student.FirstName.startsWith(firstHalf) && student.LastName.startsWith(secondHalf) || student.FirstName.startsWith(secondHalf) && student.LastName.startsWith(firstHalf)) {
-
-                    // Allow a max of 5 students to be returned at any one time
-                    if (index < 5) {
-                        returnedSearchStudents[index] = {Name: student.Name, StudentNumber: student.StudentNumber, YearGroup: student.YearGroup};
-                        returnedStudentCount++;
-                        
-                        // Show students in student dropdowns
-                        writeToElement(`studentName${index}`, `${student.Name} (${student.StudentNumber}/${student.YearGroup})`);
-                        setElementAttribute(`profileButton${index}`, 'studentNumber', student.StudentNumber);
-                        
-                        // Show student dropdown
-                        showElement(`studentObject${index}`);
-                    }
-    
-                    index++;
-                }
-            })
-        }
+        });
     }
 }
 

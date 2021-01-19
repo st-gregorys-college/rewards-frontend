@@ -8,201 +8,274 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
-var isYearCoordinator = false;
-var isAdmin = false;
+// TODO: TEST DISABLED USER STATE
 
-function checkAuthentication() {
+/**
+ * Handles the authentication states for all pages.
+ * Redirects the user to the login page when unauthenticated
+ * Redirects the user to the dashboard when the user is authenticated
+ */
+firebase.auth().onAuthStateChanged(user => {
+    if (!user && pagePath() !== 'login') return redirect('/login/');
+    if (user && pagePath() === 'login') return redirect('/');
+});
 
-    // Make sure Firebase Authentication is active
-    firebase.auth().onAuthStateChanged(user => {
-        if (user) {
+/**
+ * Handles the microsoft login popup
+ */
+async function loginWithMicrosoft() {
+    const provider = new firebase.auth.OAuthProvider('microsoft.com');
 
-            // Check if user is a student or not
-            if (isUserStudent(getUser())) {
-                firebase.database().ref(`Users/Students/${getUser()}/disabled`).on('value', user => {
-                    if (user.val() == null) {
-                        
-                        if (document.title == 'St Greg\'s Rewards - Dashboard') {
-                            //! TEMP --------------------------------------------------------
-                            const adminUsers = ['administrator', 'rbisset', 'training05'];
+    // Link Azure AD
+    provider.setCustomParameters({
+        tenant: 'de214aaf-7042-482c-a00c-fab6d7cae45f'
+    });
 
-                            if (!getUser().includes(adminUsers)) {
-                                return firebase.auth().signOut();
-                            }
-                            //! TEMP --------------------------------------------------------
+    const {
+        additionalUserInfo: {
+            profile: result
+        }
+    } = await firebase.auth().signInWithPopup(provider);
 
-                            enableTotalsButton();
-                            getStudentFromURL(window.location.href);
-                            changeStageChallengeDropdown();
-                            enableNotifications();
-                            lastLoginTime();
-                    
-                        } else if (document.title == 'St Greg\'s Rewards - Rewards') {
-                            showRedeemButtons();
+    const name = `${result.givenName} ${result.surname}`;
 
-                        } else if (document.title == 'St Greg\'s Rewards - Administration') {
-                            writeAuditLog(`User tried to access administration page`, getUser());
-                            disableUser(getUser());
-                    
-                        } else if (document.title == 'St Greg\'s Rewards - Green Stamps') {
-                            writeAuditLog(`User tried to access green stamps page`, getUser());
-                            disableUser(getUser());
-                    
-                        } else if (document.title == 'St Greg\'s Rewards - Year Coordinator') {
-                            writeAuditLog(`User tried to access year coordinator page`, getUser());
-                            disableUser(getUser());
+    // Update profile
+    await firebase.auth().currentUser.updateProfile({
+        displayName: name,
+    });
+}
 
-                        } else if (document.title == 'St Greg\'s Rewards - Profile') {
 
-                        }
+// TODO: REFACTOR
+function showMicrosoftLogin(showMicrosoft) {
+    const loginSwitch = document.getElementsByClassName('center-container');
 
-                    } else {
-                        redirectUser('../../pages/login/');
-                    }
-                });
+    if (showMicrosoft) {
+        loginSwitch[0].style = "display: block";
+        loginSwitch[1].style = "display: none";
+    } else {
+        loginSwitch[0].style = "display: none";
+        loginSwitch[1].style = "display: block";
+    }
+}
 
-            } else {
-                // User is not a student - must be staff or administrator
-                firebase.database().ref(`Users/Staff/${getUser()}`).once('value', user => {
-                    
-                    // Check if the staff member exists
-                    if (user.val() == null) {
-                        
-                        // User does not exist, create a new entry
-                        createNewStaffMember(getUser());
 
-                        // Check if user is an administrator
-                    } else if (user.val().isAdministrator) {
-                        document.getElementById('dropdown-menu').innerHTML = `
-                            <a class="dropdown-item" href="#" onclick="showChangeUserModal()">Change User</a>
-                            <div class="dropdown-divider"></div>` 
-                            
-                            + document.getElementById('dropdown-menu').innerHTML;
-                        
-                        if (document.title == 'St Greg\'s Rewards - Dashboard') {
-                            getStudentFromURL(window.location.href);
-                            showElement('searchInterface');
-                            loadSearchInterface();
-                            loadDropdownItems();
-                            getPointModifiers()
-                    
-                        } else if (document.title == 'St Greg\'s Rewards - Rewards') {
-                            
-                        } else if (document.title == 'St Greg\'s Rewards - Administration') {
-                            getRewards();
-                            getAllStudents();
-                            getAllStaff();
-                            getPointModifiers();
-                            loadPointModifiers();
-                    
-                        } else if (document.title == 'St Greg\'s Rewards - Green Stamps') {
-                            getPointModifiers()
-                            
-                        } else if (document.title == 'St Greg\'s Rewards - Year Coordinator') {
-                            getStudents();
+/**
+ * Handles the local admin login using email and password
+ */
+async function localAdminLogin() {
+    const email = document.getElementsByTagName('input')[0];
+    const password = document.getElementsByTagName('input')[1];
 
-                        }
-                    
-                        showElement('yearcoordinator-link');
-                        showElement('staff-link');
-                        showElement('admin-link');
-                        
-                        isAdmin = true;
-                        isYearCoordinator = true;
-                        userYearGroup = 'All';
+    await firebase.auth().signInWithEmailAndPassword(
+        email.value,
+        password.value
+    );
 
-                        lastLoginTime();
+    await firebase.auth().currentUser.updateProfile({
+        displayName: email.value.split('@')[0]
+    })
+}
 
-                        // Check if user is a staff member
-                    } else if (user.val().isAdministrator == false) {
-                        isAdmin = false;
-                        hideElement('admin-link');
 
-                        // Check if user is a year coordinator
-                        if (user.val().YearCoordinator != null) {
-                            showElement('yearcoordinator-link');
-                            isYearCoordinator = true;
-                            userYearGroup = user.val().YearCoordinator;
+/**
+ * Handles the authentication of a user when trying to access various pages
+ */
+async function verifyAuthentication() {
+    firebase.auth().onAuthStateChanged(async user => {
+        const path = pagePath();
 
-                            if (document.title == 'St Greg\'s Rewards - Dashboard') {
-                                getStudentFromURL(window.location.href);
-                                showElement('searchInterface');
-                                loadSearchInterface();
-                                loadDropdownItems();
-                                getPointModifiers()
-                        
-                            } else if (document.title == 'St Greg\'s Rewards - Rewards') {
-                                
-                            } else if (document.title == 'St Greg\'s Rewards - Administration') {
-                                if (isAdmin == false) {
-                                    redirectUser('./');
-                                }
-                        
-                            } else if (document.title == 'St Greg\'s Rewards - Green Stamps') {
-                                getPointModifiers()
-                        
-                            } else if (document.title == 'St Greg\'s Rewards - Year Coordinator') {
-                                if (isYearCoordinator == false) {
-                                    redirectUser('./');
-                                }
-                        
-                                getStudents();
-                            }
+        // User is not authenticated
+        if (!user) return;
+        if (await isDisabled()) return;
 
-                            lastLoginTime();
-                        
-                            showElement('staff-link');
-                        } else {
-                            hideElement('yearcoordinator-link');
-                            isYearCoordinator = false;
+        // Refresh user's claims
+        firebase.auth().currentUser.getIdToken(true);
 
-                            if (document.title == 'St Greg\'s Rewards - Dashboard') {
-                                getStudentFromURL(window.location.href);
-                                showElement('searchInterface');
-                                loadSearchInterface();
-                                loadDropdownItems('reasonDropdownMenu');
-                                getPointModifiers()
-                        
-                            } else if (document.title == 'St Greg\'s Rewards - Rewards') {
-                                
-                            } else if (document.title == 'St Greg\'s Rewards - Administration') {
-                                if (isAdmin == false) {
-                                    redirectUser('./');
-                                }
-                        
-                            } else if (document.title == 'St Greg\'s Rewards - Green Stamps') {
-                                getPointModifiers()
-                        
-                            } else if (document.title == 'St Greg\'s Rewards - Year Coordinator') {
-                                if (isYearCoordinator == false) {
-                                    redirectUser('./');
-                                }
-                        
-                                getStudents();
-                            }
+        // Show nav links
+        if (await isStaff()) showElement('staff-link');
+        if (await isYearCoordinator()) showElement('yearcoordinator-link');
+        if (await isSystemAdministrator()) showElement('admin-link');
 
-                            lastLoginTime();
-                        
-                            showElement('staff-link');
-                        }
-                    }
-                });
+        // Run for all users
+        loadAvatar();
+        displayUserPoints();
+
+        // Dashboard Page
+        if (path === '') {
+            if (await isStudent()) {
+                enableTotalsButton();
+                getStudentFromURL(window.location.href);
+                changeStageChallengeDropdown();
+                enablePushNotifications();
+                lastLoginTime();
             }
 
-            // Functions to be run at load
-            if (document.title == 'St Greg\'s Rewards - Dashboard') {
-                loadItemLists();
-                populateTopTen();
-                getYearGroupTotals();
-                getRecentPoints();
-                
-            } else if (document.title == 'St Greg\'s Rewards - Profile') {
-                loadUserName();
-                getUserProfile();
+            if (await isStaff()) {
+                getStudentFromURL(window.location.href);
+                showElement('searchInterface');
+                loadSearchInterface();
+                loadDropdownItems();
+                getPointModifiers();
             }
 
-            loadAvatar();
-            displayUserPoints();
+            // Run for all users
+            loadItemLists();
+            populateTopTen();
+            getYearGroupTotals();
+            getRecentPoints();
+            setFooter();
+        }
+
+        // Rewards Page
+        if (path === 'rewards') {
+            if (await isStudent()) {
+                showRedeemButtons();
+            }
+        }
+
+        // Green Stamps Page
+        if (path === 'greenstamps') {
+            if (await isStudent()) unauthorisedAccess(path);
+            if (await isStaff()) getPointModifiers();
+        }
+
+        // Year Coordinator Page
+        if (path === 'yearcoordinator') {
+            if (await isStudent()) unauthorisedAccess(path);
+            if (await isStaff()) unauthorisedAccess(path);
+            if (await isYearCoordinator()) getStudents();
+        }
+
+        // Administration Page
+        if (path === 'administration') {
+            if (await isStudent()) unauthorisedAccess(path);
+            if (await isStaff()) unauthorisedAccess(path);
+            if (await isYearCoordinator()) unauthorisedAccess(path);
+            if (await isAdministrator()) unauthorisedAccess(path);
         }
     });
+}
+
+
+/**
+ * Get a list of the users authentication claims
+ * @returns {Array} List of the auth claims
+ */
+async function getUserAuth() {
+    const user = firebase.auth().currentUser;
+    const { claims } = await user.getIdTokenResult();
+    
+    const userClaims = [];
+
+    USER_AUTH_LEVELS.forEach(authLevel => {
+        if (!claims[authLevel]) return;
+
+        userClaims.push(authLevel);
+    });
+
+    return userClaims;
+}
+
+
+/**
+ * Determine if the user is disabled or not
+ * @returns {Boolean} User is disabled
+ */
+async function isDisabled() {
+    const auth = await getUserAuth();
+
+    return auth.includes('disabled');
+}
+
+
+/**
+ * Determine if the user is a student or not
+ * @returns {Boolean} User is a student
+ */
+async function isStudent() {
+    const auth = await getUserAuth();
+
+    return auth.includes('student');
+}
+
+
+/**
+ * Determine if the user is staff or not
+ * @returns {Boolean} User is staff
+ */
+async function isStaff() {
+    const auth = await getUserAuth();
+    
+    return auth.includes('staff');
+}
+
+
+/**
+ * Determine if the user is student services or not
+ * @returns {Boolean} User is student services
+ */
+async function isStudentServices() {
+    const auth = await getUserAuth();
+    
+    return auth.includes('studsvcs');
+}
+
+
+/**
+ * Determine if the user is a year coordinator or not
+ * @returns {Boolean} User is a year coordinator
+ */
+async function isYearCoordinator() {
+    const auth = await getUserAuth();
+    
+    return auth.includes('yearco');
+}
+
+
+/**
+ * Determine if the user is an administrator or not
+ * @returns {Boolean} User is an administrator
+ */
+async function isAdministrator() {
+    const auth = await getUserAuth();
+    
+    return auth.includes('admin');
+}
+
+
+/**
+ * Determine if the user is a system administrator or not
+ * @returns {Boolean} User is a system administrator
+ */
+async function isSystemAdministrator() {
+    const auth = await getUserAuth();
+    
+    return auth.includes('sysadmin');
+}
+
+
+/**
+ * Writes an audit log when a user tries to access 
+ * a page they are unauthorised to access
+ */
+function unauthorisedAccess(page) {
+    writeAuditLog(`User tried to access ${page} page`, getUser());
+}
+
+
+/**
+ * Get the current page path without "/"
+ * @return {String} Current page path
+ */
+function pagePath() {
+    return window.location.pathname.replace(/\//g, '');
+}
+
+
+/**
+ * Redirects to a specified page
+ */
+function redirect(path) {
+    window.location.href = path;
 }
