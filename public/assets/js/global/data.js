@@ -29,7 +29,7 @@ function getPointModifiers() {
 }
 
 function getTime() {
-    return new Date().getTime().toString();
+    return Date.now();
 }
 
 function getYear() {

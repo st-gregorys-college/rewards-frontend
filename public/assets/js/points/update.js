@@ -144,7 +144,7 @@ function updatePoints(pointsValue, StudentNumber, isQR) {
             });
 
             if (isQR == true) {
-                setElementAttribute('modalOkayButton', 'onclick', 'refreshPage()');
+                setElementAttribute('modalOkayButton', 'onclick', 'redirect(`./`)');
             } else {
                 setElementAttribute('modalOkayButton', 'onclick', 'refreshAfterAddingPoints()');
             }

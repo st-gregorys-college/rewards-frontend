@@ -8,85 +8,6 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
-function displayUserPoints() {
-    if (isUserStudent(getUser())) {
-
-        // Student points
-        firebase.database().ref(`Users/Students/${getUser()}`).on('value', user => {
-            var points = 0;
-
-            if (user.val().Points.toString().includes('.')) {
-                points = parseFloat(user.val().Points) - 0.5;
-            } else {
-                points = parseInt(user.val().Points)
-            }            
-            
-            // Show user's points in navbar
-            writeToElement('userPoints', `Points: ${points}`);
-
-            // Hide horizontal loader
-            hideElement(`navbar-loader`);
-            showElement(`navbar-underline`);
-        })
-    } else {
-
-      // Check administrators and staff
-      firebase.database().ref(`Users/Staff/${getUser()}`).on('value', childUser => {
-        
-        // Show user type
-        if (childUser.val() != null) {
-            if (childUser.val().isAdministrator) {
-                writeToElement('userPoints', 'System Administrator');
-            
-            } else if (childUser.val().isAdministrator == false) {
-                writeToElement('userPoints', 'Staff');
-
-                // Check if user is also a year coordinator
-                if (childUser.val().YearCoordinator != null) {
-                    writeToElement('userPoints', `Year ${childUser.val().YearCoordinator} Coordinator`);
-                }
-
-                if (childUser.val().StudentServices) {
-                    writeToElement('userPoints', 'Student Services');
-                }
-            }
-        }
-  
-        // Hide horizontal loader
-        hideElement(`navbar-loader`);
-        showElement(`navbar-underline`);
-      });
-    }
-
-    // Show revert back to default user dropdown item
-    if (getLocalStorageItem('temporaryUser')) {
-        document.getElementById('dropdown-menu').innerHTML = `
-            <a class="dropdown-item" href="#" onclick="revertUserBack()">Revert User</a>
-            <div class="dropdown-divider"></div>` 
-
-        + document.getElementById('dropdown-menu').innerHTML;
-    }
-}
-
-function loadAvatar() {
-
-    // Check if the user is a student
-    if (isUserStudent(getUser())) {
-
-        // Check if the student has a profile picture or not
-        firebase.database().ref(`Users/Students/${getUser()}/profileUrl`).once('value', profileURL => {
-            if (profileURL.val() != null) {
-                document.getElementById('user-profile-avatar').style = `background-image: url(${profileURL.val()}); outline: 0;`;
-
-            } else {
-                writeToElement('user-profile-avatar', getUserName().substring(0, 1).toUpperCase());
-            }
-        });
-
-    } else {
-        writeToElement('user-profile-avatar', getUserName().substring(0, 1).toUpperCase());
-    }
-}
 
 function getSchoolTopTen() {
     firebase.database().ref('Users/Students/').orderByChild('TotalPoints').limitToLast(10).on('value', user => {
@@ -513,6 +434,6 @@ function loadStudentProfile(id) {
 }
 
 function refreshAfterAddingPoints() {
-    clearInputValue('inputField');
+    document.getElementById('inputField').value = "";
     clearAll();
 }

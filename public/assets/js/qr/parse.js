@@ -8,89 +8,56 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
-var currentQRCode;
 
-function getStudentFromURL(qrData) {
+async function checkQR() {
+    const studentNumber = pageQuery().value;
 
-    // Make sure the same QR code is not being read straight after
-    if (currentQRCode != qrData) {
-        if (qrData.includes('/?=')) {
-            if (isUserStudent(getUser()) == false) {
+    if (pageQuery().key !== 'qr' || !studentNumber) return; // Page query is incorrect
+    if (await isStudent()) return redirect('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
 
-                var studentNumber = qrData.substring(qrData.length - 5, qrData.length);
+    const user = await (await firebase.database().ref(`Users/Students/${studentNumber}/`).once('value')).val();
 
-                firebase.database().ref(`Users/Students/${studentNumber}`).once('value', snapshot => {
-                    
-                    // Make sure the student exists in the database
-                    if (snapshot.val() != null) {
-                        var Name = snapshot.val().Name;
-                        var YearGroup = snapshot.val().YearGroup;
-                        var StudentNumber = snapshot.val().StudentNumber;
+    if (!user) return;
 
-                        var Reason = 'QR';
-                        var Points = 1;
+    const points = 1 * await getPointMod(user.YearGroup);
+    const reason = (await isStudentServices() && user.YearGroup == 8 ? 'Office Boy' : 'QR')
 
-                        var pointModifications = [0, 0, 0, 0, 0, 0];
+    const modal = {
+        StudentNumber: studentNumber,
+        Points: points,
+        YearGroup: user.YearGroup,
+        Student: user.Name
+    };
 
-                        firebase.database().ref('Items/PointModifiers').once('value', pointModifiers => {
+    const log = {
+        Staff: getUserName(),
+        Student: user.Name,
+        Points: points,
+        Time: getTime(),
+        Reason: reason,
+        StudentNumber: studentNumber
+    };
 
-                            pointModifications[0] = parseInt(pointModifiers.val().Year7);
-                            pointModifications[1] = parseInt(pointModifiers.val().Year8);
-                            pointModifications[2] = parseInt(pointModifiers.val().Year9);
-                            pointModifications[3] = parseInt(pointModifiers.val().Year10);
-                            pointModifications[4] = parseInt(pointModifiers.val().Year11);
-                            pointModifications[5] = parseInt(pointModifiers.val().Year12);
+    writeAuditLog(`QR code scanned for ${user.Name} (${studentNumber})`, getUser());
+    writeToModal(modal);
+    updatePoints(points, studentNumber, true);
+    return writeLog(log, false);
+}
 
-                            // Get all the student student services staff members
-                            firebase.database().ref('Users/Staff/').once('value', staff => {
+async function getPointMod(yearGroup) {
+    let pointMod = [];
 
-                                // Check each staff member to check if they are a student services staff
-                                staff.forEach(staff => {
-                                    if (staff.val().StudentServices) {
-                                        // Change the reason depending on the year group
-                                        if (getUser() == staff.key) {
-                                            if (YearGroup == '8') {
-                                                Reason = "Office Boy";
-                                            }
-                                        }
-                                    }
-                                });
+    // If no year group is specified, return the values of all year groups
+    if (!yearGroup) {
+        const pointModifiers = await (await firebase.database().ref('Items/PointModifiers/').once('value')).val();
 
-                                let pointMod = Points * pointModifications[parseInt(YearGroup) - 7];
-
-                                // Log the awarded points and update then on the students profile
-                                var modalData = {
-                                    StudentNumber: StudentNumber,
-                                    Points: Points * pointMod,
-                                    YearGroup: YearGroup,
-                                    Student: Name
-                                };
-                            
-                                var logData = {
-                                    Staff: getUser(),
-                                    Student: Name,
-                                    Points: Points * pointMod,
-                                    Time: getTime(),
-                                    Reason: Reason,
-                                    StudentNumber: StudentNumber
-                                };
-
-                                writeAuditLog(`QR code scanned for ${Name} (${StudentNumber})`, getUser());
-
-                                writeToModal(modalData);
-                                updatePoints(Points, StudentNumber, true);
-                                writeLog(logData, false);
-                            });
-                        });
-                    } else {
-                        writeAuditLog(`QR Code scanned for ${StudentNumber} who does not exist!`, getUser());
-                    }
-                });
-            } else {
-                writeAuditLog(`QR Code scanned for ${StudentNumber} by student`, getUser());
-                window.location.href = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
-            }
+        // Only year 7 - 12
+        for (i = 7; i <= 12; i++) {
+            pointMod[i] = parseInt(pointModifiers['Year' + i]);
         }
-        currentQRCode = qrData;
+
+        return pointMod;
+    } else {
+        return await (await firebase.database().ref(`Items/PointModifiers/Year${yearGroup}`).once('value')).val();
     }
 }

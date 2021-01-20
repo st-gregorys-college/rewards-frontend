@@ -93,26 +93,30 @@ async function verifyAuthentication() {
         firebase.auth().currentUser.getIdToken(true);
 
         // Show nav links
-        if (await isStaff()) showElement('staff-link');
+        if (await isStaff()) {
+            showElement('staff-link');
+            await displayUserType();
+        }
+
+        if (await isStudent()) displayUserPoints();
         if (await isYearCoordinator()) showElement('yearcoordinator-link');
         if (await isSystemAdministrator()) showElement('admin-link');
 
         // Run for all users
-        loadAvatar();
-        displayUserPoints();
+        await displayUserAvatar();
 
         // Dashboard Page
         if (path === '') {
             if (await isStudent()) {
+                await checkQR();
                 enableTotalsButton();
-                getStudentFromURL(window.location.href);
                 changeStageChallengeDropdown();
                 enablePushNotifications();
                 lastLoginTime();
             }
 
             if (await isStaff()) {
-                getStudentFromURL(window.location.href);
+                await checkQR();
                 showElement('searchInterface');
                 loadSearchInterface();
                 loadDropdownItems();
@@ -129,31 +133,29 @@ async function verifyAuthentication() {
 
         // Rewards Page
         if (path === 'rewards') {
-            if (await isStudent()) {
-                showRedeemButtons();
-            }
+            if (await isStudent()) return showRedeemButtons();
         }
 
         // Green Stamps Page
         if (path === 'greenstamps') {
-            if (await isStudent()) unauthorisedAccess(path);
-            if (await isStaff()) getPointModifiers();
+            if (await isStudent()) return unauthorisedAccess(path);
+            if (await isStaff()) return getPointModifiers();
         }
 
         // Year Coordinator Page
         if (path === 'yearcoordinator') {
-            if (await isStudent()) unauthorisedAccess(path);
-            if (await isStaff()) unauthorisedAccess(path);
-            if (await isYearCoordinator()) getStudents();
+            if (await isStudent()) return unauthorisedAccess(path);
+            if (await isStaff()) return unauthorisedAccess(path);
+            if (await isYearCoordinator()) return getStudents();
         }
 
         // Administration Page
         if (path === 'administration') {
-            if (await isStudent()) unauthorisedAccess(path);
-            if (await isStaff()) unauthorisedAccess(path);
-            if (await isYearCoordinator()) unauthorisedAccess(path);
-            if (await isAdministrator()) unauthorisedAccess(path);
+            if (await !isSystemAdministrator()) return unauthorisedAccess(path);
         }
+
+        hideElement(`navbar-loader`);
+        showElement(`navbar-underline`);
     });
 }
 
@@ -274,8 +276,92 @@ function pagePath() {
 
 
 /**
+ * Gets the key and value pair for the page search query
+ */
+function pageQuery() {
+    const query = window.location.search.split('=');
+
+    return {
+        key: query[0].replace('?', ''),
+        value: query[1]
+    };
+}
+
+
+/**
  * Redirects to a specified page
  */
 function redirect(path) {
     window.location.href = path;
+}
+
+
+/**
+ * Get the currently logged in username
+ */
+function getUser() {
+    return firebase.auth().currentUser.email.split('@')[0];
+}
+
+
+/**
+ * Get the currently logged in users name
+ */
+function getUserName() {
+    return firebase.auth().currentUser.displayName;
+}
+
+
+// TODO: REMOVE THIS
+function isUserStudent(user) {
+    if (user.startsWith(5) || user.startsWith(6) || user.startsWith(7)) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+
+/**
+ * Sign out user
+ */
+function signOut() {
+    firebase.auth().signOut();
+}
+
+
+/**
+ * Displays the students points balance in the navbar
+ */
+function displayUserPoints() {
+    firebase.database().ref(`/Users/Students/${getUser()}/Points`).on('value', rawPoints => {
+        writeToElement('userPoints', `Points: ${Math.floor(rawPoints.val())}`);
+    });
+}
+
+
+/**
+ * Displays the users authentication type in the navbar
+ */
+async function displayUserType() {
+    if (await isSystemAdministrator()) return writeToElement('userPoints', 'System Administrator');
+    if (await isYearCoordinator()) writeToElement('userPoints', 'Administrator');
+    if (await isStudentServices()) return writeToElement('userPoints', 'Student Services');
+    if (await isYearCoordinator()) return writeToElement('userPoints', 'Year Coordinator');
+    if (await isStaff()) return writeToElement('userPoints', 'Staff');
+}
+
+
+/**
+ * Displays the users avatar in the navbar
+ */
+async function displayUserAvatar() {
+    if (await isStaff()) {
+        console.log(getUser());
+        writeToElement('user-profile-avatar', getUser().substring(0, 2).toUpperCase());
+    } else {
+        const profileURL = await (await firebase.database().ref(`/Users/Students/${getUser()}/ProfileURL`).once('value')).val();
+
+        document.getElementById('user-profile-avatar').style = `background-image: url(${profileURL || '/assets/img/user.png'}); outline: 0;`;
+    }
 }

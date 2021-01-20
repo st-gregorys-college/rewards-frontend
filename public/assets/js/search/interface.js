@@ -208,6 +208,6 @@ function saveMultiStudents() {
   }
 
   document.getElementById('modalText').innerHTML = `<strong>${studentNumbers.length} </strong>students have received points for <strong>${selectedReason}</strong>.`;
-  document.getElementById('modalOkayButton').setAttribute('onclick', 'refreshPage()');
+  document.getElementById('modalOkayButton').setAttribute('onclick', 'redirect(`./`)');
   clickElement('displayModalButton');
 }
