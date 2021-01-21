@@ -41,7 +41,7 @@ exports.pushNotifications = functions.database.ref('Logs/Students/{studentID}/{p
 
 	try {
 		// Get student info
-		const student = await firebase.database().ref(`Users/Students/${context.params.studentID}`).once('value');
+		const student = await firebase.database().ref(`/Users/${context.params.studentID}`).once('value');
 
 		// Check if user has token
 		if (student.val().fcmToken == null) return;
@@ -115,11 +115,11 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 //? ------------------------------------
 //?  SEND MERIT NOTIFICATIONS
 //? ------------------------------------
-exports.meritNotifications = functions.database.ref('Users/Students/{studentID}/TotalPoints').onUpdate(async (snapshot, context) => {
+exports.meritNotifications = functions.database.ref('/Users/{studentID}/TotalPoints').onUpdate(async (snapshot, context) => {
     const studentID = context.params.studentID;
 
 	// Get student info
-	const student = await firebase.database().ref(`Users/Students/${studentID}`).once('value');
+	const student = await firebase.database().ref(`/Users/${studentID}`).once('value');
 
 	const studentName = student.val().Name;
 	const firstName = studentName.substring(0, studentName.indexOf(' '));
@@ -157,7 +157,7 @@ exports.meritNotifications = functions.database.ref('Users/Students/{studentID}/
 
 	try {
 		// Update merit point totals
-		await firebase.database().ref(`Users/Students/${studentID}`).update({
+		await firebase.database().ref(`/Users/${studentID}`).update({
 			TotalAwards: totalAwards + meritsToGiveOut,
 			MeritPoints: meritPoints + meritsToGiveOut * 25,
 		});
@@ -331,14 +331,14 @@ api.post('/action/redeemreward', async (req, res) => {
 		// Get user display name, points and rewards cost list
 		const { displayName: userName } = await firebase.auth().getUser(req.headers.authorization.split('Bearer ')[1]);
 		const firstName = userName.substring(0, userName.indexOf(' '));
-		const userPoints = await firebase.database().ref(`Users/Students/${originUser}/Points`).once('value');
+		const userPoints = await firebase.database().ref(`/Users/${originUser}/Points`).once('value');
 		const rewardsList = require('./rewards.json');
 
 		// Make sure user has enough points to purchase reward
 		if (userPoints.val() < rewardsList[reward]) return returnError(res, 'Not Enough Points');
 
 		// Update users points
-		await firebase.database().ref(`Users/Students/${originUser}/`).update({ Points: userPoints.val() - rewardsList[reward] });
+		await firebase.database().ref(`/Users/${originUser}/`).update({ Points: userPoints.val() - rewardsList[reward] });
 
 		// Create reward log
 		firebase.database().ref(`Logs/RedeemedRewards/${originUser}`).push({
@@ -415,7 +415,7 @@ api.get('/homerooms/:homeroomID/students', async (req, res) => {
 		if (! await validUser(req.headers, originUser)) returnError(res, 'Authentication Mismatch');
 	
 		// Get students in particular homeroom
-		firebase.database().ref('Users/Students/').orderByChild('HomeRoom').equalTo(homeroomID).once('value', students => {
+		firebase.database().ref('/Users/').orderByChild('HomeRoom').equalTo(homeroomID).once('value', students => {
 			var homeroomStudents = [];
 
 			// Make sure students exist
@@ -507,7 +507,7 @@ api.get('/points/yeargroups', async (req, res) => {
 		if (!validAuth(req.headers)) return returnError(res, 'Authentication Failed');
 		if (! await validUser(req.headers, originUser)) return returnError(res, 'Authentication Mismatch');
 		
-		const students = await firebase.database().ref(`Users/Students`).once('value');
+		const students = await firebase.database().ref(`Students`).once('value');
 		let yearGroupTotals = { Year7: 0, Year8: 0, Year9: 0, Year10: 0, Year11: 0, Year12: 0 };
 
 		if (!students.val()) return returnError(res, 'No Students Returned');
@@ -536,7 +536,7 @@ api.post('/user/token', async (req, res) => {
 		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
 		
 		// Update user's messaging token
-		await firebase.database().ref(`Users/Students/${originUser}`).update({ fcmToken: token });
+		await firebase.database().ref(`/Users/${originUser}`).update({ fcmToken: token });
 
 		res.status(200).send('Success');
     } catch (error) {
@@ -557,7 +557,7 @@ api.post('/user/disable', async (req, res) => {
 		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
 
 		if (isStudent(disableUser))
-			return await firebase.database().ref(`Users/Students/${disableUser}`).update({ disabled: true }),
+			return await firebase.database().ref(`/Users/${disableUser}`).update({ disabled: true }),
 			res.status(200).send('Success');
 
 		if (!isStudent(disableUser))
@@ -578,7 +578,7 @@ api.post('/user/enable', async (req, res) => {
 		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
 
 		if (isStudent(enableUser))
-			return await firebase.database().ref(`Users/Students/${enableUser}/disabled`).remove(),
+			return await firebase.database().ref(`/Users/${enableUser}/disabled`).remove(),
 			res.status(200).send('Success!');
 
 		if (!isStudent(enableUser))
@@ -729,13 +729,3 @@ api.post('/action/meritaward', async (req, res) => {
 		returnError(res, error.message);
     }
 });
-
-// ! -----------------------------------
-// !	CUSTOM USER CLAIMS
-// ! -----------------------------------
-//TODO: 5 levels of authentication
-//? : - System Administrator
-//? : - Administrator
-//? : - Year Coordinator
-//? : - Staff
-//? : - Student

@@ -8,7 +8,7 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
-function addReasons() {
+async function addReasons() {
     var reason = document.getElementById('reasonsField').value;
 
     if (reason != "") {
@@ -20,7 +20,7 @@ function addReasons() {
         document.getElementById('reasonsField').value = "";
 
         // Tell user a reason has been added
-        writeAuditLog(`User added ${reason} as a new dropdown item`, getUser());
+        await writeAuditLog(`User added ${reason} as a new dropdown item`, getUser());
 
         document.getElementById('reasons-error').style = 'display: block; color: green; font-size: 12px; margin-bottom: 10px;';
         writeToElement('reasons-error', `Added reason: ${reason}`);
@@ -30,233 +30,27 @@ function addReasons() {
     }
 }
 
-function removeReason(itemIndex) {
+async function removeReason(itemIndex) {
 
     // Remove reason from database
-    firebase.database().ref(`Items/Reasons/${itemIndex}/`).remove().then(() => {
-        writeAuditLog(`User removed reason at index ${itemIndex}`, getUser());
+    firebase.database().ref(`Items/Reasons/${itemIndex}/`).remove().then(async () => {
+        await writeAuditLog(`User removed reason at index ${itemIndex}`, getUser());
     });
 }
 
-function updatePositiveMeritValue() {
+async function updatePositiveMeritValue() {
     var newValue = document.getElementById('positiveMeritField').value;
 
     if (newValue != "") {
         firebase.database().ref('Items/PositiveMerit/').update({
             Value: parseInt(newValue)
-        }).then(() => {
-            writeAuditLog(`User updated the value of a positive merit to ${newValue}`, getUser());
+        }).then(async () => {
+            await writeAuditLog(`User updated the value of a positive merit to ${newValue}`, getUser());
         });
 
         document.getElementById('positive-merit-error').style = 'display: block; color: green; font-size: 12px; margin-bottom: 0px;';
         writeToElement('positive-merit-error', `Updated positive merit value to: ${newValue}`);
     }
-}
-
-// Export database nodes to CSV file
-function exportData(type) {
-    var csvContent = "data:text/csv;charset=utf-8,";
-
-    if (type == 'Students') {
-        csvContent += ['Homeroom', 'Merit Points', 'Name', 'Points', 'Student Number', 'Total Awards', 'Total Points', 'Year Group', 'FCM Token', 'Last Logon', 'Profile URL', '\r\n'];
-
-        allStudents.forEach(student => {
-            console.log(Object.values(student))
-            csvContent += (Object.values(student) + ',\r\n');
-        });
-
-        downloadExport(csvContent, 'student_export.csv');
-    }
-
-    if (type == 'Staff') {
-        csvContent += ['Year Coordinator', 'Administrator Access', 'Last Login', '\r\n'];
-
-        allStaff.forEach(staff => {
-            csvContent += (Object.values(staff) + ',\r\n');
-        });
-
-        downloadExport(csvContent, 'staff_export.csv');
-    }
-
-    if (type == 'Logs') {
-        firebase.database().ref('Logs/Staff/').once('value', snapshot => {
-
-            var staffList = Object.keys(snapshot.val());
-            
-            snapshot.forEach(logs => {
-                console.log(logs.val())
-            })
-
-            // snapshot.forEach(logs => {
-                
-
-            //         logs.forEach(staff => {
-            //             csvContent += (" ,\r\n");
-
-            //             console.log(Object.keys(snapshot.val()));
-                        
-
-            //             ii++;
-            //         });
-
-            //     index++;
-            // });
-
-            //downloadExport(csvContent, 'logs_export.csv');
-
-            // csvContent += (Object.keys(staff.val())[ii] + ",\r\n");
-            //             csvContent += (" ,\r\n");
-            //             csvContent += ["Points","Reason","Name","Time","\r\n"];
-
-            //             staff.forEach(log => {
-            //                 csvContent += (Object.values(log.val()) + ",\r\n");
-            //             });
-        })
-    }
-}
-
-function downloadExport(content, filename) {
-    // Download CSV
-    var encodedUri = encodeURI(content);
-    var link = document.createElement("a");
-    link.setAttribute("href", encodedUri);
-    link.setAttribute("download", filename);
-    document.body.appendChild(link); 
-    link.click();
-}
-
-var operator = ''
-
-function dataTypeDropdown(itemText) {
-    document.getElementById('dataTypeDropdown').innerHTML = `Data Type: <strong>${itemText}</strong>`;
-
-    document.getElementById('reason-dropdown').style = 'display: none;';
-    document.getElementById('operator-dropdown').style = 'display: block;';
-    document.getElementById('valueInput').style = 'display: block';
-}
-
-function operatorDropdown(itemText) {
-    document.getElementById('operatorDropdown').innerHTML = `Operator: <strong>${itemText}</strong>`;
-    
-    operator = itemText;
-}
-
-function queryStudents() {
-    var inputValue = document.getElementById('valueInput').value;
-    var queryStudents = [];
-    var index = 0;
-    var queryHTML = '';
-
-    if (inputValue != '') {
-        if (operator == "Greater than") {
-            allStudents.forEach(student => {
-                if (student.Points > inputValue) {
-                    var firstName = student.Name.substring(0, student.Name.indexOf(' '));
-                    var lastName = student.Name.substring(student.Name.indexOf(' '), student.Name.length);
-
-                    queryStudents[index] = {Points: student.Points, FirstName: firstName, LastName: lastName, StudentNumber: student.StudentNumber, YearGroup: student.YearGroup};
-                    index++;
-                }
-            });
-
-            // Sort students via their last name
-            queryStudents.sort(sortArrayByKey("LastName"));
-
-            queryStudents.forEach(student => {
-                queryHTML += `<div class="alert alert-primary" style="font-size: 14px"><strong>${student.LastName} ${student.FirstName}</strong> (${student.StudentNumber}) - Year ${student.YearGroup} - Points ${student.Points}</div>`;
-            });
-
-        } else if (operator == "Less than") {
-            allStudents.forEach(student => {
-                if (student.Points < inputValue) {
-                    var firstName = student.Name.substring(0, student.Name.indexOf(' '));
-                    var lastName = student.Name.substring(student.Name.indexOf(' '), student.Name.length);
-
-                    queryStudents[index] = {Points: student.Points, FirstName: firstName, LastName: lastName, StudentNumber: student.StudentNumber, YearGroup: student.YearGroup};
-                    index++;
-                }
-            });
-
-            // Sort students via their last name
-            queryStudents.sort(sortArrayByKey("LastName"));
-
-            queryStudents.forEach(student => {
-                queryHTML += `<div class="alert alert-primary" style="font-size: 14px"><strong>${student.LastName} ${student.FirstName}</strong> (${student.StudentNumber}) - Year ${student.YearGroup} - Points ${student.Points}</div>`;
-            });
-        } else if (operator == "Equal to") {
-            allStudents.forEach(student => {
-                if (student.Points == inputValue) {
-                    var firstName = student.Name.substring(0, student.Name.indexOf(' '));
-                    var lastName = student.Name.substring(student.Name.indexOf(' '), student.Name.length);
-
-                    queryStudents[index] = {Points: student.Points, FirstName: firstName, LastName: lastName, StudentNumber: student.StudentNumber, YearGroup: student.YearGroup};
-                    index++;
-                }
-            });
-
-            // Sort students via their last name
-            queryStudents.sort(sortArrayByKey("LastName"));
-
-            queryStudents.forEach(student => {
-                queryHTML += `<div class="alert alert-primary" style="font-size: 14px"><strong>${student.LastName} ${student.FirstName}</strong> (${student.StudentNumber}) - Year ${student.YearGroup} - Points ${student.Points}</div>`;
-            });
-        }
-
-        document.getElementById('student-query-list').innerHTML = queryHTML;
-    }
-}
-
-function removeAdministrator(username) {
-    if (username != "administrator") {
-        firebase.database().ref(`Users/Staff/${username}`).update({
-        isAdministrator: false
-    }).then(() => {
-        writeAuditLog(`User removed ${username} from the administrator group`, getUser());
-    });
-    } else {
-        alert('You cannot remove the local admin from administrator group.');
-    }
-}
-
-function addAdministrator() {
-    var username = document.getElementById('userInputField').value;
-
-    if (username != '') {
-        firebase.database().ref(`Users/Staff/${username}`).update({
-            isAdministrator: true
-        }).then(() => {
-            writeAuditLog(`User added ${username} to the administrator group`, getUser());
-        });
-
-        document.getElementById('userInputField').value = "";
-    }
-}
-
-function removeYearCoordinator(username) {
-    if (username != 'administrator') {
-        firebase.database().ref(`Users/Staff/${username}/YearCoordinator`).remove().then(() => {
-            writeAuditLog(`User remove ${username} from the yearcoodinator group`, getUser());
-        });
-    } else {
-        alert('You cannot remove the local admin the year coordinator group.');
-    }    
-}
-
-function addYearCoordinator() {
-    var username = document.getElementById('yearcoordinatorInputField').value;
-    var yearGroup = document.getElementById('yearGroupInputField').value;
-
-    if (username != '' && yearGroup != '') {
-        firebase.database().ref(`Users/Staff/${username}`).update({
-            YearCoordinator: yearGroup,
-            isAdministrator: false
-        }).then(() => {
-            writeAuditLog(`User added ${username} to the yearcoordinator group`, getUser());
-        });
-    } 
-
-    document.getElementById('yearcoordinatorInputField').value = '';
-    document.getElementById('yearGroupInputField').value = '';
 }
 
 function syncProfilePictures() {
@@ -265,7 +59,7 @@ function syncProfilePictures() {
 
         try {
             firebase.storage().ref(`student-profile-pictures/${studentNumber}.jpg`).getDownloadURL().then(url => {
-                firebase.database().ref(`Users/Students/${studentNumber}`).update({
+                firebase.database().ref(`/Users/${studentNumber}`).update({
                     profileUrl: url
                 });
             });
@@ -273,70 +67,6 @@ function syncProfilePictures() {
             console.log('Profile picture does not exist!');
         }
     });
-}
-
-function disableUserAccount(user) {
-    if (user != '') {
-        disableUser(user);
-        writeToElement('disabledUsers-access-error', `${user} has been disabled.`);
-        document.getElementById('disabledUsersInputField').value = "";
-    }
-}
-
-function enableUserAccount(user) {
-    if (user != '') {
-        enableUser(user);
-        writeToElement('disabledUsers-access-error', `${user} has been enabled.`)
-    }
-}
-
-function addStudentServicesStaff(user) {
-    if (user != '') {
-        firebase.database().ref(`Users/Staff/${user}`).update({
-            StudentServices: true,
-            isAdministrator: false
-        });
-    }
-}
-
-function removeStudentServicesStaff(user) {
-    if (user != '') {
-        firebase.database().ref(`Users/Staff/${user}/StudentServices`).remove();
-    }
-}
-
-function queryStaffLogs(user) {
-    if (user != '') {
-
-        // Clear out existing values
-        writeToElement('staffLogs-positivemerits-list', '');
-        writeToElement('staffLogs-logs-list', '');
-
-        // Query all logs created by staff member
-        firebase.database().ref(`Logs/Staff/${user}`).once('value', logs => {
-            firebase.database().ref(`Logs/PositiveMerits/${user}`).once('value', positiveMerits => {
-                if (positiveMerits.val()) {
-                    positiveMerits.forEach(positiveMerit => {
-                        document.getElementById('staffLogs-positivemerits-list').innerHTML += 
-                        `<div class="alert alert-primary">
-                            <div style="font-size: 14px;"><strong>${positiveMerit.val().StudentName}</strong> - ${positiveMerit.val().Reason} - ${positiveMerit.val().Points} points - ${positiveMerit.val().Time}
-                            </div>
-                        </div>`
-                    });
-                }
-
-                if (logs.val()) {
-                    logs.forEach(log => {
-                        document.getElementById('staffLogs-logs-list').innerHTML += 
-                        `<div class="alert alert-primary">
-                            <div style="font-size: 14px;"><strong>${positiveMerit.val().StudentName}</strong> - ${positiveMerit.val().Reason} - ${positiveMerit.val().Points} points - ${positiveMerit.val().Time}
-                            </div>
-                        </div>`
-                    });
-                }
-            });
-        });
-    }
 }
 
 function updatePointModifiers() {
@@ -368,45 +98,6 @@ function updatePointModifiers() {
         document.getElementById('pointmod-error').style = "display: block; color: red; margin-top: 16px;";
         document.getElementById('pointmod-error').innerHTML = "You must enter a number more than 0 and less than 4!";
     }
-}
-
-function generateStudentsWithIncorrectPoints() {
-
-    // Get all students from the database
-	firebase.database().ref('Users/Students/').once('value', students => {
-
-		let numberOfStudentsWithIncorrectPoints = 0;
-
-		// Use the snapshot of all students and iterate through them
-		students.forEach(student => {
-			let totalLogPoints = 0;
-			let totalProfilePoints = student.val().TotalPoints;
-
-			// Get a list of the students logs information
-			firebase.database().ref(`Logs/Students/${student.val().StudentNumber}`).once('value', logs => {
-
-				// Iterate through the students logs and tally a total
-				logs.forEach(log => {
-					totalLogPoints += parseInt(log.val().Points);
-				});
-
-				if (totalLogPoints != totalProfilePoints) {
-					console.log(numberOfStudentsWithIncorrectPoints + '. --  ' + student.val().Name + ' has ' + student.val().TotalPoints + ' profile points and ' + totalLogPoints + ' log points.');
-					numberOfStudentsWithIncorrectPoints++;
-
-					var pointsToGive = totalLogPoints - student.val().TotalPoints
-
-					firebase.database().ref(`Users/Students/${student.val().StudentNumber}`).update({
-						Points: firebase.database.ServerValue.increment(pointsToGive),
-						TotalPoints: firebase.database.ServerValue.increment(pointsToGive),
-						[getYear()]: firebase.database.ServerValue.increment(pointsToGive)
-					});
-
-					console.log(`${pointsToGive} points given to ${student.val().Name}`)
-				}
-			});
-		});
-	});
 }
 
 function showFullImportConfirmation() {

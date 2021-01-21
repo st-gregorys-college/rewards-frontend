@@ -68,7 +68,7 @@ function redeemReward(reward) {
     }
 
     // Get the current amount of points from the student
-    firebase.database().ref(`Users/Students/${getUser()}`).once('value', user => {
+    firebase.database().ref(`/Users/${getUser()}`).once('value', user => {
           currentPoints = user.val().Points;
     })
 
@@ -90,7 +90,7 @@ function redeemReward(reward) {
     }
 }
 
-function redeemRewardConfirmed() {
+async function redeemRewardConfirmed() {
     const uid = firebase.auth().currentUser.uid;
 
     var settings = {
@@ -107,7 +107,7 @@ function redeemRewardConfirmed() {
             document.getElementById('successAlert').style.display = "block";
         } else if (response == 'An incorrect reward was provided!') {
             alert('You are not permitted to change the price of rewards! This event was logged.');
-            writeAuditLog('User tried to change the price of a reward.', getUser());
+            await writeAuditLog('User tried to change the price of a reward.', getUser());
         } else {
             alert('An unexpected error occurred! API Response: ' + response);
         }

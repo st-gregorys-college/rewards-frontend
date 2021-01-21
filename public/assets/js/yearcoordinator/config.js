@@ -12,7 +12,7 @@ var allStudents = [];
 var userYearGroup;
 
 function getStudents() {
-    firebase.database().ref('Users/Students/').once('value', students => {
+    firebase.database().ref('/Users/').once('value', students => {
 
         // Add all students into the array only including necessary data
         students.forEach(student => {

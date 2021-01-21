@@ -8,7 +8,6 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
-// TODO: TEST DISABLED USER STATE
 
 /**
  * Handles the authentication states for all pages.
@@ -99,7 +98,7 @@ async function verifyAuthentication() {
         }
 
         if (await isStudent()) displayUserPoints();
-        if (await isYearCoordinator()) showElement('yearcoordinator-link');
+        // if (await isYearCoordinator()) showElement('yearcoordinator-link'); // TODO: FIX YEAR COORDINATOR PAGE
         if (await isSystemAdministrator()) showElement('admin-link');
 
         // Run for all users
@@ -112,7 +111,6 @@ async function verifyAuthentication() {
                 enableTotalsButton();
                 changeStageChallengeDropdown();
                 enablePushNotifications();
-                lastLoginTime();
             }
 
             if (await isStaff()) {
@@ -124,38 +122,58 @@ async function verifyAuthentication() {
             }
 
             // Run for all users
-            loadItemLists();
-            populateTopTen();
             getYearGroupTotals();
-            getRecentPoints();
             setFooter();
+            await loadItemLists();
+            await getRecentPoints();
+            populateTopTen();
+
+            hideElement(`navbar-loader`);
+            showElement(`navbar-underline`);
         }
 
         // Rewards Page
         if (path === 'rewards') {
+            hideElement(`navbar-loader`);
+            showElement(`navbar-underline`);
+
             if (await isStudent()) return showRedeemButtons();
         }
 
         // Green Stamps Page
         if (path === 'greenstamps') {
-            if (await isStudent()) return unauthorisedAccess(path);
-            if (await isStaff()) return getPointModifiers();
+            hideElement(`navbar-loader`);
+            showElement(`navbar-underline`);
+
+            getPointModifiers();
+
+            if (await isStudent()) return unauthorisedAccess();
         }
 
         // Year Coordinator Page
         if (path === 'yearcoordinator') {
-            if (await isStudent()) return unauthorisedAccess(path);
-            if (await isStaff()) return unauthorisedAccess(path);
-            if (await isYearCoordinator()) return getStudents();
+            hideElement(`navbar-loader`);
+            showElement(`navbar-underline`);
+
+            getStudents();
+            
+            if (await isYearCoordinator()) return;
+            if (await isAdministrator()) return;
+            if (await isSystemAdministrator()) return;
+            if (await isStudent()) return unauthorisedAccess();
+            if (await isStaff()) return unauthorisedAccess();
         }
 
         // Administration Page
         if (path === 'administration') {
-            if (await !isSystemAdministrator()) return unauthorisedAccess(path);
-        }
+            hideElement(`navbar-loader`);
+            showElement(`navbar-underline`);
 
-        hideElement(`navbar-loader`);
-        showElement(`navbar-underline`);
+            await loadPointModifiers();
+            getRewards();
+
+            if (await !isSystemAdministrator()) return unauthorisedAccess();
+        }
     });
 }
 
@@ -261,8 +279,8 @@ async function isSystemAdministrator() {
  * Writes an audit log when a user tries to access 
  * a page they are unauthorised to access
  */
-function unauthorisedAccess(page) {
-    writeAuditLog(`User tried to access ${page} page`, getUser());
+function unauthorisedAccess() {
+    return redirect('/');
 }
 
 
@@ -334,7 +352,7 @@ function signOut() {
  * Displays the students points balance in the navbar
  */
 function displayUserPoints() {
-    firebase.database().ref(`/Users/Students/${getUser()}/Points`).on('value', rawPoints => {
+    firebase.database().ref(`//Users/${getUser()}/Points`).on('value', rawPoints => {
         writeToElement('userPoints', `Points: ${Math.floor(rawPoints.val())}`);
     });
 }
@@ -357,11 +375,46 @@ async function displayUserType() {
  */
 async function displayUserAvatar() {
     if (await isStaff()) {
-        console.log(getUser());
         writeToElement('user-profile-avatar', getUser().substring(0, 2).toUpperCase());
     } else {
-        const profileURL = await (await firebase.database().ref(`/Users/Students/${getUser()}/ProfileURL`).once('value')).val();
+        document.getElementById('user-profile-avatar').style = `background-image: url(${await getProfilePicture()}); outline: 0;`;
+    }
+}
 
-        document.getElementById('user-profile-avatar').style = `background-image: url(${profileURL || '/assets/img/user.png'}); outline: 0;`;
+
+/**
+ * Gets the users profile picture url
+ */
+async function getProfilePicture(user) {
+    let profileURL = null;
+    let profileUser = user || getUser();
+
+    profileURL = await (await firebase.database().ref(`//Users/${profileUser}/ProfileURL`).once('value')).val();
+
+    return profileURL || '/assets/img/user.png';
+}
+
+
+/**
+ * Gets the point modifiers for each year group
+ * @param {String} yearGroup Specify year group
+ * @return {Number} Point modifier for specified year group
+ * @return {Array} Array of point modifiers for each year group
+ */
+async function getPointMod(yearGroup) {
+    let pointMod = [];
+
+    // If no year group is specified, return the values of all year groups
+    if (!yearGroup) {
+        const pointModifiers = await (await firebase.database().ref('Items/PointModifiers/').once('value')).val();
+
+        // Only year 7 - 12
+        for (i = 7; i <= 12; i++) {
+            pointMod[i] = parseInt(pointModifiers['Year' + i]);
+        }
+
+        return pointMod;
+    } else {
+        return await (await firebase.database().ref(`Items/PointModifiers/Year${yearGroup}`).once('value')).val();
     }
 }

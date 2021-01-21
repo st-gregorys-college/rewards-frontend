@@ -10,7 +10,7 @@
 
 
 function getSchoolTopTen() {
-    firebase.database().ref('Users/Students/').orderByChild('TotalPoints').limitToLast(10).on('value', user => {
+    firebase.database().ref('/Users/').orderByChild(getYear()).limitToLast(10).on('value', user => {
 
         // Reset existing values
         for (i = 1; i < 11; i ++) {
@@ -87,7 +87,7 @@ function populateTopTen() {
 }
 
 function getCohortTop10() {
-    firebase.database().ref('Users/Students/').on('value', students => {
+    firebase.database().ref('/Users/').orderByChild(getYear()).on('value', students => {
         var yearXStudents = [];
         var index = 0;
         var e = document.getElementById('cohortSelection');
@@ -99,17 +99,17 @@ function getCohortTop10() {
 
         // Sort through each student and get the top ten
         students.forEach(function(childSnapshot) {
-        var Name = childSnapshot.val().Name;
-        var Points = childSnapshot.val().TotalPoints;
-        var YearGroup = childSnapshot.val().YearGroup;
-        var StudentNumber = childSnapshot.val().StudentNumber;
+            var Name = childSnapshot.val().Name;
+            var Points = childSnapshot.val().TotalPoints;
+            var YearGroup = childSnapshot.val().YearGroup;
+            var StudentNumber = childSnapshot.val().StudentNumber;
 
-        // Add students to object if they are the year group specified by the dropdown
-        if (childSnapshot.val().YearGroup == selectedYearGroup) {
-            yearXStudents[index] = {Name: Name, Points: Points, Year: YearGroup, StudentNumber: StudentNumber};
-            
-            index ++;
-        }
+            // Add students to object if they are the year group specified by the dropdown
+            if (childSnapshot.val().YearGroup == selectedYearGroup) {
+                yearXStudents[index] = {Name: Name, Points: Points, Year: YearGroup, StudentNumber: StudentNumber};
+                
+                index ++;
+            }
 
             // Sort students based on their points in descending order
             yearXStudents.sort(sortArrayByKey("Points", "desc"));
@@ -124,10 +124,10 @@ function getCohortTop10() {
     });
 }
 
-function loadItemLists() {
+async function loadItemLists() {
     
     // Load student lists
-    if (isUserStudent(getUser())) {
+    if (await isStudent()) {
         for (i = 1; i <= 10; i++) {
             writeToElement(`loadRecentPoints-${i}`, 
                 `<div id="last10PointsUI-${i}">
@@ -176,7 +176,7 @@ function loadItemLists() {
 }
 
 function enableTotalsButton() {
-    firebase.database().ref(`Users/Students/${getUser()}/Points`).on('value', points => {
+    firebase.database().ref(`/Users/${getUser()}/Points`).on('value', points => {
         if (points.val() == 0) {
             document.getElementById('recent-points-button').style = "display: none; outline: none;";
         } else {
@@ -186,7 +186,7 @@ function enableTotalsButton() {
   }
   
   function changeStageChallengeDropdown() {
-    firebase.database().ref(`Users/Students/${getUser()}`).once('value', user => {
+    firebase.database().ref(`/Users/${getUser()}`).once('value', user => {
         var yearGroup = user.val().YearGroup;
         var dropdown = document.getElementById('stageSelection');
   
@@ -329,13 +329,13 @@ function loadStudentProfile(id) {
     if (studentNumber != 'N/A') {
 
         // Get a snapshot of the student
-        firebase.database().ref(`Users/Students/${studentNumber}/`).once('value', snapshot => { 
+        firebase.database().ref(`/Users/${studentNumber}/`).once('value', snapshot => { 
             var modalHeader = `${snapshot.val().Name.substring(0, snapshot.val().Name.indexOf(' '))}'s Profile`;
             var NameLine = `${snapshot.val().Name} (${snapshot.val().StudentNumber})`;
-            var Notifications = `<strong>Notifications: </strong>${(snapshot.val().fcmToken) ? 'Enabled' : 'Disabled'}`;
             var YearGroup = `<strong>Year: </strong> ${snapshot.val().YearGroup}`;
-            var ProfilePicture = (snapshot.val().profileUrl) ? snapshot.val().profileUrl : '/assets/img/user.png';
-            var LastLogon = (snapshot.val().lastLogon) ? `<strong>Logon: </strong>${snapshot.val().lastLogon}` : '<strong>Logon: </strong>No Prior Logins';
+            var Points = `<strong>${getYear()} Points: </strong> ${snapshot.val()[getYear()] || 0}`;
+            var TotalPoints = `<strong>Total Points: </strong> ${snapshot.val().TotalPoints || 0} `;
+            var ProfilePicture = (snapshot.val().ProfileURL) ? snapshot.val().ProfileURL : '/assets/img/user.png';
     
             // Get snapshot of the user's logs
             firebase.database().ref(`Logs/Students/${studentNumber}`).once('value', logs => {
@@ -372,21 +372,18 @@ function loadStudentProfile(id) {
                     document.getElementById('profile-points-list').innerHTML = `
                         <div class="col-3 truncate no-padding">${log.val().Staff}</div>
                         <div class="col-4 truncate no-padding">${logReason}</div>
-                        <div class="col-5 truncate no-padding">${log.val().Time.substring(0, 24)}</div>
+                        <div class="col-5 truncate no-padding">${new Date(log.val().Time).toString().substring(0, 24)}</div>
                     `
                     + existingHTML;
                 });
 
                 updateProfileChart(positiveMeritTotal, greenStampTotal, otherTotal);
 
-                var Points = parseInt(positiveMeritTotal) + parseInt(greenStampTotal) + parseInt(otherTotal)
-
                 writeToElement('profileModalLongTitle', modalHeader);
                 writeToElement('profile-yeargroup', YearGroup);
                 writeToElement('profile-name', NameLine);
-                writeToElement('profile-points', '<strong>Points: </strong>' + Points);
-                writeToElement('profile-notifications', Notifications);
-                writeToElement('profile-lastlogon', LastLogon);
+                writeToElement('profile-points', Points);
+                writeToElement('profile-total-points', TotalPoints);
             });
             
             document.getElementById('profile-picture').setAttribute('src', ProfilePicture);

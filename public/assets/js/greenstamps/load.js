@@ -17,7 +17,7 @@ function homeroomButtonClick(homeroomId) {
 
     // show loader for initial loading
     hideElement('navbar-underline');
-    showElement('navbar-loader'); 
+    showElement('navbar-loader');
 
     for (var i = 7; i <= 12; i++) {
         if (document.getElementById(`HR${i}-save-changes-button`).getAttribute('disabled') == null) {
@@ -83,7 +83,7 @@ function homeroomButtonClick(homeroomId) {
             index++;
         });
 
-         // Hide page loader when students are loaded in
+        // Hide page loader when students are loaded in
         hideElement('navbar-loader');
     });
 }
@@ -143,55 +143,51 @@ function increasePoints(elementID) {
     }
 }
 
-function saveChanges(homeroomStudents) {
-    if (isUserStudent(getUser()) == false) {
-        var homeroomHtml = [homeroomStudents];
-        var numberOfStudents = homeroomHtml[0].childElementCount;
-        var studentList = [];
+async function saveChanges(homeroomStudents) {
+    var homeroomHtml = [homeroomStudents];
+    var numberOfStudents = homeroomHtml[0].childElementCount;
+    var studentList = [];
 
-        for (var i = 0; i < numberOfStudents; i++) {
-            var studentNumber = document.getElementById('student' + i).getAttribute('studentnumber');
-            var pointsValue = document.getElementById('pointsInput' + i).value;
+    for (var i = 0; i < numberOfStudents; i++) {
+        var studentNumber = document.getElementById('student' + i).getAttribute('studentnumber');
+        var pointsValue = document.getElementById('pointsInput' + i).value;
 
-            studentList[i] = {StudentNumber: studentNumber, Points: pointsValue};
-        }
-
-        const currentTime = getTime();
-        
-        studentList.forEach(element => {
-            firebase.database().ref(`Users/Students/${element.StudentNumber}`).once('value', snapshot => {
-                var pointMod = pointModifiers[snapshot.val().YearGroup - 7];
-
-                // Make sure the user is receiving points
-                if (element.Points != 0) {
-                    updateGreenStampPoints(element.Points, snapshot.val().StudentNumber);
-
-                    var logData = {
-                        Staff: getUser(),
-                        Student: snapshot.val().Name,
-                        Points: element.Points * pointMod,
-                        Time: currentTime,
-                        Reason: 'Green Stamp',
-                        StudentNumber: snapshot.val().StudentNumber
-                    };
-
-                    writeLog(logData, true);
-                }
-            });
-        });
-    
-        // Log once for the staff member
-        firebase.database().ref(`Logs/Staff/${getUser()}`).push({
-            Reason: 'Green Stamps',
-            Time: currentTime,
-            Points: 'N/A',
-            Student: `Homeroom - ${homeroomCode}`,
-            StudentNumber: 'N/A',
-        });
-
-        writeAuditLog(`Green Stamps logged for ${homeroomCode}`, getUser());
-        document.getElementById('saveChangesModalButton').click();
-    } else {
-        writeAuditLog(`User tried to access saveChanges();`, getUser());
+        studentList[i] = {StudentNumber: studentNumber, Points: pointsValue};
     }
+
+    const currentTime = getTime();
+    
+    studentList.forEach(element => {
+        firebase.database().ref(`/Users/${element.StudentNumber}`).once('value', snapshot => {
+            var pointMod = pointModifiers[snapshot.val().YearGroup - 7];
+
+            // Make sure the user is receiving points
+            if (element.Points != 0) {
+                updateGreenStampPoints(element.Points, snapshot.val().StudentNumber);
+
+                var logData = {
+                    Staff: getUser(),
+                    Student: snapshot.val().Name,
+                    Points: element.Points * pointMod,
+                    Time: currentTime,
+                    Reason: 'Green Stamp',
+                    StudentNumber: snapshot.val().StudentNumber
+                };
+
+                writeLog(logData, true);
+            }
+        });
+    });
+
+    // Log once for the staff member
+    firebase.database().ref(`Logs/Staff/${getUser()}`).push({
+        Reason: 'Green Stamps',
+        Time: currentTime,
+        Points: 'N/A',
+        Student: `Homeroom - ${homeroomCode}`,
+        StudentNumber: 'N/A',
+    });
+
+    await writeAuditLog(`Green Stamps logged for ${homeroomCode}`, getUser());
+    document.getElementById('saveChangesModalButton').click();
 }

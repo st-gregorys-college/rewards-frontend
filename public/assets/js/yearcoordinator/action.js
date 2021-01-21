@@ -44,22 +44,22 @@ function getMerits() {
     hideElement('merits-loader');
 }
 
-function actionMerit(studentNumber) {
+async function actionMerit(studentNumber) {
     var meritId = document.getElementById(studentNumber).getAttribute('meritId');
 
     firebase.database().ref(`Logs/Merits/${studentNumber}/${meritId}/`).update({
         Actioned: true
     }).then(() => {
-        writeAuditLog(`User actioned a merit for ${studentNumber}`, getUser())
+        await writeAuditLog(`User actioned a merit for ${studentNumber}`, getUser())
     });
 }
 
-function unactionMerit(studentNumber) {
+async function unactionMerit(studentNumber) {
     var meritId = document.getElementById(studentNumber).getAttribute('meritId');
 
     firebase.database().ref(`Logs/Merits/${studentNumber}/${meritId}/`).update({
         Actioned: false
     }).then(() => {
-        writeAuditLog(`User unactioned a merit for ${studentNumber}`, getUser());
+        await writeAuditLog(`User unactioned a merit for ${studentNumber}`, getUser());
     });
 }

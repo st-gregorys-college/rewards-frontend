@@ -15,16 +15,11 @@ firebase.database().ref('Items/PositiveMerit/Value').on('value', value => {
     positiveMeritValue = parseInt(value.val());
 });
 
-function getPointModifiers() {
+async function getPointModifiers() {
 	firebase.database().ref('Items/PointModifiers').on('value', pointMods => {
 		pointMods.forEach(pointMod => {
 			pointModifiers[pointMod.key.split('Year')[1] - 7] = pointMod.val();
 		});
-
-		//TODO: Move and refactor this function to when the admin page is loaded
-		if (window.location.href.includes('/administration')) {
-			loadPointModifiers();
-		}
 	});
 }
 

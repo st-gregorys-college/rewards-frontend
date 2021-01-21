@@ -186,12 +186,12 @@ function saveMultiStudents() {
 
     console.log(`Logs written for ${studentNumber}, ${studentName}`)
 
-    // firebase.database().ref(`Users/Students/${studentNumber}`).once('value', user => {
+    // firebase.database().ref(`/Users/${studentNumber}`).once('value', user => {
     //   var updatedTotal = parseInt(user.val().Points) + parseInt(points);
     //   var updatedTotalPoints = parseInt(user.val().TotalPoints) + parseInt(points);
     //   var updatedYearPoints = parseInt(user.val()[currentYear]) + parseInt(points);
 
-    //   firebase.database().ref(`Users/Students/${studentNumber}`).update({
+    //   firebase.database().ref(`/Users/${studentNumber}`).update({
     //       Points: updatedTotal,
     //       TotalPoints: updatedTotalPoints,
     //       [getYear()]: updatedYearPoints
@@ -200,10 +200,12 @@ function saveMultiStudents() {
 
     console.log(`Points written for ${studentNumber}, ${studentName}`)
 
-    firebase.database().ref(`Users/Students/${studentNumber}`).update({
+    firebase.database().ref(`/Users/${studentNumber}`).update({
       Points: firebase.database.ServerValue.increment(points),
       TotalPoints: firebase.database.ServerValue.increment(points),
-      [getYear()]: firebase.database.ServerValue.increment(points)
+      YearPoints: {
+        [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
+      },
     });
   }
 

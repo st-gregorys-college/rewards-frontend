@@ -11,7 +11,7 @@
 var yearGroupDataGlobal = [];
 
 function getYearGroupTotals() {
-    firebase.database().ref('Users/Students/').on('value', snapshot => {
+    firebase.database().ref('/Users/').on('value', snapshot => {
 
         yearGroupDataGlobal = {Year7: 0, Year8: 0, Year9: 0, Year10: 0, Year11: 0, Year12: 0};
     
@@ -74,13 +74,13 @@ function getYearGroupTotals() {
     });
 }
 
-function getRecentPoints() {
-    if (isUserStudent(getUser())) {
-        firebase.database().ref(`Logs/Students/${getUser()}`).on('value', logs => {
+async function getRecentPoints() {
+    if (await isStudent()) {
+        firebase.database().ref(`Logs/Students/${getUser()}`).on('value', async logs => {
             var totalGreenStamp = 0;
             var totalPositiveMerit = 0;
             var totalOther = 0;
-    
+
             // Iterate through all log items
             logs.forEach(log => {
 
@@ -101,9 +101,8 @@ function getRecentPoints() {
                 parseFloat(totalOther) - 0.5;
             }
 
-            if (logs.val() == null) {
-                if (isUserStudent(getUser())) writeToElement(`last10Points-subHeading`, `You currently have no points awarded to you...`);
-
+            if (logs.val() == null && await isStudent()) {
+                writeToElement(`last10Points-subHeading`, `You currently have no points awarded to you...`);
             } else {
                 hideElement('last10Points-subHeading');
                 showElement('recentPoints-Headings');
@@ -128,9 +127,10 @@ function getRecentPoints() {
                     var Reason = log.Reason;
                     
                     // Format time
-                    var Day = log.Time.substring(8, 10);
-                    var Month = log.Time.substring(4, 7);
-                    var shortTime = convertTime(log.Time.substring(16, 21));
+                    const time = new Date(log.Time).toString();
+                    var Day = time.substring(8, 10);
+                    var Month = time.substring(4, 7);
+                    var shortTime = convertTime(time.substring(16, 21));
 
                     var Time = `${Day} ${Month} - ${shortTime}`;
 
@@ -152,8 +152,7 @@ function getRecentPoints() {
             hideElement('recentPoints-Loader');
         });
     } else {
-
-        firebase.database().ref(`Logs/Staff/${getUser()}`).limitToLast(10).on('value', logs => {
+        firebase.database().ref(`Logs/Staff/${getUser()}`).limitToLast(10).on('value', async logs => {
             var index = 1;
             var logItems = [];
 
@@ -162,7 +161,7 @@ function getRecentPoints() {
             });
 
             if (logs.val() == null) {
-                if (isUserStudent(getUser()) == false) writeToElement(`last10Points-subHeading`, `You haven't awarded any points to students yet...`);
+                if (await isStaff()) writeToElement(`last10Points-subHeading`, `You haven't awarded any points to students yet...`);
 
             } else {
                 hideElement('last10Points-subHeading');
@@ -178,9 +177,10 @@ function getRecentPoints() {
                 var StudentNumber = log.StudentNumber;
 
                 // Format time
-                var Day = log.Time.substring(8, 10);
-                var Month = log.Time.substring(4, 7);
-                var shortTime = convertTime(log.Time.substring(16, 21));
+                const time = new Date(log.Time).toString();
+                var Day = time.substring(8, 10);
+                var Month = time.substring(4, 7);
+                var shortTime = convertTime(time.substring(16, 21));
 
                 var Time = `${Day} ${Month} - ${shortTime}`;
 
@@ -188,7 +188,7 @@ function getRecentPoints() {
                 writeToElement(`last10Points-${index}-Reason`, Reason);
                 writeToElement(`last10Points-${index}-Time`, Time);
 
-                setElementAttribute(`last10Points-${index}-Time`, 'fulltime', log.Time);
+                setElementAttribute(`last10Points-${index}-Time`, 'fulltime', time);
                 setElementAttribute(`last10Points-${index}-RecordedBy`, 'studentNumber', StudentNumber);
 
                 // Show last ten points item

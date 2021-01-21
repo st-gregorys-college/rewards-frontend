@@ -112,8 +112,6 @@
                 <div class="nav nav-pills" id="nav-tab" role="tablist">
                     <a class="nav-item nav-link active" id="nav-importexport" data-toggle="tab" href="#importexport-tab" role="tab" style="font-weight: 600;">Import & Export</a>
                     <a class="nav-item nav-link" id="nav-sync" data-toggle="tab" href="#sync-tab" role="tab" style="font-weight: 600;">Syncing</a>
-                    <a class="nav-item nav-link" id="nav-users" data-toggle="tab" href="#users-tab" role="tab" style="font-weight: 600;">Users</a>
-                    <a class="nav-item nav-link" id="nav-search" data-toggle="tab" href="#search-tab" role="tab" style="font-weight: 600;">Search & Query</a>
                     <a class="nav-item nav-link" id="nav-update" data-toggle="tab" href="#update-tab" role="tab" style="font-weight: 600;">Update</a>
                     <a class="nav-item nav-link" id="nav-addremove" data-toggle="tab" href="#addremove-tab" role="tab" style="font-weight: 600;">Add & Remove</a>
                     <a class="nav-item nav-link" id="nav-logs" data-toggle="tab" href="#logs-tab" role="tab" style="font-weight: 600;" onclick="getAuditLogs()">Logs</a>
@@ -174,28 +172,6 @@
                                 <p class="error" id="incorrect-input-error-bulk-rewards"></p>
                             </div>
                         </div>
-
-                        <!-- Export Data Card -->
-                        <div class="card card-panel">
-                            <div class="card-header card-title">Export Data</div>
-                            <div class="card-body">
-                                <p class="card-text">Export data to a Microsoft Excel (CSV) file.</p>
-            
-                                <button class="btn btn-primary" onclick="exportData('Students')" style="width: 170px; margin-top: 6px; margin-right: 10px;">Export Student Data</button>
-                                <button class="btn btn-primary" style="margin-right: 10px; width: 170px; margin-top: 6px;" onclick="exportData('Staff')">Export Staff Data</button>
-                                <button class="btn btn-primary" style="width: 170px; margin-top: 6px; display: none;" onclick="exportData('Logs')">Export Log Data</button>
-            
-                                <p class="error" id="incorrect-input-error">Undefined Error</p>
-                            </div>
-						</div>
-						
-						<!-- Testing Data Card -->
-                        <div class="card card-panel">
-                            <div class="card-header card-title">Testing & Debugging</div>
-                            <div class="card-body">
-                                <button class="btn btn-danger" onclick="verifyAuthentication()" style="width: 170px; margin-top: 6px; margin-right: 10px;">Execute Test Function</button>
-                            </div>
-						</div>
                     </div>
 
                     <!-- Sync Page -->
@@ -210,175 +186,6 @@
                                 <button class="btn btn-danger" onclick="syncProfilePictures()">Sync Profile Pictures</button>
 
                                 <p class="error" id="sync-profile-pictures-error">Undefined Error</p>
-                            </div>
-                        </div>
-
-                        <!-- Sync Total Points and Year Points -->
-                        <div class="card card-panel">
-                            <div class="card-header card-title">Sync Total Points and Year Points</div>
-                            <div class="card-body">
-                                <p class="card-text">Synchronises all students total points and the current running year's points total. <strong>Read and Write intensive action! Do not use more than necessary.</strong></p>
-
-                                <button class="btn btn-danger" onclick="synchroniseTotalPointsAndYearPoints()">Sync Points</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Users Page -->
-                    <div class="tab-pane fade" id="users-tab" role="tabpanel" aria-labelledby="nav-users">
-
-                        <!-- Administrator Access Card -->
-                        <div class="card card-panel text-dark">
-                            <div class="card-header card-title">Administrator Access</div>
-                            <div class="card-body">
-                                <p class="card-text">Change a user's access level. This setting can only be applied to staff.</p>
-
-                                <div class="input-group mb-3">
-                                    <div class="input-group-prepend">
-                                        <input type="text" class="form-control" placeholder="Username" id="userInputField" style="border-radius: 4px;">
-                                    </div>
-                                    <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="addAdministrator()">Add Admin</button>
-                                </div>
-                                <div class="loader-small" id="administrator-loader"></div>
-
-                                <div id="administrator-list" style="overflow-y: scroll; max-height: 280px;"></div>
-
-                                <p style="display: none" id="administrator-access-error">Undefined Error</p>
-                            </div>
-                        </div>
-
-                        <!-- Year Coordinator Access Card -->
-                        <div class="card card-panel text-dark">
-                            <div class="card-header card-title">Year Coordinator Access</div>
-                            <div class="card-body">
-                                <p class="card-text">Give a staff member year coordinator access. This setting can only be applied to staff.</p>
-
-                                <div class="input-group mb-3">
-                                    <div class="input-group-prepend">
-                                        <input type="text" class="form-control" placeholder="Username" id="yearcoordinatorInputField" style="border-radius: 4px; margin-right: 10px;">
-                                        <input type="text" class="form-control" placeholder="Year Group" id="yearGroupInputField" style="border-radius: 4px;">
-                                    </div>
-                                    <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="addYearCoordinator()">Add</button>
-                                </div>
-                                <div class="loader-small" id="yearcoordinator-loader"></div>
-
-                                <div id="yearcoordinator-list" style="overflow-y: scroll; max-height: 280px;"></div>
-
-                                <p style="display: none" id="yearcoordinator-access-error">Undefined Error</p>
-                            </div>
-                        </div>
-
-                        <!-- Student Services Staff Card -->
-                        <div class="card card-panel text-dark">
-                            <div class="card-header card-title">Student Services Staff</div>
-                            <div class="card-body">
-                                <p class="card-text">Specify a student services staff member so QR code reasons are automatically changed.</p>
-
-                                <div class="input-group mb-3">
-                                    <div class="input-group-prepend">
-                                        <input type="text" class="form-control" placeholder="Username" id="studentServicesUserField" style="border-radius: 4px; margin-right: 10px;">
-                                    </div>
-                                    <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="addStudentServicesStaff(document.getElementById('studentServicesUserField').value)">Add</button>
-                                </div>
-                                <div class="loader-small" id="studentServices-loader"></div>
-
-                                <div id="studentServices-list" style="overflow-y: scroll; max-height: 280px;"></div>
-                            </div>
-                        </div>
-
-                        <!-- Disable User Card -->
-                        <div class="card card-panel text-dark">
-                            <div class="card-header card-title">Disable User Account</div>
-                            <div class="card-body">
-                                <p class="card-text">Enable or disable a user account. This restricts the user from accessing the dashboard. This is automatically completed when a user tries to access pages they are restricted from for security.</p>
-
-                                <div class="input-group mb-3">
-                                    <div class="input-group-prepend">
-                                        <input type="text" class="form-control" placeholder="Username" id="disabledUsersInputField" style="border-radius: 4px; margin-right: 10px;">
-                                    </div>
-                                    <button class="btn btn-primary" style="margin-left: 14px; border-radius: 4px;" onclick="disableUserAccount(document.getElementById('disabledUsersInputField').value)">Add</button>
-                                </div>
-                                <div class="loader-small" id="disabledUsers-loader"></div>
-
-                                <div id="disabledUsersListStudents"></div>
-                                <div id="disabledUsersListStaff"></div>
-
-                                <p style="display: none" id="disabledUsers-access-error">Undefined Error</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Search & Query Page -->
-                    <div class="tab-pane fade" id="search-tab" role="tabpanel" aria-labelledby="nav-search-tab">
-
-                        <!-- Student Query Card -->
-                        <div class="card card-panel">
-                            <div class="card-header card-title">Student Query</div>
-                            <div class="card-body">
-                                <p class="card-text">Returns a list of students based on a set of specified criteria.</p>
-            
-                                <div class="input-group mb-3">
-                                    <div class="input-group-prepend">
-                                        <div class="dropdown query-selector" id="operator-dropdown">
-                                            <button class="btn btn-secondary dropdown-toggle" type="button" id="operatorDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                            Operator
-                                            </button>
-                                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                            <a class="dropdown-item" onclick="operatorDropdown('Greater than')">Greater than</a>
-                                            <a class="dropdown-item" onclick="operatorDropdown('Less than')">Less than</a>
-                                            <a class="dropdown-item" onclick="operatorDropdown('Equal to')">Equal to</a>
-                                            </div>
-                                        </div>
-                
-                                        <input type="number" class="form-control query-selector" id="valueInput" placeholder="Value">
-                                    </div>
-                                    <button class="btn btn-primary" style="border-radius: 4px;" onclick="queryStudents()">Query</button>
-                                </div>
-                                
-                                <div id="student-query-list" style="max-height: 500px; overflow-y: scroll; overflow-x: hidden;"></div>
-            
-                                <p class="error" id="student-query-error">Undefined Error</p>
-                            </div>
-                        </div>
-
-                        <!-- Staff Query Card -->
-                        <div class="card card-panel">
-                            <div class="card-header card-title">Staff Query</div>
-                            <div class="card-body">
-                                <p class="card-text">Returns a list of logs from a specified staff member.</p>
-            
-                                <div class="input-group mb-3">
-                                    <div class="input-group-prepend">
-                                        <input type="text" class="form-control query-selector" id="staffUsername" placeholder="Username">
-                                    </div>
-                                    <button class="btn btn-primary" style="border-radius: 4px;" onclick="queryStaffLogs(document.getElementById('staffUsername').value)">Query</button>
-                                </div>
-                                
-                                <div class="row">
-                                    <div id="staffLogs-positivemerits-list" class="col-6"></div>
-                                    <div id="staffLogs-logs-list" class="col-6"></div>
-                                </div>
-            
-                                <p class="error" id="student-query-error">Undefined Error</p>
-                            </div>
-                        </div>
-
-                        <!-- Student Point Inconsistency Query -->
-                        <div class="card card-panel">
-                            <div class="card-header card-title">Student Points Inconsistency Query</div>
-                            <div class="card-body">
-                                <p class="card-text">Writes points to students which have a discrepancy between the number of points they have in their logs, and the number of points they actually have. <strong>This feature is current disabled!</strong></p>
-            
-                                <div class="input-group mb-3">
-                                    <button class="btn btn-danger" style="border-radius: 4px;" disabled onclick="generateStudentsWithIncorrectPoints()">Query Students</button>
-                                </div>
-                                
-                                <div class="row">
-                                    <div id="staffLogs-positivemerits-list" class="col-6"></div>
-                                    <div id="staffLogs-logs-list" class="col-6"></div>
-                                </div>
-            
-                                <p class="error" id="student-query-error">Undefined Error</p>
                             </div>
                         </div>
                     </div>
@@ -630,9 +437,8 @@
                         <div id="profile-data">
                             <p id="profile-name" style="font-size: 15px; margin-bottom: 2px; font-weight: 600; margin-top: -2px;"></p>
                             <p id="profile-points" style="font-size: 13px; margin-bottom: 2px;"></p>
+                            <p id="profile-total-points" style="font-size: 13px; margin-bottom: 2px;"></p>
                             <p id="profile-yeargroup" style="font-size: 13px; margin-bottom: 2px;"></p>
-                            <p id="profile-notifications" style="font-size: 13px; margin-bottom: 2px;"></p>
-                            <p id="profile-lastlogon" style="font-size: 13px; margin-bottom: 2px;"></p>
                         </div>
 
                         <div id="profileChartContainer">                   
