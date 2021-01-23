@@ -32,24 +32,20 @@ exports.API = functions.https.onRequest(main);
 //?	------------------------------------
 //?	 DETERMINE RUNNING ENVIRONMENT
 //? ------------------------------------
+// const SERVICE_ACCOUNT = require('./serviceAccount.json');
+// const PORT = 3000;
 
-// Works with private addresses starting with 192. and 10.
-if (ip.address().startsWith('10.') || ip.address().startsWith('192.')) {
-	const SERVICE_ACCOUNT = require('./serviceAccount.json');
-	const PORT = 3000;
+// firebase.initializeApp({
+// 	credential: firebase.credential.cert(SERVICE_ACCOUNT),
+// 	databaseURL: 'https://st-gregs-rewards-production-b8e0c.firebaseio.com/',
+// });
 
-	firebase.initializeApp({
-		credential: firebase.credential.cert(SERVICE_ACCOUNT),
-		databaseURL: 'https://st-gregs-rewards-production-b8e0c.firebaseio.com/',
-	});
-	
-	main.listen(PORT, () => {
-		console.clear();
-		console.log('\x1b[33m%s\x1b[0m',  `LOCAL DEVELOPMENT ENVIRONMENT ACTIVE. LISTENING ON PORT ${PORT}`);
-	});
-} else {
-	firebase.initializeApp();
-}
+// main.listen(PORT, () => {
+// 	console.clear();
+// 	console.log('\x1b[33m%s\x1b[0m',  `LOCAL DEVELOPMENT ENVIRONMENT ACTIVE. LISTENING ON PORT ${PORT}`);
+// });
+
+firebase.initializeApp();
 
 //? ------------------------------------
 //?  SEND PUSH NOTIFICATIONS
@@ -221,8 +217,8 @@ exports.meritNotifications = functions.database.ref('/Users/{studentID}/TotalPoi
 	}
 });
 
-async function isStudent(studentNumber) {
-	const user = await admin.auth().getUserByEmail(studentNumber + EMAIL_ADDRESS);
+async function isStudent(userID) {
+	const user = await admin.auth().getUser(userID);
 
 	return user.customClaims['student'];
 }
@@ -372,13 +368,11 @@ api.post('/action/redeemreward', async (req, res) => {
 //? ------------------------------------
 api.get('/homerooms/:homeroomID/students', async (req, res) => {
     try {
-        const originUser = req.query.originUser;
+		const userID = req.params.uid;
 		const homeroomID = req.params.homeroomID;
 
-		if (!originUser || !homeroomID) return returnError(res, 'Missing Parameters');
-		if (!validAuth(req.headers)) return returnError(res, 'Authentication Failed');
-		if (await isStudent(originUser)) return returnError(res, 'Staff Only Request');
-		if (!await validUser(req.headers, originUser)) returnError(res, 'Authentication Mismatch');
+		if (!homeroomID || !userID) return returnError(res, 'Missing Parameters');
+		if (await isStudent(userID)) return returnError(res, 'Staff Only Request');
 	
 		// Get students in particular homeroom
 		firebase.database().ref('/Users/').orderByChild('HomeRoom').equalTo(homeroomID).once('value', students => {

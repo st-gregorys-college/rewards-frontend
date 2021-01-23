@@ -30,12 +30,9 @@ function homeroomButtonClick(homeroomId) {
     const uid = firebase.auth().currentUser.uid;
 
     var settings = {
-        "url": `https://rewards.stgregs.nsw.edu.au/api/v1/homerooms/${homeroomId}/students/?originUser=${getUser()}`,
+        "url": `https://rewards.stgregs.nsw.edu.au/api/v1/homerooms/${homeroomId}/students/?uid=${uid}`,
         "method": "GET",
         "timeout": 0,
-        "headers": {
-            "Authorization": `Bearer ${uid}`,
-        },
     };
       
     $.ajax(settings).done(students => {
