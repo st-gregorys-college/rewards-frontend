@@ -368,7 +368,7 @@ api.post('/action/redeemreward', async (req, res) => {
 //? ------------------------------------
 api.get('/homerooms/:homeroomID/students', async (req, res) => {
     try {
-		const userID = req.params.uid;
+		const userID = req.query.uid;
 		const homeroomID = req.params.homeroomID;
 
 		if (!homeroomID || !userID) return returnError(res, 'Missing Parameters');
