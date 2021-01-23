@@ -9,200 +9,322 @@
 //!  ------------------------------------------------------------------------------------------
 
 
-function getSchoolTopTen() {
-    firebase.database().ref('/Users/').orderByChild(getYear()).limitToLast(10).on('value', user => {
-
-        // Reset existing values
-        for (i = 1; i < 11; i ++) {
-            writeToElement(`top10InCohort-${i}-Name`, '');
-            writeToElement(`top10InCohort-${i}-Points`, '');
-            writeToElement(`top10InCohort-${i}-Year`, '');
-        }
-
-        // Hide subheadings
-        hideElement('schoolTopTen-subHeading');
-
-        var index = 10;
-        var zeroIndex = 0;
-        
-        // Show top ten list
-        for (i = 1; i <= 10; i++) {
-            showElement(`top10InCohortUI-${i}`);
-        }
-        
-        // Show yeargroup column
-        showElement(`top-ten-year`);
-
-        // Populate top ten list
-        user.forEach(function(childSnapshot) {
-
-            // Make sure the user has points
-            if (childSnapshot.val().TotalPoints != 0) {
-                writeToElement(`top10InCohort-${index}-Name`, `<strong style="padding-right: 5px;">${index}.</strong> ${childSnapshot.val().Name}`);
-                writeToElement(`top10InCohort-${index}-Year`, childSnapshot.val().YearGroup);
-                writeToElement(`top10InCohort-${index}-Points`, childSnapshot.val().TotalPoints);
-
-                setElementAttribute(`top10InCohort-${index}-Name`, 'studentNumber', childSnapshot.val().StudentNumber);
-            } else {
-                zeroIndex++;
-            }
-            index --;
-        });
-
-        // 
-        if (zeroIndex >= 10) {
-        showElement('schoolTopTen-subHeading');
-        hideElement('last10PointsHeadings');
-
-        } else {
-        hideElement('schoolTopTen-subHeading');
-        showElement('last10PointsHeadings');
-        }
-        
-        // Hide loader
-        showElement('cohortSelectionDropdown');
-        hideElement('schoolTopTen-Loader');
-    });
-}
-
-function populateTopTen() {
-    var e = document.getElementById('cohortSelection');
-    var selectedYearGroup = e.options[e.selectedIndex].value;
-    
-    // Wipe out existing values
+/**
+ * Loads the top ten students for the entire school and for individual year groups
+ * as specified using the dropdown present on the card
+ */
+async function displayTopTen() {
     for (i = 1; i < 11; i ++) {
       writeToElement(`top10InCohort-${i}-Name`, '');
       writeToElement(`top10InCohort-${i}-Points`, '');
       writeToElement(`top10InCohort-${i}-Year`, '');
     }
 
-    // Hide subheadings
-    hideElement('schoolTopTen-subHeading')
-  
-    if (selectedYearGroup == "All") {
-      getSchoolTopTen()
+    hideElement('schoolTopTen-subHeading');
+
+    const yearGroup = document.getElementById('cohortSelection').value;
+
+    if (yearGroup === 'All') {
+        await getSchoolTopTen();
     } else {
-      getCohortTop10()
-    }
+        await getYearTopTen();
+    } 
 }
 
-function getCohortTop10() {
-    firebase.database().ref('/Users/').orderByChild(getYear()).on('value', students => {
-        var yearXStudents = [];
-        var index = 0;
-        var e = document.getElementById('cohortSelection');
-        var selectedYearGroup = e.options[e.selectedIndex].value;
+
+/**
+ * Gets 10 students across all year groups with the most points of the current year.
+ */
+async function getSchoolTopTen() {
+    const students = await firebase.database().ref('/Users/').orderByChild(getYear()).limitToLast(10).once('value');
+
+    let index = 10;
+
+    showElement('last10PointsHeadings');
+    showElement('schoolTopTen-subHeading'); // Initially shown and cancelled out when students are loaded
+    showElement(`top-ten-year`); // This gets hidden for when specific year groups are specified
+
+    students.forEach(student => {
+        if (!student.val()[getYear()]) {
+            hideElement('last10PointsHeadings');
+            showElement('schoolTopTen-subHeading'); // Displays a message mentioning no students have received points yet
+            hideElement(`top10InCohortUI-${index}`); // This hides the the other students and keeps the top 10 students on top
+        } else {
+            showElement('cohortSelection') // Since there are no students with points this year, there is no reason to show the selection
+            hideElement('schoolTopTen-subHeading');
+            showElement('last10PointsHeadings');
+        }
+
+        writeToElement(`top10InCohort-${index}-Name`, `<strong style="padding-right: 5px;">${index}.</strong> ${student.val().Name}`);
+        writeToElement(`top10InCohort-${index}-Year`, student.val().YearGroup);
+        writeToElement(`top10InCohort-${index}-Points`, student.val()[getYear()]);
+
+        setElementAttribute(`top10InCohort-${index}-Name`, 'studentNumber', student.key);
+
+        index--;
+    });
+
+    hideElement('schoolTopTen-Loader');
+}
+
+
+/**
+ * Gets 10 students in a specified year group with the most points of the current year
+ */
+async function getYearTopTen() {
+    const yearGroup = document.getElementById('cohortSelection').value; // Get selected year group
+    const students = await firebase.database().ref('/Users/').orderByChild('YearGroup').equalTo(yearGroup).once('value');
+
+    hideElement(`top-ten-year`) // Year group header is not required
+
+    // Get a list of all students in order from most points to least
+    const tempTopTen = [];
+
+    students.forEach(student => {
+        if (!student.val()[getYear()]) return;
+
+        tempTopTen.push(student.val());
+    });
+
+    tempTopTen.sort(sortArrayByKey(getYear(), 'desc'));
+
+    // No students in the selected year group have points for this year
+    if (!tempTopTen.length) {
+        hideElement('last10PointsHeadings');
+        showElement('schoolTopTen-subHeading'); // Displays a message mentioning no students have received points yet
         
-        // Show list and headings
-        hideElement(`top-ten-year`)
-        showElement('last10PointsHeadings')
+        return;
+    }
 
-        // Sort through each student and get the top ten
-        students.forEach(function(childSnapshot) {
-            var Name = childSnapshot.val().Name;
-            var Points = childSnapshot.val().TotalPoints;
-            var YearGroup = childSnapshot.val().YearGroup;
-            var StudentNumber = childSnapshot.val().StudentNumber;
+    let index = 1;
 
-            // Add students to object if they are the year group specified by the dropdown
-            if (childSnapshot.val().YearGroup == selectedYearGroup) {
-                yearXStudents[index] = {Name: Name, Points: Points, Year: YearGroup, StudentNumber: StudentNumber};
-                
-                index ++;
-            }
+    showElement('last10PointsHeadings');
 
-            // Sort students based on their points in descending order
-            yearXStudents.sort(sortArrayByKey("Points", "desc"));
-        });
-  
-      for (i = 1; i <= 10; i ++) {
-        writeToElement(`top10InCohort-${i}-Name`, `${i}.  ${yearXStudents[i-1].Name}`);
-        writeToElement(`top10InCohort-${i}-Points`, yearXStudents[i-1].Points);
+    // Display the top ten students
+    tempTopTen.forEach(student => {
+        writeToElement(`top10InCohort-${index}-Name`, `<strong>${index}.</strong>  ${student.Name}`);
+        writeToElement(`top10InCohort-${index}-Points`, student[getYear()]);
         
-        setElementAttribute(`top10InCohort-${i}-Name`, 'studentNumber', yearXStudents[i - 1].StudentNumber);
-      }
+        setElementAttribute(`top10InCohort-${index}-Name`, 'studentNumber', student.StudentNumber);
+
+        showElement(`top10InCohortUI-${index}`);
     });
 }
 
+
+/**
+ * Loads the elements responsible for displaying recent points and top ten students
+ */
 async function loadItemLists() {
-    
-    // Load student lists
     if (await isStudent()) {
         for (i = 1; i <= 10; i++) {
-            writeToElement(`loadRecentPoints-${i}`, 
-                `<div id="last10PointsUI-${i}">
-                    <div id="last10Points-${i}" class="topTen row">
-                        <div id="last10Points-${i}-RecordedBy" class="col-3 truncate"></div>
-                        <div id="last10Points-${i}-Reason" class="col-5 truncate"></div>
-                        <div id="last10Points-${i}-Time" class="col-4 truncate"></div>
-                    </div>
-                </div>`
-            );
+            document.getElementById(`loadRecentPoints-${i}`).innerHTML = `
+            <div id="last10PointsUI-${i}">
+                <div id="last10Points-${i}" class="topTen row">
+                    <div id="last10Points-${i}-RecordedBy" class="col-3 truncate"></div>
+                    <div id="last10Points-${i}-Reason" class="col-5 truncate"></div>
+                    <div id="last10Points-${i}-Time" class="col-4 truncate"></div>
+                </div>
+            </div>`;
     
-            writeToElement(`loadTopTen-${i}`,  
-                `<div id="top10InCohortUI-${i}">
-                    <div id="top10InCohort-${i}" class="topTen row"> 
-                        <div id="top10InCohort-${i}-Name" class="col-6 truncate"></div>
-                        <div id="top10InCohort-${i}-Points" class="col-3 truncate"></div>
-                        <div id="top10InCohort-${i}-Year" class="col-3 truncate"></div>
-                    </div>
-                </div>`
-            );
+            document.getElementById(`loadTopTen-${i}`).innerHTML = `
+            <div id="top10InCohortUI-${i}">
+                <div id="top10InCohort-${i}" class="topTen row"> 
+                    <div id="top10InCohort-${i}-Name" class="col-6 truncate"></div>
+                    <div id="top10InCohort-${i}-Points" class="col-3 truncate"></div>
+                    <div id="top10InCohort-${i}-Year" class="col-3 truncate"></div>
+                </div>
+            </div>`;
         }
     } else {
         for (i = 1; i <= 10; i++) {
-            writeToElement(`loadRecentPoints-${i}`,
-                `<div id="last10PointsUI-${i}">
-                    <div id="last10Points-${i}" class="topTen row">
-                        <div id="last10Points-${i}-RecordedBy" class="col-3 truncate studentNameHover" onClick="loadStudentProfile('last10Points-${i}-RecordedBy')"></div>
-                        <div id="last10Points-${i}-Reason" class="col-5 truncate"></div>
-                        <div id="last10Points-${i}-Time" class="col-4 truncate"></div>
-                    </div>
-                </div>`
-            );
+            document.getElementById(`loadRecentPoints-${i}`).innerHTML = `
+            <div id="last10PointsUI-${i}">
+                <div id="last10Points-${i}" class="topTen row">
+                    <div id="last10Points-${i}-RecordedBy" class="col-3 truncate studentNameHover" onClick="loadStudentProfile('last10Points-${i}-RecordedBy')"></div>
+                    <div id="last10Points-${i}-Reason" class="col-5 truncate"></div>
+                    <div id="last10Points-${i}-Time" class="col-4 truncate"></div>
+                </div>
+            </div>`;
         
 
-            writeToElement(`loadTopTen-${i}`,
-                `<div id="top10InCohortUI-${i}">
-                    <div id="top10InCohort-${i}" class="topTen row"> 
-                        <div id="top10InCohort-${i}-Name" class="col-6 truncate studentNameHover" onClick="loadStudentProfile('top10InCohort-${i}-Name')"></div>
-                        <div id="top10InCohort-${i}-Points" class="col-3 truncate"></div>
-                        <div id="top10InCohort-${i}-Year" class="col-3 truncate"></div>
-                    </div>
-                </div>`
-            );
+            document.getElementById(`loadTopTen-${i}`).innerHTML = `
+            <div id="top10InCohortUI-${i}">
+                <div id="top10InCohort-${i}" class="topTen row"> 
+                    <div id="top10InCohort-${i}-Name" class="col-6 truncate studentNameHover" onClick="loadStudentProfile('top10InCohort-${i}-Name')"></div>
+                    <div id="top10InCohort-${i}-Points" class="col-3 truncate"></div>
+                    <div id="top10InCohort-${i}-Year" class="col-3 truncate"></div>
+                </div>
+            </div>`;
         }
     }
 }
 
-function enableTotalsButton() {
-    firebase.database().ref(`/Users/${getUser()}/Points`).on('value', points => {
-        if (points.val() == 0) {
-            document.getElementById('recent-points-button').style = "display: none; outline: none;";
+
+/**
+ * Show the recent points button if the student has points
+ */
+async function displayRecentPointsTotalButton() {
+    const totalPoints = await (
+        await firebase.database().ref(`/Users/${getUser()}/TotalPoints/`).once('value')
+    ).val();
+
+    if (totalPoints) document.getElementById('recent-points-button').style = "display: block; outline: none;";
+}
+
+
+/**
+ * Automatically change the dropdown responsible for the stage challenge
+ * graph to reflect the stage (year group groups) of the student
+ */
+async function updateStageChallengeDropdown() {
+    const yearGroup = await (
+        await firebase.database().ref(`/Users/${getUser()}/YearGroup`).once('value')
+    ).val();
+
+    const stageDropdown = document.getElementById('stageSelection');
+
+    if (yearGroup == 11 || yearGroup == 12) return stageDropdown.value = "6";
+    if (yearGroup == 9 || yearGroup == 10) return stageDropdown.value = "5";
+    if (yearGroup == 7 || yearGroup == 8) return stageDropdown.value = "4";
+}
+
+
+/**
+ * Determines what type of log item was clicked, either a green stamp or student.
+ * Loads a profile of the student with their total points, this years points, profile
+ * picture and a full history of all their logs
+ */
+async function loadStudentProfile(id) {
+    const studentNumber = document.getElementById(id).getAttribute('studentnumber');
+
+    // Determine if the log item is a green stamp class or student
+    if (studentNumber === 'N/A') return await displayGreenStampStudents(id);
+
+    const student = await (
+        await firebase.database().ref(`/Users/${studentNumber}/`).once('value')
+    ).val();
+
+    const logs = await firebase.database().ref(`/Logs/Students/${studentNumber}/`).once('value');
+
+    let pointValues = {GreenStamps: 0, PositiveMerits: 0, RewardPoints: 0};
+
+    writeToElement('profile-points-list', ''); // Clear existing values
+
+    logs.forEach(log => {
+        let reason = log.val().Reason;
+        const staff = log.val().Staff;
+        const points = Math.floor(parseInt(log.val().Points));
+
+        if (reason === 'Positive Merit') {
+            pointValues.PositiveMerits += points;
+
+            reason = `${log.val().Reason} x${points}`;
+        } else if (reason === 'Green Stamp') {
+            pointValues.GreenStamps += points;
         } else {
-            document.getElementById('recent-points-button').style = "display: block; outline: none;";
+            pointValues.RewardPoints += points;
         }
-    })
-  }
-  
-  function changeStageChallengeDropdown() {
-    firebase.database().ref(`/Users/${getUser()}`).once('value', user => {
-        var yearGroup = user.val().YearGroup;
-        var dropdown = document.getElementById('stageSelection');
-  
-        // Change the selected dropdown item depending on the user's year group
-        if (yearGroup == 12 || yearGroup == 11) {
-            dropdown.value = "6";
 
-        } else if (yearGroup == 10 || yearGroup == 9) {
-            dropdown.value = "5";
+        document.getElementById('profile-points-list').innerHTML = `
+            <div class="col-3 truncate no-padding">${staff[0].toUpperCase()} ${staff[1].toUpperCase() + staff.substring(2)}</div>
+            <div class="col-4 truncate no-padding">${reason}</div>
+            <div class="col-5 truncate no-padding">${new Date(log.val().Time).toString().substring(0, 24)}</div>
+        ` + document.getElementById('profile-points-list').innerHTML;
+    });
 
-        } else if (yearGroup == 8 || yearGroup == 7) {
-            dropdown.value = "4";
+    writeToElement('profileModalLongTitle', `${student.Name.split(' ')[0]}'s Profile`);
+    writeToElement('profile-yeargroup', `<strong>Year Group: </strong>${student.YearGroup}`);
+    writeToElement('profile-name', `${student.Name} (${student.StudentNumber})`);
+    writeToElement('profile-points', `<strong>${getYear()} Points: </strong>${student[getYear()] || 0}`);
+    writeToElement('profile-total-points', `<strong>Total Points: </strong>${student.TotalPoints || 0}`);
+
+    document.getElementById('profile-picture').setAttribute('src', student.ProfileURL || '/assets/img/users.png');
+
+    // Reset data so that data from the last student doesn't come through.
+    profileChart.config.data.datasets[0].data = [];
+
+    profileChart.data.datasets[0].data[0] = pointValues.GreenStamps;
+    profileChart.data.datasets[0].data[1] = pointValues.PositiveMerits;
+    profileChart.data.datasets[0].data[2] = pointValues.RewardPoints;
+    
+    profileChart.update();
+
+    clickElement('profileModalButton');
+}
+
+
+/**
+ * Loads a list of students who were awarded green stamps in a particular entry.
+ * Uses the timestamp of the entry to determine which logs are together with the 
+ * main log the staff member has
+ */
+async function displayGreenStampStudents(elementID) {
+    const homeroomCode = document.getElementById(elementID).innerText.split('Homeroom - ')[1];
+    const awardedTime = parseInt(document.getElementById(elementID.substring(0, 15) + 'Time').getAttribute('fulltime'));
+
+    const logs = await firebase.database().ref(`/Logs/GreenStamps/${getUser()}/`).orderByChild('Time').equalTo(awardedTime).once('value');
+
+    writeToElement('homeroom-points-list', ''); // Clear out existing values
+
+    // List of students cannot be displayed because previous timings were incorrect and did not match up.
+    // This should be fixed in the future greenstamps that are given out.
+    if (!logs.val()) {
+        document.getElementById('homeroomModalText').innerHTML = `
+            The timing of logs do not match and cannot be retrieved from the database. 
+            This will be fixed for future greenstamps that are awarded.
+            <br><br>
+            If you require this data, please speak to IT.`;
+    
+        document.getElementById('homeroomModalLongTitle').innerText = `Cannot Retrieve Data`;
+
+        return clickElement('homeroomModalButton');
+    }
+
+    // Students that were awarded greenstamps exist and can be displayed
+    document.getElementById('homeroomModalText').innerHTML = `
+        The following students in <strong>${homeroomCode}</strong> on <strong>${convertTime(new Date(awardedTime).toString().substring(0, 10))}</strong> were awarded green stamps.`;
+
+    document.getElementById('homeroomModalLongTitle').innerText = `Homeroom ${homeroomCode}`;
+
+    logs.forEach(log => {
+        document.getElementById('homeroom-points-list').innerHTML += `
+        <div class="list-padding">
+            <div class="topTen row">
+                <div class="col-6 truncate"><strong>${log.val().Student}</strong> (${log.val().StudentNumber})</div>
+                <div class="col-6 truncate">Points: <strong>${log.val().Points}</strong></div>
+            </div>
+        </div>
+        `;
+    });
+
+    clickElement('homeroomModalButton');
+}
+
+
+/**
+ * Loads a list of reason items which are used to submit a reward point
+ */
+function loadDropdownItems() {
+    firebase.database().ref('Items/Reasons/').on('value', reasons => {
+        for (i = 0; i < 5; i ++) {
+            writeToElement(`reasonDropdownMenu${i}`, '');
         }
+
+        let index = 0;
+
+        reasons.forEach(reason => {
+            populateReasons(reason.val(), index);
+
+            index ++;
+        });
+
+        populateReasonOther();
     })
 }
 
+
+// TODO: REFACTOR THE FOLLOWING CODE
 function loadSearchInterface() {
     for (i = 0; i < 5; i ++) {
         document.getElementById(`student-dropdown-${i}`).innerHTML += ` 
@@ -262,23 +384,6 @@ function loadSearchInterface() {
     }
 }
 
-function loadDropdownItems() {
-    var reasonIndex = 0;
-
-    firebase.database().ref('Items/Reasons/').on('value', reasons => {
-        for (count = 0; count < 5; count ++) {
-            writeToElement(`reasonDropdownMenu${count}`, '');
-        }
-
-        reasons.forEach(function(reason) {
-            populateReasons(reason.val(), reasonIndex);
-            reasonIndex ++;
-        })
-
-        populateReasonOther();
-    })
-}
-
 function populateReasons(item, index) {
     for (count = 0; count < 5; count ++) {
         var a = document.createElement('A');
@@ -319,114 +424,6 @@ function showRedeemButtons() {
 
     for (i = 0; i < elements.length; i++) {
         elements[i].style.display = 'block';
-    }
-}
-
-function loadStudentProfile(id) {
-    var studentNumber = document.getElementById(id).getAttribute('studentnumber');
-
-    // Make sure user is a student
-    if (studentNumber != 'N/A') {
-
-        // Get a snapshot of the student
-        firebase.database().ref(`/Users/${studentNumber}/`).once('value', snapshot => { 
-            var modalHeader = `${snapshot.val().Name.substring(0, snapshot.val().Name.indexOf(' '))}'s Profile`;
-            var NameLine = `${snapshot.val().Name} (${snapshot.val().StudentNumber})`;
-            var YearGroup = `<strong>Year: </strong> ${snapshot.val().YearGroup}`;
-            var Points = `<strong>${getYear()} Points: </strong> ${snapshot.val()[getYear()] || 0}`;
-            var TotalPoints = `<strong>Total Points: </strong> ${snapshot.val().TotalPoints || 0} `;
-            var ProfilePicture = (snapshot.val().ProfileURL) ? snapshot.val().ProfileURL : '/assets/img/user.png';
-    
-            // Get snapshot of the user's logs
-            firebase.database().ref(`Logs/Students/${studentNumber}`).once('value', logs => {
-                var greenStampTotal = 0;
-                var positiveMeritTotal = 0;
-                var otherTotal = 0;
-
-                // Clear points list
-                writeToElement('profile-points-list', '');
-    
-                // Separate points for graph
-                logs.forEach(log => {    
-                    var logReason = log.val().Reason;
-    
-                    // Sort each log item depending on their the reason points
-                    if (logReason == 'Positive Merit') {
-                        positiveMeritTotal += positiveMeritValue;
-
-                    } else if (logReason == 'Green Stamp') {
-                        greenStampTotal += parseInt(log.val().Points);
-
-                    } else {
-                        otherTotal += parseFloat(log.val().Points);              
-                    }
-
-                    if ((log.val().Points).toString().includes('.')) {
-                        parseFloat(otherTotal) - 0.5;
-                    }
-                    
-                    var existingHTML = document.getElementById('profile-points-list').innerHTML;
-
-                    logReason = (log.val().Reason == 'Green Stamp') ? `${log.val().Reason} x${log.val().Points}` : log.val().Reason;
-
-                    document.getElementById('profile-points-list').innerHTML = `
-                        <div class="col-3 truncate no-padding">${log.val().Staff}</div>
-                        <div class="col-4 truncate no-padding">${logReason}</div>
-                        <div class="col-5 truncate no-padding">${new Date(log.val().Time).toString().substring(0, 24)}</div>
-                    `
-                    + existingHTML;
-                });
-
-                updateProfileChart(positiveMeritTotal, greenStampTotal, otherTotal);
-
-                writeToElement('profileModalLongTitle', modalHeader);
-                writeToElement('profile-yeargroup', YearGroup);
-                writeToElement('profile-name', NameLine);
-                writeToElement('profile-points', Points);
-                writeToElement('profile-total-points', TotalPoints);
-            });
-            
-            document.getElementById('profile-picture').setAttribute('src', ProfilePicture);
-
-        })
-       
-        clickElement('profileModalButton');
-    
-    } else {
-        // Homeroom students
-        var homeroomCode = document.getElementById(id).innerText.split('Homeroom - ')[1];
-        var awardedTime = document.getElementById(id.substring(0, 15) + 'Time').getAttribute('fulltime');
-
-        // Get a list of the students who received green stamps
-        firebase.database().ref(`Logs/GreenStamps/${getUser()}`).orderByChild('Time').equalTo(awardedTime).once('value', logs => {
-            
-            // Clear existing values
-            writeToElement('homeroom-points-list', '');
-
-            if (logs.val()) {
-                writeToElement('homeroomModalText', `The following students in <strong>${homeroomCode}</strong> on <strong>${convertTime(awardedTime.substring(0, 10))}</strong> were awarded green stamps.`);
-                writeToElement('homeroomModalLongTitle', `Homeroom ${homeroomCode}`);
-
-                logs.forEach(log => {
-                    document.getElementById('homeroom-points-list').innerHTML += 
-                    `
-                    <div class="list-padding">
-                        <div class="topTen row">
-                            <div class="col-6 truncate"><strong>${log.val().Student}</strong> (${log.val().StudentNumber})</div>
-                            <div class="col-6 truncate">Points: <strong>${log.val().Points}</strong></div>
-                        </div>
-                    </div>
-                    `
-                });
-
-                clickElement('homeroomModalButton');
-            } else {
-                writeToElement('homeroomModalText', `The timing of logs do not match and cannot be retrieved from the database. This will be fixed for future greenstamps that are awarded. <br><br>If you require this data, please speak to IT.`);
-                writeToElement('homeroomModalLongTitle', `Cannot Retrieve Data`);
-
-                clickElement('homeroomModalButton');
-            }
-        });
     }
 }
 

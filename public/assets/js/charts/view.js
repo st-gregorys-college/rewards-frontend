@@ -15,7 +15,7 @@ function switchTableAndChart(heading) {
 
         // Show chart
         if (document.getElementById('stageChallengeChart').style.display === 'none') {
-            updateStageChart();
+            populateDashboardGraphs();
 
             document.getElementById('stageChallengeChart').style.display = 'flex';
             document.getElementById('stageChallengeToggle').innerText = 'View Table';

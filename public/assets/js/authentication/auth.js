@@ -1,4 +1,4 @@
-//!  ------------------------------------------------------------------------------------------
+//!  ----------------------------------------------------------------------------------------------
 //!
 //!  auth.js
 //!  St Gregory's College Rewards System
@@ -6,7 +6,7 @@
 //!  Developed by Cooper Beltrami and Robert Bisset
 //!  Copyright (c) 2020-2021 Cooper Beltrami & Robert Bisset. All Rights Reserved
 //!
-//!  ------------------------------------------------------------------------------------------
+//!  ----------------------------------------------------------------------------------------------
 
 
 /**
@@ -14,9 +14,21 @@
  * Redirects the user to the login page when unauthenticated
  * Redirects the user to the dashboard when the user is authenticated
  */
-firebase.auth().onAuthStateChanged(user => {
+firebase.auth().onAuthStateChanged(async user => {
     if (!user && pagePath() !== 'login') return redirect('/login/');
-    if (user && pagePath() === 'login') return redirect('/');
+
+    if (user && pagePath() === 'login') {
+        if (await (await getUserAuth()).length) return redirect('/'); // User already has claims set
+
+        // Determine what the user type is and set it using the API
+        if (isNaN(getUser())) {
+            await postRequest('/user/set/staff');
+        } else {
+            await postRequest('/user/set/student');
+        }
+        
+        redirect('/');
+    }
 });
 
 /**
@@ -45,17 +57,15 @@ async function loginWithMicrosoft() {
 }
 
 
-// TODO: REFACTOR
-function showMicrosoftLogin(showMicrosoft) {
-    const loginSwitch = document.getElementsByClassName('center-container');
+/**
+ * Makes a post request to a specified API path.
+ * Applies bearer authentication
+ */
+async function postRequest(path) {
+    const uid = firebase.auth().currentUser.uid;
+    const url = API_URL + path;
 
-    if (showMicrosoft) {
-        loginSwitch[0].style = "display: block";
-        loginSwitch[1].style = "display: none";
-    } else {
-        loginSwitch[0].style = "display: none";
-        loginSwitch[1].style = "display: block";
-    }
+    await axios.post(url + `?uid=${uid}`);
 }
 
 
@@ -84,49 +94,50 @@ async function verifyAuthentication() {
     firebase.auth().onAuthStateChanged(async user => {
         const path = pagePath();
 
+        // Refresh user auth claims, more for when a never before authenticated user logs in
+        if (!await (await getUserAuth()).length) await firebase.auth().currentUser.getIdToken(true);
+
         // User is not authenticated
         if (!user) return;
         if (await isDisabled()) return;
 
-        // Refresh user's claims
-        firebase.auth().currentUser.getIdToken(true);
-
         // Show nav links
-        if (await isStaff()) {
-            showElement('staff-link');
-            await displayUserType();
-        }
-
+        if (await isStaff()) showElement('staff-link');
         if (await isStudent()) displayUserPoints();
-        // if (await isYearCoordinator()) showElement('yearcoordinator-link'); // TODO: FIX YEAR COORDINATOR PAGE
         if (await isSystemAdministrator()) showElement('admin-link');
 
+        // TODO: FIX YEAR COORDINATOR PAGE
+        // if (await isYearCoordinator()) showElement('yearcoordinator-link');
+
         // Run for all users
+        await displayUserType();
         await displayUserAvatar();
 
         // Dashboard Page
         if (path === '') {
             if (await isStudent()) {
                 await checkQR();
-                enableTotalsButton();
-                changeStageChallengeDropdown();
+                await displayRecentPointsTotalButton();
+                await updateStageChallengeDropdown();
                 enablePushNotifications();
             }
 
             if (await isStaff()) {
                 await checkQR();
+                loadDropdownItems();
                 showElement('searchInterface');
                 loadSearchInterface();
-                loadDropdownItems();
                 getPointModifiers();
             }
 
             // Run for all users
-            getYearGroupTotals();
-            setFooter();
             await loadItemLists();
             await getRecentPoints();
-            populateTopTen();
+            
+            getYearGroupTotals();
+            setFooter();
+            await displayTopTen();
+            await populateDashboardGraphs();
 
             hideElement(`navbar-loader`);
             showElement(`navbar-underline`);
@@ -172,7 +183,7 @@ async function verifyAuthentication() {
             await loadPointModifiers();
             getRewards();
 
-            if (await !isSystemAdministrator()) return unauthorisedAccess();
+            if (!await isSystemAdministrator()) return unauthorisedAccess();
         }
     });
 }
@@ -184,6 +195,7 @@ async function verifyAuthentication() {
  */
 async function getUserAuth() {
     const user = firebase.auth().currentUser;
+
     const { claims } = await user.getIdTokenResult();
     
     const userClaims = [];
@@ -330,16 +342,6 @@ function getUserName() {
 }
 
 
-// TODO: REMOVE THIS
-function isUserStudent(user) {
-    if (user.startsWith(5) || user.startsWith(6) || user.startsWith(7)) {
-        return true;
-    } else {
-        return false;
-    }
-}
-
-
 /**
  * Sign out user
  */
@@ -362,11 +364,20 @@ function displayUserPoints() {
  * Displays the users authentication type in the navbar
  */
 async function displayUserType() {
-    if (await isSystemAdministrator()) return writeToElement('userPoints', 'System Administrator');
-    if (await isYearCoordinator()) writeToElement('userPoints', 'Administrator');
-    if (await isStudentServices()) return writeToElement('userPoints', 'Student Services');
-    if (await isYearCoordinator()) return writeToElement('userPoints', 'Year Coordinator');
-    if (await isStaff()) return writeToElement('userPoints', 'Staff');
+    if (await isSystemAdministrator())
+        return writeToElement('userPoints', 'System Administrator');
+
+    if (await isAdministrator())
+        return writeToElement('userPoints', 'Administrator');
+
+    if (await isStudentServices())
+        return writeToElement('userPoints', 'Student Services');
+
+    if (await isYearCoordinator())
+    
+        return writeToElement('userPoints', 'Year Coordinator');
+    if (await isStaff())
+        return writeToElement('userPoints', 'Staff');
 }
 
 
@@ -377,7 +388,8 @@ async function displayUserAvatar() {
     if (await isStaff()) {
         writeToElement('user-profile-avatar', getUser().substring(0, 2).toUpperCase());
     } else {
-        document.getElementById('user-profile-avatar').style = `background-image: url(${await getProfilePicture()}); outline: 0;`;
+        document.getElementById('user-profile-avatar').style = `
+            background-image: url(${await getProfilePicture()}); outline: 0;`;
     }
 }
 
@@ -389,7 +401,9 @@ async function getProfilePicture(user) {
     let profileURL = null;
     let profileUser = user || getUser();
 
-    profileURL = await (await firebase.database().ref(`//Users/${profileUser}/ProfileURL`).once('value')).val();
+    profileURL = await (
+        await firebase.database().ref(`//Users/${profileUser}/ProfileURL`).once('value')
+    ).val();
 
     return profileURL || '/assets/img/user.png';
 }
@@ -406,7 +420,9 @@ async function getPointMod(yearGroup) {
 
     // If no year group is specified, return the values of all year groups
     if (!yearGroup) {
-        const pointModifiers = await (await firebase.database().ref('Items/PointModifiers/').once('value')).val();
+        const pointModifiers = await (
+            await firebase.database().ref('Items/PointModifiers/').once('value')
+        ).val();
 
         // Only year 7 - 12
         for (i = 7; i <= 12; i++) {
@@ -415,6 +431,25 @@ async function getPointMod(yearGroup) {
 
         return pointMod;
     } else {
-        return await (await firebase.database().ref(`Items/PointModifiers/Year${yearGroup}`).once('value')).val();
+        return await (
+            await firebase.database().ref(`Items/PointModifiers/Year${yearGroup}`).once('value')
+        ).val();
+    }
+}
+
+
+
+
+
+// TODO: REFACTOR
+function showMicrosoftLogin(showMicrosoft) {
+    const loginSwitch = document.getElementsByClassName('center-container');
+
+    if (showMicrosoft) {
+        loginSwitch[0].style = "display: block";
+        loginSwitch[1].style = "display: none";
+    } else {
+        loginSwitch[0].style = "display: none";
+        loginSwitch[1].style = "display: block";
     }
 }

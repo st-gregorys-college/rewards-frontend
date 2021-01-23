@@ -50,5 +50,5 @@ website.post('/user/claims/', async (req, res) => {
 //? WEB SERVER
 //? -----------------------------------------
 website.listen(8000, () => {
-	console.log('Listening on port 8000.');
+	console.log('\x1b[33m%s\x1b[0m', 'LISTENING ON PORT 8000');
 });

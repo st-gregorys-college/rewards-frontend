@@ -256,7 +256,7 @@
 
                                     <!-- Header Dropdown -->
                                     <div class="cohort-selection-dropdown" id="cohortSelectionDropdown">
-                                        <select id="cohortSelection" class="button-box-shadow" onchange="populateTopTen()">
+                                        <select id="cohortSelection" class="button-box-shadow" onchange="displayTopTen()" style="display: none;">
                                             <option value="All">All Students</option>
                                             <option value="7">Year 7</option>
                                             <option value="8">Year 8</option>
@@ -342,7 +342,7 @@
 
                                 <!-- Header Dropdown -->
                                 <div id="yearChallengeDropdown" class="year-challenge-dropdown">
-                                    <select id="stageSelection" class="button-box-shadow" onchange="updateStageChart()">
+                                    <select id="stageSelection" class="button-box-shadow" onchange="populateDashboardGraphs()">
                                         <option value="4">Stage 4</option>
                                         <option value="5">Stage 5</option>
                                         <option value="6" selected>Stage 6</option>

@@ -1,4 +1,4 @@
-//!  ------------------------------------------------------------------------------------------
+//!  ----------------------------------------------------------------------------------------------
 //!
 //!  parse.js
 //!  St Gregory's College Rewards System
@@ -6,7 +6,7 @@
 //!  Developed by Cooper Beltrami and Robert Bisset
 //!  Copyright (c) 2020-2021 Cooper Beltrami & Robert Bisset. All Rights Reserved
 //!
-//!  ------------------------------------------------------------------------------------------
+//!  ----------------------------------------------------------------------------------------------
 
 
 /**
@@ -18,12 +18,14 @@ async function checkQR() {
     if (pageQuery().key !== 'qr' || !studentNumber) return; // Page query is incorrect
     if (await isStudent()) return redirect('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
 
-    const user = await (await firebase.database().ref(`/Users/${studentNumber}/`).once('value')).val();
+    const user = await (
+        await firebase.database().ref(`/Users/${studentNumber}/`).once('value')
+    ).val();
 
     if (!user) return; // User does not exist
 
     const points = 1 * await getPointMod(user.YearGroup);
-    const reason = (await isStudentServices() && user.YearGroup == 8 ? 'Office Boy' : 'QR')
+    const reason = await isStudentServices() && user.YearGroup == 8 ? 'Office Boy' : 'QR'
 
     const modal = {
         StudentNumber: studentNumber,
