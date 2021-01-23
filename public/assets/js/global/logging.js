@@ -10,7 +10,7 @@
 
 var tempLog = '';
 
-function writeAuditLog(message, user) {
+async function writeAuditLog(message, user) {
 
     //! Try and stop cristian/others from making audit logs, checks the length which they most of the time put as something shorter
     //! Make sure this function is only called when a student or staff member at making the request. Make sure this doesn't run at any other time.
@@ -22,7 +22,7 @@ function writeAuditLog(message, user) {
                 var LogUser = user;
                 var LogTime = Date.now();
         
-                if (isUserStudent(user)) {
+                if (await isStudent()) {
                     var username = firebase.auth().currentUser.displayName;
                     LogUser = username.substring(0, 1) + username.substring(username.indexOf(' '), username.length).replace(' ', '') + `(${user})`;
                 }
@@ -61,26 +61,5 @@ function writeAuditLog(message, user) {
                 tempLog = message;
             }
         }
-    }
-}
-
-function lastLoginTime() {
-    const uid = firebase.auth().currentUser.uid;
-
-    if (getLocalStorageItem('temporaryUser') === null) {
-        var settings = {
-            "url": `https://rewards.stgregs.nsw.edu.au/api/v1/user/time/?originUser=${getUser()}&time=${getTime()}`,
-            "method": "POST",
-            "timeout": 0,
-            "headers": {
-                "Authorization": `Bearer ${uid}`,
-            },
-        };
-        
-        $.ajax(settings).done(function (response) {
-            console.log(response);
-        });
-
-        writeAuditLog(`User loaded the dashboard`, getUser());
     }
 }

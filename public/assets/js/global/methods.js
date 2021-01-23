@@ -40,14 +40,6 @@ function setElementAttribute(elementID, key, value) {
     document.getElementById(elementID).setAttribute(key, value);
 }
 
-function clearInputValue(elementID) {
-    document.getElementById(elementID).value = '';
-}
-
-function refreshPage() {
-    window.location.href = './';
-}
-
 function convertTime(time) {
     time = time.toString().match(/^([01]\d|2[0-3])(:)([0-5]\d)(:[0-5]\d)?$/) || [time];
   
@@ -59,31 +51,4 @@ function convertTime(time) {
     }
     
     return time.join('');
-}
-
-async function userType() {
-	const { claims: userClaims } = await firebase.auth().currentUser.getIdTokenResult();
-	const userAuthLevels = ['student', 'staff', 'admin', 'sysadmin', 'yearco', 'studsvcs'];
-
-	userAuthLevels.forEach(authLevel => {
-		// return the type of user
-	});
-}
-
-async function isStudent() {
-	const tokenResult = await firebase.auth().currentUser.getIdTokenResult();
-
-	console.log(tokenResult.claims.student);
-}
-
-function isStaff() {
-	
-}
-
-function isAdmin() {
-	
-}
-
-function isSysAdmin() {
-	
 }

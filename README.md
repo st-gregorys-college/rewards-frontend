@@ -277,15 +277,15 @@ All users who read and write to the database must also be authenticated, either 
 ### Student Access
 Write : **None**</br>
 Read : **Partial**
-- Users/Students/
-- Logs/Students/
+- /Users/
+- Logs/Users/
 
 ### Staff Access
 Write : **Unrestricted**</br>
 Read : **Unrestricted**
-- Users/Students/
+- /Users/
 - Users/Staff/
-- Logs/Students/
+- Logs/Users/
 - Logs/Staff/
 - Logs/Greenstamps/
 - Logs/Merits/
@@ -298,9 +298,9 @@ Read : **Unrestricted**
 ### Administrator Access
 Write : **Unrestricted**</br>
 Read : **Unrestricted**
-- Users/Students/
+- /Users/
 - Users/Staff/
-- Logs/Students/
+- Logs/Users/
 - Logs/Staff/
 - Logs/Greenstamps/
 - Logs/Merits/

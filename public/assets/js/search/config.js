@@ -14,7 +14,7 @@ var returnedSearchStudents = [];
 var returnedStudentCount = 0;
 
 // Get a snapshot of all students when the page loads and when student data is changed
-firebase.database().ref('Users/Students/').once('value', students => {
+firebase.database().ref('/Users/').once('value', students => {
     var index = 0;
 
     // Stop array from populating with the same person multiple times

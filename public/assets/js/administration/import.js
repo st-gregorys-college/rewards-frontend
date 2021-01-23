@@ -18,7 +18,7 @@ document.getElementById('archive-year').innerHTML += `
 
 function uploadCancelled() {
     // Refresh page in case user wants to try again
-    document.location.href = './../../pages/administration/'
+    document.location.href = '/administration/'
 }
   
 function readFile() {
@@ -86,7 +86,7 @@ function parseString(parsedString, fullImport) {
       if (document.getElementById("archive-year").value != "0") {
 
         // Put each student number in to databaseStudentData for local processing with no more reads.
-        firebase.database().ref('Users/Students/').once('value', students => {
+        firebase.database().ref('/Users/').once('value', students => {
           students.forEach(student => {
             databaseStudentData.push(student.val().StudentNumber)
           });
@@ -94,7 +94,7 @@ function parseString(parsedString, fullImport) {
 
         studentData.forEach(element => {
           if (databaseStudentData.includes(element.StudentNumber)) {          
-            firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
+            firebase.database().ref(`/Users/${element.StudentNumber}/`).update({
               YearGroup: element.YearGroup,
               HomeRoom: element.HomeRoom,
               Name: element.Name,
@@ -103,10 +103,10 @@ function parseString(parsedString, fullImport) {
             });
 
             // Remove user from databaseStudentData
-            databaseStudentData.splice(databaseStudentData.indexOf(element.StudentNumber),1)
+            databaseStudentData.splice(databaseStudentData.indexOf(element.StudentNumber), 1)
             
           } else {          
-            firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
+            firebase.database().ref(`/Users/${element.StudentNumber}/`).update({
               YearGroup: element.YearGroup,
               HomeRoom: element.HomeRoom,
               Name: element.Name,
@@ -115,7 +115,9 @@ function parseString(parsedString, fullImport) {
               TotalPoints: 0,
               MeritPoints: 0,
               TotalAwards: 0,
-              [getYear()]: 0,
+              YearPoints: {
+                [getYear()]: 0
+              },
               Archived: false
             });
             console.log(`${element.StudentNumber} has been created as a new user.`)
@@ -124,9 +126,9 @@ function parseString(parsedString, fullImport) {
 
         // Archive any students left in databaseStudentData.
         databaseStudentData.forEach(element => {
-          firebase.database().ref(`Users/Students/${element}/`).update({
+          firebase.database().ref(`/Users/${element}/`).update({
             Archived: true,
-            YearGroup: document.getElementById('archive-year').value
+            HomeRoom: `${element.HomeRoom}${document.getElementById('archive-year').value}`
           });
           console.log(`${element} has been archived.`)
         });
@@ -143,9 +145,9 @@ function parseString(parsedString, fullImport) {
       studentData.forEach(element => {
         console.log(element);
 
-        firebase.database().ref(`Users/Students/${element.StudentNumber}/`).once('value', snapshot => {
+        firebase.database().ref(`/Users/${element.StudentNumber}/`).once('value', snapshot => {
           if (snapshot.val() == null) {          
-            firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
+            firebase.database().ref(`/Users/${element.StudentNumber}/`).update({
               YearGroup: element.YearGroup,
               HomeRoom: element.HomeRoom,
               Name: element.Name,
@@ -154,11 +156,13 @@ function parseString(parsedString, fullImport) {
               TotalPoints: 0,
               MeritPoints: 0,
               TotalAwards: 0,
-              [getYear()]: 0,
+              YearPoints: {
+                [getYear()]: 0
+              },
               Archived: false,
             });
           } else {          
-            firebase.database().ref(`Users/Students/${element.StudentNumber}/`).update({
+            firebase.database().ref(`/Users/${element.StudentNumber}/`).update({
               YearGroup: element.YearGroup,
               HomeRoom: element.HomeRoom,
               Name: element.Name,
@@ -252,10 +256,12 @@ function parseMeritContent(meritFile, sendEmail) {
 
       var pointsToGive = counter * positiveMeritValue * pointMod
 
-      firebase.database().ref(`Users/Students/${StudentNumber}`).update({
+      firebase.database().ref(`/Users/${StudentNumber}`).update({
         Points: firebase.database.ServerValue.increment(pointsToGive),
         TotalPoints: firebase.database.ServerValue.increment(pointsToGive),
-        [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
+        YearPoints: {
+          [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
+        },
       });
       
       counter = 1;
@@ -270,35 +276,36 @@ function parseMeritContent(meritFile, sendEmail) {
 
     firebase.database().ref(`Logs/Students/${StudentNumber}`).push({
       Reason: "Positive Merit",
-      TeacherComment: studentMerits[i].TeacherMessage,
+      Comment: studentMerits[i].TeacherMessage,
       Subject: studentMerits[i].Subject,
       Time: getTime(),
       Points: positiveMeritValue * pointMod,
       Staff: teacherCode,
-      StudentName: studentMerits[i].Name,
+      Name: studentMerits[i].Name,
       StudentNumber: studentMerits[i].StudentNumber,
-      Emailed: sendEmail
+      Email: sendEmail
     });
 
     firebase.database().ref(`Logs/PositiveMerits/${teacherCode}`).push({
       Reason: "Positive Merit",
-      TeacherComment: studentMerits[i].TeacherMessage,
+      Comment: studentMerits[i].TeacherMessage,
       Subject: studentMerits[i].Subject,
       Time: getTime(),
       Points: positiveMeritValue * pointMod,
       Staff: teacherCode,
-      StudentName: studentMerits[i].Name,
+      Name: studentMerits[i].Name,
       StudentNumber: studentMerits[i].StudentNumber,
-      Emailed: sendEmail
+      Email: sendEmail
     });
 
   }
   
-  firebase.database().ref(`Logs/PositiveMeritImports/`).push({
+  firebase.database().ref(`Logs/Imports/`).push({
     Time: getTime(),
     positiveMeritValue: positiveMeritValue,
     NumberOfMerits: studentMerits.length,
-    Staff: getUserName(),
+    Staff: getUser(),
+    Type: "POSITIVEMERITS"
   });
 
   document.getElementById('incorrect-input-error-merits').innerText = "Positive Merits imported successfully."
@@ -390,15 +397,17 @@ function parseBulkRewardsContent(csvFile) {
       if (studentMerits[i].StudentNumber != studentMerits[i + lastRecord].StudentNumber || lastRecord == 0) {
 
         // Get the current student year group
-        firebase.database().ref(`Users/Students/${studentMerits[i].StudentNumber}`).once('value', snapshot => {
+        firebase.database().ref(`/Users/${studentMerits[i].StudentNumber}`).once('value', snapshot => {
           studentName = snapshot.val().Name
           var pointMod = pointModifiers[snapshot.val().YearGroup - 7]
           var pointsToGive = counter * pointMod
 
-          firebase.database().ref(`Users/Students/${StudentNumber}`).update({
+          firebase.database().ref(`/Users/${StudentNumber}`).update({
             Points: firebase.database.ServerValue.increment(pointsToGive),
             TotalPoints: firebase.database.ServerValue.increment(pointsToGive),
-            [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
+            YearPoints: {
+              [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
+            },
           });
           
           counter = 1

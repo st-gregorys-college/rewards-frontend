@@ -3,9 +3,9 @@ const firebase = require('firebase-admin');
 const nodeMailer = require('nodemailer');
 const express = require('express');
 const cors = require('cors');
+const ip = require('ip');
 require('dotenv').config();
 
-const STUDENT_MATCH = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
 const REWARDS_URL = process.env.REWARDS_URL;
 const EMAIL_ADDRESS = process.env.REWARDS_EMAIL_ADDRESS;
 
@@ -17,19 +17,39 @@ let mailTransport = nodeMailer.createTransport({
     },
 });
 
-//! --------------------------------------------------------------------------------
-//? Development Database: https://st-gregs-rewards-production-b8e0c.firebaseio.com/
-//? Production Database: https://st-gregs-rewards-production.firebaseio.com
+//? ------------------------------------
+//?  API ENDPOINT
+//? ------------------------------------
+const api = express();
+const main = express();
 
-// const serviceAccount = require('./serviceAccount.json');
+// Endpoint configuration
+main.use(cors());
+main.use('/api/v1/', api);
 
-// firebase.initializeApp({
-// 	credential: firebase.credential.cert(serviceAccount),
-// 	databaseURL: 'https://st-gregs-rewards-production-b8e0c.firebaseio.com/',
-// });
-//! --------------------------------------------------------------------------------
+exports.API = functions.https.onRequest(main);
 
-firebase.initializeApp(); // Service account not required for production deplyoyment
+//?	------------------------------------
+//?	 DETERMINE RUNNING ENVIRONMENT
+//? ------------------------------------
+
+// Works with private addresses starting with 192. and 10.
+if (ip.address().startsWith('10.') || ip.address().startsWith('192.')) {
+	const SERVICE_ACCOUNT = require('./serviceAccount.json');
+	const PORT = 3000;
+
+	firebase.initializeApp({
+		credential: firebase.credential.cert(SERVICE_ACCOUNT),
+		databaseURL: 'https://st-gregs-rewards-production-b8e0c.firebaseio.com/',
+	});
+	
+	main.listen(PORT, () => {
+		console.clear();
+		console.log('\x1b[33m%s\x1b[0m',  `LOCAL DEVELOPMENT ENVIRONMENT ACTIVE. LISTENING ON PORT ${PORT}`);
+	});
+} else {
+	firebase.initializeApp();
+}
 
 //? ------------------------------------
 //?  SEND PUSH NOTIFICATIONS
@@ -41,10 +61,10 @@ exports.pushNotifications = functions.database.ref('Logs/Students/{studentID}/{p
 
 	try {
 		// Get student info
-		const student = await firebase.database().ref(`Users/Students/${context.params.studentID}`).once('value');
+		const student = await firebase.database().ref(`/Users/${context.params.studentID}`).once('value');
 
 		// Check if user has token
-		if (student.val().fcmToken == null) return;
+		if (student.val().FCMToken == null) return;
 
 		// Setup notification
 		const title = 'St Greg\'s Rewards';
@@ -62,7 +82,7 @@ exports.pushNotifications = functions.database.ref('Logs/Students/{studentID}/{p
 		};
 
 		// Send notification
-		return await firebase.messaging().sendToDevice(student.val().fcmToken, payload);
+		return await firebase.messaging().sendToDevice(student.val().FCMToken, payload);
 	} catch (error) {
 		return error;
 	}
@@ -80,8 +100,8 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 	const receivedBy = snapshot.after.val().Staff;
 	const studentNumber = snapshot.after.val().StudentNumber;
 	const subject = snapshot.after.val().Subject || 'Not Recorded';
-	const teacherComment = snapshot.after.val().TeacherComment;
-	const firstName = snapshot.after.val().StudentName.split(' ')[0];
+	const teacherComment = snapshot.after.val().Comment;
+	const firstName = snapshot.after.val().Name.split(' ')[0];
 
 	// Create email template
 	const mailOptions = {
@@ -115,11 +135,11 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 //? ------------------------------------
 //?  SEND MERIT NOTIFICATIONS
 //? ------------------------------------
-exports.meritNotifications = functions.database.ref('Users/Students/{studentID}/TotalPoints').onUpdate(async (snapshot, context) => {
+exports.meritNotifications = functions.database.ref('/Users/{studentID}/TotalPoints').onUpdate(async (snapshot, context) => {
     const studentID = context.params.studentID;
 
 	// Get student info
-	const student = await firebase.database().ref(`Users/Students/${studentID}`).once('value');
+	const student = await firebase.database().ref(`/Users/${studentID}`).once('value');
 
 	const studentName = student.val().Name;
 	const firstName = studentName.substring(0, studentName.indexOf(' '));
@@ -157,7 +177,7 @@ exports.meritNotifications = functions.database.ref('Users/Students/{studentID}/
 
 	try {
 		// Update merit point totals
-		await firebase.database().ref(`Users/Students/${studentID}`).update({
+		await firebase.database().ref(`/Users/${studentID}`).update({
 			TotalAwards: totalAwards + meritsToGiveOut,
 			MeritPoints: meritPoints + meritsToGiveOut * 25,
 		});
@@ -170,7 +190,7 @@ exports.meritNotifications = functions.database.ref('Users/Students/{studentID}/
 			firebase.database().ref(`Logs/Merits/${studentID}`).push({
 				Name: studentName,
 				Merit: merit,
-				Time: new Date(new Date().getTime() + 10 * 3600 * 1000).toString().replace( / GMT$/, "" ).substring(0, 24),
+				Time: Date.now(),
 				Actioned: false,
 				StudentNumber: studentID,
 			});
@@ -201,40 +221,10 @@ exports.meritNotifications = functions.database.ref('Users/Students/{studentID}/
 	}
 });
 
-//? ------------------------------------
-//?  API ENDPOINT
-//? ------------------------------------
-const api = express();
-const main = express();
+async function isStudent(studentNumber) {
+	const user = await admin.auth().getUserByEmail(studentNumber + EMAIL_ADDRESS);
 
-// Endpoint configuration
-main.use(cors());
-main.use('/api/v1/', api);
-
-//! -----------------------------------------------------------
-// main.listen(3000, () => {
-// 	console.log('HTTP Endpoint Listening on Port 3000');
-// });
-//! -----------------------------------------------------------
-
-exports.API = functions.https.onRequest(main);
-
-function isStudent(username) {
-	if (!STUDENT_MATCH.includes(username.substring(0, 1))) {
-		return false;
-	} else {
-		return true;
-	}
-}
-
-async function isAdmin(username) {
-	const isAdmin = (await firebase.database().ref(`Users/Staff/${username}/isAdministrator`).once('value')).val();
-
-	if (!isAdmin) {
-		return false;
-	} else {
-		return true;
-	}
+	return user.customClaims['student'];
 }
 
 function validAuth(headers) {
@@ -262,8 +252,8 @@ async function validUser(headers, username) {
 }
 
 async function returnError(res, error) {
-	console.error(error || 'An Unexpected Error Occured');
-	res.status(400).send(error || 'An Unexpected Error Occured');
+	console.error(error || 'An Unexpected Error Occurred');
+	res.status(400).send(error || 'An Unexpected Error Occurred');
 }
 
 //? ------------------------------------
@@ -288,7 +278,7 @@ api.post('/action/securityalert', async (req, res) => {
 		
 		if (!originUser || !alertReason) return res.status(400).send('Error');
 		if (!validAuth(req.headers)) return res.status(400).send('Error');
-		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
+		if (!await validUser(req.headers, originUser)) return res.status(400).send('Error');
 
 		const mailOptions = {
 			from: `St Greg\'s Rewards <${EMAIL_ADDRESS}>`,
@@ -325,24 +315,24 @@ api.post('/action/redeemreward', async (req, res) => {
 
 		if (!originUser || !reward) return returnError(res, 'Missing Parameters');
 		if (!validAuth(req.headers)) return returnError(res, 'Authentication Failed');
-		if (!isStudent(originUser)) return returnError(res, 'Students Only Request');
-		if (! await validUser(req.headers, originUser)) return returnError(res, 'Authentication mismatch');
+		if (!await isStudent(originUser)) return returnError(res, 'Students Only Request');
+		if (!await validUser(req.headers, originUser)) return returnError(res, 'Authentication mismatch');
 
 		// Get user display name, points and rewards cost list
 		const { displayName: userName } = await firebase.auth().getUser(req.headers.authorization.split('Bearer ')[1]);
 		const firstName = userName.substring(0, userName.indexOf(' '));
-		const userPoints = await firebase.database().ref(`Users/Students/${originUser}/Points`).once('value');
+		const userPoints = await firebase.database().ref(`/Users/${originUser}/Points`).once('value');
 		const rewardsList = require('./rewards.json');
 
 		// Make sure user has enough points to purchase reward
 		if (userPoints.val() < rewardsList[reward]) return returnError(res, 'Not Enough Points');
 
 		// Update users points
-		await firebase.database().ref(`Users/Students/${originUser}/`).update({ Points: userPoints.val() - rewardsList[reward] });
+		await firebase.database().ref(`/Users/${originUser}/`).update({ Points: userPoints.val() - rewardsList[reward] });
 
 		// Create reward log
 		firebase.database().ref(`Logs/RedeemedRewards/${originUser}`).push({
-			Time: new Date(new Date().getTime() + 10 * 3600 * 1000).toString().replace( / GMT$/, "" ).substring(0, 24),
+			Time: Date.now(),
 			Name: userName,
 			Reward: reward,
 			Actioned: false,
@@ -376,30 +366,6 @@ api.post('/action/redeemreward', async (req, res) => {
     }
 });
 
-//? ------------------------------------
-//?  UPDATE LAST VISITED TIME
-//? ------------------------------------
-api.post('/user/time', async (req, res) => {
-    try {
-        const originUser = req.query.originUser;
-		const time = req.query.time;
-		
-		if (!originUser || !time) return returnError(res, 'Missing Parameters');
-		if (!validAuth(req.headers)) return returnError(res, 'Authentication Failed');
-		if (! await validUser(req.headers, originUser)) returnError(res, 'Authentication Mismatch');
-		
-		if (isStudent(originUser))
-			return firebase.database().ref(`Users/Student/${originUser}`).update({ lastLogon: time }),
-			res.status(200).send('Success');
-
-		if (!isStudent(originUser))
-			return firebase.database().ref(`Users/Staff/${originUser}`).update({ lastLogon: time }),
-			res.status(200).send('Success');
-    } catch (error) {
-		returnError(res, error.message);
-    }
-});
-
 //TODO: REFACTOR THIS CODE
 //? ------------------------------------
 //?  GET HOMEROOM STUDENTS
@@ -411,11 +377,11 @@ api.get('/homerooms/:homeroomID/students', async (req, res) => {
 
 		if (!originUser || !homeroomID) return returnError(res, 'Missing Parameters');
 		if (!validAuth(req.headers)) return returnError(res, 'Authentication Failed');
-		if (isStudent(originUser)) return returnError(res, 'Staff Only Request');
-		if (! await validUser(req.headers, originUser)) returnError(res, 'Authentication Mismatch');
+		if (await isStudent(originUser)) return returnError(res, 'Staff Only Request');
+		if (!await validUser(req.headers, originUser)) returnError(res, 'Authentication Mismatch');
 	
 		// Get students in particular homeroom
-		firebase.database().ref('Users/Students/').orderByChild('HomeRoom').equalTo(homeroomID).once('value', students => {
+		firebase.database().ref('/Users/').orderByChild('HomeRoom').equalTo(homeroomID).once('value', students => {
 			var homeroomStudents = [];
 
 			// Make sure students exist
@@ -468,274 +434,58 @@ api.get('/homerooms/:homeroomID/students', async (req, res) => {
 });
 
 //? ------------------------------------
-//?  GET RECENT POINTS DISTRIBUTION
+//?  SET USER AUTHENTICATION CLAIMS
 //? ------------------------------------
-api.get('/points/distribution', async (req, res) => {
+api.post('/user/set/student', async (req, res) => {
     try {
-		const originUser = req.query.originUser;
-		
-		if (!originUser) return returnError(res, 'Missing Parameters');
-		if (!validAuth(req.headers)) return returnError(res, 'Authentication Failed');
-		if (! await validUser(req.headers, originUser)) return returnError(res, 'Authentication Mismatch');
-		
-		const studentLogs = await firebase.database().ref(`Logs/Students/${originUser}`).once('value');
-		let pointsDistribution = { greenStamps: 0, positiveMerits: 0, other: 0 };
+		const userID = req.query.uid;
 
-		if (!studentLogs.val()) return returnError(res, 'No Logs Returned');
-		
-		studentLogs.forEach(log => {
-			if (log.val().Reason == 'Green Stamp') pointsDistribution.greenStamps += parseInt(log.val().Points);
-			if (log.val().Reason == 'Positive Merit') pointsDistribution.positiveMerits += parseInt(log.val().Points);
-			
-			pointsDistribution.other += Math.floor(parseFloat(log.val().Points));
+		if (!userID) return returnError(res, 'Missing Parameters'); 
+
+		await firebase.auth().setCustomUserClaims(userID, {
+			student: true
 		});
 
-		res.status(200).send(pointsDistribution);
+		res.status(200).send('Success');
     } catch (error) {
-		returnError(res, error.message);
+		console.error(error);
+        res.status(400).send('Error');
     }
 });
 
-//? ------------------------------------
-//?  GET YEAR GROUP TOTALS
-//? ------------------------------------
-api.get('/points/yeargroups', async (req, res) => {
+api.post('/user/set/staff', async (req, res) => {
     try {
-		const originUser = req.query.originUser;
-		
-		if (!originUser) return returnError(res, 'Missing Parameters');
-		if (!validAuth(req.headers)) return returnError(res, 'Authentication Failed');
-		if (! await validUser(req.headers, originUser)) return returnError(res, 'Authentication Mismatch');
-		
-		const students = await firebase.database().ref(`Users/Students`).once('value');
-		let yearGroupTotals = { Year7: 0, Year8: 0, Year9: 0, Year10: 0, Year11: 0, Year12: 0 };
+		const userID = req.query.uid;
 
-		if (!students.val()) return returnError(res, 'No Students Returned');
+		if (!userID) return returnError(res, 'Missing Parameters');
 
-		students.forEach(student => {
-			yearGroupTotals[`Year${student.val().YearGroup}`] += Math.floor(parseFloat(student.val().TotalPoints));
+		await firebase.auth().setCustomUserClaims(userID, {
+			staff: true
 		});
 
-		res.status(200).send(yearGroupTotals);
+		res.status(200).send('Success');
     } catch (error) {
-		returnError(res, error.message);
+		console.error(error);
+        res.status(400).send('Error');
     }
 });
 
-//? ------------------------------------
-//?  UPDATE MESSAGING TOKEN
-//? ------------------------------------
-api.post('/user/token', async (req, res) => {
+api.post('/user/set/sysadmin', async (req, res) => {
     try {
-        const originUser = req.query.originUser;
-		const token = req.query.token;
-		
-		if (!originUser || !token) return returnError(res, 'Missing Parameters');
-		if (!validAuth(req.headers)) return res.status(400).send('Error');
-		if (!isStudent(originUser)) return res.status(400).send('Error');
-		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
-		
-		// Update user's messaging token
-		await firebase.database().ref(`Users/Students/${originUser}`).update({ fcmToken: token });
+		const userID = req.query.uid;
+
+		if (!userID) return returnError(res, 'Missing Parameters');
+
+		await firebase.auth().setCustomUserClaims(userID, {
+			staff: true,
+			admin: true,
+			yearco: true,
+			sysadmin: true
+		});
 
 		res.status(200).send('Success');
     } catch (error) {
-		returnError(res, error.message);
+		console.error(error);
+        res.status(400).send('Error');
     }
 });
-
-//? ------------------------------------
-//?  ENABLE/DISABLE USER ACCOUNT
-//? ------------------------------------
-api.post('/user/disable', async (req, res) => {
-    try {
-        const originUser = req.query.originUser;
-		const disableUser = req.query.disableUser;
-		
-		if (!originUser || !disableUser) returnError(res, 'Missing Parameters');
-		if (!validAuth(req.headers)) return res.status(400).send('Error');
-		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
-
-		if (isStudent(disableUser))
-			return await firebase.database().ref(`Users/Students/${disableUser}`).update({ disabled: true }),
-			res.status(200).send('Success');
-
-		if (!isStudent(disableUser))
-			return await firebase.database().ref(`Users/Staff/${disableUser}`).update({ disabled: true }),
-			res.status(200).send('Success');
-    } catch (error) {
-		returnError(res, error.message);
-    }
-});
-
-api.post('/user/enable', async (req, res) => {
-    try {
-        const originUser = req.query.originUser;
-		const enableUser = req.query.enableUser;
-		
-		if (!originUser || !enableUser) return returnError(res, 'Missing Parameters');
-		if (!validAuth(req.headers)) return res.status(400).send('Error');
-		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
-
-		if (isStudent(enableUser))
-			return await firebase.database().ref(`Users/Students/${enableUser}/disabled`).remove(),
-			res.status(200).send('Success!');
-
-		if (!isStudent(enableUser))
-			return await firebase.database().ref(`Users/Staff/${enableUser}/disabled`).remove(),
-			res.status(200).send('Success!');
-    } catch (error) {
-		returnError(res, error.message);
-    }
-});
-
-//? ------------------------------------
-//?  ADD/REMOVE USERS TO GROUPS
-//? ------------------------------------
-api.post('/user/administrator/add', async (req, res) => {
-    try {
-		const originUser = req.query.originUser;
-		const userToChange = req.query.admin;
-
-		if (!originUser || !userToChange) return returnError(res, 'Missing Parameters');
-		if (!validAuth(req.headers)) return res.status(400).send('Error');
-		if (! await isAdmin(originUser)) return res.status(400).send('Error');
-		if (isStudent(userToChange)) return res.status(400).send('Error');
-		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
-
-		await firebase.database().ref(`Users/Staff/${userToChange}`).update({ isAdministrator: true });
-
-		res.status(200).send('Success');
-    } catch (error) {
-		returnError(res, error.message);
-    }
-});
-
-api.post('/user/administrator/remove', async (req, res) => {
-    try {
-		const originUser = req.query.originUser;
-		const userToChange = req.query.admin;
-
-		if (!originUser || !userToChange) return returnError(res, 'Missing Parameters');
-		if (!validAuth(req.headers)) return res.status(400).send('Error');
-		if (! await isAdmin(originUser)) return res.status(400).send('Error');
-		if (isStudent(userToChange)) return res.status(400).send('Error');
-		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
-
-		await firebase.database().ref(`Users/Staff/${userToChange}/isAdministrator`).remove();
-
-		res.status(200).send('Success');
-    } catch (error) {
-		returnError(res, error.message);
-    }
-});
-
-api.post('/user/yearcoordinator/add', async (req, res) => {
-    try {
-		const originUser = req.query.originUser;
-		const userToChange = req.query.yearCoordinator;
-		const yearLevel = req.query.yearGroup;
-
-		if (!originUser || !userToChange || !yearLevel) return returnError(res, 'Missing Parameters');
-		if (!isNaN(yearLevel)) return res.status(400).send('Error');
-		if (!validAuth(req.headers)) return res.status(400).send('Error');
-		if (!isAdmin(originUser)) return res.status(400).send('Error');
-		if (isStudent(userToChange)) return res.status(400).send('Error');
-		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
-
-		await firebase.database().ref(`Users/Staff/${userToChange}`).update({ YearCoordinator: yearLevel });
-
-		res.status(200).send('Success');
-    } catch (error) {
-		returnError(res, error.message);
-    }
-});
-
-api.post('/user/yearcoordinator/remove', async (req, res) => {
-    try {
-		const originUser = req.query.originUser;
-		const userToChange = req.query.yearCoordinator;
-
-		if (!originUser || !userToChange) return returnError(res, 'Missing Parameters');
-		if (!validAuth(req.headers)) return res.status(400).send('Error');
-		if (!isAdmin(originUser)) return res.status(400).send('Error');
-		if (isStudent(userToChange)) return res.status(400).send('Error');
-		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
-
-		await firebase.database().ref(`Users/Staff/${userToChange}/YearCoordinator`).remove();
-
-		res.status(200).send('Success');
-    } catch (error) {
-		returnError(res, error.message);
-    }
-});
-
-api.post('/user/studentservices/add', async (req, res) => {
-    try {
-		const originUser = req.query.originUser;
-		const userToChange = req.query.studentServices;
-
-		if (!originUser || !userToChange) return returnError(res, 'Missing Parameters');
-		if (!validAuth(req.headers)) return res.status(400).send('Error');
-		if (! await isAdmin(originUser)) return res.status(400).send('Error');
-		if (isStudent(userToChange)) return res.status(400).send('Error');
-		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
-
-		await firebase.database().ref(`Users/Staff/${userToChange}/`).update({ StudentServices: true });
-
-		res.status(200).send('Success');
-    } catch (error) {
-		returnError(res, error.message);
-    }
-});
-
-api.post('/user/studentservices/remove', async (req, res) => {
-    try {
-		const originUser = req.query.originUser;
-		const userToChange = req.query.studentServices;
-
-		if (!originUser || !userToChange) return returnError(res, 'Missing Parameters');
-		if (!validAuth(req.headers)) return returnError(res, 'Authentication Failed');
-		if (! await isAdmin(originUser)) return returnError(res, 'Admin Only Request');
-		if (isStudent(userToChange)) return returnError(res, 'Student Only Request');
-		if (! await validUser(req.headers, originUser)) return res.status(400).send('Error');
-
-		await firebase.database().ref(`Users/Staff/${userToChange}/StudentServices`).remove();
-
-		res.status(200).send('Success');
-    } catch (error) {
-		returnError(res, error.message);
-    }
-});
-
-//? ------------------------------------
-//?  ACTION AWARD
-//? ------------------------------------
-api.post('/action/meritaward', async (req, res) => {
-    try {
-		const originUser = req.query.originUser;
-		const actionUser = req.query.actionUser;
-		const meritID = req.query.meritID;
-
-		if (!originUser || !actionUser || !meritID) return returnError(res, 'Missing Parameters');
-		if (!validAuth(req.headers)) return returnError(res, 'Authentication Failed');
-		if (isStudent(originUser)) return returnError(res, 'Staff Only Request');
-		if (! await validUser(req.headers, originUser)) return returnError(res, 'Authentication Mismatch');
-
-		await firebase.database().ref(`Logs/Merits/${actionUser}/${meritID}`).update({ Actioned: true });
-
-		res.status(200).send('Success');
-    } catch (error) {
-		returnError(res, error.message);
-    }
-});
-
-// ! -----------------------------------
-// !	CUSTOM USER CLAIMS
-// ! -----------------------------------
-//TODO: 5 levels of authentication
-//? : - System Administrator
-//? : - Administrator
-//? : - Year Coordinator
-//? : - Staff
-//? : - Student
