@@ -259,9 +259,7 @@ function parseMeritContent(meritFile, sendEmail) {
       firebase.database().ref(`/Users/${StudentNumber}`).update({
         Points: firebase.database.ServerValue.increment(pointsToGive),
         TotalPoints: firebase.database.ServerValue.increment(pointsToGive),
-        YearPoints: {
-          [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
-        },
+        [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
       });
       
       counter = 1;
@@ -405,9 +403,7 @@ function parseBulkRewardsContent(csvFile) {
           firebase.database().ref(`/Users/${StudentNumber}`).update({
             Points: firebase.database.ServerValue.increment(pointsToGive),
             TotalPoints: firebase.database.ServerValue.increment(pointsToGive),
-            YearPoints: {
-              [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
-            },
+            [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
           });
           
           counter = 1

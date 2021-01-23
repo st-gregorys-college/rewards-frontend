@@ -203,9 +203,7 @@ function saveMultiStudents() {
     firebase.database().ref(`/Users/${studentNumber}`).update({
       Points: firebase.database.ServerValue.increment(points),
       TotalPoints: firebase.database.ServerValue.increment(points),
-      YearPoints: {
-        [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
-      },
+      [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
     });
   }
 

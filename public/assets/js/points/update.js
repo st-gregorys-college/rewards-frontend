@@ -93,9 +93,7 @@ async function updatePoints(pointsValue, StudentNumber, isQR) {
         firebase.database().ref(`/Users/${StudentNumber}`).update({
             Points: firebase.database.ServerValue.increment(pointsToGive),
             TotalPoints: firebase.database.ServerValue.increment(pointsToGive),
-            YearPoints: {
-                [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
-                },
+            [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
         });
 
         if (isQR == true) {
@@ -114,9 +112,7 @@ async function updateGreenStampPoints(pointsValue, StudentNumber) {
         firebase.database().ref(`/Users/${StudentNumber}`).update({
             Points: firebase.database.ServerValue.increment(pointsToGive),
             TotalPoints: firebase.database.ServerValue.increment(pointsToGive),
-            YearPoints: {
-                [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
-                },
+            [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
         });
 
     });
