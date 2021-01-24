@@ -91,8 +91,12 @@ async function getRecentStudentLogs() {
         const totals = await getStudentTotaledPoints(getUser());
 
         // Student has no logs, and therefore no points either
-        if (!totals.Logs.length)
-            return writeToElement(`last10Points-subHeading`, `You currently have no points awarded to you...`);
+        if (!totals.Logs.length) {
+            writeToElement(`last10Points-subHeading`, `You currently have no points awarded to you...`);
+            showElement('last10Points-subHeading');
+            hideElement('recentPoints-Headings');
+            return hideElement('recentPoints-Loader');
+        }
 
         // Update chart values
         totalsChart.data.datasets[0].data[0] = totals.GreenStamps;
@@ -127,7 +131,7 @@ async function getRecentStudentLogs() {
         hideElement('recentPoints-Loader');
     } else {
         firebase.database().ref(`/Logs/Staff/${getUser()}/`).limitToLast(10).on('value', logs => {
-            for (i = 0; i < 10; i++) {
+            for (i = 1; i <= 10; i++) {
                 writeToElement(`last10Points-${i}-RecordedBy`, '');
                 writeToElement(`last10Points-${i}-Reason`, '');
                 writeToElement(`last10Points-${i}-Time`, '');
@@ -135,6 +139,8 @@ async function getRecentStudentLogs() {
 
             if (!logs.val()) {
                 writeToElement(`last10Points-subHeading`, `You haven't awarded any points to students yet...`);
+                showElement('last10Points-subHeading');
+                hideElement('recentPoints-Headings');
                 return hideElement('recentPoints-Loader');
             }
 

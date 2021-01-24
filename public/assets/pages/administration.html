@@ -124,6 +124,21 @@
 
                     <!-- Import & Export Page -->
                     <div class="tab-pane fade show active" id="importexport-tab" role="tabpanel" aria-labelledby="nav-importexport">
+                        <div class="card card-panel" style="margin-bottom: 60px;">
+                            <div class="card-header card-title">Import Students</div>
+                            <div class="card-body">
+                                <p class="card-text">Import student data from a <strong>Microsoft Excel (CSV)</strong> file. The file should include the following headers <strong>Year Group, Home Room, First Name, Surname,</strong> and <strong>Student Number</strong>.</p>
+                                <div class="input-group">
+                                    <div class="custom-file">
+                                        <input type="file" class="custom-file-input" id="importFile" onchange="readFile()" accept=".csv">
+                                        <label for="importFile" class="custom-file-label" style="font-weight: bold; font-size: medium;" id="fileLabel">Import Student Data</label>
+                                    </div>
+                                </div>
+    
+                                <p class="error" id="incorrect-input-error">Undefined Error</p>
+                            </div>
+                        </div>
+
                         <!-- Import Students Card -->
                         <div class="card card-panel">
                             <div class="card-header card-title">Import Student</div>
