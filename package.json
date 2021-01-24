@@ -1,10 +1,10 @@
 {
   "name": "st-gregs-rewards",
   "version": "1.0.0",
-  "description": "The St Greg's Rewards Dashboard will record student achievements within the school environment, such as community serice, green stamps, or positive merits etc. The rewards system will replace existing software to provide a new interface for awarding points to students and for students to redeem point in exchange for a reward. This system has been developed alongside the new reward merit system for students.",
+  "description": "The St Greg's Rewards Dashboard will record student achievements within the school environment, such as community service, green stamps, or positive merits etc. The rewards system will replace existing software to provide a new interface for awarding points to students and for students to redeem point in exchange for a reward. This system has been developed alongside the new reward merit system for students.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "node-dev index.js"
   },
   "repository": {
     "type": "git",

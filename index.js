@@ -33,22 +33,9 @@ website.get('/administration', (req, res) => {
 });
 
 //? -----------------------------------------
-//? API
-//? -----------------------------------------
-
-website.post('/user/claims/', async (req, res) => {
-    const userId = req.query.uid;
-    
-    if (!userId) return;
-
-	const { customClaims : userClaims } = await firebase.auth().getUser(userId);
-
-	res.status(200).send(userClaims);
-});
-
-//? -----------------------------------------
 //? WEB SERVER
 //? -----------------------------------------
 website.listen(8000, () => {
+    console.clear();
 	console.log('\x1b[33m%s\x1b[0m', 'LISTENING ON PORT 8000');
 });
