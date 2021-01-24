@@ -218,7 +218,7 @@ exports.meritNotifications = functions.database.ref('/Users/{studentID}/TotalPoi
 });
 
 async function isStudent(userID) {
-	const user = await admin.auth().getUser(userID);
+	const user = await firebase.auth().getUser(userID);
 
 	return user.customClaims['student'];
 }
@@ -391,12 +391,12 @@ api.get('/homerooms/:homeroomID/students', async (req, res) => {
 					const StudentNumber = student.val().StudentNumber;
 					const TotalPoints = student.val().TotalPoints;
 
-					firebase.database().ref(`Logs/Students/${StudentNumber}`).orderByChild('Reason').equalTo('Green Stamp').limitToLast(1).once('value', log => {
+					firebase.database().ref(`/Logs/Students/${StudentNumber}/`).orderByChild('Reason').equalTo('Green Stamp').limitToLast(1).once('value', log => {
 						var lastGreenStampTime = '';
 
 						if (log.val()) {
 							log.forEach(logTime => {
-								lastGreenStampTime = logTime.val().Time.substring(0, 10);
+								lastGreenStampTime = new Date(logTime.val().Time).toString().substring(0, 10);
 							});
 						} else {
 							lastGreenStampTime = null;

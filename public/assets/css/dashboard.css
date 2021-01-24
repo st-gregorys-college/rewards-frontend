@@ -245,3 +245,7 @@ select {
 #saveMultiStudents {
     display: none;
 }
+
+#totalsChart {
+    height: 100%;
+}

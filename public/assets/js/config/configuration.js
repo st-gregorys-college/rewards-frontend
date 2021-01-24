@@ -39,6 +39,12 @@ if (['localhost', '127.0.0.1'].includes(window.location.hostname)) {
 
 firebase.initializeApp(FIREBASE_CONFIG);
 firebase.analytics();
+firebase.performance();
+
+if ('serviceWorker' in navigator && window.location.pathname.includes('/')) {
+	navigator.serviceWorker.register('/service-worker.js', {scope: '/'});
+}
+
 
 async function enablePushNotifications() {
     if (!isMobile()) {

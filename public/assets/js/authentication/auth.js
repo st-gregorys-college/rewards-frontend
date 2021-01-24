@@ -132,12 +132,11 @@ async function verifyAuthentication() {
 
             // Run for all users
             await loadItemLists();
-            await getRecentPoints();
-            
-            getYearGroupTotals();
+            await getRecentStudentLogs();
+            populateDashboardGraphs();
             setFooter();
-            await displayTopTen();
-            await populateDashboardGraphs();
+            displayTopTen();
+            
 
             hideElement(`navbar-loader`);
             showElement(`navbar-underline`);

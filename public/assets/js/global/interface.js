@@ -13,21 +13,15 @@
  * Loads the top ten students for the entire school and for individual year groups
  * as specified using the dropdown present on the card
  */
-async function displayTopTen() {
-    for (i = 1; i < 11; i ++) {
-      writeToElement(`top10InCohort-${i}-Name`, '');
-      writeToElement(`top10InCohort-${i}-Points`, '');
-      writeToElement(`top10InCohort-${i}-Year`, '');
-    }
-
+function displayTopTen() {
     hideElement('schoolTopTen-subHeading');
 
     const yearGroup = document.getElementById('cohortSelection').value;
 
     if (yearGroup === 'All') {
-        await getSchoolTopTen();
+        getSchoolTopTen();
     } else {
-        await getYearTopTen();
+        getYearTopTen();
     } 
 }
 
@@ -35,79 +29,94 @@ async function displayTopTen() {
 /**
  * Gets 10 students across all year groups with the most points of the current year.
  */
-async function getSchoolTopTen() {
-    const students = await firebase.database().ref('/Users/').orderByChild(getYear()).limitToLast(10).once('value');
+function getSchoolTopTen() {
+    firebase.database().ref('/Users/').orderByChild(getYear()).limitToLast(10).on('value', students => {
+        let index = 10;
 
-    let index = 10;
-
-    showElement('last10PointsHeadings');
-    showElement('schoolTopTen-subHeading'); // Initially shown and cancelled out when students are loaded
-    showElement(`top-ten-year`); // This gets hidden for when specific year groups are specified
-
-    students.forEach(student => {
-        if (!student.val()[getYear()]) {
-            hideElement('last10PointsHeadings');
-            showElement('schoolTopTen-subHeading'); // Displays a message mentioning no students have received points yet
-            hideElement(`top10InCohortUI-${index}`); // This hides the the other students and keeps the top 10 students on top
-        } else {
-            showElement('cohortSelection') // Since there are no students with points this year, there is no reason to show the selection
-            hideElement('schoolTopTen-subHeading');
-            showElement('last10PointsHeadings');
+        for (i = 1; i < 11; i ++) {
+            writeToElement(`top10InCohort-${i}-Name`, '');
+            writeToElement(`top10InCohort-${i}-Points`, '');
+            writeToElement(`top10InCohort-${i}-Year`, '');
         }
 
-        writeToElement(`top10InCohort-${index}-Name`, `<strong style="padding-right: 5px;">${index}.</strong> ${student.val().Name}`);
-        writeToElement(`top10InCohort-${index}-Year`, student.val().YearGroup);
-        writeToElement(`top10InCohort-${index}-Points`, student.val()[getYear()]);
+        showElement('last10PointsHeadings');
+        showElement('schoolTopTen-subHeading'); // Initially shown and cancelled out when students are loaded
+        showElement(`top-ten-year`); // This gets hidden for when specific year groups are specified
 
-        setElementAttribute(`top10InCohort-${index}-Name`, 'studentNumber', student.key);
+        students.forEach(student => {
+            if (!student.val()[getYear()]) {
+                hideElement('last10PointsHeadings');
+                showElement('schoolTopTen-subHeading'); // Displays a message mentioning no students have received points yet
+                hideElement(`top10InCohortUI-${index}`); // This hides the the other students and keeps the top 10 students on top
+            } else {
+                showElement('cohortSelection') // Since there are no students with points this year, there is no reason to show the selection
+                hideElement('schoolTopTen-subHeading');
+                showElement('last10PointsHeadings');
+            }
 
-        index--;
+            writeToElement(`top10InCohort-${index}-Name`, `<strong style="padding-right: 5px;">${index}.</strong> ${student.val().Name}`);
+            writeToElement(`top10InCohort-${index}-Year`, student.val().YearGroup);
+            writeToElement(`top10InCohort-${index}-Points`, student.val()[getYear()]);
+
+            setElementAttribute(`top10InCohort-${index}-Name`, 'studentNumber', student.key);
+
+            index--;
+        });
+
+        hideElement('schoolTopTen-Loader');
     });
-
-    hideElement('schoolTopTen-Loader');
 }
 
 
 /**
  * Gets 10 students in a specified year group with the most points of the current year
  */
-async function getYearTopTen() {
+function getYearTopTen() {
     const yearGroup = document.getElementById('cohortSelection').value; // Get selected year group
-    const students = await firebase.database().ref('/Users/').orderByChild('YearGroup').equalTo(yearGroup).once('value');
 
-    hideElement(`top-ten-year`) // Year group header is not required
+    firebase.database().ref('/Users/').orderByChild('YearGroup').equalTo(yearGroup).on('value', students => {
+        for (i = 1; i < 11; i ++) {
+            writeToElement(`top10InCohort-${i}-Name`, '');
+            writeToElement(`top10InCohort-${i}-Points`, '');
+            writeToElement(`top10InCohort-${i}-Year`, '');
+        }
 
-    // Get a list of all students in order from most points to least
-    const tempTopTen = [];
+        hideElement(`top-ten-year`) // Year group header is not required
 
-    students.forEach(student => {
-        if (!student.val()[getYear()]) return;
+        // Get a list of all students in order from most points to least
+        const tempTopTen = [];
 
-        tempTopTen.push(student.val());
-    });
+        students.forEach(student => {
+            if (!student.val()[getYear()]) return;
 
-    tempTopTen.sort(sortArrayByKey(getYear(), 'desc'));
+            tempTopTen.push(student.val());
+        });
 
-    // No students in the selected year group have points for this year
-    if (!tempTopTen.length) {
-        hideElement('last10PointsHeadings');
-        showElement('schoolTopTen-subHeading'); // Displays a message mentioning no students have received points yet
-        
-        return;
-    }
+        tempTopTen.sort(sortArrayByKey(getYear(), 'desc'));
 
-    let index = 1;
+        // No students in the selected year group have points for this year
+        if (!tempTopTen.length) {
+            hideElement('last10PointsHeadings');
+            showElement('schoolTopTen-subHeading'); // Displays a message mentioning no students have received points yet
+            
+            return;
+        }
 
-    showElement('last10PointsHeadings');
+        let index = 1;
 
-    // Display the top ten students
-    tempTopTen.forEach(student => {
-        writeToElement(`top10InCohort-${index}-Name`, `<strong>${index}.</strong>  ${student.Name}`);
-        writeToElement(`top10InCohort-${index}-Points`, student[getYear()]);
-        
-        setElementAttribute(`top10InCohort-${index}-Name`, 'studentNumber', student.StudentNumber);
+        showElement('last10PointsHeadings');
 
-        showElement(`top10InCohortUI-${index}`);
+        // Display the top ten students
+        tempTopTen.forEach(student => {
+            writeToElement(`top10InCohort-${index}-Name`, `<strong>${index}.</strong>  ${student.Name}`);
+            writeToElement(`top10InCohort-${index}-Points`, student[getYear()]);
+            
+            setElementAttribute(`top10InCohort-${index}-Name`, 'studentNumber', student.StudentNumber);
+
+            showElement(`top10InCohortUI-${index}`);
+
+            index++;
+        });
     });
 }
 
@@ -191,6 +200,35 @@ async function updateStageChallengeDropdown() {
 
 
 /**
+ * Gets all student logs and calculates the total for each category of point type
+ * @param {String} student Students student number
+ * @returns {Object} Grouped total of each category of point type
+ */
+async function getStudentTotaledPoints(student) {
+    const logs = await firebase.database().ref(`/Logs/Students/${student}/`).once('value');
+    let totals = {GreenStamps: 0, PositiveMerits: 0, RewardPoints: 0, Logs: []};
+    
+    logs.forEach(log => {
+        let reason = log.val().Reason;
+        let points = Math.floor(parseInt(log.val().Points));
+
+        // Sort and total each type of log item
+        if (reason === 'Positive Merit') {
+            totals.PositiveMerits += points;
+        } else if (reason === 'Green Stamp') {
+            totals.GreenStamps += points;
+        } else {
+            totals.RewardPoints += points;
+        }
+
+        totals.Logs.push(log.val());
+    });
+
+    return totals;
+}
+
+
+/**
  * Determines what type of log item was clicked, either a green stamp or student.
  * Loads a profile of the student with their total points, this years points, profile
  * picture and a full history of all their logs
@@ -205,31 +243,18 @@ async function loadStudentProfile(id) {
         await firebase.database().ref(`/Users/${studentNumber}/`).once('value')
     ).val();
 
-    const logs = await firebase.database().ref(`/Logs/Students/${studentNumber}/`).once('value');
-
-    let pointValues = {GreenStamps: 0, PositiveMerits: 0, RewardPoints: 0};
-
     writeToElement('profile-points-list', ''); // Clear existing values
 
-    logs.forEach(log => {
-        let reason = log.val().Reason;
-        const staff = log.val().Staff;
-        const points = Math.floor(parseInt(log.val().Points));
+    const totals = await getStudentTotaledPoints(studentNumber);
 
-        if (reason === 'Positive Merit') {
-            pointValues.PositiveMerits += points;
-
-            reason = `${log.val().Reason} x${points}`;
-        } else if (reason === 'Green Stamp') {
-            pointValues.GreenStamps += points;
-        } else {
-            pointValues.RewardPoints += points;
-        }
-
+    totals.Logs.forEach(log => {
+        log.Reason = log.Reason.replace(' x1', ''); // Some points are entered as x1. Removes this.
+        if (log.Reason === 'Green Stamp') log.Reason = `${log.Reason} x${log.Points}`;
+        
         document.getElementById('profile-points-list').innerHTML = `
-            <div class="col-3 truncate no-padding">${staff[0].toUpperCase()} ${staff[1].toUpperCase() + staff.substring(2)}</div>
-            <div class="col-4 truncate no-padding">${reason}</div>
-            <div class="col-5 truncate no-padding">${new Date(log.val().Time).toString().substring(0, 24)}</div>
+            <div class="col-3 truncate no-padding">${formatStaffName(log.Staff)}</div>
+            <div class="col-4 truncate no-padding">${log.Reason}</div>
+            <div class="col-5 truncate no-padding">${new Date(log.Time).toString().substring(0, 24)}</div>
         ` + document.getElementById('profile-points-list').innerHTML;
     });
 
@@ -239,18 +264,28 @@ async function loadStudentProfile(id) {
     writeToElement('profile-points', `<strong>${getYear()} Points: </strong>${student[getYear()] || 0}`);
     writeToElement('profile-total-points', `<strong>Total Points: </strong>${student.TotalPoints || 0}`);
 
-    document.getElementById('profile-picture').setAttribute('src', student.ProfileURL || '/assets/img/users.png');
+    document.getElementById('profile-picture').setAttribute('src', student.ProfileURL || '/assets/img/user.png');
 
     // Reset data so that data from the last student doesn't come through.
     profileChart.config.data.datasets[0].data = [];
 
-    profileChart.data.datasets[0].data[0] = pointValues.GreenStamps;
-    profileChart.data.datasets[0].data[1] = pointValues.PositiveMerits;
-    profileChart.data.datasets[0].data[2] = pointValues.RewardPoints;
+    profileChart.data.datasets[0].data[0] = totals.GreenStamps;
+    profileChart.data.datasets[0].data[1] = totals.PositiveMerits;
+    profileChart.data.datasets[0].data[2] = totals.RewardPoints;
     
     profileChart.update();
 
     clickElement('profileModalButton');
+}
+
+
+/**
+ * Converts the lower case staff username to a formatted version
+ * @param {String} user Username of a staff member
+ * @returns {String} Formatted version of staff username
+ */
+function formatStaffName(user) {
+    return `${user[0].toUpperCase()} ${user[1].toUpperCase() + user.substring(2)}`;
 }
 
 

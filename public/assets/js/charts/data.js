@@ -9,41 +9,29 @@
 //!  ----------------------------------------------------------------------------------------------
 
 
-let yearGroupTotals = null;
-
-
-/**
- * Calculates the total points for each year group
- * @return {Object} Total points for each year group 
- */
-async function getYearGroupTotals() {
-    const students = await firebase.database().ref('/Users/').once('value');
-    const totals = {Year7: 0, Year8: 0, Year9: 0, Year10: 0, Year11: 0, Year12: 0};
-
-    students.forEach(student => {
-        if (!student.val()[getYear()]) return;
-        totals[`Year${student.val().YearGroup}`] += Math.floor(parseInt(student.val()[getYear()]));
-    });
-
-    return totals;
-}
-
-
 /**
  * Populates the data for all graphs on the dashboard page
  */
-async function populateDashboardGraphs() {
-    if (!yearGroupTotals) yearGroupTotals = await getYearGroupTotals();
+function populateDashboardGraphs() {
+    firebase.database().ref('/Users/').on('value', students => {
+        const totals = {Year7: 0, Year8: 0, Year9: 0, Year10: 0, Year11: 0, Year12: 0};
 
-    populateStageChallengeGraph();
-    populateYearTotalsGraph();
+        students.forEach(student => {
+            if (!student.val()[getYear()]) return;
+            totals[`Year${student.val().YearGroup}`] += Math.floor(parseInt(student.val()[getYear()]));
+        });
+
+        populateStageChallengeGraph(totals);
+        populateYearTotalsGraph(totals);
+    });
 }
 
 
 /**
  * Populates the data for the stage challenge graph
+ * @param {Object} yearGroupTotals Calculated totals of each year groups points
  */
-function populateStageChallengeGraph() {
+function populateStageChallengeGraph(yearGroupTotals) {
     const stageGroups = {4: [7 ,8], 5: [9, 10], 6: [11, 12]};
     const stageDropdown = document.getElementById('stageSelection').value;
     const selectedStage = stageGroups[stageDropdown];
@@ -75,8 +63,9 @@ function populateStageChallengeGraph() {
 
 /**
  * Populates the data for the year totals graph
+ * @param {Object} yearGroupTotals Calculated totals of each year groups points      
  */
-function populateYearTotalsGraph() {
+function populateYearTotalsGraph(yearGroupTotals) {
     for (i = 0; i <= 5; i++) {
         yearChart.data.datasets[0].data[i] = yearGroupTotals[`Year${i + 7}`];
     }
@@ -88,147 +77,86 @@ function populateYearTotalsGraph() {
 }
 
 
-
-
-
-
-// TODO: REFACTOR THE FOLLOWING CODE
-function updateRecentChart(greenStamps, positiveMerits, other) {
-
-    // Update data
-    totalsChart.data.datasets[0].data[0] = greenStamps;
-    totalsChart.data.datasets[0].data[1] = positiveMerits;
-    totalsChart.data.datasets[0].data[2] = other;
-    
-    // Update chart
-    totalsChart.update();
-}
-
-async function getRecentPoints() {
+/**
+ * Gets the last 10 logs for students and staff. Updates the student graph to show their
+ * points allocation.
+ * Students logs and graph are not automatically updating, staff logs are
+ * automatically updating.
+ * I think staff only need auto updates as they are awarding points and should see
+ * changes to reflect their actions to ensure it went through correctly. Students on the
+ * other hand can just refresh the page to get these updates.
+ */
+async function getRecentStudentLogs() {
     if (await isStudent()) {
-        firebase.database().ref(`Logs/Students/${getUser()}`).on('value', async logs => {
-            var totalGreenStamp = 0;
-            var totalPositiveMerit = 0;
-            var totalOther = 0;
+        const totals = await getStudentTotaledPoints(getUser());
 
-            // Iterate through all log items
-            logs.forEach(log => {
+        // Student has no logs, and therefore no points either
+        if (!totals.Logs.length)
+            return writeToElement(`last10Points-subHeading`, `You currently have no points awarded to you...`);
 
-                // Tally up total points for each category
-                if (log.val().Reason == 'Green Stamp') {
-                        totalGreenStamp += parseInt(log.val().Points);
+        // Update chart values
+        totalsChart.data.datasets[0].data[0] = totals.GreenStamps;
+        totalsChart.data.datasets[0].data[1] = totals.PositiveMerits;
+        totalsChart.data.datasets[0].data[2] = totals.RewardPoints;
 
-                } else if (log.val().Reason == "Positive Merit") {
-                        totalPositiveMerit += parseInt(log.val().Points);
+        totalsChart.update();
 
-                } else {                    
-                    totalOther += parseInt(log.val().Points);                    
-                }
-            });
+        hideElement('last10Points-subHeading');
+        showElement('recentPoints-Headings');
 
-            // Remove 0.5 from the student's profile
-            if (totalOther.toString().includes('.')) {
-                parseFloat(totalOther) - 0.5;
-            }
+        // Display a list of the 10 most recent logs
+        let index = totals.Logs.length < 10 || 10;
 
-            if (logs.val() == null && await isStudent()) {
-                writeToElement(`last10Points-subHeading`, `You currently have no points awarded to you...`);
-            } else {
-                hideElement('last10Points-subHeading');
-                showElement('recentPoints-Headings');
-            }
+        totals.Logs.forEach(log => {
+            if (index === 0) return; // Only show 10 logs
 
-            // Update chart data
-            updateRecentChart(totalGreenStamp, totalPositiveMerit, totalOther);
+            log.Reason = log.Reason.replace(' x1', ''); // Some points are entered as x1. Removes this.
+            if (log.Reason === 'Green Stamp') log.Reason = `${log.Reason} x${log.Points}`;
 
-            firebase.database().ref(`Logs/Students/${getUser()}`).limitToLast(10).on('value', logs => {
-                var index = 1;
-                var logItems = [];
+            writeToElement(`last10Points-${index}-RecordedBy`, formatStaffName(log.Staff));
+            writeToElement(`last10Points-${index}-Reason`, log.Reason);
+            writeToElement(`last10Points-${index}-Time`, new Date(log.Time).toString().substring(0, 10));
 
-                logs.forEach(log => {
-                    logItems.push(log.val());
-                });
+            // Show last ten points item
+            showElement(`loadRecentPoints-${index}`);
+            showElement(`last10PointsUI-${index}`);
 
-                logItems.reverse();
-
-                //Iterate through each log item
-                logItems.forEach(log => {
-                    var Staff = log.Staff;
-                    var Reason = log.Reason;
-                    
-                    // Format time
-                    const time = new Date(log.Time).toString();
-                    var Day = time.substring(8, 10);
-                    var Month = time.substring(4, 7);
-                    var shortTime = convertTime(time.substring(16, 21));
-
-                    var Time = `${Day} ${Month} - ${shortTime}`;
-
-                    var logReason = (log.Reason == 'Green Stamp') ? `${log.Reason} x${log.Points}` : log.Reason;
-
-                    writeToElement(`last10Points-${index}-RecordedBy`, Staff);
-                    writeToElement(`last10Points-${index}-Reason`, logReason);
-                    writeToElement(`last10Points-${index}-Time`, Time);
-
-                    // Show last ten points item
-                    showElement(`loadRecentPoints-${index}`);
-                    showElement(`last10PointsUI-${index}`);
-
-                    index++;
-                });
-            });
-            
-            // Hide loader
-            hideElement('recentPoints-Loader');
+            index--;
         });
+
+        hideElement('recentPoints-Loader');
     } else {
-        firebase.database().ref(`Logs/Staff/${getUser()}`).limitToLast(10).on('value', async logs => {
-            var index = 1;
-            var logItems = [];
+        firebase.database().ref(`/Logs/Staff/${getUser()}/`).limitToLast(10).on('value', logs => {
+            if (!logs.val()) return writeToElement(`last10Points-subHeading`, `You haven't awarded any points to students yet...`);
+
+            hideElement('last10Points-subHeading');
+            showElement('recentPoints-Headings');
+
+            // Display a list of 10 most recent logs
+            let index = Object.keys(logs.val()).length || 10;
 
             logs.forEach(log => {
-                logItems.push(log.val());
-            });
+                log = log.val();
 
-            if (logs.val() == null) {
-                if (await isStaff()) writeToElement(`last10Points-subHeading`, `You haven't awarded any points to students yet...`);
+                if (index === 0) return; // Only show 10 logs
 
-            } else {
-                hideElement('last10Points-subHeading');
-                showElement('recentPoints-Headings');
-            }
+                log.Reason = log.Reason.replace(' x1', ''); // Some points are entered as x1. Removes this.
+                if (log.Reason === 'Green Stamp') log.Reason = `${log.Reason} x${log.Points}`;
 
-            logItems.reverse();
-
-            // Iterate through each log item
-            logItems.forEach(log => {
-                var Student = log.Student;
-                var Reason = log.Reason;
-                var StudentNumber = log.StudentNumber;
-
-                // Format time
-                const time = new Date(log.Time).toString();
-                var Day = time.substring(8, 10);
-                var Month = time.substring(4, 7);
-                var shortTime = convertTime(time.substring(16, 21));
-
-                var Time = `${Day} ${Month} - ${shortTime}`;
-
-                writeToElement(`last10Points-${index}-RecordedBy`, Student);
-                writeToElement(`last10Points-${index}-Reason`, Reason);
-                writeToElement(`last10Points-${index}-Time`, Time);
+                writeToElement(`last10Points-${index}-RecordedBy`, log.Student);
+                writeToElement(`last10Points-${index}-Reason`, log.Reason);
+                writeToElement(`last10Points-${index}-Time`, new Date(log.Time).toString().substring(0, 10));
 
                 setElementAttribute(`last10Points-${index}-Time`, 'fulltime', log.Time);
-                setElementAttribute(`last10Points-${index}-RecordedBy`, 'studentNumber', StudentNumber);
+                setElementAttribute(`last10Points-${index}-RecordedBy`, 'studentNumber', log.StudentNumber);
 
                 // Show last ten points item
                 showElement(`last10PointsUI-${index}`);
 
-                index++;
+                index--;
             });
-
+            
             hideElement('recentPoints-Loader');
         });
-        
     }
 }

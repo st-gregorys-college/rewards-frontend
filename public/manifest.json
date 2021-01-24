@@ -1,0 +1,17 @@
+{
+	"name": "St Greg's Rewards",
+	"short_name": "St Greg's Rewards",
+	"start_url": "/",
+	"theme_color": "#7cb6e1",
+	"background_color": "#820024",
+	"display": "standalone",
+	"orientation": "portrait",
+	"splash_pages": null,
+	"icons": [
+		{
+			"src": "/assets/img/pwa.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		}
+	]
+}
