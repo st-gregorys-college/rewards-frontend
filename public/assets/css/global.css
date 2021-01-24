@@ -15,6 +15,9 @@ body {
     background-size: cover;
 
     font-family: 'Roboto', sans-serif;
+
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
 }
 
 .navbar {

@@ -4,7 +4,6 @@
 	"start_url": "/",
 	"theme_color": "#7CB6E1",
 	"background_color": "#820024",
-	"apple-mobile-web-app-status-bar-style": "#820024",
 	"display": "standalone",
 	"orientation": "portrait",
 	"splash_pages": null,
