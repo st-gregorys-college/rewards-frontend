@@ -6,7 +6,7 @@
 	"background_color": "#820024",
 	"display": "standalone",
 	"orientation": "portrait",
-	"splash_pages": null,
+	"splash_pages": "/assets/img/pwa.png",
 	"icons": [
 		{
 			"src": "/assets/img/pwa.png",
