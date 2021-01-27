@@ -23,3 +23,12 @@ function syncProfilePictures() {
         }
     });
 }
+// firebase.database().ref('/Logs/Audit/').once('value', logs => {
+//     const logList = document.getElementById('audit-logs');
+
+//     console.log(logs.val());
+
+//     logs.forEach(log => {
+//         logList.innerHTML = `<p>[${new Date(log.val().Time).toString().split('GMT')[0]}] ${log.val().User} --> ${log.val().Action}</p>` + logList.innerHTML;
+//     });
+// });

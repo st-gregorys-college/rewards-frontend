@@ -18,8 +18,11 @@ firebase.auth().onAuthStateChanged(async user => {
     if (!user && pagePath() !== 'login') return redirect('/login/');
 
     if (user && pagePath() === 'login') {
-        // TODO
-        // firebase.database().ref(`/Logs/Audit/${}`)
+        await firebase.database().ref(`/Logs/Audit/`).push({
+            Time: getTime(),
+            User: getUser(),
+            Action: "Authenticated using Microsoft OAuth"
+        });
 
         if (await (await getUserAuth()).length) return redirect('/'); // User already has claims set
 
@@ -121,6 +124,12 @@ async function verifyAuthentication() {
                 await displayRecentPointsTotalButton();
                 await updateStageChallengeDropdown();
                 enablePushNotifications();
+
+                firebase.database().ref(`/Logs/Audit/`).push({
+                    Time: getTime(),
+                    User: getUser(),
+                    Action: "Accessed the Dashboard page"
+                });
             }
 
             if (await isStaff()) {
@@ -170,6 +179,12 @@ async function verifyAuthentication() {
         // Administration Page
         if (path === 'administration') {
             if (!await isSystemAdministrator()) return unauthorisedAccess();
+
+            firebase.database().ref(`/Logs/Audit/`).push({
+                Time: getTime(),
+                User: getUser(),
+                Action: "Accessed the Administration page"
+            });
         }
     });
 }
@@ -331,7 +346,13 @@ function getUserName() {
 /**
  * Sign out user
  */
-function signOut() {
+async function signOut() {
+    await firebase.database().ref(`/Logs/Audit/`).push({
+        Time: getTime(),
+        User: getUser(),
+        Action: "Deauthenticated"
+    });
+
     firebase.auth().signOut();
 }
 
