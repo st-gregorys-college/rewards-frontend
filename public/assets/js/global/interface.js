@@ -178,7 +178,7 @@ async function displayRecentPointsTotalButton() {
         await firebase.database().ref(`/Users/${getUser()}/TotalPoints/`).once('value')
     ).val();
 
-    if (totalPoints) document.getElementById('recent-points-button').style = "display: block; outline: none;";
+    if (totalPoints) document.getElementById('recent-points-button').style = "display: block !important;";
 }
 
 
@@ -207,7 +207,7 @@ async function updateStageChallengeDropdown() {
 async function getStudentTotaledPoints(student) {
     const logs = await firebase.database().ref(`/Logs/Students/${student}/`).once('value');
     let totals = {GreenStamps: 0, PositiveMerits: 0, RewardPoints: 0, Logs: []};
-    
+
     logs.forEach(log => {
         let reason = log.val().Reason;
         let points = Math.floor(parseInt(log.val().Points));
@@ -351,106 +351,93 @@ function loadDropdownItems() {
         reasons.forEach(reason => {
             populateReasons(reason.val(), index);
 
-            index ++;
+            index++;
         });
 
         populateReasonOther();
     })
 }
 
+function loadStudentList() {
+    const studentList = document.getElementById('student-list');
 
-// TODO: REFACTOR THE FOLLOWING CODE
-function loadSearchInterface() {
-    for (i = 0; i < 5; i ++) {
-        document.getElementById(`student-dropdown-${i}`).innerHTML += ` 
-        <div class="card collapse collapse-properties" id="studentObject${i}" style="display: block;">
-            <div class="card-header" style="height: 46px; padding: 0px; border: none;">
-                <div class="studentNameSelection studentNameHover" id="studentName${i}" onclick="showDropDown(this.id.replace('studentName', ''))"></div>
-                <div class="student-search-buttons">
-                    <button class="merit-button btn btn-primary btn-sm" style="margin-right: 10px; display: none;" id="meritButton${i}" onclick="showStudentMerit('meritButton${i}')">Merit</button>
-                    <button class="profile-button btn btn-primary btn-sm" id="profileButton${i}" onclick="loadStudentProfile('profileButton${i}')">Profile</button>
-                </div>
-            </div>
-            <div class="card-body" id="studentInformation${i}" style="display: none;">
-                <p class="card-text" id="points-text" style="margin-bottom: 8px; display: none;">Points:</p>
-                <div class="dropdown" style="display: none;"></div>
-                <button class="btn btn-primary dropdown-toggle" type="button" id="coinDropDown${i}" style="display: none;" data-toggle="dropdown">Point Selection</button>
-                <div class="dropdown-menu" id="coinDropdownMenu${i}"></div>
-                <div class="input-properties input-coin" id="coinDisplayInput${i}" style="display: none;">
-                    <div class="input-group mb-2">
-                        <div class="input-group-prepend">
-                            <div class="input-group-text">+</div>
-                        </div>
-                        <input type="number" class="form-control" id="coinInput${i}" max="15" style="text-align: left; cursor: text;" value="1">
+    studentList.innerHTML = '';
+
+    for (i = 1; i <= 5; i++) {
+        studentList.innerHTML += `
+            <div class="accordion-item hidden" id="studentItem${i}">
+                <h2 class="accordion-header" id="heading${i}">
+                    <div class="accordion-button collapsed" style="cursor: pointer">
+                        <div class="accordion-text" data-bs-toggle="collapse" data-bs-target="#collapse${i}" id="studentName${i}"></div>
+                        <button class="btn btn-primary btn-sm" onclick="loadStudentProfile(this.id)" id="studentProfile${i}">Profile</button>
+                    </div>
+                </h2>
+                <div id="collapse${i}" class="accordion-collapse collapse" data-bs-parent="#student-list">
+                    <div class="accordion-body">
+                        <form class="needs-validation" id="form${i}" novalidate>
+                            <div class="row" style="margin: 0">
+                                <div class="col-sm-4">
+                                    <label for="reasonSelect${i}" class="form-label">Select Reason</label>
+                                    <select type="button" id="reasonSelect${i}" class="form-select" onchange="showOtherReasonInput(this.id)" required>
+                                        <option value="" hidden selected>Select...</option>
+                                    </select>
+                                    <div class="invalid-feedback">Please select a reason</div>
+                                </div>
+                                <div class="col-sm-6"></div>
+                            </div>
+
+                            <button class="btn btn-primary mt-3" id="save${i}">Save</button>
+                        </form>
                     </div>
                 </div>
-                <div style="padding-top: 0px;">
-                    <div>
-                        <button class="btn btn-primary dropdown-toggle" type="button" id="reasonDropDown${i}" data-toggle="dropdown">Select Reason</button>
-                        <div class="dropdown-menu" id="reasonDropdownMenu${i}">
-                            
-                        </div>
-                    </div>
-                    <input class="form-control input-reason input-properties" type="text" id="reasonField${i}" placeholder="Other..." style="display: none;">
-                    <button class="btn btn-success btn-save" id="save${i}" style="margin-top: 15px;" onclick="savePoints(this.id.replace('save', ''))">Save</button>
-                    <p class="error" id="error-text-save" style="display: none;"></p>
-                </div>
-            </div>
-        </div>`
+            </div>`;
+    }
 
-        if (getUser() == 'dsherd' || getUser() == 'rbisset'){
-            showElement("points-text");
-            showElement(`coinDisplayInput${i}`)
-        }
+    // Fetch all the forms we want to apply custom Bootstrap validation styles to
+    const forms = document.querySelectorAll('.needs-validation');
 
-        // Multi Student Search Student Dropdowns
-        document.getElementById(`multi-student-dropdown-${i}`).innerHTML += `
-        <div class="card collapse collapse-properties" id="multiStudentObject${i}" style="display: block;">
-            <div class="card-header" style="height: 46px; padding: 0px; border: none;">
-                <div class="studentNameSelection studentNameHover" id="multiStudentName${i}" onclick="selectMultiStudent(this.id)"></div>
-                <div class="student-search-buttons">
-                    <button class="profile-button btn btn-primary btn-sm" id="multiProfileButton${i}" onclick="loadStudentProfile('multiProfileButton${i}')">Profile</button>
-                </div>
-            </div>
-        </div>`
+    // Loop over them and prevent submission
+    Array.prototype.slice.call(forms).forEach(form => {
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+            event.stopPropagation();
 
-        // Focus on the search input field
-        document.getElementById('inputField').focus();
+            if (form.checkValidity()) savePoints(form.id);
+
+            form.classList.add('was-validated');
+        }, false);
+    });
+}
+
+function showOtherReasonInput(id) {
+    const index = id.substring(id.length - 1);
+    const form = document.getElementById(`form${index}`);
+    const col = form.querySelectorAll('.col-sm-6')[0];
+    const select = form.querySelectorAll('SELECT')[0];
+
+    form.classList.add('was-validated');
+
+    if (select.value == 'Other') {
+        col.innerHTML += `
+        <label for="otherReason${index}" class="form-label">Other</label>
+        <input type="text" class="form-control" id="otherReason${index}" required maxlength="75" minlength="5" oninput="document.getElementById('form${index}').classList.add('was-validated')">
+        <div class="invalid-feedback">Please enter a reason. Must be at least 5 characters</div>`;
+    } else {
+        col.innerHTML = "";
     }
 }
 
-function populateReasons(item, index) {
-    for (count = 0; count < 5; count ++) {
-        var a = document.createElement('A');
-        a.className = 'dropdown-item';
-        a.style = 'cursor: pointer;';
-        a.innerText = item;
-        a.id = 'reasonItem' + index;
-        document.getElementById('reasonDropdownMenu' + count).appendChild(a);
+async function loadReasons() {
+    const reasons = await firebase.database().ref('/Items/Reasons/').once('value');
 
-        a.addEventListener('click', function() {
-            for (i = 0; i < 5; i++) {
-                document.getElementById('reasonField' + i).style = 'display: none';
-                document.getElementById('reasonDropDown' + i).innerText = "Reason: " + item;
-            }
-        })
-    }
-}
+    for (i = 1; i <= 5; i++) {
+        const dropdown = document.getElementById(`reasonSelect${i}`);
 
-function populateReasonOther() {
-    for (i = 0; i < 5; i ++) {
-        var div0 = document.createElement('DIV');
-        div0.className = 'dropdown-divider';
-        document.getElementById('reasonDropdownMenu' + i).appendChild(div0);
+        reasons.forEach(reason => {
+            dropdown.innerHTML += `<option value="${reason.val()}">${reason.val()}</option>`;
+        });
 
-        var a1 = document.createElement('A');
-        a1.className = 'dropdown-item';
-        a1.style = 'cursor: pointer';
-        a1.innerText = 'Other';
-        document.getElementById('reasonDropdownMenu' + i).appendChild(a1);
-        a1.addEventListener('click', function() {
-            showReasonInput();
-        })
+        dropdown.innerHTML += `<option value="Other">Other</option>`;
     }
 }
 
@@ -462,7 +449,17 @@ function showRedeemButtons() {
     }
 }
 
-function refreshAfterAddingPoints() {
-    document.getElementById('inputField').value = "";
-    clearAll();
+function showQRToast() {
+    const toastItem = document.getElementsByClassName('toast')[0];
+    const body = toastItem.querySelectorAll('.toast-body')[0];
+    
+    body.innerHTML = getLocalStorageItem('toast');
+    const toast = new bootstrap.Toast(toastItem, { autohide: false });
+
+    toast.show();
+
+    setInterval(() => {
+        removeLocalStorageItem('toast');
+        toast.hide();
+    }, 5000);
 }

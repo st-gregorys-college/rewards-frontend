@@ -8,219 +8,157 @@
 
  <html>
      <head>
-        <!-- Required Meta -->
+        <!-- Required meta -->
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="The St Greg's Rewards Dashboard will record student achievements within the school environment, such as community service, green stamps or positive merits etc.">
-        <meta name="apple-mobile-web-app-status-bar-style" content="white">
+        <meta name="description" content="The St Greg's Rewards Dashboard records student achievements within the school environment, such as community service, green stamps or positive merits etc.">
         <link rel="apple-touch-startup-image" href="/assets/img/pwa.png">
         <link rel="manifest" href="manifest.json">
-
-        <!-- Meta Images -->
         <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
         <link type="image/png" rel="icon" href="/assets/img/favicon.png">
 
         <!-- Title -->
-        <title>St Greg's Rewards - Dashboard</title>
+        <title>St Greg's Rewards</title>
 
-        <!-- Bootstrap CSS -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <!-- Fonts -->
         <link href="https://fonts.googleapis.com/css?family=Roboto:300&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
 
-        <!-- Bootstrap JS -->
-        <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
-        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+        <!-- Bootstrap -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css">
+        
+        <!-- GridStack -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gridstack@1.1.1/dist/gridstack.min.css" />
 
-        <!-- Local Styles -->
+        <!-- Local styles -->
         <link rel="stylesheet" href="/assets/css/global.css">
         <link rel="stylesheet" href="/assets/css/dashboard.css">
-
-        <!-- Axios -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js"></script>
-
-        <!-- Chart-JS -->
-        <script src="https://cdn.jsdelivr.net/npm/chart.js@2.8.0"></script>
-        <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@0.7.0"></script>
-
-        <!-- GridStack -->
-        <script src="https://cdn.jsdelivr.net/npm/gridstack@1.1.1/dist/gridstack.all.js"></script>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gridstack@1.1.1/dist/gridstack.min.css" />
      </head>
      
      <body onload="verifyAuthentication()">
 
         <!-- Navbar -->
-        <nav class="navbar navbar-expand-lg navbar-dark" > 
-            <img class="d-inline-block align-top navbar-logo" src="/assets/img/logo.png">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+
+            <!-- Brand -->
+            <img class="navbar-logo" src="/assets/img/logo.png">
             <a class="navbar-brand">Dashboard</a>
+            <!-- Brand -->
 
-            <!-- Collapsed Navbar -->
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarText">
-                <span class="navbar-toggler-icon"></span>
+            <!-- Mobile toggle -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
+                <i class="fas fa-bars navbar-toggle-icon"></i>
             </button>
+            <!-- Mobile toggle -->
 
-            <!-- Navbar Items -->
-            <div class="collapse navbar-collapse" id="navbarText">
-
-                <!-- Leftside Navbar Items -->
-                <ul class="navbar-nav mr-auto">
+            <!-- Nav links -->
+            <div class="collapse navbar-collapse" id="navbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item active">
                         <a class="nav-link" href="/">Dashboard</a>
                     </li>
-                    <li class="nav-item admin-link" id="staff-link">
+                    <li class="nav-item hidden" id="staff-link">
                         <a class="nav-link" href="/greenstamps/">Green Stamps</a>
                     </li>
-                    <li class="nav-item admin-link" id="yearcoordinator-link">
+                    <li class="nav-item hidden" id="yearcoordinator-link">
                         <a class="nav-link" href="/yearcoordinator/">Year Coordinators</a>
                     </li>
-                    <li class="nav-item admin-link" id="admin-link">
+                    <li class="nav-item hidden" id="admin-link">
                         <a class="nav-link" href="/administration/">Administration</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/rewards/">Rewards</a>
+                        <!-- <a class="nav-link" href="/rewards/">Rewards</a> -->
                     </li>
                 </ul>
+                <!-- Nav links -->
 
-                <!-- Rightside Navbar Items -->
-                <ul class="navbar-nav mr">
-                    <li class="nav-item nav-item-logout">
-                        <a class="nav-link user-points" id="userPoints" style="color: white; cursor: default;">Loading...</a>
-                    </li>
+                <!-- User profile -->
+                <div class="d-flex">
+                    <div class="nav-points hidden"></div>
 
-                    <!-- Profile Picture -->
-                    <li class="nav-item dropdown" style="color: white;">
-                        <a class="avatar" id="user-profile-avatar" data-toggle="dropdown">&nbsp</a>
-
-                        <div class="dropdown-menu dropdown-menu-right" id="dropdown-menu">
-                            <a class="dropdown-item" onclick="signOut()" href="/login/">Log Out</a>
+                    <div class="nav-profile" onclick="signOut()">
+                        <div class="nav-avatar">
+                            <div class="nav-initials"></div>
                         </div>
-                    </li>
-                </ul>
+                        <div class="nav-userinfo">
+                            <div class="nav-username"></div>
+                            <div class="nav-usertype"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- User profile -->
+
             </div>
         </nav>
+        <!-- Navbar -->
 
-        <!-- Lighblue Separation Bar -->
-        <div class="navbar-underline" id="navbar-underline"></div>
+        <!-- Content container -->
+        <div class="container-fluid dashboard">
 
-        <!-- Linear Progress Bar -->
-        <div class="linear-progress-material" id="navbar-loader">
-            <div class="bar bar1"></div>
-            <div class="bar bar2"></div>
-        </div>
-
-        <!-- Student Search Panel -->
-        <div class="card text-dark card-panel search-interface" id="searchInterface" style="display: none; ">
-
-            <!-- Panel Header -->
-            <div class="card-header">
-                <span class="card-title-text" id="search-title">Single Student Search</span>
-                <button class="multi-search-toggle btn btn-sm btn-primary" onclick="showMultiSearch(true)" style="display: none">Multi Search</button>
-                <p class="card-text" id="search-description" style="margin: 0; margin-top: 6px;">Search for a student using their first name, last name or student number</p>
-            </div>
-
-            <!-- Panel Body -->
-            <div class="card-body" id="cardPanel"> 
-                
-                <!-- Student Search Input -->
-                <div class="form-row align-items-center" id="search-input">
-                    <div class="col">
-                        <div class="input-group">
-                            <input type="text" class="form-control student-search-input" id="inputField" maxlength="30" oninput="searchForStudents()" placeholder="Student">
+            <div class="position-relative">
+                <div class="toast-container position-absolute top-0 end-0 p-3">
+    
+                    <!-- Toast list -->
+                    <div class="toast">
+                        <div class="toast-header">
+                            <strong class="me-auto">Points Successfully Added</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
                         </div>
+                        <div class="toast-body"></div>
                     </div>
-                </div>
-
-                <!-- Query Error -->
-                <p class="error" id="error-text-search"></p>
-
-                <!-- Student Dropown List -->
-                <div style="display: none;" id="student-dropdowns">
-                    <div id="student-dropdown-0"></div>
-                    <div id="student-dropdown-1"></div>
-                    <div id="student-dropdown-2"></div>
-                    <div id="student-dropdown-3"></div>
-                    <div id="student-dropdown-4"></div>
+                    <!-- Toast list -->
+    
                 </div>
             </div>
-        </div>
 
-        <div class="card text-dark card-panel search-interface" id="multiSearchInterface" style="display: none;">
+            <!-- Row -->
+            <div class="row">
+                <div class="col-sm-12">
 
-            <!-- Panel Header -->
-            <div class="card-header">
-                <span class="card-title-text" id="search-title">Multi Student Search</span>
-                <button class="multi-search-toggle btn btn-sm btn-primary" onclick="showMultiSearch(false)">Single Search</button>
-                <p class="card-text" id="search-description" style="margin: 0; margin-top: 6px;">Select a reason, then search for students using their first, last name and or student number</p>
-            </div>
-
-            <!-- Panel Body -->
-            <div class="card-body" id="cardPanel">
-                
-                <!-- Reason Selector -->
-                <div class="multi-reason-selector">
-                    <button class="btn btn-primary dropdown-toggle multi-student-dropdown" type="button" id="multiReasonDropDown" data-toggle="dropdown">Select Reason</button>
-                    <div class="dropdown-menu" id="multiReasonDropdownMenu"></div>
-                    <input class="form-control input-reason input-properties multi-student-reason-input" type="text" id="multiReasonField" oninput="multiStudentOtherInput(this.id)" placeholder="Other...">
-                </div>
-
-                <div>We are experiencing some issues with Multi Student Search. Sorry for the inconvenience.</div>
-
-                <div id="multiStudentBottom" style="display: block;">
-
-                    <!-- Student Search Input -->
-                    <input type="text" class="form-control student-search-input multi-student-search-input" style="display: block;" id="inputFieldMulti" maxlength="30" oninput="multiStudentSearch()" placeholder="Student">
-
-                    <!-- Error -->
-                    <p class="error" id="error-multi-search"></p>
-
-                    <!-- Student Dropown List -->
-                    <div style="display: none;" id="multi-student-dropdowns">
-                        <div id="multi-student-dropdown-0"></div>
-                        <div id="multi-student-dropdown-1"></div>
-                        <div id="multi-student-dropdown-2"></div>
-                        <div id="multi-student-dropdown-3"></div>
-                        <div id="multi-student-dropdown-4"></div>
+                    <div class="alert alert-danger mb-1" style="padding: 10px; margin-left: 6px; margin-right: 6px;">
+                        Site maintenance is in progress. All pages except for the dashboard are currently unavailable. Estimated to be fully operational by Friday 29th
                     </div>
 
-                    <div style="margin: 12px"></div>
+                    <!-- Student search panel -->
+                    <div class="card hidden" id="search-interface">
+                        <div class="card-header">
+                            <div class="card-header-text">Student Search</div>
+                            <div class="card-description mt-1">Enter a students first name, last name or student number. E.g "jo sm" or "sm jo" will result in "John Smith"</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="input-group">
+                                <input type="text" class="form-control student-search-input" id="inputField" maxlength="30" oninput="searchForStudents()" placeholder="Search">
+                            </div>
 
-                    <div class="selected-student-container" id="multi-student-selected"></div>
+                            <!-- Students list -->
+                            <div class="accordion" id="student-list"></div>
+                            <!-- Student list -->
 
-                    <button class="btn btn-success" style="margin-top: 12px;" id="saveMultiStudents" onclick="saveMultiStudents()">Save</button>
+                        </div>
+                    </div>
+                    <!-- Student search panel -->
+
                 </div>
             </div>
-        </div>
+            <!-- Row -->
 
-        
-        <!-- Grid Stack Wrapper -->
-        <div class="grid-stack" data-gs-animate="true" id="grid-stack-element">
+            <!-- Row -->
+            <div class="row">
+                <div class="col-sm-6">
 
-            <!-- Recent Points Grid Item -->
-            <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" id="gridItem1" data-gs-no-resize="true" data-gs-no-move="true">
-                <div class="grid-stack-item-content grid-item">
-
-                    <!-- Recent Points Panel -->
-                    <div class="card text-dark card-points card-panel" id="recent-points-panel">
-
-                        <!-- Panel Header -->
-                        <div class="card-header card-title-text">
-                            <span style="font-size: 18px;" id="recent-points-header">Recent Points</span>
-                            <button class="recent-points-toggle button-box-shadow" style="display: none;" onclick="switchTableAndChart('totalPoints')" id="recent-points-button">View Totals</button>
+                    <!-- Recent points panel -->
+                    <div class="card card-full" id="recent-points-panel">
+                        <div class="card-header card-header-text">
+                            <span class="card-header-text" id="recent-points-header">Recent Points</span>
+                            <button class="recent-points-toggle input-shadow hidden" onclick="switchTableAndChart('totalPoints')" id="recent-points-button">View Totals</button>
                         </div>
-
-                        <!-- Panel Body -->
-                        <div class="card-body" id="show-recent-points">
-                            <p class="card-text" id="last10Points-subHeading"></p>
-
-                            <!-- Loading Spinner -->
+                        <div class="card-body no-padding" id="show-recent-points">
+                            <p class="card-description left-padding" id="last10Points-subHeading"></p>
                             <div class="loader" id="recentPoints-Loader"></div>
+                            <div style="padding-left: 16px; padding-right: 16px;">
+                                <canvas class="hidden" id="totalsChart"></canvas>
+                            </div>
 
-                            <!-- Student Points Distribution Chart -->
-                            <canvas id="totalsChart" style="display: none"></canvas>
-
-                            <!-- Sub Headings -->
-                            <div class="recent-points-subheadings" id="recentPoints-Headings" style="display: none;">
+                            <div class="recent-points-subheadings hidden" id="recentPoints-Headings">
                                 <div class="row last-ten-points-headings">
                                     <div class="col-3 sub-title truncate">Name</div>
                                     <div class="col-5 sub-title truncate">Reason</div>
@@ -228,7 +166,6 @@
                                 </div>
                             </div>
 
-                            <!-- Recent Points List -->
                             <div class="recent-points-list" id="recent-points-list">
                                 <div id="loadRecentPoints-1" class="list-padding"></div>
                                 <div id="loadRecentPoints-2" class="list-padding"></div>
@@ -243,137 +180,113 @@
                             </div>
                         </div>
                     </div>
+                    <!-- Recent points panel -->
+
                 </div>
-            </div>
+                <div class="col-sm-6">
 
-            <!-- School Top Ten Grid Item -->
-            <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" id="gridItem2" data-gs-no-resize="true" data-gs-no-move="true">
-                <div class="grid-stack-item-content grid-item">
+                    <!-- School top ten panel -->
+                    <div class="card card-full">
 
-                    <!-- School Top Ten Panel -->
-                    <div class="no-padding top-ten-scaling" id="school-top-ten-panel">
-                        <div class="card text-dark card-points card-panel" id="school-topten-panel">
+                        <div class="card-header">
+                            <div class="card-header-text">
+                                Top Ten
 
-                            <!-- Panel Header -->
-                            <div class="card-header">
-                                <div class="card-title-text">Top Ten
-
-                                    <!-- Header Dropdown -->
-                                    <div class="cohort-selection-dropdown" id="cohortSelectionDropdown">
-                                        <select id="cohortSelection" class="button-box-shadow" onchange="displayTopTen()" style="display: none;">
-                                            <option value="All">All Students</option>
-                                            <option value="7">Year 7</option>
-                                            <option value="8">Year 8</option>
-                                            <option value="9">Year 9</option>
-                                            <option value="10">Year 10</option>
-                                            <option value="11">Year 11</option>
-                                            <option value="12">Year 12</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Panel Body -->
-                            <div class="card-body">
-                                <p class="card-text" id="schoolTopTen-subHeading" style="display: none;">No one has received any points yet...</p>
-
-                                <!-- Loader Spinner -->
-                                <div class="loader" id="schoolTopTen-Loader"></div>
-
-                                <!-- Sub Headings -->
-                                <div class="recent-points-subheadings" id="last10PointsHeadings" style="display: none;">
-                                    <div class="row last-ten-points-headings">
-                                        <div class="col-6 sub-title truncate" id="top-ten-name">Name</div>
-                                        <div class="col-3 sub-title truncate" id="top-ten-points">Points</div>
-                                        <div class="col-3 sub-title truncate" id="top-ten-year">Year</div>
-                                    </div>
-                                </div>
-
-                                <!-- Top Ten Students List -->
-                                <div class="top-ten-list">
-                                    <div id="loadTopTen-1" class="list-padding student-first"></div>
-                                    <div id="loadTopTen-2" class="list-padding student-second"></div>
-                                    <div id="loadTopTen-3" class="list-padding student-third"></div>
-                                    <div id="loadTopTen-4" class="list-padding"></div>
-                                    <div id="loadTopTen-5" class="list-padding"></div>
-                                    <div id="loadTopTen-6" class="list-padding"></div>
-                                    <div id="loadTopTen-7" class="list-padding"></div>
-                                    <div id="loadTopTen-8" class="list-padding"></div>
-                                    <div id="loadTopTen-9" class="list-padding"></div>
-                                    <div id="loadTopTen-10" class="list-padding"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Year Totals Grid Item -->
-            <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" id="gridItem3" data-gs-no-resize="true" data-gs-no-move="true">
-                <div class="grid-stack-item-content grid-item">
-
-                    <!-- Year Totals Panel -->
-                    <div class="no-padding" id="year-groups-panel">
-                        <div class="card card-points card-panel text-dark">
-
-                            <!-- Panel Header -->
-                            <div class="card-header card-title-text">Year Totals</div>
-
-                            <!-- Panel Body -->
-                            <div class="card-body">
-
-                                <!-- Loading spinner -->
-                                <div class="loader" id="yearGroupTotals-Loader"></div>
-
-                                <!-- Year Totals Chart -->
-                                <canvas id="yearTotalsChart" style="display: none"></canvas>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Stage Challenge Grid Item -->
-            <div class="grid-stack-item" data-gs-width="6" data-gs-height="6" id="gridItem4" data-gs-no-resize="true" data-gs-no-move="true">
-                <div class="grid-stack-item-content grid-item">
-
-                    <!-- Stage Challenge Panel -->
-                    <div class="no-padding" id="year-challenge-panel">
-                        <div class="card card-points card-panel text-dark">
-
-                            <!-- Card Header -->
-                            <div class="card-header card-title-text">Stage Challenge
-
-                                <!-- Header Dropdown -->
-                                <div id="yearChallengeDropdown" class="year-challenge-dropdown">
-                                    <select id="stageSelection" class="button-box-shadow" onchange="populateDashboardGraphs()">
-                                        <option value="4">Stage 4</option>
-                                        <option value="5">Stage 5</option>
-                                        <option value="6" selected>Stage 6</option>
+                                <div class="keep-right" id="cohortSelectionDropdown">
+                                    <select id="cohortSelection" class="hidden input-shadow" onchange="displayTopTen()">
+                                        <option value="All">All Students</option>
+                                        <option value="7">Year 7</option>
+                                        <option value="8">Year 8</option>
+                                        <option value="9">Year 9</option>
+                                        <option value="10">Year 10</option>
+                                        <option value="11">Year 11</option>
+                                        <option value="12">Year 12</option>
                                     </select>
                                 </div>
                             </div>
+                        </div>
 
-                            <!-- Card Body -->
-                            <div class="card-body">
+                        <div class="card-body no-padding">
+                            <p class="card-description hidden left-padding" id="schoolTopTen-subHeading">No one has received any points yet...</p>
 
-                                <!-- Loading Spinner -->
-                                <div class="loader" id="stageChallengeTotals-Loader"></div>
+                            <div class="loader" id="schoolTopTen-Loader"></div>
 
-                                <!-- Stage Challenge Chart -->
-                                <canvas id="stageChallengeChart" style="display: none"></canvas>            
+                            <div class="recent-points-subheadings hidden" id="last10PointsHeadings">
+                                <div class="row last-ten-points-headings">
+                                    <div class="col-6 sub-title truncate" id="top-ten-name">Name</div>
+                                    <div class="col-3 sub-title truncate" id="top-ten-points">Points</div>
+                                    <div class="col-3 sub-title truncate" id="top-ten-year">Year</div>
+                                </div>
+                            </div>
+
+                            <div class="top-ten-list">
+                                <div id="loadTopTen-1" class="list-padding student-first"></div>
+                                <div id="loadTopTen-2" class="list-padding student-second"></div>
+                                <div id="loadTopTen-3" class="list-padding student-third"></div>
+                                <div id="loadTopTen-4" class="list-padding"></div>
+                                <div id="loadTopTen-5" class="list-padding"></div>
+                                <div id="loadTopTen-6" class="list-padding"></div>
+                                <div id="loadTopTen-7" class="list-padding"></div>
+                                <div id="loadTopTen-8" class="list-padding"></div>
+                                <div id="loadTopTen-9" class="list-padding"></div>
+                                <div id="loadTopTen-10" class="list-padding"></div>
                             </div>
                         </div>
                     </div>
+                    <!-- School top ten panel -->
+
                 </div>
             </div>
-        </div>
+            <!-- Row -->
 
-        <!--Footer-->
+            <!-- Row -->
+            <div class="row">
+                <div class="col-sm-6">
+
+                     <!-- Year totals panel -->
+                     <div class="card card-full">
+                        <div class="card-header card-header-text">Year Totals</div>
+                        <div class="card-body">
+                            <div class="loader" id="yearGroupTotals-Loader"></div>
+                            <canvas id="yearTotalsChart" class="hidden"></canvas>
+                        </div>
+                    </div>
+                    <!-- Year totals panel -->
+
+                </div>
+                <div class="col-sm-6">
+
+                    <!-- Year challenge panel -->
+                    <div class="card card-full">
+                        <div class="card-header card-header-text">
+                            Stage Challenge
+                            <div id="yearChallengeDropdown" class="year-challenge-dropdown">
+                                <select id="stageSelection" class="input-shadow" onchange="populateDashboardGraphs()">
+                                    <option value="4">Stage 4</option>
+                                    <option value="5">Stage 5</option>
+                                    <option value="6">Stage 6</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="loader" id="stageChallengeTotals-Loader"></div>
+                            <canvas id="stageChallengeChart" class="hidden"></canvas>
+                        </div>
+                    </div>
+                    <!-- Year challenge panel -->
+
+                </div>
+            </div>
+            <!-- Row -->
+        </div>
+        <!-- Content container -->
+
+        <!-- Footer -->
         <div id="footer"></div>
+        <!-- Footer -->
 
         <!-- Standard Modal trigger button -->
-        <button style="display: none" id="displayModalButton" type="button" data-toggle="modal" data-target="#exampleModalCenter">Launch Modal</button>
+        <button style="display: none !important" id="displayModalButton" type="button" data-bs-toggle="modal" data-bs-target="#exampleModalCenter">Launch Modal</button>
 
         <!-- Standard Modal -->
         <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="color: black;">
@@ -389,15 +302,15 @@
                     <h6 id=modalText></h6>
                 </div>
                     <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" style="display: none" id="modalCancelButton">Cancel</button>
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" id="modalOkayButton" onclick="clearAll()">Okay</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" style="display: none !important" id="modalCancelButton">Cancel</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" id="modalOkayButton">Okay</button>
                 </div>
                 </div>
             </div>
         </div>
 
         <!-- Error modal trigger button -->
-        <button style="display: none" id="displayErrorModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleErrorModalCenter">Launch Modal</button>
+        <button style="display: none !important" id="displayErrorModalButton" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleErrorModalCenter">Launch Modal</button>
 
         <!-- Error modal -->
         <div class="modal fade" id="exampleErrorModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="color: black;">
@@ -421,7 +334,7 @@
         </div>
 
         <!-- Logout Modal -->
-        <button style="display: none" id="logoutModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#logoutModal">Launch Modal</button>
+        <button style="display: none !important" id="logoutModalButton" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#logoutModal">Launch Modal</button>
 
         <!-- Logout Modal -->
         <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="logoutModalCenterTitle" aria-hidden="true" style="color: black;">
@@ -445,10 +358,10 @@
         </div>
 
         <!-- Student Profile Modal -->
-        <button style="display: none" id="profileModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#profileModal">Launch Modal</button>
+        <button style="display: none !important" id="profileModalButton" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#profileModal">Launch Modal</button>
 
         <!-- Profile Modal -->
-        <div class="modal fade" id="profileModal" tabindex="-1" role="dialog" aria-labelledby="profileModalCenterTitle" aria-hidden="true" style="color: black; display: none;">
+        <div class="modal fade" id="profileModal" tabindex="-1" role="dialog" aria-labelledby="profileModalCenterTitle" aria-hidden="true" style="color: black; display: none !important;">
             <div class="modal-dialog modal-dialog-centered" role="document" style="max-width:1000px">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -490,7 +403,7 @@
         </div>
 
         <!-- Change User Modal -->
-        <button style="display: none" id="changeUserModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#meritModal">Launch Modal</button>
+        <button style="display: none !important" id="changeUserModalButton" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#meritModal">Launch Modal</button>
 
         <!-- Change User Modal -->
         <div class="modal fade" id="meritModal" tabindex="-1" role="dialog" aria-labelledby="logoutModalCenterTitle" aria-hidden="true" style="color: black;">
@@ -515,7 +428,7 @@
         </div>
 
         <!-- Change User Modal -->
-        <button style="display: none" id="homeroomModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#homeroomModal">Launch Modal</button>
+        <button style="display: none !important" id="homeroomModalButton" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#homeroomModal">Launch Modal</button>
 
         <!-- Change User Modal -->
         <div class="modal fade" id="homeroomModal" tabindex="-1" role="dialog" aria-labelledby="homeroomCenterTitle" aria-hidden="true" style="color: black;">
@@ -540,24 +453,35 @@
             </div>
         </div>
 
-         <!-- Firebase Core SDK -->
+        <!-- Firebase Core SDK -->
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-app.js"></script>
 
-        <!-- Firebase Componenets SDK -->
+        <!-- Firebase Components SDK -->
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-auth.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-database.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-analytics.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/7.15/firebase-storage.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-performance.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-remote-config.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-messaging.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/7.15/firebase-firestore.js"></script>
+
+        <!-- Chart JS -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@2.8.0"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@0.7.0"></script>
+
+        <!-- Grid Stack -->
+        <script src="https://cdn.jsdelivr.net/npm/gridstack@1.1.1/dist/gridstack.all.js"></script>
+
+        <!-- Axios -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js"></script>
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
 
          <!-- Local Scripts -->
          <script src="/assets/js/config/configuration.js"></script>
          <script src="/assets/js/authentication/auth.js"></script>
 
-         <script src="/assets/js/global/logging.js"></script>
+         <script src="/assets/js/search/search.js"></script>
 
          <script src="/assets/js/global/interface.js"></script>
          <script src="/assets/js/global/methods.js"></script>
@@ -577,9 +501,5 @@
          <script src="/assets/js/points/update.js"></script>
 
          <script src="/assets/js/grid/config.js"></script>
-
-         <script src="/assets/js/search/config.js"></script>
-         <script src="/assets/js/search/interface.js"></script>
-         <script src="/assets/js/search/search.js"></script>
      </body>
  </html>

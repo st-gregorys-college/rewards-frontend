@@ -8,105 +8,58 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
-async function savePoints(index) {
-    var StudentNumber = returnedSearchStudents[index].StudentNumber;
-    var Name = returnedSearchStudents[index].Name;
-    var YearGroup = returnedSearchStudents[index].YearGroup;
+async function savePoints(id) {
+    const index = id.substring(id.length - 1);
+    const form = document.getElementById(`form${index}`);
+    const select = form.querySelectorAll('SELECT')[0];
+    const input = form.querySelectorAll('INPUT')[0];
 
-    var Reason = '';
-    var Points = 0;
+    const name = getElementAttribute(`studentName${index}`, 'name');
+    const yearGroup = getElementAttribute(`studentName${index}`, 'yeargroup');
+    const studentID = getElementAttribute(`studentName${index}`, 'studentid');
 
-    var error = false;    
+    const points = await getPointMod(yearGroup) * 1;
+    let reason = select.value;
 
-    // Determine where to get the reason input from
-    if (document.getElementById(`reasonDropDown${index}`).innerText == 'Other') {
-        Reason = document.getElementById(`reasonField${index}`).value;
-    } else {
-        Reason = document.getElementById(`reasonDropDown${index}`).innerText.replace('Reason: ', '');
-    }
+    if (reason == 'Other') reason = input.value;
 
-    if (document.getElementById(`coinInput${index}`).value > 0 && document.getElementById(`coinInput${index}`).value < 16) {
-        Points = document.getElementById(`coinInput${index}`).value;
-        Reason = Reason + " x" + Points
-    }
-
-    // Data Validation
-    if (Reason.length < 5) {
-        error = true;
-
-        writeToElement('modalErrorText', `Please enter a reason longer than 5 characters.`);
-        document.getElementById(`reasonField${index}`).style.borderColor = "red";
-    } else if (Reason == "Select Reason") { 
-        error = true;
-
-        writeToElement('modalErrorText', `Please enter a valid reason.`);
-        document.getElementById(`reasonDropDown${index}`).style.borderColor = "red";
-    } else if (Reason == "") {
-        error = true;
-
-        document.getElementById(`reasonDropDown${index}`).style.borderColor = "#007bff";
-        document.getElementById(`reasonField${index}`).style.borderColor = "red";
-    }
-    
-    if (Points < 1 || Points > 15) {
-        error = true;
-
-        writeToElement('modalErrorText', `Please enter a valid points value`);
-        document.getElementById(`coinInput${index}`).style.borderColor = "red";
-    }
-    
-    let pointMod = Points * pointModifiers[parseInt(YearGroup) - 7];
-
-    var modalData = {
-        StudentNumber: StudentNumber,
-        Points: pointMod,
-        YearGroup: YearGroup,
-        Student: Name 
+    const modalData = {
+        StudentNumber: studentID,
+        Points: points,
+        YearGroup: yearGroup,
+        Student: name 
     };
 
-    var logData = {
+    const logData = {
         Staff: getUser(),
-        Student: Name,
-        Points: pointMod,
+        Student: name,
+        Points: points,
         Time: getTime(),
-        Reason: Reason,
-        StudentNumber: StudentNumber
+        Reason: reason,
+        StudentNumber: studentID
     };
 
-    if (error == false) {
-        writeLog(logData, false);
-        await updatePoints(Points, StudentNumber, false);
-        writeToModal(modalData);
+    console.log(modalData, logData);
 
-    } else {
-        clickElement('displayErrorModalButton');
-    }
+    await writeLog(logData, false);
+    await updatePoints(points, studentID);
+    writeToModal(modalData);
+
+    loadStudentList(); // Clears the inputs
+    loadReasons(); // Loads the reasons back
 }
 
-async function updatePoints(pointsValue, StudentNumber, isQR) {
-
-    // Get previous points value
-    firebase.database().ref(`/Users/${StudentNumber}`).once('value', user => {
-        var pointMod = pointModifiers[parseInt(user.val().YearGroup) - 7];
-        var pointsToGive = parseInt(pointsValue) * pointMod;
-
-        firebase.database().ref(`/Users/${StudentNumber}`).update({
-            Points: firebase.database.ServerValue.increment(pointsToGive),
-            TotalPoints: firebase.database.ServerValue.increment(pointsToGive),
-            [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
-        });
-
-        if (isQR == true) {
-            setElementAttribute('modalOkayButton', 'onclick', 'redirect(`./`)');
-        } else {
-            setElementAttribute('modalOkayButton', 'onclick', 'refreshAfterAddingPoints()');
-        }
+async function updatePoints(points, studentID) {
+    await firebase.database().ref(`/Users/${studentID}/`).update({
+        Points: firebase.database.ServerValue.increment(points),
+        TotalPoints: firebase.database.ServerValue.increment(points),
+        [getYear()]: firebase.database.ServerValue.increment(points)
     });
 }
 
 async function updateGreenStampPoints(pointsValue, StudentNumber) {
-    firebase.database().ref(`/Users/${StudentNumber}`).once('value', user => {
-        var pointMod = pointModifiers[parseInt(user.val().YearGroup) - 7];
+    firebase.database().ref(`/Users/${StudentNumber}`).once('value', async user => {
+        var pointMod = await getPointMod(user.val().YearGroup);
         var pointsToGive = parseInt(pointsValue) * pointMod;
 
         firebase.database().ref(`/Users/${StudentNumber}`).update({
@@ -118,16 +71,16 @@ async function updateGreenStampPoints(pointsValue, StudentNumber) {
     });
 }
 
-function writeLog(logData, greenStamps) {
+async function writeLog(logData, greenStamps) {
     if (greenStamps == false) {
-        firebase.database().ref(`Logs/Students/${logData.StudentNumber}`).push({
+        await firebase.database().ref(`Logs/Students/${logData.StudentNumber}`).push({
             Reason: logData.Reason,
             Time: logData.Time,
             Points: logData.Points,
             Staff: logData.Staff
         });
     
-        firebase.database().ref(`Logs/Staff/${getUser()}`).push({
+        await firebase.database().ref(`Logs/Staff/${getUser()}`).push({
             Reason: logData.Reason,
             Time: logData.Time,
             Points: logData.Points,
@@ -135,14 +88,14 @@ function writeLog(logData, greenStamps) {
             StudentNumber: logData.StudentNumber,
         });
     } else {
-        firebase.database().ref(`Logs/Students/${logData.StudentNumber}`).push({
+        await firebase.database().ref(`Logs/Students/${logData.StudentNumber}`).push({
             Reason: logData.Reason,
             Time: logData.Time,
             Points: logData.Points,
             Staff: logData.Staff
         });
 
-        firebase.database().ref(`Logs/GreenStamps/${getUser()}`).push({
+        await firebase.database().ref(`Logs/GreenStamps/${getUser()}`).push({
             Reason: logData.Reason,
             Time: logData.Time,
             Points: logData.Points,

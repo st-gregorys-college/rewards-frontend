@@ -49,9 +49,7 @@ async function actionMerit(studentNumber) {
 
     firebase.database().ref(`Logs/Merits/${studentNumber}/${meritId}/`).update({
         Actioned: true
-    }).then(() => {
-        await writeAuditLog(`User actioned a merit for ${studentNumber}`, getUser())
-    });
+    })
 }
 
 async function unactionMerit(studentNumber) {
@@ -59,7 +57,5 @@ async function unactionMerit(studentNumber) {
 
     firebase.database().ref(`Logs/Merits/${studentNumber}/${meritId}/`).update({
         Actioned: false
-    }).then(() => {
-        await writeAuditLog(`User unactioned a merit for ${studentNumber}`, getUser());
-    });
+    })
 }

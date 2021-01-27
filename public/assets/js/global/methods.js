@@ -13,11 +13,11 @@ function writeToElement(elementID, text) {
 }
 
 function showElement(elementID) {
-    document.getElementById(elementID).style = 'display: block';
+    document.getElementById(elementID).style = 'display: block !important;';
 }
 
 function hideElement(elementID) {
-    document.getElementById(elementID).style = 'display: none';
+    document.getElementById(elementID).style = 'display: none !important;';
 }
 
 function clickElement(elementID) {
@@ -38,6 +38,10 @@ function getLocalStorageItem(key) {
 
 function setElementAttribute(elementID, key, value) {
     document.getElementById(elementID).setAttribute(key, value);
+}
+
+function getElementAttribute(elementID, key) {
+    return document.getElementById(elementID).getAttribute(key);
 }
 
 function convertTime(time) {

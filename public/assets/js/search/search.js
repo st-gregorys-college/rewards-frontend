@@ -8,143 +8,84 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
-function resetSearchInterface() {
 
-    // Show student dropdowns
-    showElement('student-dropdowns');
+var allStudentRecords = [];
 
-    // Clear all student dropdowns from previous searches
-    clearAll();
+// Get a snapshot of all students when the page loads and when student data is changed
+firebase.database().ref('/Users/').once('value', students => {
+    var index = 0;
 
-    // Reset query error text back to default
-    hideElement('error-text-search');
-    writeToElement('error-text-search', '');
+    // Stop array from populating with the same person multiple times
+    allStudentRecords = [];
 
-    // Reset save error text back to default
-    hideElement('error-text-save');
-    writeToElement('error-text-save', '');
+    students.forEach(student => {
+        var Name = student.val().Name;
+        var FirstName = Name.substring(0, Name.indexOf(' ')).toLowerCase();
+        var LastName = Name.substring(Name.indexOf(' ') + 1, Name.length).toLowerCase().replace("'", '').replace("-", '').replace(' ', '');
+        var FullName = Name.substring(0, Name.indexOf(' ')) + ' ' + Name.substring(Name.indexOf(' ') + 1, Name.Length);
 
-    returnedStudentCount = 0;
-}
+        allStudentRecords[index] = {FirstName: FirstName, LastName: LastName, Name: FullName, StudentNumber: student.val().StudentNumber, YearGroup: student.val().YearGroup};
+        index++;
+    });
+
+    allStudentRecords.sort(sortArrayByKey('LastName'));
+});
+
 
 function searchForStudents() {
     const input = document.getElementById('inputField');
-    
-    resetSearchInterface();
-    
+
+    // Clear all inputs and hide all dropdowns before searching again
+    for (i = 1; i <= 5; i++) {
+        hideElement(`studentItem${i}`);
+        document.getElementById(`form${i}`).querySelectorAll('.col-sm-6')[0].innerHTML = '';
+        document.getElementById(`form${i}`).classList.remove('was-validated');
+        document.getElementById(`reasonSelect${i}`).value = "";
+        document.getElementById(`collapse${i}`).classList.remove('show');
+    }
+
     // Input is clear
-    if (!input.value) return;
+    if (input.value.length === 0) return;
 
     if (!isNaN(input.value)) {
-        let index = 0;
+        let index = 1;
 
         allStudentRecords.forEach(student => {
             if (!student.StudentNumber.startsWith(input.value.toString())) return;
-            if (index >= 5) return;
-
-            returnedSearchStudents[index] = {
-                Name: student.Name,
-                StudentNumber: student.StudentNumber,
-                YearGroup: student.YearGroup
-            };
-
-            returnedStudentCount++;
+            if (index === 6) return; // 5 students already shown
 
             writeToElement(`studentName${index}`, `${student.Name} (${student.StudentNumber}/${student.YearGroup})`);
-            setElementAttribute(`profileButton${index}`, 'studentNumber', student.StudentNumber);
-            showElement(`studentObject${index}`);
+            setElementAttribute(`studentName${index}`, 'name', student.Name);
+            setElementAttribute(`studentName${index}`, 'yeargroup', student.YearGroup);
+            setElementAttribute(`studentName${index}`, 'studentid', student.StudentNumber);
+            setElementAttribute(`studentProfile${index}`, 'studentNumber', student.StudentNumber);
+            showElement(`studentItem${index}`);
 
             index++;
         });
     } else {
-        let index = 0;
+        let index = 1;
 
         allStudentRecords.forEach(student => {
             const lowerInput = input.value.toLowerCase();
 
             const half1 = lowerInput.substring(0, lowerInput.indexOf(' '));
             const half2 = lowerInput.substring(lowerInput.indexOf(' ') + 1);
+            
+            if (index === 6) return; // 5 students already shown
 
             if (student.FirstName.startsWith(half1) && student.LastName.startsWith(half2) ||
                 student.FirstName.startsWith(half2) && student.LastName.startsWith(half1))
                 {
-                    if (index >= 5) return;
-
-                    returnedSearchStudents[index] = {
-                        Name: student.Name,
-                        StudentNumber: student.StudentNumber,
-                        YearGroup: student.YearGroup
-                    };
-
-                    returnedStudentCount++;
-
                     writeToElement(`studentName${index}`, `${student.Name} (${student.StudentNumber}/${student.YearGroup})`);
-                    setElementAttribute(`profileButton${index}`, 'studentNumber', student.StudentNumber);
-                    showElement(`studentObject${index}`);
+                    setElementAttribute(`studentName${index}`, 'name', student.Name);
+                    setElementAttribute(`studentName${index}`, 'yeargroup', student.YearGroup);
+                    setElementAttribute(`studentName${index}`, 'studentid', student.StudentNumber);
+                    setElementAttribute(`studentProfile${index}`, 'studentNumber', student.StudentNumber);
+                    showElement(`studentItem${index}`);
 
                     index++;
                 }
         });
-    }
-}
-
-function multiStudentSearch() {
-    let index = 0;
-    let inputField = document.getElementById('inputFieldMulti');
-
-    // Reset Search Interface
-    returnedStudentCount = 0;
-    clearStudentsMulti();
-    
-    document.getElementById('multi-student-dropdowns').style.display = 'block';
-
-    if (!inputField.value.length == 0) {
-        if (inputField.value.startsWith('5') || inputField.value.startsWith('6') || inputField.value.startsWith('7')) {
-            allStudentRecords.forEach(student => {
-                if (student.StudentNumber.startsWith(inputField.value.toString())) {
-                    if (index < 5) {
-                        returnedSearchStudents[index] = {
-                            Name: student.Name,
-                            StudentNumber: student.StudentNumber,
-                            YearGroup: student.YearGroup,
-                        }
-                        returnedStudentCount++;
-
-                        writeToElement(`multiStudentName${index}`, `${student.Name} (${student.StudentNumber}/${student.YearGroup})`);
-                        setElementAttribute(`multiProfileButton${index}`, 'studentNumber', student.StudentNumber);
-
-                        showElement(`multiStudentObject${index}`);
-                    }
-
-                    index++;
-                }
-            });
-        } else {
-            allStudentRecords.forEach(student => {
-                let firstHalf = inputField.value.toLowerCase().substring(0, inputField.value.toLowerCase().indexOf(' '));
-                let secondHalf = inputField.value.toLowerCase().substring(inputField.value.toLowerCase().indexOf(' ') + 1, inputField.value.length);
-
-                if (student.FirstName.startsWith(firstHalf) && student.LastName.startsWith(secondHalf) || student.FirstName.startsWith(secondHalf) && student.LastName.startsWith(firstHalf)) {
-                    if (index < 5) {
-                        returnedSearchStudents[index] = {
-                            Name: student.Name,
-                            StudentNumber: student.StudentNumber,
-                            YearGroup: student.YearGroup,
-                        }
-                        returnedStudentCount++;
-
-                        writeToElement(`multiStudentName${index}`, `${student.Name} (${student.StudentNumber}/${student.YearGroup})`);
-                        setElementAttribute(`multiProfileButton${index}`, 'studentNumber', student.StudentNumber);
-
-                        showElement(`multiStudentObject${index}`);
-                    }
-
-                    index++;
-                }
-            });
-        }
-    } else {
-        // Produce Error
-        document.getElementById('multi-student-dropdowns').style.display = 'none';
     }
 }

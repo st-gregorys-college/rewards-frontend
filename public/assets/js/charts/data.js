@@ -56,7 +56,7 @@ function populateStageChallengeGraph(yearGroupTotals) {
 
     stageChart.update();
 
-    document.getElementById('stageChallengeChart').style.display = "flex";
+    document.getElementById('stageChallengeChart').style = 'display: flex !important';
     hideElement('stageChallengeTotals-Loader');
 }
 
@@ -72,7 +72,7 @@ function populateYearTotalsGraph(yearGroupTotals) {
 
     yearChart.update();
 
-    document.getElementById('yearTotalsChart').style.display = 'flex';
+    document.getElementById('yearTotalsChart').style = 'display: flex !important';
     hideElement('yearGroupTotals-Loader');
 }
 
@@ -109,10 +109,12 @@ async function getRecentStudentLogs() {
         showElement('recentPoints-Headings');
 
         // Display a list of the 10 most recent logs
-        let index = totals.Logs.length < 10 || 10;
+        let index = 1;
+
+        totals.Logs.reverse();
 
         totals.Logs.forEach(log => {
-            if (index === 0) return; // Only show 10 logs
+            if (index === 10) return; // Only show 10 logs
 
             log.Reason = log.Reason.replace(' x1', ''); // Some points are entered as x1. Removes this.
             if (log.Reason === 'Green Stamp') log.Reason = `${log.Reason} x${log.Points}`;
@@ -125,7 +127,7 @@ async function getRecentStudentLogs() {
             showElement(`loadRecentPoints-${index}`);
             showElement(`last10PointsUI-${index}`);
 
-            index--;
+            index++;
         });
 
         hideElement('recentPoints-Loader');

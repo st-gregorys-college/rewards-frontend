@@ -62,13 +62,13 @@
                     <li class="nav-item">
                         <a class="nav-link" href="/">Dashboard</a>
                     </li>
-                    <li class="nav-item admin-link" id="staff-link">
+                    <li class="nav-item hidden" id="staff-link">
                         <a class="nav-link" href="/greenstamps/">Green Stamps</a>
                     </li>
-                    <li class="nav-item admin-link active" id="yearcoordinator-link">
+                    <li class="nav-item hidden active" id="yearcoordinator-link">
                         <a class="nav-link" href="/yearcoordinator/">Year Coordinators</a>
                     </li>
-                    <li class="nav-item admin-link" id="admin-link">
+                    <li class="nav-item hidden" id="admin-link">
                         <a class="nav-link" href="/administration/">Administration</a>
                     </li>
                     <li class="nav-item">
@@ -113,7 +113,7 @@
                     <div class="card card-panel text-dark" style="margin: 0; height: 100%;">
                         <div class="card-header card-title">Lowest Points
                             <div class="card-dropdown">
-                                <select id="cohortLowestDropdown" class="button-box-shadow" onchange="getLowestPoints()" style="display: none;">
+                                <select id="cohortLowestDropdown" class="button-box-shadow" onchange="getLowestPoints()" style="display: none !important;">
                                     <option value="All">All Students</option>
                                     <option value="7">Year 7</option>
                                     <option value="8">Year 8</option>
@@ -154,7 +154,7 @@
                     <div class="card card-panel text-dark" style="margin: 0; height: 100%;">
                         <div class="card-header card-title">Awards Earned
                             <div class="card-dropdown">
-                                <select id="meritsYearGroupDropdown" class="button-box-shadow" onchange="getMerits()" style="display: none;">
+                                <select id="meritsYearGroupDropdown" class="button-box-shadow" onchange="getMerits()" style="display: none !important;">
                                     <option value="All">All Students</option>
                                     <option value="7">Year 7</option>
                                     <option value="8">Year 8</option>
@@ -187,7 +187,7 @@
         </div>
 
         <!-- Logout Modal -->
-        <button style="display: none" id="logoutModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#logoutModal">Launch Modal</button>
+        <button style="display: none !important" id="logoutModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#logoutModal">Launch Modal</button>
 
         <!-- Logout Modal -->
         <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="logoutModalCenterTitle" aria-hidden="true" style="color: black;">
@@ -211,10 +211,10 @@
         </div>
         
         <!-- Student Profile Modal -->
-        <button style="display: none" id="profileModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#profileModal">Launch Modal</button>
+        <button style="display: none !important" id="profileModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#profileModal">Launch Modal</button>
 
         <!-- Profile Modal -->
-        <div class="modal fade" id="profileModal" tabindex="-1" role="dialog" aria-labelledby="profileModalCenterTitle" aria-hidden="true" style="color: black; display: none;">
+        <div class="modal fade" id="profileModal" tabindex="-1" role="dialog" aria-labelledby="profileModalCenterTitle" aria-hidden="true" style="color: black; display: none !important;">
             <div class="modal-dialog modal-dialog-centered" role="document" style="max-width:1000px">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -256,7 +256,7 @@
         </div>
 
         <!-- Change User Modal -->
-        <button style="display: none" id="changeUserModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#meritModal">Launch Modal</button>
+        <button style="display: none !important" id="changeUserModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#meritModal">Launch Modal</button>
 
         <!-- Change User Modal -->
         <div class="modal fade" id="meritModal" tabindex="-1" role="dialog" aria-labelledby="logoutModalCenterTitle" aria-hidden="true" style="color: black;">

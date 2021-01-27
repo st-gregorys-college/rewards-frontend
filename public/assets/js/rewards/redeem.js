@@ -107,7 +107,6 @@ async function redeemRewardConfirmed() {
             document.getElementById('successAlert').style.display = "block";
         } else if (response == 'An incorrect reward was provided!') {
             alert('You are not permitted to change the price of rewards! This event was logged.');
-            await writeAuditLog('User tried to change the price of a reward.', getUser());
         } else {
             alert('An unexpected error occurred! API Response: ' + response);
         }

@@ -17,14 +17,14 @@ function switchTableAndChart(heading) {
         if (document.getElementById('stageChallengeChart').style.display === 'none') {
             populateDashboardGraphs();
 
-            document.getElementById('stageChallengeChart').style.display = 'flex';
+            document.getElementById('stageChallengeChart').style = 'display: flex !important';
             document.getElementById('stageChallengeToggle').innerText = 'View Table';
 
             hideElement('stageChallengeTotals');
         } else  {
             hideElement('stageChallengeChart');
 
-            document.getElementById('stageChallengeTotals').style.display = 'flex';
+            document.getElementById('stageChallengeTotals').style = 'display: flex !important';
             document.getElementById('stageChallengeToggle').innerText = 'View Graph';
         }
     }
@@ -34,18 +34,18 @@ function switchTableAndChart(heading) {
 
         // Show chart
         if (document.getElementById('totalsChart').style.display === 'none') {
-            document.getElementById('totalsChart').style.display = 'flex';
+            document.getElementById('totalsChart').style = 'display: flex !important';
             document.getElementById('recent-points-button').innerText = 'View Recents';
-            document.getElementById('recentPoints-Headings').style.display = 'none';
+            document.getElementById('recentPoints-Headings').style = 'display: none !important';
 
             hideElement('recent-points-list');
             totalsChart.update();
         } else  {
             hideElement('totalsChart');
 
-            document.getElementById('recent-points-list').style.display = 'block';
+            document.getElementById('recent-points-list').style = 'display: block !important';
             document.getElementById('recent-points-button').innerText = 'View Totals';
-            document.getElementById('recentPoints-Headings').style.display = 'block';
+            document.getElementById('recentPoints-Headings').style = 'display: block !important';
         }
     }
 }

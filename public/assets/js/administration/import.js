@@ -8,433 +8,282 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
-// Add previous and current year to archive year dropdown
-const currentYear = new Date().getFullYear();
 
-document.getElementById('archive-year').innerHTML += `
-  <option value="${currentYear - 1}">${currentYear - 1}</option>
-  <option value="${currentYear}">${currentYear}</option>
+// Standard modals
+const defaultStudentImportModal = new bootstrap.Modal(document.getElementById('default-student-import'));
+const fullStudentImportModal = new bootstrap.Modal(document.getElementById('full-student-import'));
+
+
+// Loading modal
+const showLoadingModal = document.getElementById('show-loading-modal');
+const hideLoadingModal = document.getElementById('hide-loading-modal');
+
+
+// Leave year
+document.getElementById('leave-year-dropdown').innerHTML = `
+	<option value="" hidden selected></option>
+	<option value="${getYear() - 1}">${getYear() - 1}</option>
+	<option value="${getYear()}">${getYear()}</option>
 `;
 
-function uploadCancelled() {
-    // Refresh page in case user wants to try again
-    document.location.href = '/administration/'
-}
-  
-function readFile() {
-  const uploadFile = document.getElementById('importFile').files[0]
-  var reader = new FileReader()
-  
-  document.getElementById('fileLabel').innerText = uploadFile.name
-  document.getElementById('incorrect-input-error').style = 'display: none;'
 
-  // Check file type
-  if (uploadFile.name.includes('.csv')) {
-    if (uploadFile) {
-      reader.readAsText(uploadFile, 'UTF-8')
-  
-      reader.onload = fileLoaded
-      reader.onerror = errorHandler
-    }
-  } else {
-    document.getElementById('incorrect-input-error').style = 'display: block; color: red; margin-bottom: 0px;'
-    document.getElementById('incorrect-input-error').innerText = 'Please import a CSV file, CSV file type supported only'
-  }
-}
+/**
+ * Checks the validation of all forms on the page and errors out the input
+ * if a file does not exist when required.
+ * If there is a file present it extracts the data from the file.
+ */
+(() => {
+	'use strict'
 
-function errorHandler(event) {
-    if (event.target.error.name == 'NotReadableError') {
-      document.getElementById('incorrect-input-error').style = 'display: block; color: red; margin-bottom: 0px;'
-      document.getElementById('incorrect-input-error').innerText = 'File could not be read. Please make sure the file is in a .CSV format and data is in a readable format.'
-    }
-}
+	// Fetch all the forms we want to apply custom Bootstrap validation styles to
+	const forms = document.querySelectorAll('.needs-validation');
 
-function fileLoaded(event) {
-    var fileString = event.target.result
-    parsedString = Papa.parse(fileString)
+	// Loop over them and prevent submission
+	Array.prototype.slice.call(forms).forEach(form => {
+		form.addEventListener('submit', event => {
+			
+			// Prevent page from reloading from form submit
+			event.preventDefault();
+			event.stopPropagation();
 
-    importConfirmation()
-}
+			// Input is valid, show modal 
+			if (form.checkValidity()) {
 
-function importConfirmation() {
-    document.getElementById('displayModalButton').click()
-}
+				// Show default student import modal 
+				if (form.getAttribute('import-type') === 'import-student-default') {
+					defaultStudentImportModal.show();
+				}
 
-function confirmParse(fullImport) {
-  parseString(parsedString.data, fullImport)
-}
+				// Show full student import modal
+				if (form.getAttribute('import-type') === 'import-student-full') {
+					fullStudentImportModal.show();
+				}
+			}
 
-function parseString(parsedString, fullImport) {
-    var objectsLength = parsedString.length - 1;
-    var studentData = [];
-    var databaseStudentData = [];
-    var dataValid = true;
+			// Change the form validation state
+			form.classList.add('was-validated');
+		}, false);  
+	});
+})();
 
-    // Starting at 1 to exclude headings
-    for (i = 1; i < objectsLength && dataValid; i++) {
-      if (parsedString[i][0].length > 2) dataValid = false
-      if (parsedString[i][1].length < 4) dataValid = false
-      if ((parsedString[i][2] + ' ' + parsedString[i][3]).length < 5) dataValid = false
-      if (parsedString[i][4].length != 5) dataValid = false
 
-      studentData[i] = {YearGroup: parsedString[i][0], HomeRoom: parsedString[i][1], Name: parsedString[i][2] + ' ' + parsedString[i][3], StudentNumber: parsedString[i][4]};
-    }
-
-    if (dataValid && fullImport) {
-
-      // No year is selected 
-      if (document.getElementById("archive-year").value != "0") {
-
-        // Put each student number in to databaseStudentData for local processing with no more reads.
-        firebase.database().ref('/Users/').once('value', students => {
-          students.forEach(student => {
-            databaseStudentData.push(student.val().StudentNumber)
-          });
-        });
-
-        studentData.forEach(element => {
-          if (databaseStudentData.includes(element.StudentNumber)) {          
-            firebase.database().ref(`/Users/${element.StudentNumber}/`).update({
-              YearGroup: element.YearGroup,
-              HomeRoom: element.HomeRoom,
-              Name: element.Name,
-              StudentNumber: element.StudentNumber,
-              Archived: false
-            });
-
-            // Remove user from databaseStudentData
-            databaseStudentData.splice(databaseStudentData.indexOf(element.StudentNumber), 1)
-            
-          } else {          
-            firebase.database().ref(`/Users/${element.StudentNumber}/`).update({
-              YearGroup: element.YearGroup,
-              HomeRoom: element.HomeRoom,
-              Name: element.Name,
-              StudentNumber: element.StudentNumber,
-              Points: 0,
-              TotalPoints: 0,
-              MeritPoints: 0,
-              TotalAwards: 0,
-              YearPoints: {
-                [getYear()]: 0
-              },
-              Archived: false
-            });
-            console.log(`${element.StudentNumber} has been created as a new user.`)
-          }
-        });
-
-        // Archive any students left in databaseStudentData.
-        databaseStudentData.forEach(element => {
-          firebase.database().ref(`/Users/${element}/`).update({
-            Archived: true,
-            HomeRoom: `${element.HomeRoom}${document.getElementById('archive-year').value}`
-          });
-          console.log(`${element} has been archived.`)
-        });
-      } else {
-        document.getElementById('full-import-error-text').style.display = "block"
-        document.getElementById('full-import-error-text').innerHTML = "<strong>Error: Please select an archive year.</strong>";
-      }
-    }
-
-    if (dataValid && !fullImport) {
-
-      console.log("Data is valid.")
-
-      studentData.forEach(element => {
-        console.log(element);
-
-        firebase.database().ref(`/Users/${element.StudentNumber}/`).once('value', snapshot => {
-          if (snapshot.val() == null) {          
-            firebase.database().ref(`/Users/${element.StudentNumber}/`).update({
-              YearGroup: element.YearGroup,
-              HomeRoom: element.HomeRoom,
-              Name: element.Name,
-              StudentNumber: element.StudentNumber,
-              Points: 0,
-              TotalPoints: 0,
-              MeritPoints: 0,
-              TotalAwards: 0,
-              YearPoints: {
-                [getYear()]: 0
-              },
-              Archived: false,
-            });
-          } else {          
-            firebase.database().ref(`/Users/${element.StudentNumber}/`).update({
-              YearGroup: element.YearGroup,
-              HomeRoom: element.HomeRoom,
-              Name: element.Name,
-              StudentNumber: element.StudentNumber,
-              Archived: false,
-            });
-          }
-        });
-      });
-    
-    
-      document.getElementById('incorrect-input-error').style = 'display: block; color: green; margin-bottom: 0px;';
-      document.getElementById('incorrect-input-error').innerText = 'Student data has been imported successfully!';
-    } else {
-      document.getElementById('incorrect-input-error').style = 'display: block; color: red; margin-bottom: 0px;';
-      document.getElementById('incorrect-input-error').innerText = 'Data is not valid!';
-    }
-
+/**
+ * Clears file from input associated with the modal that was loaded
+ * @param {String} id 
+ */
+function cancelImport(id) {
+	// document.getElementById(id).querySelectorAll('.file-input')[0].value = null;
+	redirect('./');
 }
 
-function readMeritFile() {
-  const uploadFile = document.getElementById('importMeritFile').files[0];
-  var reader = new FileReader();
-  
-  document.getElementById('fileMeritLabel').innerText = uploadFile.name;
-  document.getElementById('incorrect-input-error-merits').style = 'display: none;';
 
-  // Check file type
-  if (uploadFile.name.includes('.csv')) {
-    if (uploadFile) {
-      reader.readAsText(uploadFile, 'UTF-8');
-  
-      reader.onload = meritFileLoaded;
-      reader.onerror = meritErrorHandler;
-    }
-  } else {
-    document.getElementById('incorrect-input-error-merits').style = 'display: block; color: red; margin-bottom: 0px;';
-    document.getElementById('incorrect-input-error-merits').innerText = 'Please import a CSV file, CSV file type supported only';
-  }
+/**
+ * Gets the file contents from the input in text form
+ * @param {HTMLElement} form Form from which the input resides
+ * @returns {Object} Unparsed file contents and form which the input resides
+ */
+async function getFileData(form) {
+    const file = form.querySelectorAll('INPUT')[0].files[0];
+    const { data: contents } = Papa.parse(await file.text());
+
+	return contents;
 }
 
-function meritErrorHandler(event) {
-  if (event.target.error.name == 'NotReadableError') {
-    document.getElementById('incorrect-input-error-merits').style = 'display: block; color: red; margin-bottom: 0px;';
-    document.getElementById('incorrect-input-error-merits').innerText = 'File could not be read. Please make sure the file is in a .CSV format and data is in a readable format.';
-  }
+
+/**
+ * Validates that the headers of the imported CSV are
+ * matched up with the array of temp headers provided
+ * @param {Array} headers Headers from the CSV file
+ * @param {Array} testHeaders Test headers which wil test headers
+ * @param {HTMLElement} form Form from which the file input resides
+ */
+function validateHeaders(headers, testHeaders, form) {
+
+	// Show error and clear input
+	function showInputError(error) {
+		form.querySelectorAll('.invalid-feedback')[0].innerText = error;
+		form.querySelectorAll('INPUT')[0].value = null; 
+	}
+
+	// Not the normal number of headings
+	if (headers.length !== testHeaders.length) {
+		showInputError('Invalid file headings format present. Not the correct number of headers.');
+		return false;
+	}
+
+	// Headings are in the wrong order or are incorrectly named
+	// suggesting that the file contents is not correct
+	for (i = 0; i < testHeaders.length; i++) {
+		if (headers[i] !== testHeaders[i]) {
+			showInputError('Invalid file headings format present. Possible header mismatch or incorrect file contents.');
+			return false;
+		};
+	}
+
+	return true;
 }
 
-function meritFileLoaded(event) {
-  var fileString = event.target.result;
-  parsedString = Papa.parse(fileString);
 
-  var numberOfMerits = (parsedString.data.length - 2);
-
-  var meritWording = 'merits';
-
-  if (numberOfMerits == 1) {
-    meritWording = 'merit';
-  }
-
-  document.getElementById('positiveMeritsModalDescription').innerText = `${numberOfMerits} ${meritWording} will be processed.`;
-  document.getElementById('positiveMeritsModalButton').click();
+/**
+ * Returns and object which contains the default database keys and
+ * values to generate a new student
+ * @param {Object} student Contains the student full name, student number,
+ * yeargroup and homeroom
+ * @returns {Object} New student template
+ */
+function createNewStudentTemplate(student) {
+	return {
+		YearGroup: student.YearGroup,
+		HomeRoom: student.HomeRoom,
+		Name: student.Name,
+		StudentNumber: student.StudentNumber,
+		Points: 0,
+		TotalPoints: 0,
+		MeritPoints: 0,
+		TotalAwards: 0,
+	};
 }
 
-function parseMeritContent(meritFile, sendEmail) {
-  var fileData = meritFile.data;
-  var studentMerits = [];
 
-  // Add data into an object
-  for (i = 1; i < fileData.length - 1; i++) {
-    studentMerits.push({StudentNumber: fileData[i][0], Date: fileData[i][1], Subject: fileData[i][8], TeacherMessage: fileData[i][12], Teacher: fileData[i][17], Year: fileData[i][23], Name: fileData[i][19] + " " + fileData[i][18].toUpperCase()});
-  }
+/**
+ * 
+ */
+async function fullStudentImport() {
+	const form = document.getElementById('student-import-form');
+	const leaveYear = document.getElementById('leave-year-dropdown');
+	const testHeaders = ['Year Level', 'Class', 'First Name', 'Last Name', 'Student ID'];
 
-  //Sort the Collated
-  studentMerits.sort(sortArrayByKey('StudentNumber'));
+	if (leaveYear.value === "") return;
 
-  // Keep track of the current students points
-  var counter = 1;
+	const data = await getFileData(form);
 
-  // Assign points
-  for (i = 0; i < studentMerits.length; i++) {
-    var StudentNumber = studentMerits[i].StudentNumber;
-    var pointMod = pointModifiers[studentMerits[i].Year - 7];
-    
-    // Keep track of whether we are on the last record so we don't try to access the last record +1
-    var lastRecord = 1
+	if (!validateHeaders(data[0], testHeaders, form)) {
+		leaveYear.value = null;
+		return fullStudentImportModal.hide();
+	}
 
-    if (i == studentMerits.length - 1) lastRecord = 0
+	// Hide modal and show loading modal
+	fullStudentImportModal.hide();
+	showLoadingModal.click();
 
-    if (studentMerits[i].StudentNumber != studentMerits[i + lastRecord].StudentNumber || lastRecord == 0) {
+	const currentStudents = await firebase.database().ref('/Users/').once('value');
+	
+	let tempStudents = {};
+	let tempNewStudents = {};
+	let tempArchiveStudents = {};
 
-      var pointsToGive = counter * positiveMeritValue * pointMod
+	// Create object with students from file
+	// Starts at 1 and is -1 length to negate headers
+	for	(i = 1; i < data.length - 1; i++) {
+		const student = {
+			YearGroup: data[i][0],
+			HomeRoom: data[i][1],
+			Name: `${data[i][2]} ${data[i][3]}`,
+			StudentNumber: data[i][4]
+		}
 
-      firebase.database().ref(`/Users/${StudentNumber}`).update({
-        Points: firebase.database.ServerValue.increment(pointsToGive),
-        TotalPoints: firebase.database.ServerValue.increment(pointsToGive),
-        [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
-      });
-      
-      counter = 1;
-      
-    } else {
-      counter ++;
-    }
-    
-    var teacherFirstName = studentMerits[i].Teacher.replace(`'`, '').substring(studentMerits[i].Teacher.indexOf(' '), studentMerits[i].Teacher.length).toLowerCase().replace(' ', '');
-    var teacherLastName = studentMerits[i].Teacher.replace(',', '').substring(0, studentMerits[i].Teacher.indexOf(' ')).toLowerCase().replace(' ', '');
-    var teacherCode = (teacherFirstName.substring(0, 1) + teacherLastName).replace("'", ''); // Make sure to remove ' from names
+		if (!currentStudents.val()[student.StudentNumber]) {
 
-    firebase.database().ref(`Logs/Students/${StudentNumber}`).push({
-      Reason: "Positive Merit",
-      Comment: studentMerits[i].TeacherMessage,
-      Subject: studentMerits[i].Subject,
-      Time: getTime(),
-      Points: positiveMeritValue * pointMod,
-      Staff: teacherCode,
-      Name: studentMerits[i].Name,
-      StudentNumber: studentMerits[i].StudentNumber,
-      Email: sendEmail
-    });
+			// New student, create new db entry
+			tempNewStudents[student.StudentNumber] = createNewStudentTemplate(student);
+		} else {
 
-    firebase.database().ref(`Logs/PositiveMerits/${teacherCode}`).push({
-      Reason: "Positive Merit",
-      Comment: studentMerits[i].TeacherMessage,
-      Subject: studentMerits[i].Subject,
-      Time: getTime(),
-      Points: positiveMeritValue * pointMod,
-      Staff: teacherCode,
-      Name: studentMerits[i].Name,
-      StudentNumber: studentMerits[i].StudentNumber,
-      Email: sendEmail
-    });
+			// Student already exists, only needs updating
+			tempStudents[student.StudentNumber] = currentStudents.val()[student.StudentNumber];
+			
+			tempStudents[student.StudentNumber].YearGroup = student.YearGroup;
+			tempStudents[student.StudentNumber].HomeRoom = student.HomeRoom;
+		}
+	}
 
-  }
-  
-  firebase.database().ref(`Logs/Imports/`).push({
-    Time: getTime(),
-    positiveMeritValue: positiveMeritValue,
-    NumberOfMerits: studentMerits.length,
-    Staff: getUser(),
-    Type: "POSITIVEMERITS"
-  });
+	// Get list of student to be archived
+	currentStudents.forEach(student => {
+		if (!tempStudents[student.key]) {
+			tempArchiveStudents[student.key] = student.val()
+			tempArchiveStudents[student.key].Left = leaveYear.value;
+		}
+	});
 
-  document.getElementById('incorrect-input-error-merits').innerText = "Positive Merits imported successfully."
-  document.getElementById('incorrect-input-error-merits').style = 'display: block; color: green; margin-bottom: 0px';
+	// Remove their user profile in /Users/
+	const archiveStudentIDs = Object.keys(tempArchiveStudents);
+
+	// Update existing users
+	await firebase.database().ref('/Users/').update(tempStudents);
+
+	// Add new users
+	await firebase.database().ref('/Users/').update(tempNewStudents);
+
+	archiveStudentIDs.forEach(studentID => {
+		firebase.database().ref(`/Users/${studentID}/`).set({});
+	});
+
+	// Add archived users to /Archive/
+	await firebase.database().ref('/Archive/').update(tempArchiveStudents);
+
+	// Clear everything ready for a new import 
+	form.querySelectorAll('.file-input')[0].value = null;
+	form.classList.remove('was-validated');
+	leaveYear.value = null;
+
+	hideLoadingModal.click();
 }
 
-// Bulk Rewards
-function readBulkRewardsFile() {
-  const uploadFile = document.getElementById('importBulkRewards').files[0];
-  var reader = new FileReader();
-  
-  document.getElementById('bulkRewardsLabel').innerText = uploadFile.name;
-  document.getElementById('incorrect-input-error-bulk-rewards').style = 'display: none;';
 
-  // Check file type
-  if (uploadFile.name.includes('.csv')) {
-    if (uploadFile) {
-      reader.readAsText(uploadFile, 'UTF-8');
-  
-      reader.onload = bulkRewardsFileLoaded;
-      reader.onerror = bulkRewardsErrorHandler;
-    }
-  } else {
-    document.getElementById('incorrect-input-error-bulk-rewards').style = 'display: block; color: red; margin-bottom: 0px;';
-    document.getElementById('incorrect-input-error-bulk-rewards').innerText = 'Please import a CSV file, CSV file type supported only';
-  }
-}
+/**
+ * 
+ */
+async function defaultStudentImport() {
+	const form = document.getElementById('student-import-form');
+	const testHeaders = ['Year Level', 'Class', 'First Name', 'Last Name', 'Student ID'];
 
-function bulkRewardsErrorHandler(event) {
-  if (event.target.error.name == 'NotReadableError') {
-    document.getElementById('incorrect-input-bulk-rewards').style = 'display: block; color: red; margin-bottom: 0px;';
-    document.getElementById('incorrect-input-bulk-rewards').innerText = 'File could not be read. Please make sure the file is in a .CSV format and data is in a readable format.';
-  }
-}
+	const data = await getFileData(form);
 
-function bulkRewardsFileLoaded(event) {
-  var fileString = event.target.result;
-  parsedString = Papa.parse(fileString);
+	if (!validateHeaders(data[0], testHeaders, form)) {
+		return defaultStudentImportModal.hide();
+	}
 
-  var numberOfRewards = (parsedString.data.length - 1);
+	// Hide modal and show loading modal
+	defaultStudentImportModal.hide();
+	showLoadingModal.click();
 
-  var rewardsWording = 'rewards';
+	const currentStudents = await firebase.database().ref('/Users/').once('value');
+	
+	let tempStudents = {};
+	let tempNewStudents = {};
 
-  if (numberOfRewards == 1) {
-    rewardsWording = 'reward';
-  }
+	// Create object with students from file
+	// Starts at 1 and is -1 length to negate headers
+	for	(i = 1; i < data.length - 1; i++) {
+		const student = {
+			YearGroup: data[i][0],
+			HomeRoom: data[i][1],
+			Name: `${data[i][2]} ${data[i][3]}`,
+			StudentNumber: data[i][4]
+		}
 
-  document.getElementById('bulkRewardsModalDescription').innerText = `${numberOfRewards} ${rewardsWording} will be processed.`;
-  document.getElementById('bulkRewardsModalButton').click();
-}
+		if (!currentStudents.val()[student.StudentNumber]) {
 
-function parseBulkRewardsContent(csvFile) {
-  var fileData = csvFile.data
-  var studentMerits = []
-  var dataValid = true
-  var failedLineNumber = 0
+			// New student, create new db entry
+			tempNewStudents[student.StudentNumber] = createNewStudentTemplate(student);
+		} else {
 
-  // Add data into an object
-  for (i = 1; i < fileData.length - 1 && dataValid; i++) {
-    if (fileData[i][0].length != 5) dataValid = false
-    if (fileData[i][1].length > 2) dataValid = false
-    if (fileData[i][3].length < 4 || fileData[i][3].includes(" ")) dataValid = false
+			// Student already exists, only needs updating
+			tempStudents[student.StudentNumber] = currentStudents.val()[student.StudentNumber];
+			
+			tempStudents[student.StudentNumber].YearGroup = student.YearGroup;
+			tempStudents[student.StudentNumber].HomeRoom = student.HomeRoom;
+		}
+	}
 
-    if (dataValid == false) failedLineNumber = [i]
+	// Update existing users
+	await firebase.database().ref('/Users/').update(tempStudents);
 
-    fileData[i][3] = fileData[i][3].replace("'","")
+	// Add new users
+	await firebase.database().ref('/Users/').update(tempNewStudents);
 
-    studentMerits.push({StudentNumber: fileData[i][0], Points: fileData[i][1], Reason: fileData[i][2], Teacher: fileData[i][3]})
-  }
+	// Clear everything ready for a new import 
+	form.querySelectorAll('.file-input')[0].value = null;
+	form.classList.remove('was-validated');
 
-  if (dataValid) {
-    console.log("Data is valid. Proceeding to add points")
-    //Sort the Collated
-    studentMerits.sort(sortArrayByKey('StudentNumber'))
-
-    // Keep track of the current students points
-    var counter = 1
-
-    // Assign points
-    for (i = 0; i < studentMerits.length; i++) {
-      var StudentNumber = studentMerits[i].StudentNumber
-      var studentName = ""
-
-      // Keep track of whether we are on the last record so we don't try to access (last record +1)
-      var lastRecord = 1
-
-      if (i == studentMerits.length - 1) lastRecord = 0
-
-      if (studentMerits[i].StudentNumber != studentMerits[i + lastRecord].StudentNumber || lastRecord == 0) {
-
-        // Get the current student year group
-        firebase.database().ref(`/Users/${studentMerits[i].StudentNumber}`).once('value', snapshot => {
-          studentName = snapshot.val().Name
-          var pointMod = pointModifiers[snapshot.val().YearGroup - 7]
-          var pointsToGive = counter * pointMod
-
-          firebase.database().ref(`/Users/${StudentNumber}`).update({
-            Points: firebase.database.ServerValue.increment(pointsToGive),
-            TotalPoints: firebase.database.ServerValue.increment(pointsToGive),
-            [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
-          });
-          
-          counter = 1
-        });
-        
-      } else {
-        counter += studentMerits[i].Points
-      }
-
-        firebase.database().ref(`Logs/Students/${studentMerits[i].StudentNumber}`).push({
-          Reason: studentMerits[i].Reason,
-          Time: getTime(),
-          Points: studentMerits[i].Points,
-          Staff: studentMerits[i].Teacher,
-        });
-
-        firebase.database().ref(`Logs/Staff/${studentMerits[i].Teacher}`).push({
-          Reason: studentMerits[i].Reason,
-          Time: getTime(),
-          Points: studentMerits[i].Points,
-          Student: studentName,
-          StudentNumber: studentMerits[i].StudentNumber,
-        });
-
-
-    }
-
-    document.getElementById('incorrect-input-error-bulk-rewards').innerText = "Reward points imported successfully."
-    document.getElementById('incorrect-input-error-bulk-rewards').style = 'display: block; color: green; margin-bottom: 0px'
-  } else {
-    document.getElementById('incorrect-input-error-bulk-rewards').innerText = `Reward points data is not valid! Please check line ${failedLineNumber}.`
-    document.getElementById('incorrect-input-error-bulk-rewards').style = 'display: block; color: red; margin-bottom: 0px'
-  }
+	hideLoadingModal.click();
 }

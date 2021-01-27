@@ -13,26 +13,20 @@
  * Awards a point to specified student when user visits the QR code url
  */
 async function checkQR() {
-    const studentNumber = pageQuery().value;
+    const studentID = pageQuery().value;
 
-    if (pageQuery().key !== 'qr' || !studentNumber) return; // Page query is incorrect
+    if (pageQuery().key !== 'qr' || !studentID) return; // Page query is incorrect
     if (await isStudent()) return redirect('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
 
     const user = await (
-        await firebase.database().ref(`/Users/${studentNumber}/`).once('value')
+        await firebase.database().ref(`/Users/${studentID}/`).once('value')
     ).val();
 
     if (!user) return; // User does not exist
 
     const points = 1 * await getPointMod(user.YearGroup);
+    const wording = (points == '1') ? 'point' : 'points'
     const reason = await isStudentServices() && user.YearGroup == 8 ? 'Office Boy' : 'QR'
-
-    const modal = {
-        StudentNumber: studentNumber,
-        Points: points,
-        YearGroup: user.YearGroup,
-        Student: user.Name
-    };
 
     const log = {
         Staff: getUserName(),
@@ -40,14 +34,12 @@ async function checkQR() {
         Points: points,
         Time: getTime(),
         Reason: reason,
-        StudentNumber: studentNumber
+        StudentNumber: studentID
     };
 
-    // TODO: THESE FUNCTIONS WILL BE CHANGED
-    await writeAuditLog(`QR code scanned for ${user.Name} (${studentNumber})`, getUser());
-    writeToModal(modal);
-    updatePoints(points, studentNumber, true);
-    writeLog(log, false);
+    setLocalStorageItem('toast', `<b>${points}</b> ${wording} been added to <b>${user.Name} (${studentID})</b> in <b>Year ${user.YearGroup}</b>.`);
 
-    return; // Should stop double ups
+    await updatePoints(points, studentID);
+    await writeLog(log, false);
+    redirect('/');
 }

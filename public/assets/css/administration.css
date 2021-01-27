@@ -1,57 +1,49 @@
-/* 
-
-    style.css
-    St Gregory's College Rewards System
-
-    Developed by Cooper Beltrami and Robert Bisset
-    Copyright (c) 2020-2021 Cooper Beltrami and Robert Bisset. All Rights Reserved.
-
-*/
-
-.card {
-    margin-top: 10px;
+.container {
+    padding-top: 15px;
 }
 
-.points-fields {
-    font-size: 14px;
+.page-title {
+    margin-top: 28px;
+    margin-left: 6px;
+    font-weight: bold;
 }
 
-.alert {
-    margin-bottom: .5rem;
-    padding: .5rem .5rem;
+@media only screen and (max-width: 450px) {
+    .page-title {
+        display: none;
+    }
+
+    .nav-pills {
+        margin-top: 0 !important;
+    }
+
+    .container {
+        padding: 8px;
+        padding-top: 15px;
+    }
 }
 
-.list-item:hover:hover {
-    cursor: hand;
+.tab-content {
+    margin-top: 12px;
 }
 
-.list-item:hover > strong { 
-    color: red;
-    text-decoration: line-through;
+.admin-card > .card-body {
+    padding-top: 0;
 }
 
-
-.loader-small {
-    /* Center Loading Div */
-    margin-top: 5px;
-    border: 3px solid #dbdbdb; /* Background Colour */
-    border-top: 3px solid #820024; /* Spinning Colour */
-    border-radius: 50%;
-    width: 30px;
-    height: 30px;
-    animation: spin 0.6s linear infinite;
+.was-validated,
+.needs-validation {
+    margin: 0;
 }
 
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+.file-input {
+    padding-top: 7px;
 }
 
-.query-selector {
-    margin-right: 14px;
+.file-input::-webkit-file-upload-button {
+    display: none;
 }
 
-.grid-item {
-    border-radius: 5px;
-    box-shadow: 0px 2px 10px grey;
+.modal-title {
+    font-weight: bold;
 }

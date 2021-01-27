@@ -58,13 +58,13 @@
                     <li class="nav-item">
                         <a class="nav-link" href="/">Dashboard</a>
                     </li>
-                    <li class="nav-item admin-link active" id="staff-link">
+                    <li class="nav-item hidden active" id="staff-link">
                         <a class="nav-link" href="/greenstamps/">Green Stamps</a>
                     </li>
-                    <li class="nav-item admin-link" id="yearcoordinator-link">
+                    <li class="nav-item hidden" id="yearcoordinator-link">
                         <a class="nav-link" href="/yearcoordinator/">Year Coordinators</a>
                     </li>
-                    <li class="nav-item admin-link" id="admin-link">
+                    <li class="nav-item hidden" id="admin-link">
                         <a class="nav-link" href="/administration/">Administration</a>
                     </li>
                     <li class="nav-item">
@@ -101,12 +101,12 @@
 
         <div class="wrapper">
                 <div class="container-fluid search-interface" style="grid-column: 1 / 3">
-                    <div id="searchInterface">
+                    <div id="search-interface">
                         <div class="row">
                             <div class="col no-padding">
                                 <div class="card card-panel">
                                     <div class="card-header">
-                                        <span class="card-title-text">Homerooms</span>
+                                        <span class="card-header-text">Homerooms</span>
                                         <p class="card-text" style="margin-top: 6px;">Select a homeroom class to award green stamps. This page should be used primarily by homeroom staff to enter in students green stamps. All other staff should be using the designated section to award student points.</p>
                                     </div>
                                     <div class="card-body" id="cardPanel">
@@ -128,10 +128,10 @@
                                                     <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">7HRG</button>
                                                 </div>
                                             </div>
-                                            <div class="card-body" id="year7-card" style="display: none;">
+                                            <div class="card-body" id="year7-card" style="display: none !important;">
                                                 <div class="input-group-prepend input-group-sm">
                                                     <p style="font-size: 20px; font-weight: 600;" id="year7-heading"></p>
-                                                    <button class="btn btn-primary btn-sm" style="height: 28px; font-size: 12px; margin-top: 1px; margin-left: 20px; display: none;" onclick="giveAllPoints(document.getElementById('year7-homeroom-students'))">Give All</button>
+                                                    <button class="btn btn-primary btn-sm" style="height: 28px; font-size: 12px; margin-top: 1px; margin-left: 20px; display: none !important;" onclick="giveAllPoints(document.getElementById('year7-homeroom-students'))">Give All</button>
                                                 </div>
     
                                                 <div id="year7-homeroom-students"></div>
@@ -155,10 +155,10 @@
                                                     <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">8HRG</button>
                                                 </div>
                                             </div>
-                                            <div class="card-body" id="year8-card" style="display: none;">
+                                            <div class="card-body" id="year8-card" style="display: none !important;">
                                                 <div class="input-group-prepend input-group-sm">
                                                     <p style="font-size: 20px; font-weight: 600;" id="year8-heading"></p>
-                                                    <button class="btn btn-primary btn-sm" style="height: 28px; font-size: 12px; margin-top: 1px; margin-left: 20px; display: none;" onclick="giveAllPoints(document.getElementById('year8-homeroom-students'))">Give All</button>
+                                                    <button class="btn btn-primary btn-sm" style="height: 28px; font-size: 12px; margin-top: 1px; margin-left: 20px; display: none !important;" onclick="giveAllPoints(document.getElementById('year8-homeroom-students'))">Give All</button>
                                                 </div>
     
                                                 <div id="year8-homeroom-students"></div>
@@ -182,10 +182,10 @@
                                                     <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">9HRG</button>
                                                 </div>
                                             </div>
-                                            <div class="card-body" id="year9-card" style="display: none;">
+                                            <div class="card-body" id="year9-card" style="display: none !important;">
                                                 <div class="input-group-prepend input-group-sm">
                                                     <p style="font-size: 20px; font-weight: 600;" id="year9-heading"></p>
-                                                    <button class="btn btn-primary btn-sm" style="height: 28px; font-size: 12px; margin-top: 1px; margin-left: 20px; display: none;" onclick="giveAllPoints(document.getElementById('year9-homeroom-students'))">Give All</button>
+                                                    <button class="btn btn-primary btn-sm" style="height: 28px; font-size: 12px; margin-top: 1px; margin-left: 20px; display: none !important;" onclick="giveAllPoints(document.getElementById('year9-homeroom-students'))">Give All</button>
                                                 </div>
     
                                                 <div id="year9-homeroom-students"></div>
@@ -209,10 +209,10 @@
                                                     <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">10HRG</button>
                                                 </div>
                                             </div>
-                                            <div class="card-body" id="year10-card" style="display: none;">
+                                            <div class="card-body" id="year10-card" style="display: none !important;">
                                                 <div class="input-group-prepend input-group-sm">
                                                     <p style="font-size: 20px; font-weight: 600;" id="year10-heading"></p>
-                                                    <button class="btn btn-primary btn-sm" style="height: 28px; font-size: 12px; margin-top: 1px; margin-left: 20px; display: none;" onclick="giveAllPoints(document.getElementById('year10-homeroom-students'))">Give All</button>
+                                                    <button class="btn btn-primary btn-sm" style="height: 28px; font-size: 12px; margin-top: 1px; margin-left: 20px; display: none !important;" onclick="giveAllPoints(document.getElementById('year10-homeroom-students'))">Give All</button>
                                                 </div>
     
                                                 <div id="year10-homeroom-students"></div>
@@ -236,10 +236,10 @@
                                                     <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">11HRG</button>
                                                 </div>
                                             </div>
-                                            <div class="card-body" id="year11-card" style="display: none;">
+                                            <div class="card-body" id="year11-card" style="display: none !important;">
                                                 <div class="input-group-prepend input-group-sm">
                                                     <p style="font-size: 20px; font-weight: 600;" id="year11-heading"></p>
-                                                    <button class="btn btn-primary btn-sm" style="height: 28px; font-size: 12px; margin-top: 1px; margin-left: 20px; display: none;" onclick="giveAllPoints(document.getElementById('year11-homeroom-students'))">Give All</button>
+                                                    <button class="btn btn-primary btn-sm" style="height: 28px; font-size: 12px; margin-top: 1px; margin-left: 20px; display: none !important;" onclick="giveAllPoints(document.getElementById('year11-homeroom-students'))">Give All</button>
                                                 </div>
     
                                                 <div id="year11-homeroom-students"></div>
@@ -263,10 +263,10 @@
                                                     <button class="btn btn-primary btn-sm homeroomButton" onclick="homeroomButtonClick(this.innerText)">12HRG</button>
                                                 </div>
                                             </div>
-                                            <div class="card-body" id="year12-card" style="display: none;">
+                                            <div class="card-body" id="year12-card" style="display: none !important;">
                                                 <div class="input-group-prepend input-group-sm">
                                                     <p style="font-size: 20px; font-weight: 600;" id="year12-heading"></p>
-                                                    <button class="btn btn-primary btn-sm" style="height: 28px; font-size: 12px; margin-top: 1px; margin-left: 20px; display: none;" onclick="giveAllPoints(document.getElementById('year12-homeroom-students'))">Give All</button>
+                                                    <button class="btn btn-primary btn-sm" style="height: 28px; font-size: 12px; margin-top: 1px; margin-left: 20px; display: none !important;" onclick="giveAllPoints(document.getElementById('year12-homeroom-students'))">Give All</button>
                                                 </div>
     
                                                 <div id="year12-homeroom-students"></div>
@@ -285,7 +285,7 @@
     
         <!-- Logout Modal -->
     
-        <button style="display: none" id="logoutModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#logoutModal">Launch Modal</button>
+        <button style="display: none !important" id="logoutModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#logoutModal">Launch Modal</button>
     
         <!-- Logout Modal -->
         <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="logoutModalCenterTitle" aria-hidden="true" style="color: black;">
@@ -310,7 +310,7 @@
     
         <!-- Save Changes Modal -->
     
-        <button style="display: none" id="saveChangesModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#saveChangesModal">Launch Modal</button>
+        <button style="display: none !important" id="saveChangesModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#saveChangesModal">Launch Modal</button>
     
         <!-- Save Changes Modal -->
         <div class="modal fade" id="saveChangesModal" tabindex="-1" role="dialog" aria-labelledby="saveChangesModalCenterTitle" aria-hidden="true" style="color: black;">
@@ -334,7 +334,7 @@
 
         <!-- Error Modal -->
     
-        <button style="display: none" id="errorModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#errorModal">Launch Modal</button>
+        <button style="display: none !important" id="errorModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#errorModal">Launch Modal</button>
     
         <!-- Error Modal -->
         <div class="modal fade" id="errorModal" tabindex="-1" role="dialog" aria-labelledby="errorModalCenterTitle" aria-hidden="true" style="color: black;">
@@ -357,10 +357,10 @@
         </div>
 
         <!-- Student Profile Modal -->
-        <button style="display: none" id="profileModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#profileModal">Launch Modal</button>
+        <button style="display: none !important" id="profileModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#profileModal">Launch Modal</button>
 
         <!-- Profile Modal -->
-        <div class="modal fade" id="profileModal" tabindex="-1" role="dialog" aria-labelledby="profileModalCenterTitle" aria-hidden="true" style="color: black; display: none;">
+        <div class="modal fade" id="profileModal" tabindex="-1" role="dialog" aria-labelledby="profileModalCenterTitle" aria-hidden="true" style="color: black; display: none !important;">
             <div class="modal-dialog modal-dialog-centered" role="document" style="max-width:1000px">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -402,7 +402,7 @@
         </div>
 
         <!-- Change User Modal -->
-        <button style="display: none" id="changeUserModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#meritModal">Launch Modal</button>
+        <button style="display: none !important" id="changeUserModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#meritModal">Launch Modal</button>
 
         <!-- Change User Modal -->
         <div class="modal fade" id="meritModal" tabindex="-1" role="dialog" aria-labelledby="logoutModalCenterTitle" aria-hidden="true" style="color: black;">

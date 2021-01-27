@@ -1,63 +1,303 @@
-/* 
-
-    style.css
-    St Gregory's College Rewards System
-
-    Developed by Cooper Beltrami and Robert Bisset
-    Copyright (c) 2020-2021 Cooper Beltrami and Robert Bisset. All Rights Reserved.
-
-*/
+/* GLOBALS */
+html, body {
+  padding: 0;
+  margin: 0;
+}
 
 body {
-    background-image: url('../img/background.png');
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-
-    font-family: 'Roboto', sans-serif;
-
-    -webkit-tap-highlight-color: transparent;
-    -webkit-touch-callout: none;
+  background-image: url('/assets/img/background.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  font-family: 'Roboto', sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
+/* GLOBALS */
 
+/* NAVBAR */
 .navbar {
-    background-color: #820024;
-    min-height: 55px;
-    z-index: 1;
+  padding-left: 16px;
+  padding-right: 16px;
+  background-color: #820024 !important;
+  border-bottom: 4px solid #7cb6e1;
 }
 
-.navbar-logo {
-    margin-right: 10px;
-    width: 25;
-    height: auto;
+.navbar-toggler {
+  border: 0;
+}
+
+.navbar-toggle-icon {
+  color: white;
+}
+
+.me-auto {
+  flex: 1;
+}
+
+.nav-username,
+.nav-usertype,
+.nav-points {
+  color: white !important;
+}
+
+.navbar .nav-link {
+  line-height: 18px;
+  font-size: 15px;
+  color: hsla(0, 0%, 100%, .65);
 }
 
 .navbar-brand {
-    text-align: left;
-    margin-left: 10px;
-    font-size: 18px;
-    font-weight: 700;
+  font-size: 18px;
+  font-weight: bold;
+  padding-right: 10px;
+  margin: auto;
+  line-height: 18px;
 }
 
-.navbar-nav {
-    font-size: 15px;
+.active > .nav-link {
+  color: white !important;
 }
 
-.nav-item-logout {
-    padding-right: 20px;
+.navbar .nav-link:hover {
+  color: white !important;
 }
 
-.navbar-underline {
-    background-color: #7cb6e1;
-    height: 4px;
-    width: 100%;
-    filter: drop-shadow(0 0 15px #333);
-    display: none;
+.navbar-logo {
+  height: 38px;
+  margin-right: 18px;
 }
+
+.nav-points {
+  margin: auto;
+  font-weight: bold;
+  font-size: 15px;
+  margin-right: 40px;
+  margin-left: 0px;
+}
+
+.nav-profile {
+  display: flex;
+  cursor: pointer;
+}
+
+.nav-userinfo {
+  margin: auto;
+  padding-top: 2px;
+}
+
+.nav-username {
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 18px;
+}
+
+.nav-usertype {
+  font-size: 12px;
+}
+
+.nav-avatar {
+  height: 41px;
+  width: 41px;
+  border-radius: 50%;
+  background-color: #7CB6E1;
+  margin-right: 10px;
+  background-position: center;
+  background-size: cover;
+}
+
+.nav-initials {
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  line-height: 42px;
+}
+/* NAVBAR */
+
+/* CARD */
+.card {
+  box-shadow: 0px 2px 10px rgb(194, 194, 194);
+  background-color: rgba(255, 255, 255, 0.75);
+  color: black;
+}
+
+.card-header {
+  font-weight: bold;
+  padding: 14px;
+
+}
+
+.collapse .card-header {
+  font-weight: normal;
+  font-size: 16px;
+}
+
+.card-header-text {
+  font-size: 18px;
+  line-height: 30px;
+}
+
+.card-text,
+.card-description {
+    font-size: 14px;
+    color: black;
+    font-weight: normal;
+}
+
+.card-body h6 {
+  margin-top: 32px;
+  font-weight: bold;
+  font-size: 18px;
+  color: black;
+}
+
+.dashboard .card {
+  margin: 6px;
+  margin-bottom: 0px;
+}
+
+.dashboard .no-padding {
+  padding: 0;
+  padding-top: 10px;
+}
+
+.card-full {
+  height: 460px;
+}
+/* CARD */
+
+/* GENERAL */
+.hidden {
+  display: none !important;
+}
+
+.col-sm-12,
+.col-sm-6,
+.col-sm-5,
+.col-sm-4 {
+  padding: 0 !important;
+}
+
+.form-label {
+  margin-bottom: 2px;
+  font-size: 14px;
+}
+
+.container-fluid {
+  padding: 0;
+}
+
+.dashboard .row {
+  margin: 6px;
+}
+
+.left-padding {
+  padding-left: 16px;
+}
+
+canvas {
+  width: 100%;
+}
+
+.input-shadow {
+  border-radius: 3px;
+  border: 1px solid rgb(169, 169, 169);
+  box-shadow: 2px 1px 4px 1px rgb(200,200,200);
+  height: 30px !important;
+}
+
+.keep-right {
+  float: right;
+}
+
+.input-shadow:focus {
+  outline: none;
+}
+/* GENERAL */
 
 .message-red {
   color: red;
 }
+
+.needs-validation,
+.was-validated {
+  margin-bottom: 0;
+}
+
+/* SEARCH INTERFACE */
+#search-interface .card {
+  margin: 0;
+  box-shadow: none;
+  border-top: none;
+}
+
+#search-interface .card > .card-header {
+  height: 46px;
+  padding: 0px;
+}
+
+.accordion-button,
+.accordion-header {
+  height: 46px;
+  color: black;
+}
+
+.accordion-button:focus {
+  outline: none;
+  box-shadow: none !important;
+}
+
+.accordion-button::after {
+  display: none !important;
+}
+
+.accordion-text {
+  flex: 1;
+  height: 46px;
+  font-size: 15px;
+  line-height: 46px;
+}
+
+.accordion-button button {
+  font-size: 13px;
+}
+
+.accordion-button {
+  display: flex;
+  padding: 12px;
+  background-color: rgb(248, 248, 248);
+  border-bottom: 1px solid #00000020 !important;
+}
+
+.accordion-item {
+  background-color: white !important;
+}
+
+.accordion-body .col-sm-6 {
+  margin-left: 12px;
+}
+/* SEARCH INTERFACE */
+
+/* TOAST */
+.toast-container {
+  z-index: 100;
+}
+
+.toast {
+  background-color: white;
+}
+
+.toast-header {
+  padding: 11px 12px;
+}
+/* TOAST */
+
+/* ALERT */
+.alert:hover {
+  text-decoration: none !important;
+  color: #842029 !important;
+}
+/* ALERT */
 
 .message-green {
   font-size: 12px;
@@ -72,383 +312,9 @@ body {
   color: red;
 }
 
-.avatar {
-  height: 40px;
-  width: 40px;
-  background-color: #7CB6E1;
-  border-radius: 50%;
-  display: inline-block;
-  cursor: hand;
-  
-  padding-top: 8px;
-  font-size: 18px;
-  font-weight: 600;
-  text-align: center;
-
-  background-position: center;
-  background-size: cover;
-}
-
-.user-points {
-  margin-top: 2px;
-  font-weight: 700;
-}
-
-.button-box-shadow {
-  border-radius: 3px;
-  border: 1px solid rgb(169, 169, 169);
-  outline: none; 
-  box-shadow: 2px 1px 4px 1px rgb(200,200,200);
-  height: 27px;
-}
-
-.linear-progress {
-    background: #7cb6e1;
-    height: 10px;
-    position: relative;
-    width: 50%;
-    margin: 0 auto;
-    margin-top: 2rem;
-    overflow: hidden;
-    -webkit-animation: start 0.3s ease-in;
-            animation: start 0.3s ease-in;
-  }
-  .linear-progress.small {
-    width: 15%;
-    height: 2px;
-  }
-  .linear-progress .bar {
-    position: absolute;
-    background: #1565c0;
-    filter: drop-shadow(0 0 15px #333);
-    -webkit-transition: -webkit-transform 0.2s linear;
-    transition: -webkit-transform 0.2s linear;
-    transition: transform 0.2s linear;
-    transition: transform 0.2s linear, -webkit-transform 0.2s linear;
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 100%;
-  }
-  .linear-progress .bar1 {
-    -webkit-animation: progressLinearMovement 2.5s infinite;
-            animation: progressLinearMovement 2.5s infinite;
-    -webkit-animation-delay: 0;
-            animation-delay: 0;
-  }
-  .linear-progress .bar2 {
-    left: -100%;
-    -webkit-animation: progressLinearMovement 2.5s infinite;
-            animation: progressLinearMovement 2.5s infinite;
-    -webkit-animation-delay: 0.7s;
-            animation-delay: 0.7s;
-  }
-  .linear-progress-material {
-    background: #7cb6e1;
-    height: 4px;
-    position: relative;
-    width: 100%;
-    margin: 0 auto;
-    overflow: hidden;
-    -webkit-animation: start 0.3s ease-in;
-            animation: start 0.3s ease-in;
-  }
-  .linear-progress-material.small {
-    width: 15%;
-    height: 2px;
-  }
-  .linear-progress-material .bar {
-    position: absolute;
-    background: #106cc8;
-    -webkit-transition: -webkit-transform 0.2s linear;
-    transition: -webkit-transform 0.2s linear;
-    transition: transform 0.2s linear;
-    transition: transform 0.2s linear, -webkit-transform 0.2s linear;
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 100%;
-  }
-  .linear-progress-material .bar1 {
-    -webkit-animation: growBar1 2.5s infinite, moveBar1 2.5s infinite;
-            animation: growBar1 2.5s infinite, moveBar1 2.5s infinite;
-  }
-  .linear-progress-material .bar2 {
-    -webkit-animation: growBar2 2.5s infinite, moveBar2 2.5s infinite;
-            animation: growBar2 2.5s infinite, moveBar2 2.5s infinite;
-  }
-  @-webkit-keyframes growBar1 {
-    0% {
-      -webkit-animation-timing-function: linear;
-              animation-timing-function: linear;
-      -webkit-transform: scaleX(0.1);
-              transform: scaleX(0.1);
-    }
-    36.6% {
-      -webkit-animation-timing-function: cubic-bezier(0.33473, 0.12482, 0.78584, 1);
-              animation-timing-function: cubic-bezier(0.33473, 0.12482, 0.78584, 1);
-      -webkit-transform: scaleX(0.1);
-              transform: scaleX(0.1);
-    }
-    69.15% {
-      -webkit-animation-timing-function: cubic-bezier(0.22573, 0, 0.23365, 1.37098);
-              animation-timing-function: cubic-bezier(0.22573, 0, 0.23365, 1.37098);
-      -webkit-transform: scaleX(0.83);
-              transform: scaleX(0.83);
-    }
-    100% {
-      -webkit-transform: scaleX(0.1);
-              transform: scaleX(0.1);
-    }
-  }
-  @keyframes growBar1 {
-    0% {
-      -webkit-animation-timing-function: linear;
-              animation-timing-function: linear;
-      -webkit-transform: scaleX(0.1);
-              transform: scaleX(0.1);
-    }
-    36.6% {
-      -webkit-animation-timing-function: cubic-bezier(0.33473, 0.12482, 0.78584, 1);
-              animation-timing-function: cubic-bezier(0.33473, 0.12482, 0.78584, 1);
-      -webkit-transform: scaleX(0.1);
-              transform: scaleX(0.1);
-    }
-    69.15% {
-      -webkit-animation-timing-function: cubic-bezier(0.22573, 0, 0.23365, 1.37098);
-              animation-timing-function: cubic-bezier(0.22573, 0, 0.23365, 1.37098);
-      -webkit-transform: scaleX(0.83);
-              transform: scaleX(0.83);
-    }
-    100% {
-      -webkit-transform: scaleX(0.1);
-              transform: scaleX(0.1);
-    }
-  }
-  @-webkit-keyframes moveBar1 {
-    0% {
-      left: -105.16667%;
-      -webkit-animation-timing-function: linear;
-              animation-timing-function: linear;
-    }
-    20% {
-      left: -105.16667%;
-      -webkit-animation-timing-function: cubic-bezier(0.5, 0, 0.70173, 0.49582);
-              animation-timing-function: cubic-bezier(0.5, 0, 0.70173, 0.49582);
-    }
-    69.15% {
-      left: 21.5%;
-      -webkit-animation-timing-function: cubic-bezier(0.30244, 0.38135, 0.55, 0.95635);
-              animation-timing-function: cubic-bezier(0.30244, 0.38135, 0.55, 0.95635);
-    }
-    100% {
-      left: 95.44444%;
-    }
-  }
-  @keyframes moveBar1 {
-    0% {
-      left: -105.16667%;
-      -webkit-animation-timing-function: linear;
-              animation-timing-function: linear;
-    }
-    20% {
-      left: -105.16667%;
-      -webkit-animation-timing-function: cubic-bezier(0.5, 0, 0.70173, 0.49582);
-              animation-timing-function: cubic-bezier(0.5, 0, 0.70173, 0.49582);
-    }
-    69.15% {
-      left: 21.5%;
-      -webkit-animation-timing-function: cubic-bezier(0.30244, 0.38135, 0.55, 0.95635);
-              animation-timing-function: cubic-bezier(0.30244, 0.38135, 0.55, 0.95635);
-    }
-    100% {
-      left: 95.44444%;
-    }
-  }
-  @-webkit-keyframes growBar2 {
-    0% {
-      -webkit-animation-timing-function: cubic-bezier(0.20503, 0.05705, 0.57661, 0.45397);
-              animation-timing-function: cubic-bezier(0.20503, 0.05705, 0.57661, 0.45397);
-      -webkit-transform: scaleX(0.1);
-              transform: scaleX(0.1);
-    }
-    19.15% {
-      -webkit-animation-timing-function: cubic-bezier(0.15231, 0.19643, 0.64837, 1.00432);
-              animation-timing-function: cubic-bezier(0.15231, 0.19643, 0.64837, 1.00432);
-      -webkit-transform: scaleX(0.57);
-              transform: scaleX(0.57);
-    }
-    44.15% {
-      -webkit-animation-timing-function: cubic-bezier(0.25776, -0.00316, 0.21176, 1.38179);
-              animation-timing-function: cubic-bezier(0.25776, -0.00316, 0.21176, 1.38179);
-      -webkit-transform: scaleX(0.91);
-              transform: scaleX(0.91);
-    }
-    100% {
-      -webkit-transform: scaleX(0.1);
-              transform: scaleX(0.1);
-    }
-  }
-  @keyframes growBar2 {
-    0% {
-      -webkit-animation-timing-function: cubic-bezier(0.20503, 0.05705, 0.57661, 0.45397);
-              animation-timing-function: cubic-bezier(0.20503, 0.05705, 0.57661, 0.45397);
-      -webkit-transform: scaleX(0.1);
-              transform: scaleX(0.1);
-    }
-    19.15% {
-      -webkit-animation-timing-function: cubic-bezier(0.15231, 0.19643, 0.64837, 1.00432);
-              animation-timing-function: cubic-bezier(0.15231, 0.19643, 0.64837, 1.00432);
-      -webkit-transform: scaleX(0.57);
-              transform: scaleX(0.57);
-    }
-    44.15% {
-      -webkit-animation-timing-function: cubic-bezier(0.25776, -0.00316, 0.21176, 1.38179);
-              animation-timing-function: cubic-bezier(0.25776, -0.00316, 0.21176, 1.38179);
-      -webkit-transform: scaleX(0.91);
-              transform: scaleX(0.91);
-    }
-    100% {
-      -webkit-transform: scaleX(0.1);
-              transform: scaleX(0.1);
-    }
-  }
-  @-webkit-keyframes moveBar2 {
-    0% {
-      left: -54.88889%;
-      -webkit-animation-timing-function: cubic-bezier(0.15, 0, 0.51506, 0.40968);
-              animation-timing-function: cubic-bezier(0.15, 0, 0.51506, 0.40968);
-    }
-    25% {
-      left: -17.25%;
-      -webkit-animation-timing-function: cubic-bezier(0.31033, 0.28406, 0.8, 0.73372);
-              animation-timing-function: cubic-bezier(0.31033, 0.28406, 0.8, 0.73372);
-    }
-    48.35% {
-      left: 29.5%;
-      -webkit-animation-timing-function: cubic-bezier(0.4, 0.62703, 0.6, 0.90203);
-              animation-timing-function: cubic-bezier(0.4, 0.62703, 0.6, 0.90203);
-    }
-    100% {
-      left: 117.38889%;
-    }
-  }
-  @keyframes moveBar2 {
-    0% {
-      left: -54.88889%;
-      -webkit-animation-timing-function: cubic-bezier(0.15, 0, 0.51506, 0.40968);
-              animation-timing-function: cubic-bezier(0.15, 0, 0.51506, 0.40968);
-    }
-    25% {
-      left: -17.25%;
-      -webkit-animation-timing-function: cubic-bezier(0.31033, 0.28406, 0.8, 0.73372);
-              animation-timing-function: cubic-bezier(0.31033, 0.28406, 0.8, 0.73372);
-    }
-    48.35% {
-      left: 29.5%;
-      -webkit-animation-timing-function: cubic-bezier(0.4, 0.62703, 0.6, 0.90203);
-              animation-timing-function: cubic-bezier(0.4, 0.62703, 0.6, 0.90203);
-    }
-    100% {
-      left: 117.38889%;
-    }
-  }
-  @-webkit-keyframes start {
-    from {
-      max-height: 0;
-      opacity: 0;
-    }
-    to {
-      max-height: 20px;
-      opacity: 1;
-    }
-  }
-  @keyframes start {
-    from {
-      max-height: 0;
-      opacity: 0;
-    }
-    to {
-      max-height: 20px;
-      opacity: 1;
-    }
-  }
-  @-webkit-keyframes end {
-    from {
-      max-height: 0;
-      opacity: 0;
-    }
-    to {
-      max-height: 2px;
-      opacity: 1;
-    }
-  }
-  @keyframes end {
-    from {
-      max-height: 0;
-      opacity: 0;
-    }
-    to {
-      max-height: 2px;
-      opacity: 1;
-    }
-  }
-  @-webkit-keyframes progressLinearMovement {
-    0% {
-      left: -100%;
-    }
-    50% {
-      left: 100%;
-    }
-    100% {
-      left: 100%;
-    }
-  }
-  @keyframes progressLinearMovement {
-    0% {
-      left: -100%;
-    }
-    50% {
-      left: 100%;
-    }
-    100% {
-      left: 100%;
-    }
-  }
-
-  .admin-link {
-    display: none;
-  }
-
-  .text-strong {
-    font-weight: 600;
-  }
-
-.card-panel {
-    box-shadow: 0px 2px 10px grey;
-    background-color: rgba(255, 255, 255, 0.75);
-}
-
 .grid-item {
   border-radius: 5px;
   box-shadow: 0px 2px 10px grey;
-}
-
-.card-title {
-    font-size: 18px;
-    font-weight: 600;
-}
-
-.card-text {
-    font-size: 14px;
-    color: #2e2e2e
-}
-
-.card-title-text {
-    font-size: 18px;
-    font-weight: 600;
 }
 
 .footer {
@@ -506,8 +372,8 @@ body {
   -webkit-border-radius: 50%;
   overflow: hidden;
 }
+
 #profile-picture {
-  /* max-height: 100%; */
   max-width: 90px;
   margin-top: -10px;
 }
@@ -526,26 +392,14 @@ body {
 
 }
 
-.search-interface {
-  margin: 10px;
-  margin-bottom: 18px;
-}
-
-.multi-search-toggle {
-  float: right;
-}
-
-.grid-stack {
-  margin-bottom: 10px;
+.close:focus {
+  outline: none;
 }
 
 @media only screen and (max-width: 550px) {
   .studentNameSelection {
       width: 78%;
   }
-  /* .merit-button{
-      display: none;
-  } */
 
   #profileModal {
       grid-template-columns: 90px auto;
@@ -577,5 +431,4 @@ body {
   #profile-points-list div {
       font-size: 9px;
   }
-
 }

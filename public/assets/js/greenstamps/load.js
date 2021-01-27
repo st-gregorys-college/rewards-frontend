@@ -155,8 +155,8 @@ async function saveChanges(homeroomStudents) {
     const currentTime = getTime();
     
     studentList.forEach(element => {
-        firebase.database().ref(`/Users/${element.StudentNumber}`).once('value', snapshot => {
-            var pointMod = pointModifiers[snapshot.val().YearGroup - 7];
+        firebase.database().ref(`/Users/${element.StudentNumber}`).once('value', async snapshot => {
+            var pointMod = await getPointMod(snapshot.val().YearGroup);
 
             // Make sure the user is receiving points
             if (element.Points != 0) {
@@ -171,7 +171,7 @@ async function saveChanges(homeroomStudents) {
                     StudentNumber: snapshot.val().StudentNumber
                 };
 
-                writeLog(logData, true);
+                await writeLog(logData, true);
             }
         });
     });
@@ -185,6 +185,5 @@ async function saveChanges(homeroomStudents) {
         StudentNumber: 'N/A',
     });
 
-    await writeAuditLog(`Green Stamps logged for ${homeroomCode}`, getUser());
     document.getElementById('saveChangesModalButton').click();
 }

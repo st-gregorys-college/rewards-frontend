@@ -16,14 +16,6 @@
     color: black;
 }
 
-.student-search-input {
-    font-weight: bold;
-}
-
-.student-search-input:hover {
-    border-color: #7cb6e1;
-}
-
 .student-interface {
     margin-top: 10px;
 }
@@ -48,12 +40,8 @@
 }
 
 .list-padding {
-    padding-top: 10px;
+    padding-top: 1px;
     font-size: 14px;
-}
-
-.card-points {
-    height: 460px;
 }
 
 .loader {
@@ -137,12 +125,6 @@
     display: block;
     float: right;
     margin-top: 2px;
-}
-
-.cohort-selection-dropdown {
-    display: block;
-    margin-top: 2px;
-    float: right;
 }
 
 select {
@@ -239,7 +221,7 @@ select {
 }
 
 .multi-reason-selector {
-    display: flex;
+    display: flex !important;
 }
 
 #saveMultiStudents {
