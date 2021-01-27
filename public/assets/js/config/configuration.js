@@ -49,10 +49,9 @@ if ('serviceWorker' in navigator && window.location.pathname.includes('/')) {
 async function enablePushNotifications() {
     if (!isMobile()) {
         await firebase.messaging().requestPermission();
-
         const token = await firebase.messaging().getToken();
 
-        firebase.database().ref(`/Users/${getUser()}/`).update({
+        await firebase.database().ref(`/Users/${getUser()}/`).update({
             FCMToken: token
         });
     }

@@ -18,11 +18,7 @@ firebase.auth().onAuthStateChanged(async user => {
     if (!user && pagePath() !== 'login') return redirect('/login/');
 
     if (user && pagePath() === 'login') {
-        await firebase.database().ref(`/Logs/Audit/`).push({
-            Time: getTime(),
-            User: getUser(),
-            Action: "Authenticated using Microsoft OAuth"
-        });
+        createAuditLog('Authenticated via Microsoft OAuth', 'success');
 
         if (await (await getUserAuth()).length) return redirect('/'); // User already has claims set
 
@@ -123,13 +119,8 @@ async function verifyAuthentication() {
                 await checkQR();
                 await displayRecentPointsTotalButton();
                 await updateStageChallengeDropdown();
-                enablePushNotifications();
-
-                firebase.database().ref(`/Logs/Audit/`).push({
-                    Time: getTime(),
-                    User: getUser(),
-                    Action: "Accessed the Dashboard page"
-                });
+                await enablePushNotifications();
+                await createAuditLog('Accessed dashboard page', 'success');
             }
 
             if (await isStaff()) {
@@ -154,15 +145,13 @@ async function verifyAuthentication() {
 
         // Rewards Page
         if (path === 'rewards') {
-            // if (await isStudent()) return showRedeemButtons();
-            alert('We are working as quickly as possible to get this page back up and running! Please check back later.');
+            if (await isStudent()) return showRedeemButtons();
         }
 
         // Green Stamps Page
         if (path === 'greenstamps') {
             getPointModifiers();
-            alert('We are working as quickly as possible to get this page back up and running! Please check back later.');
-            if (await isStudent()) return unauthorisedAccess();
+            if (await isStudent()) return unauthorisedAccess(path);
         }
 
         // Year Coordinator Page
@@ -172,19 +161,15 @@ async function verifyAuthentication() {
             if (await isYearCoordinator()) return;
             if (await isAdministrator()) return;
             if (await isSystemAdministrator()) return;
-            if (await isStudent()) return unauthorisedAccess();
-            if (await isStaff()) return unauthorisedAccess();
+            if (await isStudent()) return unauthorisedAccess(path);
+            if (await isStaff()) return unauthorisedAccess(path);
         }
 
         // Administration Page
         if (path === 'administration') {
-            if (!await isSystemAdministrator()) return unauthorisedAccess();
+            if (!await isSystemAdministrator()) return unauthorisedAccess(path);
 
-            firebase.database().ref(`/Logs/Audit/`).push({
-                Time: getTime(),
-                User: getUser(),
-                Action: "Accessed the Administration page"
-            });
+            createAuditLog('Accessed administration page', 'success');
         }
     });
 }
@@ -292,7 +277,8 @@ async function isSystemAdministrator() {
  * Writes an audit log when a user tries to access 
  * a page they are unauthorised to access
  */
-function unauthorisedAccess() {
+function unauthorisedAccess(page) {
+    createAuditLog(`Attempted to access ${page} page`, 'security');
     return redirect('/');
 }
 
@@ -347,11 +333,7 @@ function getUserName() {
  * Sign out user
  */
 async function signOut() {
-    await firebase.database().ref(`/Logs/Audit/`).push({
-        Time: getTime(),
-        User: getUser(),
-        Action: "Deauthenticated"
-    });
+    createAuditLog('Deauthenticated', 'success');
 
     firebase.auth().signOut();
 }
@@ -454,6 +436,19 @@ async function getPointMod(yearGroup) {
 }
 
 
+/**
+ * Creates an audit log entry for user actions
+ * @param {String} action Action being performed by user
+ * @param {String} type Type of action being performed by user
+ */
+async function createAuditLog(action, type) {
+    firebase.database().ref(`/Logs/Audit/`).push({
+        Time: getTime(),
+        User: getUser(),
+        Action: action,
+        Type: type
+    });
+} 
 
 
 
