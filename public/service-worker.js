@@ -1,7 +1,6 @@
 const CACHE_NAME = 'stgregsrewards';
 const CACHE_FILES = [
     '/404.html',
-    '/offline.html',
     '/pages/dashboard.html',
     '/pages/administrator.html',
     '/pages/greenstamps.html',
@@ -17,11 +16,11 @@ const CACHE_FILES = [
     '/assets/css/rewards.css',
     '/assets/css/yearcoordinator.css',
 
-    '/assets/img/apple-touch-icon.png',
+    '/assets/img/appletouch.png',
     '/assets/img/background.png',
     '/assets/img/favicon.png',
     '/assets/img/logo.png',
-    '/assets/img/microsoft_signin.png',
+    '/assets/img/microsoft.png',
     '/assets/img/notifications.png',
     '/assets/img/user.png',
 

@@ -103,6 +103,7 @@ body {
   margin-right: 10px;
   background-position: center;
   background-size: cover;
+  background-position-y: 0.1px;
 }
 
 .nav-initials {
@@ -275,6 +276,13 @@ canvas {
 
 .accordion-body .col-sm-6 {
   margin-left: 12px;
+}
+
+@media only screen and (max-width: 574px) {
+  .accordion-body .col-sm-6 {
+    margin-left: 0;
+    margin-top: 12px;
+  }
 }
 /* SEARCH INTERFACE */
 

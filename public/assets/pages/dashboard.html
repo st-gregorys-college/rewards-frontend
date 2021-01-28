@@ -13,7 +13,7 @@
         <meta name="description" content="The St Greg's Rewards Dashboard records student achievements within the school environment, such as community service, green stamps or positive merits etc.">
         <link rel="apple-touch-startup-image" href="/assets/img/pwa.png">
         <link rel="manifest" href="manifest.json">
-        <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+        <link rel="appletouch" href="/assets/img/appletouch.png">
         <link type="image/png" rel="icon" href="/assets/img/favicon.png">
 
         <!-- Title -->
@@ -98,9 +98,9 @@
                 <div class="toast-container position-absolute top-0 end-0 p-3">
     
                     <!-- Toast list -->
-                    <div class="toast">
+                    <div class="toast" data-bs-delay=5000>
                         <div class="toast-header">
-                            <strong class="me-auto">Points Successfully Added</strong>
+                            <strong class="me-auto"></strong>
                             <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
                         </div>
                         <div class="toast-body"></div>
@@ -115,7 +115,7 @@
                 <div class="col-sm-12">
 
                     <div class="alert alert-danger mb-1" style="padding: 10px; margin-left: 6px; margin-right: 6px;">
-                        Site maintenance is in progress. All pages except for the dashboard are currently unavailable. Estimated to be fully operational by Friday 29th
+                        Site maintenance is in progress. All pages except for the dashboard are currently unavailable. Estimated to be fully operational by 01/02/2021 (Monday)
                     </div>
 
                     <!-- Student search panel -->
@@ -294,65 +294,15 @@
                 <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLongTitle">Points Successfully Added</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
                     <h6 id=modalText></h6>
                 </div>
                     <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" style="display: none !important" id="modalCancelButton">Cancel</button>
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" id="modalOkayButton">Okay</button>
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal" style="display: none !important" id="modalCancelButton">Cancel</button>
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal" id="modalOkayButton">Okay</button>
                 </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Error modal trigger button -->
-        <button style="display: none !important" id="displayErrorModalButton" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleErrorModalCenter">Launch Modal</button>
-
-        <!-- Error modal -->
-        <div class="modal fade" id="exampleErrorModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="color: black;">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="exampleErrorModalLongTitle">Error</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <h6 id=modalErrorText></h6>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-primary" data-dismiss="modal" id="modalErrorOkayButton">Okay</button>
-                    </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Logout Modal -->
-        <button style="display: none !important" id="logoutModalButton" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#logoutModal">Launch Modal</button>
-
-        <!-- Logout Modal -->
-        <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="logoutModalCenterTitle" aria-hidden="true" style="color: black;">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="logoutModalLongTitle">Sign Out</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <h6 id=logoutModalText>Are you sure you would like to sign out of your current session?</h6>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
-                        <button type="button" class="btn btn-danger" data-dismiss="modal" onclick="deauthenticateUser()">Sign Out</button>
-                    </div>
                 </div>
             </div>
         </div>
@@ -366,9 +316,7 @@
                 <div class="modal-content">
                     <div class="modal-header">
                         <h5 class="modal-title" id="profileModalLongTitle"></h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div id="profileModal" class="modal-body">
                         <div id="profile-picture-container">
@@ -396,58 +344,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-primary" data-dismiss="modal">Okay</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Change User Modal -->
-        <button style="display: none !important" id="changeUserModalButton" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#meritModal">Launch Modal</button>
-
-        <!-- Change User Modal -->
-        <div class="modal fade" id="meritModal" tabindex="-1" role="dialog" aria-labelledby="logoutModalCenterTitle" aria-hidden="true" style="color: black;">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="changeUserModalLongTitle">Change User</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <h6 id=changeUserModalText>Please enter a username below. If you select to <strong>Change User</strong>, you will navigate through the site as if that user was logged in.</h6>
-                        <input type="text" placeholder="Username" class="form-control" id="newUsernameInputField">
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                        <button type="button" class="btn btn-danger" data-dismiss="modal" onclick="changeUser(document.getElementById('newUsernameInputField').value)">Change User</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Change User Modal -->
-        <button style="display: none !important" id="homeroomModalButton" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#homeroomModal">Launch Modal</button>
-
-        <!-- Change User Modal -->
-        <div class="modal fade" id="homeroomModal" tabindex="-1" role="dialog" aria-labelledby="homeroomCenterTitle" aria-hidden="true" style="color: black;">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="homeroomModalLongTitle"></h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <h6 id=homeroomModalText></h6>
-
-                        <!-- Homeroom students list -->
-                        <div id="homeroom-points-list"></div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-primary" data-dismiss="modal">Okay</button>
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Okay</button>
                     </div>
                 </div>
             </div>
@@ -468,9 +365,6 @@
         <script src="https://cdn.jsdelivr.net/npm/chart.js@2.8.0"></script>
         <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@0.7.0"></script>
 
-        <!-- Grid Stack -->
-        <script src="https://cdn.jsdelivr.net/npm/gridstack@1.1.1/dist/gridstack.all.js"></script>
-
         <!-- Axios -->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js"></script>
 
@@ -478,28 +372,13 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
 
          <!-- Local Scripts -->
-         <script src="/assets/js/config/configuration.js"></script>
-         <script src="/assets/js/authentication/auth.js"></script>
-
-         <script src="/assets/js/search/search.js"></script>
-
-         <script src="/assets/js/global/interface.js"></script>
-         <script src="/assets/js/global/methods.js"></script>
-         <script src="/assets/js/global/data.js"></script>
-
-         <script src="/assets/js/qr/parse.js"></script>
-
-         <script src="/assets/js/charts/config.js"></script>
-         <script src="/assets/js/charts/view.js"></script>
-         <script src="/assets/js/charts/data.js"></script>
-         <script src="/assets/js/charts/profile.js"></script>
-         <script src="/assets/js/charts/stage.js"></script>
-         <script src="/assets/js/charts/totals.js"></script>
-         <script src="/assets/js/charts/year.js"></script>
-
-         <script src="/assets/js/points/modal.js"></script>
-         <script src="/assets/js/points/update.js"></script>
-
-         <script src="/assets/js/grid/config.js"></script>
+         <script src="/assets/js/configuration.js"></script>
+         <script src="/assets/js/authentication.js"></script>
+         <script src="/assets/js/search.js"></script>
+         <script src="/assets/js/interface.js"></script>
+         <script src="/assets/js/methods.js"></script>
+         <script src="/assets/js/qr.js"></script>
+         <script src="/assets/js/charts.js"></script>
+         <script src="/assets/js/points.js"></script>
      </body>
  </html>

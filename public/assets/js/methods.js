@@ -8,6 +8,47 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
+
+/**
+ * Gets the current time in epoch format
+ */
+function getTime() {
+    return Date.now();
+}
+
+
+/**
+ * Gets the current year
+ */
+function getYear() {
+  return new Date().getFullYear().toString();
+}
+
+
+/**
+ * Sorts an object via a specified key either ascending or descending
+ * @param {String} key The key that will be used to sort the array 
+ * @param {String} order The order of the sorted array, asc or desc
+ */
+function sortArrayByKey(key, order = 'asc') {
+    return function innerSort(a, b) {
+      if (!a.hasOwnProperty(key) || !b.hasOwnProperty(key)) return 0;
+  
+      const varA = (typeof a[key] === 'string') ? a[key].toUpperCase() : a[key];
+      const varB = (typeof b[key] === 'string') ? b[key].toUpperCase() : b[key];
+  
+      let comparison = 0;
+
+      if (varA > varB) {
+        comparison = 1;
+      } else if (varA < varB) {
+        comparison = -1;
+      }
+
+      return ((order === 'desc') ? (comparison * -1) : comparison)
+    }
+}
+
 function writeToElement(elementID, text) {
     document.getElementById(elementID).innerHTML = text;
 }
@@ -55,4 +96,8 @@ function convertTime(time) {
     }
     
     return time.join('');
+}
+
+function isMobile() {
+    return isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 }

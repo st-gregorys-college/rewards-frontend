@@ -19,16 +19,7 @@ async function savePoints(id) {
     const studentID = getElementAttribute(`studentName${index}`, 'studentid');
 
     const points = await getPointMod(yearGroup) * 1;
-    let reason = select.value;
-
-    if (reason == 'Other') reason = input.value;
-
-    const modalData = {
-        StudentNumber: studentID,
-        Points: points,
-        YearGroup: yearGroup,
-        Student: name 
-    };
+    const reason = (select.value == 'Other') ? input.value : select.value;
 
     const logData = {
         Staff: getUser(),
@@ -39,12 +30,11 @@ async function savePoints(id) {
         StudentNumber: studentID
     };
 
-    console.log(modalData, logData);
-
     await writeLog(logData, false);
     await updatePoints(points, studentID);
-    writeToModal(modalData);
+    showToast('Points Successfully Added', `<b>1</b> point has been added to <b>${name} (${studentID})</b> in <b>Year ${yearGroup}</b> for <b>${reason}</b>.`);
 
+    document.getElementById('inputField').value = ""; // Clear search field
     loadStudentList(); // Clears the inputs
     loadReasons(); // Loads the reasons back
 }

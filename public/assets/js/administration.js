@@ -1,12 +1,29 @@
 //!  ------------------------------------------------------------------------------------------
 //!
-//!  import.js
+//!  administration.js
 //!  St Gregory's College Rewards System
 //!
 //!  Developed by Cooper Beltrami and Robert Bisset
 //!  Copyright (c) 2020-2021 Cooper Beltrami & Robert Bisset. All Rights Reserved
 //!
 //!  ------------------------------------------------------------------------------------------
+
+// TODO: REFACTOR. MOVE THIS TO A CLOUD FUNCTION
+function syncProfilePictures() {
+    allStudents.forEach(student => {
+        var studentNumber = student.StudentNumber;
+
+        try {
+            firebase.storage().ref(`student-profile-pictures/${studentNumber}.jpg`).getDownloadURL().then(url => {
+                firebase.database().ref(`/Users/${studentNumber}`).update({
+                    profileUrl: url
+                });
+            });
+        } catch {
+            console.log('Profile picture does not exist!');
+        }
+    });
+}
 
 
 // Standard modals
@@ -146,7 +163,10 @@ function createNewStudentTemplate(student) {
 
 
 /**
- * 
+ * Imports student data from a CSV file as follows:
+ * - Students who are not in the file will be archived
+ * - Students who are not in the database will be added as a new student
+ * - All other students will have their data updated with that in the file
  */
 async function fullStudentImport() {
 	const form = document.getElementById('student-import-form');
@@ -230,7 +250,9 @@ async function fullStudentImport() {
 
 
 /**
- * 
+ * Imports student data from a CSV file. All student data
+ * is updated with the data within the file. New students are
+ * also added in this process.
  */
 async function defaultStudentImport() {
 	const form = document.getElementById('student-import-form');

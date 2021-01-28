@@ -9,7 +9,7 @@
 	"splash_pages": "",
 	"icons": [
 		{
-			"src": "/assets/img/pwa.png",
+			"src": "/assets/img/notifications.png",
 			"sizes": "512x512",
 			"type": "image/png"
 		}

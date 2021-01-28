@@ -120,25 +120,21 @@ async function verifyAuthentication() {
                 await displayRecentPointsTotalButton();
                 await updateStageChallengeDropdown();
                 await enablePushNotifications();
-                await createAuditLog('Accessed dashboard page', 'success');
             }
 
             if (await isStaff()) {
+                toastHandler();
                 await checkQR();
                 loadReasons();
                 showElement('search-interface');
                 loadStudentList();
-                getPointModifiers();
-
-                if (getLocalStorageItem('toast')) {
-                    showQRToast();
-                }
             }
 
             // Run for all users
             await loadItemLists();
             await getRecentStudentLogs();
             populateDashboardGraphs();
+            await createAuditLog('Accessed dashboard page', 'success');
             setFooter();
             displayTopTen();
         }
@@ -150,7 +146,6 @@ async function verifyAuthentication() {
 
         // Green Stamps Page
         if (path === 'greenstamps') {
-            getPointModifiers();
             if (await isStudent()) return unauthorisedAccess(path);
         }
 

@@ -47,14 +47,16 @@ if ('serviceWorker' in navigator && window.location.pathname.includes('/')) {
 
 
 async function enablePushNotifications() {
-    if (!isMobile()) {
-        await firebase.messaging().requestPermission();
-        const token = await firebase.messaging().getToken();
-
-        await firebase.database().ref(`/Users/${getUser()}/`).update({
-            FCMToken: token
-        });
-    }
+    try {
+        if (!isMobile()) {
+            await firebase.messaging().requestPermission()
+            const token = await firebase.messaging().getToken();
+    
+            await firebase.database().ref(`/Users/${getUser()}/`).update({
+                FCMToken: token
+            });
+        }
+    } catch (e) {}
 }
 
 firebase.messaging().onMessage(payload => {
@@ -66,10 +68,6 @@ firebase.messaging().onMessage(payload => {
   
     clickElement('displayModalButton');
 });
-
-function isMobile() {
-    return isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-}
 
 function setFooter() {
     const remoteConfig = firebase.remoteConfig();
