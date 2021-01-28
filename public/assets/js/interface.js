@@ -456,6 +456,20 @@ async function loadReasons() {
  */
 function toastHandler() {
     const toastQR = getLocalStorageItem('toast-qr');
+    const page = document.getElementById('toast-container');
+
+    page.innerHTML = `
+        <div class="position-relative">
+            <div class="toast-container position-absolute top-0 end-0 p-3">
+                <div class="toast" data-bs-delay=5000>
+                    <div class="toast-header">
+                        <strong class="me-auto"></strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                    <div class="toast-body"></div>
+                </div>
+            </div>
+        </div>`;
 
     if (toastQR) {
         showToast('Points Successfully Added', toastQR);

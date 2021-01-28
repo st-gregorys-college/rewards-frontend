@@ -246,6 +246,7 @@ async function fullStudentImport() {
 	leaveYear.value = null;
 
 	hideLoadingModal.click();
+	showToast('Import Completed Successfully', 'Full student import completed without errors!');
 }
 
 
@@ -308,4 +309,5 @@ async function defaultStudentImport() {
 	form.classList.remove('was-validated');
 
 	hideLoadingModal.click();
+	showToast('Import Completed Successfully', 'Default student import complete without errors.');
 }

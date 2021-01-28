@@ -66,69 +66,48 @@
             </div>
         </nav>
 
-        <div class="container">
-            <h4 class="page-title mb-3">Administrative Settings</h4>
+        <div class="container-fluid">
+            <div id="toast-container"></div>
 
-            <div class="card admin-card">
-                <div class="card-header">
-                    <ul class="nav nav-pills" id="pills-tab" role="tablist">
-                        <li class="nav-item" role="presentation">
-                            <a class="nav-link active" id="pills-import-tab" data-bs-toggle="pill" href="#pills-import" role="tab">Import & Export</a>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <a class="nav-link" id="pills-logs-tab" data-bs-toggle="pill" href="#pills-logs" role="tab">Audit Logs</a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="card-body">
-
-                    <!-- Pills content -->
-                    <div class="tab-content" id="pills-content">
-
-                        <!-- Import panel -->
-                        <div class="tab-pane fade show active" id="pills-import" role="tabpanel">
-                            <h6 style="margin-top: 16px;">Import Students</h6>
-
-                            <!--  Student import -->
-                            <p class="card-description">Import student data from a <strong>Microsoft Excel CSV</strong> file. The file columns must be in the following order: <strong>| Year Level | Home Room (Class) | First Name | Last Name | Student ID |</strong></p>
-                                            
-                            <form class="needs-validation" id="student-import-form" novalidate>
-                                <div class="mb-3">
-                                    <input type="file" class="form-control file-input" id="import-students" accept=".csv" required>
-                                    <div class="invalid-feedback">Select a Microsoft Excel CSV file</div>
-                                </div>
-
-                                <button class="btn btn-primary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-default')">Default Import</button>
-                                <button class="btn btn-primary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-full')">Full Import</button>
-                            </form>
-                            <!-- Student import -->
-
-                            <!-- Positive merit import -->
-                            <!-- <h6>Import Positive Merits</h6>
-                            <p class="card-description">Import student data from a <strong>Microsoft Excel CSV</strong> file. The file columns must be in the following order: <strong>| Year Level | Home Room (Class) | First Name | Last Name | Student ID |</strong></p>
-
-                            <form class="needs-validation" novalidate>
-                                <div class="mb-3">
-                                    <input type="file" class="form-control file-input" id="import-students" accept=".csv" required>
-                                    <div class="invalid-feedback">Select a Microsoft Excel CSV file</div>
-                                </div>
-
-                                <button class="btn btn-primary" type="submit">Import</button>
-                            </form> -->
-                            <!-- Positive merit import -->
-
-                        </div>
-                        <!-- Import panel -->
-                        
-                        <!-- Audit logs panel -->
-                        <div class="tab-pane fade" id="pills-logs" role="tabpanel">Logs
-                            <div id="audit-logs"></div>
-                        </div>
-                        <!-- Audit logs panel -->
-
+            <div class="container">
+                <h4 class="page-title mb-3">Administrative Settings</h4>
+    
+                <div class="card admin-card">
+                    <div class="card-header">
+                        <ul class="nav nav-pills" id="pills-tab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link active" id="pills-import-tab" data-bs-toggle="pill" href="#pills-import" role="tab">Import & Export</a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="pills-logs-tab" data-bs-toggle="pill" href="#pills-logs" role="tab">Audit Logs</a>
+                            </li>
+                        </ul>
                     </div>
-                    <!-- Pills content -->
-
+                    <div class="card-body">
+                        <div class="tab-content" id="pills-content">
+                            <div class="tab-pane fade show active" id="pills-import" role="tabpanel">
+                                <h6 style="margin-top: 16px;">Import Students</h6>
+    
+                                <p class="card-description">Import student data from a <strong>Microsoft Excel CSV</strong> file. The file columns must be in the following order: <strong>| Year Level | Home Room (Class) | First Name | Last Name | Student ID |</strong></p>
+                                                
+                                <form class="needs-validation" id="student-import-form" novalidate>
+                                    <div class="mb-3">
+                                        <input type="file" class="form-control file-input" id="import-students" accept=".csv" required>
+                                        <div class="invalid-feedback">Select a Microsoft Excel CSV file</div>
+                                    </div>
+    
+                                    <button class="btn btn-primary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-default')">Default Import</button>
+                                    <button class="btn btn-primary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-full')">Full Import</button>
+                                </form>
+    
+                            </div>
+                            
+                            <div class="tab-pane fade" id="pills-logs" role="tabpanel">
+                                <div id="audit-logs"></div>
+                            </div>
+    
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

@@ -112,6 +112,7 @@ async function verifyAuthentication() {
         // Run for all users
         await displayUserType();
         await displayUserAvatar();
+        toastHandler();
 
         // Dashboard Page
         if (path === '') {
@@ -123,7 +124,6 @@ async function verifyAuthentication() {
             }
 
             if (await isStaff()) {
-                toastHandler();
                 await checkQR();
                 loadReasons();
                 showElement('search-interface');

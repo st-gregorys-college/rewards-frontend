@@ -23,7 +23,7 @@ let FIREBASE_CONFIG = {
     measurementId: "G-000E8GS66L"
 };
 
-if (['localhost', '127.0.0.1', '10.0.10.10'].includes(window.location.hostname)) {
+if (window.location.protocol === 'http:') {
     FIREBASE_CONFIG.databaseURL = DEV_DATABASE;
     API_URL = 'http://localhost:3000/api/v1';
     console.log('%c LOCAL DEVELOPMENT ENVIRONMENT ACTIVE!', 'color: orange; font-size: 20px;');
@@ -60,13 +60,7 @@ async function enablePushNotifications() {
 }
 
 firebase.messaging().onMessage(payload => {
-    console.log(payload);
-
-    writeToElement('exampleModalLongTitle', 'You Received Points!');
-    writeToElement('modalText', `${payload.notification.body}`);
-    showElement('modalOkayButton');
-  
-    clickElement('displayModalButton');
+    showToast('You Received Points!', payload.notification.body);
 });
 
 function setFooter() {
