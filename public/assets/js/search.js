@@ -9,29 +9,47 @@
 //!  ------------------------------------------------------------------------------------------
 
 
-var allStudentRecords = [];
+/**
+ * Gets and returns a list of all students and sorts them based
+ * on the parameters passed.
+ * @param {String} key The key used to order the object of students
+ * @param {String} order Either ascending or descending order
+ * @param {Number} year Year group of students to return
+ * @returns {Array} Sorted array of all students
+ */
+async function getStudents(key, order, year) {
+    let tempStudents = null;
 
-// Get a snapshot of all students when the page loads and when student data is changed
-firebase.database().ref('/Users/').once('value', students => {
-    var index = 0;
+    // If a year group is specified, specify the students to return
+    if (year) {
+        tempStudents = await firebase.database().ref('/Users/').orderByChild('YearGroup').equalTo(year.toString()).once('value');
+    } else {
+        tempStudents = await firebase.database().ref('/Users/').once('value');
+    }
 
-    // Stop array from populating with the same person multiple times
-    allStudentRecords = [];
+    if (!tempStudents) return; // Ensure there are students
 
-    students.forEach(student => {
-        var Name = student.val().Name;
-        var FirstName = Name.substring(0, Name.indexOf(' ')).toLowerCase();
-        var LastName = Name.substring(Name.indexOf(' ') + 1, Name.length).toLowerCase().replace("'", '').replace("-", '').replace(' ', '');
-        var FullName = Name.substring(0, Name.indexOf(' ')) + ' ' + Name.substring(Name.indexOf(' ') + 1, Name.Length);
+    let students = [];
 
-        allStudentRecords[index] = {FirstName: FirstName, LastName: LastName, Name: FullName, StudentNumber: student.val().StudentNumber, YearGroup: student.val().YearGroup};
-        index++;
+    tempStudents.forEach(student => {
+        const name = student.val().Name.toLowerCase();
+
+        students.push({
+            FirstName: name.split(' ')[0],
+            LastName: name.substring(name.indexOf(' ')).replace(/\s/g, ''),
+            ...student.val(),
+        });
     });
 
-    allStudentRecords.sort(sortArrayByKey('LastName'));
-});
+    return students.sort(sortArrayByKey(key || 'LastName', order || 'asc'));
+}
 
 
+/**
+ * Determine if the search term is a student name or number and
+ * make a search against all students. Shows up to 5 students who
+ * match the search criteria
+ */
 function searchForStudents() {
     const input = document.getElementById('inputField');
 
