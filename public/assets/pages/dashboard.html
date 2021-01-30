@@ -36,6 +36,12 @@
      
      <body onload="verifyAuthentication()">
 
+        <!-- Page loader -->
+        <div class="page-loader">
+            <div class="spinner-border" style="width: 4rem; height: 4rem; border-width: 5px;"></div>
+        </div>
+        <!-- Page loader -->
+
         <!-- Navbar -->
         <nav class="navbar navbar-expand-lg navbar-dark">
 
@@ -112,7 +118,7 @@
                         </div>
                         <div class="card-body">
                             <div class="input-group">
-                                <input type="text" class="form-control student-search-input" id="inputField" maxlength="30" oninput="searchForStudents()" placeholder="Search">
+                                <input type="text" class="form-control student-search-input" id="inputField" maxlength="30" oninput="searchForStudents()" onfocus="loadStudentList()" placeholder="Search">
                             </div>
 
                             <!-- Students list -->

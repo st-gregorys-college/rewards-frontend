@@ -8,6 +8,11 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
+
+/**
+ * Adds a point to a student from the search bar
+ * @param {String} id ID of the save button element
+ */
 async function savePoints(id) {
     const index = id.substring(id.length - 1);
     const form = document.getElementById(`form${index}`);
@@ -39,6 +44,12 @@ async function savePoints(id) {
     loadReasons(); // Loads the reasons back
 }
 
+
+/**
+ * Updates the total of a specified students points by a specified amount
+ * @param {Number} points Number of point to award the student
+ * @param {String} studentID Student number of the student being awarded points
+ */
 async function updatePoints(points, studentID) {
     await firebase.database().ref(`/Users/${studentID}/`).update({
         Points: firebase.database.ServerValue.increment(points),
@@ -47,6 +58,8 @@ async function updatePoints(points, studentID) {
     });
 }
 
+
+// TODO: REFACTOR - THIS FUNCTION CAN EVENTUALLY BE REMOVED
 async function updateGreenStampPoints(pointsValue, StudentNumber) {
     firebase.database().ref(`/Users/${StudentNumber}`).once('value', async user => {
         var pointMod = await getPointMod(user.val().YearGroup);
@@ -61,6 +74,13 @@ async function updateGreenStampPoints(pointsValue, StudentNumber) {
     });
 }
 
+
+// TODO: Remove the need to list the green stamp parameter
+/**
+ * 
+ * @param {String} logData 
+ * @param {Boolean} greenStamps 
+ */
 async function writeLog(logData, greenStamps) {
     if (greenStamps == false) {
         await firebase.database().ref(`Logs/Students/${logData.StudentNumber}`).push({

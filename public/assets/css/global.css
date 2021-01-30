@@ -14,6 +14,26 @@ body {
 }
 /* GLOBALS */
 
+/* PAGE LOADER */
+.page-loader {
+  position: absolute;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  width: 100%;
+  background-color: white;
+}
+
+.page-loader .spinner-border {
+  color: #820024;
+  margin: auto;
+  text-align: center;
+}
+/* PAGE LOADER */
+
 /* NAVBAR */
 .navbar {
   padding-left: 16px;

@@ -9,6 +9,14 @@
 //!  ------------------------------------------------------------------------------------------
 
 
+let studentList = null;
+
+
+window.addEventListener('load', async () => {
+    if (!studentList) return studentList = await getStudents();
+});
+
+
 /**
  * Gets and returns a list of all students and sorts them based
  * on the parameters passed.
@@ -68,7 +76,7 @@ function searchForStudents() {
     if (!isNaN(input.value)) {
         let index = 1;
 
-        allStudentRecords.forEach(student => {
+        studentList.forEach(student => {
             if (!student.StudentNumber.startsWith(input.value.toString())) return;
             if (index === 6) return; // 5 students already shown
 
@@ -84,7 +92,7 @@ function searchForStudents() {
     } else {
         let index = 1;
 
-        allStudentRecords.forEach(student => {
+        studentList.forEach(student => {
             const lowerInput = input.value.toLowerCase();
 
             const half1 = lowerInput.substring(0, lowerInput.indexOf(' '));
