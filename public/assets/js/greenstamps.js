@@ -8,182 +8,167 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
-var homeroomCode = '';
-var yearGroup = '';
 
-const pointsThreshold = 20;
+// Sets the maximum number of points a student can receive at once
+const POINTS_THRESHOLD = 20;
+let HOMEROOM_STUDENTS = null;
 
-function homeroomButtonClick(homeroomId) {
 
-    // show loader for initial loading
-    hideElement('navbar-underline');
-    showElement('navbar-loader');
+/**
+ * Loads the homeroom buttons for each year group and homeroom letter
+ */
+function loadHomeroomList() {
+    const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+    const list = document.getElementById('homeroom-list');
 
-    for (var i = 7; i <= 12; i++) {
-        if (document.getElementById(`HR${i}-save-changes-button`).getAttribute('disabled') == null) {
-            document.getElementById(`HR${i}-save-changes-button`).setAttribute('disabled', "")
-            document.getElementById(`HR${i}-save-changes-button`).classList.remove('btn-success');
-            document.getElementById(`HR${i}-save-changes-button`).classList.add('btn-secondary');
-        }
-    }
+    // Loop through for each year group and each homeroom letter
+    for (i = 7; i <= 12; i++) {
 
-    const uid = firebase.auth().currentUser.uid;
+        // Year group title
+        list.innerHTML += `<h6>Year ${i}</h6>`;
 
-    var settings = {
-        "url": `https://rewards.stgregs.nsw.edu.au/api/v1/homerooms/${homeroomId}/students?uid=${uid}`,
-        "method": "GET",
-        "timeout": 0,
-    };
-      
-    $.ajax(settings).done(students => {
+        // Year group letter
+        letters.forEach(letter => {
+            const code = `${i}HR${letter}`;
 
-        // Get initial values
-        homeroomCode = homeroomId;
-        yearGroup = homeroomId.split('HR')[0];
-        
-        // Hide all homeroom selectors
-        for (i = 7; i <= 12; i++) {
-            hideElement(`year${i}-card`);
-
-            if (i != yearGroup) {
-                hideElement(`year${i}-homerooms`);
-            }
-        }
-
-        // Clear students
-        writeToElement(`year${yearGroup}-homeroom-students`, '');
-
-        // Show homeroom panel and homeroom code
-        writeToElement(`year${yearGroup}-heading`, homeroomCode);
-        showElement(`year${yearGroup}-card`);
-
-        var index = 0;
-
-        // Sort students via last name
-        students.sort(sortArrayByKey('LastName'));
-
-        students.forEach(student => {
-            document.getElementById(`year${yearGroup}-homeroom-students`).innerHTML +=
-
-            `<div class="input-group-prepend student-item">
-                <div style="position: relative; padding: 10px;">    
-                    <div class="studentName studentNameHover" onclick="loadStudentProfile(this.id)" id="student${index}" studentnumber="${student.StudentNumber}"><strong>${student.LastName + ' ' + student.FirstName}</strong> (${student.StudentNumber}) - ${student.TotalPoints} points</div>
-                    <div style="font-size: 12px; cursor: default;"><strong>Last Received: </strong>${student.LastGreenStamp}</div>
-                </div>
-                <div class="input-group-prepend input-group-sm points-input-group">
-                    <button class="btn btn-secondary btn-sm modifier-buttons" style="border-top-right-radius: 0; border-bottom-right-radius: 0; box-shadow: none;" id="decreaseButton${index}" onclick="decreasePoints(this.id)">-</button>
-                    <input type="number" class="points-input-field" style="border-radius: 0; height: 30px; outline: none;" disabled value="0" id="pointsInput${index}">
-                    <button class="btn btn-primary btn-sm modifier-buttons" style="border-top-left-radius: 0; border-bottom-left-radius: 0; box-shadow: none;" id="increaseButton${index}" onclick="increasePoints(this.id)">+</button>
-                </div>
-            </div>`
-
-            index++;
+            list.innerHTML += `
+            <button class="btn btn-primary" onclick="redirect('/greenstamps/${code}/homeroom/')">${code}</button>`;
         });
-
-        // Hide page loader when students are loaded in
-        hideElement('navbar-loader');
-    });
-}
-
-function cancelHomeroomSearch() {
-    var currentUrl = window.location.href;
-    window.location.href = currentUrl;
-}
-
-function decreasePoints(elementID) {
-    var points = document.getElementById('pointsInput' + elementID.replace('decreaseButton', '')).value;
-
-    if (points > 0) {
-        document.getElementById('pointsInput' + elementID.replace('decreaseButton', '')).value--;
-    }
-
-    if (points == 1) {
-        var totalNumberOfGreenStamps = 0;
-        // We end up getting the number of elements and because there are 2 extra divs in each div we divide by 3 and then -1 to get 0 index
-        var numberOfElements = (document.getElementById(`year${yearGroup}-homeroom-students`).getElementsByTagName('div').length) / 5 - 1;
-
-
-        while (totalNumberOfGreenStamps == 0 && numberOfElements >= 0) {
-            totalNumberOfGreenStamps += parseInt(document.getElementById(`pointsInput${numberOfElements}`).value)
-            numberOfElements--
-        }
-
-        if (totalNumberOfGreenStamps == 0) {
-            if (document.getElementById(`HR${yearGroup}-save-changes-button`).getAttribute('disabled') == null) {
-                document.getElementById(`HR${yearGroup}-save-changes-button`).setAttribute('disabled', "")
-                document.getElementById(`HR${yearGroup}-save-changes-button`).classList.remove('btn-success');
-                document.getElementById(`HR${yearGroup}-save-changes-button`).classList.add('btn-secondary');
-            }
-        }
-
-        document.getElementById(elementID).classList.remove('btn-primary');
-        document.getElementById(elementID).classList.add('btn-secondary');
     }
 }
 
-function increasePoints(elementID) {
-    var points = document.getElementById('pointsInput' + elementID.replace('increaseButton', '')).value;
 
-    if (points == 0){
-        document.getElementById(elementID.replace('in', 'de')).classList.remove('btn-secondary');
-        document.getElementById(elementID.replace('in', 'de')).classList.add('btn-primary');
-    }
+/**
+ * Get a list of students from the selected homeroom and 
+ * display a list of them
+ */
+async function loadStudentsList() {
+    const code = pagePath()
+        .replace('greenstamps', '')
+        .replace('homeroom', '');
 
-    if (points < pointsThreshold) {
-        document.getElementById('pointsInput' + elementID.replace('increaseButton', '')).value++;
-    }
+    document.getElementById('homeroom-title').innerText = `Homeroom ${code}`;
 
-    if (document.getElementById(`HR${yearGroup}-save-changes-button`).getAttribute('disabled') != null){
-        document.getElementById(`HR${yearGroup}-save-changes-button`).classList.remove('btn-secondary');
-        document.getElementById(`HR${yearGroup}-save-changes-button`).classList.add('btn-success');
-        document.getElementById(`HR${yearGroup}-save-changes-button`).removeAttribute('disabled')
-    }
-}
-
-async function saveChanges(homeroomStudents) {
-    var homeroomHtml = [homeroomStudents];
-    var numberOfStudents = homeroomHtml[0].childElementCount;
-    var studentList = [];
-
-    for (var i = 0; i < numberOfStudents; i++) {
-        var studentNumber = document.getElementById('student' + i).getAttribute('studentnumber');
-        var pointsValue = document.getElementById('pointsInput' + i).value;
-
-        studentList[i] = {StudentNumber: studentNumber, Points: pointsValue};
-    }
-
-    const currentTime = getTime();
+    // Get students list and display
+    const { data: students } = await getRequest(`/homerooms/${code}/students/`);
+    const list = document.getElementById('students-list');
     
-    studentList.forEach(element => {
-        firebase.database().ref(`/Users/${element.StudentNumber}`).once('value', async snapshot => {
-            var pointMod = await getPointMod(snapshot.val().YearGroup);
+    let index = 0;
 
-            // Make sure the user is receiving points
-            if (element.Points != 0) {
-                updateGreenStampPoints(element.Points, snapshot.val().StudentNumber);
+    HOMEROOM_STUDENTS = students;
 
-                var logData = {
-                    Staff: getUser(),
-                    Student: snapshot.val().Name,
-                    Points: element.Points * pointMod,
-                    Time: currentTime,
-                    Reason: 'Green Stamp',
-                    StudentNumber: snapshot.val().StudentNumber
-                };
+    students.forEach(student => {
+        list.innerHTML += `
+        <div class="student-item">
+            <div class="student-info">
+                <div class="student-name" onclick="coming()" id="student${index}" studentnumber="${student.StudentNumber}"><strong>${student.LastName + ' ' + student.FirstName}</strong> (${student.StudentNumber}) - ${student.TotalPoints} point(s)</div>
+                <div class="student-lastreceived"><strong>Last Received: </strong>${student.LastGreenStamp}</div>
+            </div>
+            <div class="student-points">
+                <button class="btn btn-secondary btn-sm btn-decrease" id="decrease${index}" disabled onclick="decrease(this.id)">-</button>
+                <input type="number" class="points-input" id="input${index}" disabled value="0">
+                <button class="btn btn-primary btn-sm btn-increase" id="increase${index}" onclick="increase(this.id)">+</button>
+            </div>
+        </div>`;
 
-                await writeLog(logData, true);
-            }
-        });
+        index++;
     });
 
-    // Log once for the staff member
-    firebase.database().ref(`Logs/Staff/${getUser()}`).push({
+    list.innerHTML += `
+    <button class="btn btn-primary mt-3" onclick="saveGreenStamps()">Save Changes</button>
+    <button class="btn btn-secondary mt-3" onclick="redirect('/greenstamps/')">Cancel</button>`;
+}
+
+
+// TODO: REMOVE FUNCTION
+function coming() {
+    showToast('Coming Soon', 'We are still working on this page. This functionality will be back soon, sorry for the inconvenience.');
+}
+
+
+/**
+ * 
+ * @param {String} id 
+ */
+function decrease(id) {
+    const index = id.replace('decrease', '');
+    const input = document.getElementById('input' + index);
+    const decreaseButton = document.getElementById(id);
+
+    if (input.value >= 1) {
+        decreaseButton.removeAttribute('disabled');
+        return input.value--;
+    } else {
+        decreaseButton.setAttribute('disabled', '');
+    }
+}
+
+
+/**
+ * 
+ * @param {String} id 
+ */
+function increase(id) {
+    const index = id.replace('increase', '');
+    const input = document.getElementById('input' + index);
+    const decreaseButton = document.getElementById('decrease' + index);
+    const increaseButton = document.getElementById(id);
+
+    if (input.value < POINTS_THRESHOLD) {
+        decreaseButton.removeAttribute('disabled');
+        return input.value++;
+    } else {
+        increaseButton.setAttribute('disabled', '');
+    }
+}
+
+
+async function saveGreenStamps() {
+    const code = pagePath()
+        .replace('greenstamps', '')
+        .replace('homeroom', '');
+    const yeargroup = code.split('HR')[0];
+    const pointMod = await getPointMod(yeargroup);
+    const time = getTime();
+
+    let index = 0;
+
+    // Update points and write student logs
+    HOMEROOM_STUDENTS.forEach(async student => {
+        const input = document.getElementById('input' + index);
+
+        console.log(input.value, index);
+
+        if (input.value == 0) return index++;
+
+        const points = input.value * pointMod;
+
+        updatePoints(points, student.StudentNumber);
+
+        const logData = {
+            Staff: getUser(),
+            Student: student.FirstName + student.LastName,
+            Points: points,
+            Time: time,
+            Reason: 'Green Stamp',
+            StudentNumber: student.StudentNumber
+        };
+
+        index++;
+
+        await createAuditLog(`Awarded Green Stamps for homeroom ${code}`, 'success');
+        await writeLog(logData, true);
+    });
+
+    // Write log for staff member
+    await firebase.database().ref(`/Logs/Staff/${getUser()}/`).push({
         Reason: 'Green Stamps',
-        Time: currentTime,
+        Time: time,
         Points: 'N/A',
-        Student: `Homeroom - ${homeroomCode}`,
+        Student: `Homeroom - ${code}`,
         StudentNumber: 'N/A',
     });
 
-    document.getElementById('saveChangesModalButton').click();
+    // Changes have been saved, show toast
+    redirect('/');
 }

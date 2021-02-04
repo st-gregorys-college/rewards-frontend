@@ -13,7 +13,7 @@
  * Loads the top ten students for the entire school and for individual year groups
  * as specified using the dropdown present on the card
  */
-function displayTopTen() {
+async function displayTopTen() {
     hideElement('schoolTopTen-subHeading');
 
     const yearGroup = document.getElementById('cohortSelection').value;
@@ -25,9 +25,9 @@ function displayTopTen() {
     }
 
     if (yearGroup === 'All') {
-        getSchoolTopTen();
+        await getSchoolTopTen();
     } else {
-        getYearTopTen();
+        await getYearTopTen();
     } 
 }
 
@@ -63,8 +63,6 @@ async function getSchoolTopTen() {
 
         index--;
     });
-
-    hideElement('schoolTopTen-Loader');
 }
 
 
@@ -111,6 +109,19 @@ async function getYearTopTen() {
         showElement(`top10InCohortUI-${index}`);
 
         index++;
+    });
+}
+
+
+/**
+ * Show the redeem reward buttons. Should be used when
+ * students view the page. Staff are unable to redeem rewards.
+ */
+function loadRedeemRewardButtons() {
+    const buttons = document.getElementsByClassName('btn-redeem');
+
+    Array.prototype.slice.call(buttons).forEach(button => {
+        button.classList.toggle('hidden');
     });
 }
 
@@ -299,22 +310,14 @@ async function displayGreenStampStudents(elementID) {
     // List of students cannot be displayed because previous timings were incorrect and did not match up.
     // This should be fixed in the future greenstamps that are given out.
     if (!logs.val()) {
-        document.getElementById('homeroomModalText').innerHTML = `
-            The timing of logs do not match and cannot be retrieved from the database. 
-            This will be fixed for future greenstamps that are awarded.
-            <br><br>
-            If you require this data, please speak to IT.`;
-    
-        document.getElementById('homeroomModalLongTitle').innerText = `Cannot Retrieve Data`;
-
-        return clickElement('homeroomModalButton');
+        return showToast('Invalid Green Stamp Log', 'The timing of logs do not match and cannot be retrieved from the database.');
     }
 
     // Students that were awarded greenstamps exist and can be displayed
     document.getElementById('homeroomModalText').innerHTML = `
         The following students in <strong>${homeroomCode}</strong> on <strong>${convertTime(new Date(awardedTime).toString().substring(0, 10))}</strong> were awarded green stamps.`;
 
-    document.getElementById('homeroomModalLongTitle').innerText = `Homeroom ${homeroomCode}`;
+    document.getElementById('homeroomModalTitle').innerText = `Homeroom ${homeroomCode}`;
 
     logs.forEach(log => {
         document.getElementById('homeroom-points-list').innerHTML += `
@@ -357,39 +360,39 @@ function loadDropdownItems() {
  * Generates the 5 student list items for the search feature.
  * When a search is made, these are populated with student info
  */
-function loadStudentList() {
+async function loadStudentList() {
     const studentList = document.getElementById('student-list');
 
     studentList.innerHTML = '';
 
     for (i = 1; i <= 5; i++) {
         studentList.innerHTML += `
-            <div class="accordion-item hidden" id="studentItem${i}">
-                <h2 class="accordion-header" id="heading${i}">
-                    <div class="accordion-button collapsed" style="cursor: pointer">
-                        <div class="accordion-text" data-bs-toggle="collapse" data-bs-target="#collapse${i}" id="studentName${i}"></div>
-                        <button class="btn btn-primary btn-sm" onclick="loadStudentProfile(this.id)" id="studentProfile${i}">Profile</button>
-                    </div>
-                </h2>
-                <div id="collapse${i}" class="accordion-collapse collapse" data-bs-parent="#student-list">
-                    <div class="accordion-body">
-                        <form class="needs-validation" id="form${i}" novalidate>
-                            <div class="row" style="margin: 0">
-                                <div class="col-sm-4">
-                                    <label for="reasonSelect${i}" class="form-label">Select Reason</label>
-                                    <select type="button" id="reasonSelect${i}" class="form-select" onchange="showOtherReasonInput(this.id)" required>
-                                        <option value="" hidden selected>Select...</option>
-                                    </select>
-                                    <div class="invalid-feedback">Please select a reason</div>
-                                </div>
-                                <div class="col-sm-6"></div>
-                            </div>
-
-                            <button class="btn btn-primary mt-3" id="save${i}">Save</button>
-                        </form>
-                    </div>
+        <div class="accordion-item hidden" id="studentItem${i}">
+            <h2 class="accordion-header" id="heading${i}">
+                <div class="accordion-button collapsed" style="cursor: pointer">
+                    <div class="accordion-text" data-bs-toggle="collapse" data-bs-target="#collapse${i}" id="studentName${i}"></div>
+                    <button class="btn btn-primary btn-sm" onclick="loadStudentProfile(this.id)" id="studentProfile${i}">Profile</button>
                 </div>
-            </div>`;
+            </h2>
+            <div id="collapse${i}" class="accordion-collapse collapse" data-bs-parent="#student-list">
+                <div class="accordion-body">
+                    <form class="needs-validation" id="form${i}" novalidate>
+                        <div class="row" style="margin: 0">
+                            <div class="col-sm-4">
+                                <label for="reasonSelect${i}" class="form-label">Select Reason</label>
+                                <select type="button" id="reasonSelect${i}" class="form-select" onchange="showOtherReasonInput(this.id)" required>
+                                    <option value="" hidden selected>Select...</option>
+                                </select>
+                                <div class="invalid-feedback">Please select a reason</div>
+                            </div>
+                            <div class="col-sm-6"></div>
+                        </div>
+
+                        <button class="btn btn-primary mt-3" id="save${i}">Save</button>
+                    </form>
+                </div>
+            </div>
+        </div>`;
     }
 
     // Fetch all the forms we want to apply custom Bootstrap validation styles to
@@ -406,6 +409,8 @@ function loadStudentList() {
             form.classList.add('was-validated');
         }, false);
     });
+
+    await loadReasons();
 }
 
 
@@ -460,15 +465,7 @@ function toastHandler() {
 
     page.innerHTML = `
         <div class="position-relative">
-            <div class="toast-container position-absolute top-0 end-0 p-3">
-                <div class="toast" data-bs-delay=5000>
-                    <div class="toast-header">
-                        <strong class="me-auto"></strong>
-                        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
-                    </div>
-                    <div class="toast-body"></div>
-                </div>
-            </div>
+            <div class="toast-container position-absolute top-0 end-0 p-3"></div>
         </div>`;
 
     if (toastQR) {
@@ -485,10 +482,18 @@ function toastHandler() {
  * @param {String} body Body content
  */
 function showToast(head, body) {
-    const toastItem = document.getElementsByClassName('toast')[0];
+    const toastContainer = document.getElementsByClassName('toast-container')[0];
 
-    toastItem.querySelectorAll('STRONG')[0].innerText = head;
-    toastItem.querySelectorAll('.toast-body')[0].innerHTML = body;
+    toastContainer.innerHTML = `
+    <div class="toast" data-bs-delay=5000>
+        <div class="toast-header">
+            <strong class="me-auto">${head}</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body">${body}</div>
+    </div>`;
+
+    const toastItem = document.getElementsByClassName('toast')[0];
 
     new bootstrap.Toast(toastItem, {autohide: true}).show();
 }
@@ -496,8 +501,8 @@ function showToast(head, body) {
 /**
  * Populates the data for all graphs on the dashboard page
  */
-function populateDashboardGraphs() {
-    firebase.database().ref('/Users/').on('value', students => {
+async function populateDashboardGraphs() {
+    await firebase.database().ref('/Users/').on('value', students => {
         const totals = {Year7: 0, Year8: 0, Year9: 0, Year10: 0, Year11: 0, Year12: 0};
 
         students.forEach(student => {
@@ -541,7 +546,6 @@ function populateStageChallengeGraph(yearGroupTotals) {
     stageChart.update();
 
     document.getElementById('stageChallengeChart').style = 'display: flex !important';
-    hideElement('stageChallengeTotals-Loader');
 }
 
 
@@ -557,7 +561,6 @@ function populateYearTotalsGraph(yearGroupTotals) {
     yearChart.update();
 
     document.getElementById('yearTotalsChart').style = 'display: flex !important';
-    hideElement('yearGroupTotals-Loader');
 }
 
 
@@ -578,8 +581,7 @@ async function getRecentStudentLogs() {
         if (!totals.Logs.length) {
             writeToElement(`last10Points-subHeading`, `You currently have no points awarded to you...`);
             showElement('last10Points-subHeading');
-            hideElement('recentPoints-Headings');
-            return hideElement('recentPoints-Loader');
+            return hideElement('recentPoints-Headings');
         }
 
         // Update chart values
@@ -613,8 +615,6 @@ async function getRecentStudentLogs() {
 
             index++;
         });
-
-        hideElement('recentPoints-Loader');
     } else {
         firebase.database().ref(`/Logs/Staff/${getUser()}/`).limitToLast(10).on('value', logs => {
             for (i = 1; i <= 10; i++) {
@@ -626,8 +626,7 @@ async function getRecentStudentLogs() {
             if (!logs.val()) {
                 writeToElement(`last10Points-subHeading`, `You haven't awarded any points to students yet...`);
                 showElement('last10Points-subHeading');
-                hideElement('recentPoints-Headings');
-                return hideElement('recentPoints-Loader');
+                return hideElement('recentPoints-Headings');
             }
 
             hideElement('last10Points-subHeading');
@@ -656,8 +655,6 @@ async function getRecentStudentLogs() {
 
                 index--;
             });
-            
-            hideElement('recentPoints-Loader');
         });
     }
 }

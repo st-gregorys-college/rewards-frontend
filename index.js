@@ -32,6 +32,10 @@ website.get('/administration', (req, res) => {
     res.status(200).sendFile(sitePath + '/assets/pages/administration.html');
 });
 
+website.get('/greenstamps/:code/homeroom', (req, res) => {
+    res.status(200).sendFile(sitePath + '/assets/pages/homeroom.html');
+});
+
 //? -----------------------------------------
 //? WEB SERVER
 //? -----------------------------------------

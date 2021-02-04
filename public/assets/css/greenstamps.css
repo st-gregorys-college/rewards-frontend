@@ -1,78 +1,48 @@
-/* 
-
-    style.css
-    St Gregory's College Rewards System
-
-    Developed by Cooper Beltrami and Robert Bisset
-    Copyright (c) 2020-2021 Cooper Beltrami and Robert Bisset. All Rights Reserved.
-
-*/
-
-.wrapper {
-    margin-top: 10px;
-}
-
-.homeroomButton:hover {
-    font-weight: 600;
-}
-
-.homeroomButton {
-    width: 64px;
-}
-
-.headerText {
-    padding: 14px;
-    margin: 0;
-    font-weight: 600;
-}
-
-.homeroom-button-group {
-    float: right;
-    margin-right: 10px;
-    margin-left: 10px;
-}
-
-.modifier-buttons {
-    width: 30px;
-    height: 30px; 
-    font-size: 14px; 
-    font-weight: 600;
-}
-
-.studentNameHover :hover {
-    font-weight: 600;
-}
-
-.studentNameHover {
-    cursor: hand;
-}
-
-.points-input-group {
-    padding-top: 13px;
+#homeroom-list .btn {
+    width: 82px;
+    margin: 2px;
 }
 
 .student-item {
     font-size: 15px;
-    border: 1px solid grey;
+    border: 1px solid lightgrey;
     border-radius: 4px;
     margin-top: 6px;
-    width: 460px;
+    width: 470px;
+    display: flex;
+    padding: 12px;
 }
 
-.points-input-field {
-    width: 40px;
-    border: 0;
-    border-top: 1px solid rgb(118, 118, 118);
-    border-bottom: 1px solid rgb(118, 118, 118);
-    font-weight: 600;
+.student-info {
+    flex: 1;
+}
+
+.student-points {
+    margin: auto;
+    height: 30px;
+}
+
+.student-name:hover {
+    cursor: pointer;
+}
+
+.student-lastreceived {
+    font-size: 13px;
+}
+
+.points-input {
+    border-radius: 0;
+    height: 30px;
+    outline: none;
+    border: none;
+    width: 50px;
+    background-color: transparent;
     text-align: center;
 }
 
-.studentName {
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    width: 320px
+.btn-increase,
+.btn-decrease {
+    width: 30px;
 }
 
 input[type=number]::-webkit-inner-spin-button,
@@ -80,24 +50,4 @@ input[type=number]::-webkit-outer-spin-button {
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
-}
-
-@media only screen and (max-width: 645px) {
-    .homeroom-button-group {
-        float: left;
-    }
-}
-
-@media only screen and (max-width: 480px) {
-    .homeroomButton {
-        margin-top: 2.5px;
-        margin-bottom: 2.5px;
-    }
-}
-
-@media only screen and (min-width: 480px) {
-    .homeroomButton {
-        margin-top: 10px;
-        margin-bottom: 10px;
-    }
 }

@@ -18,12 +18,16 @@
 				"destination": "/assets/pages/dashboard.html"
 			},
 			{
-				"source": "/login",
+				"source": "/login/",
 				"destination": "/assets/pages/login.html"
 			},
 			{
 				"source": "/greenstamps/",
 				"destination": "/assets/pages/greenstamps.html"
+			},
+			{
+				"source": "/greenstamps/**/homeroom/",
+				"destination": "/assets/pages/homeroom.html"
 			},
 			{
 				"source": "/rewards/",

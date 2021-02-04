@@ -23,94 +23,104 @@
      
     <body onload="verifyAuthentication()">
 
-        <nav class="navbar navbar-expand-lg navbar-dark">
-            <img class="navbar-logo" src="/assets/img/logo.png">
-            <a class="navbar-brand">Administration</a>
+        <!-- Page loader -->
+        <div class="page-loader">
+            <div class="spinner-border"></div>
+        </div>
+        <!-- Page loader -->
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
-                <i class="fas fa-bars navbar-toggle-icon"></i>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbar">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link" href="/">Dashboard</a>
-                    </li>
-                    <li class="nav-item hidden" id="staff-link">
-                        <a class="nav-link" href="/greenstamps/">Green Stamps</a>
-                    </li>
-                    <li class="nav-item hidden" id="yearcoordinator-link">
-                        <a class="nav-link" href="/yearcoordinator/">Year Coordinators</a>
-                    </li>
-                    <li class="nav-item hidden active" id="admin-link">
-                        <a class="nav-link" href="/administration/">Administration</a>
-                    </li>
-                    <li class="nav-item hidden">
-                        <a class="nav-link" href="/rewards/">Rewards</a>
-                    </li>
-                </ul>
-                
-                <div class="d-flex">
-                    <div class="nav-points hidden"></div>
-
-                    <div class="nav-profile">
-                        <div class="nav-avatar">
-                            <div class="nav-initials"></div>
-                        </div>
-                        <div class="nav-userinfo">
-                            <div class="nav-username"></div>
-                            <div class="nav-usertype"></div>
+        <!-- Page content -->
+        <div id="page-content" class="hidden">
+            <nav class="navbar navbar-expand-lg navbar-dark">
+                <img class="navbar-logo" src="/assets/img/logo.png">
+                <a class="navbar-brand">Administration</a>
+    
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
+                    <i class="fas fa-bars navbar-toggle-icon"></i>
+                </button>
+    
+                <div class="collapse navbar-collapse" id="navbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Dashboard</a>
+                        </li>
+                        <li class="nav-item hidden" id="staff-link">
+                            <a class="nav-link" href="/greenstamps/">Green Stamps</a>
+                        </li>
+                        <li class="nav-item hidden" id="yearcoordinator-link">
+                            <a class="nav-link" href="/yearcoordinator/">Year Coordinators</a>
+                        </li>
+                        <li class="nav-item hidden active" id="admin-link">
+                            <a class="nav-link" href="/administration/">Administration</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/rewards/">Rewards</a>
+                        </li>
+                    </ul>
+                    
+                    <div class="d-flex">
+                        <div class="nav-points hidden"></div>
+    
+                        <div class="nav-profile">
+                            <div class="nav-avatar">
+                                <div class="nav-initials"></div>
+                            </div>
+                            <div class="nav-userinfo">
+                                <div class="nav-username"></div>
+                                <div class="nav-usertype"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </nav>
-
-        <div class="container-fluid">
-            <div id="toast-container"></div>
-
-            <div class="container">
-                <h4 class="page-title mb-3">Administrative Settings</h4>
+            </nav>
     
-                <div class="card admin-card">
-                    <div class="card-header">
-                        <ul class="nav nav-pills" id="pills-tab" role="tablist">
-                            <li class="nav-item" role="presentation">
-                                <a class="nav-link active" id="pills-import-tab" data-bs-toggle="pill" href="#pills-import" role="tab">Import & Export</a>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <a class="nav-link" id="pills-logs-tab" data-bs-toggle="pill" href="#pills-logs" role="tab">Audit Logs</a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="card-body">
-                        <div class="tab-content" id="pills-content">
-                            <div class="tab-pane fade show active" id="pills-import" role="tabpanel">
-                                <h6 style="margin-top: 16px;">Import Students</h6>
+            <div class="container-fluid">
+                <div id="toast-container"></div>
     
-                                <p class="card-description">Import student data from a <strong>Microsoft Excel CSV</strong> file. The file columns must be in the following order: <strong>| Year Level | Home Room (Class) | First Name | Last Name | Student ID |</strong></p>
-                                                
-                                <form class="needs-validation" id="student-import-form" novalidate>
-                                    <div class="mb-3">
-                                        <input type="file" class="form-control file-input" id="import-students" accept=".csv" required>
-                                        <div class="invalid-feedback">Select a Microsoft Excel CSV file</div>
-                                    </div>
-    
-                                    <button class="btn btn-primary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-default')">Default Import</button>
-                                    <button class="btn btn-primary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-full')">Full Import</button>
-                                </form>
-    
+                <div class="container">
+                    <h4 class="page-title mb-3">Administrative Settings</h4>
+        
+                    <div class="card admin-card">
+                        <div class="card-header">
+                            <ul class="nav nav-pills" id="pills-tab" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link active" id="pills-import-tab" data-bs-toggle="pill" href="#pills-import" role="tab">Import & Export</a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-logs-tab" data-bs-toggle="pill" href="#pills-logs" role="tab">Audit Logs</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="card-body">
+                            <div class="tab-content" id="pills-content">
+                                <div class="tab-pane fade show active" id="pills-import" role="tabpanel">
+                                    <h6 style="margin-top: 16px;">Import Students</h6>
+        
+                                    <p class="card-description">Import student data from a <strong>Microsoft Excel CSV</strong> file. The file columns must be in the following order: <strong>| Year Level | Home Room (Class) | First Name | Last Name | Student ID |</strong></p>
+                                                    
+                                    <form class="needs-validation" id="student-import-form" novalidate>
+                                        <div class="mb-3">
+                                            <input type="file" class="form-control file-input" id="import-students" accept=".csv" required>
+                                            <div class="invalid-feedback">Select a Microsoft Excel CSV file</div>
+                                        </div>
+        
+                                        <button class="btn btn-primary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-default')">Default Import</button>
+                                        <button class="btn btn-primary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-full')">Full Import</button>
+                                    </form>
+        
+                                </div>
+                                
+                                <div class="tab-pane fade" id="pills-logs" role="tabpanel">
+                                    <div id="audit-logs"></div>
+                                </div>
+        
                             </div>
-                            
-                            <div class="tab-pane fade" id="pills-logs" role="tabpanel">
-                                <div id="audit-logs"></div>
-                            </div>
-    
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+        <!-- Page content -->
 
         <!-- Default import modal -->
         <div class="modal fade" id="default-student-import">

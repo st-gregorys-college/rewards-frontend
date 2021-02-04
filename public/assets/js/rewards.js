@@ -9,171 +9,92 @@
 //!  ------------------------------------------------------------------------------------------
 
 
-function rewardDescription(reward) {
-    var currentDescription = '';
-
-    // Select points value
-    if (reward == "vip-gold-card") {
-        currentDescription = 'Front of the line at the canteen and when boarding the bus. Valid for 12 months.';
-
-    } else if (reward == "$5-canteen-voucher") {
-        currentDescription = 'A voucher of credit to spend at the College canteen of the value of $5.';
-
-    } else if (reward == "st-gregs-logo-sticker") {
-        currentDescription = 'A5 size College crest logo sticker.';
-        
-    } else if (reward == "canteen-line-pass-1-week") {
-            currentDescription = '1 week express entry to the College canteen.';
-
-    } else if (reward == "menu-log-lunch") {
-        currentDescription = '$10 credit lunch delivery of your choice, hot, ready and waiting for you at lunch!!';
-
-    } else if (reward == "$2-printing-credits") {
-        currentDescription = 'Print credit added to your account of $2 to use when photocopying or printing at school.';
-
-    } else if (reward == "200-house-points") {
-        currentDescription = 'To be added to the total of you House or Year group.';
-
-    } else if (reward == "st-gregs-stationary") {
-        currentDescription = 'A combination of pens, pencils, ruler and USB all presented in a St Greg’s case.';
-
-    } else if (reward == "st-gregs-vintage-college-pin") {
-        currentDescription = 'Choose from a variety of College vintage blazer pins from the 70’s, 80’s and 90’s!';
-
-    } else if (reward == "st-gregs-water-bottle") {
-        currentDescription = 'Sports water bottle with College logo.';
-
-    } else if (reward == "wireless-headphones") {
-        currentDescription = 'Wireless pods in a small case with College logo.';
-
-    } else if (reward == "st-gregs-vintage-rugby-jersey") {
-        currentDescription = 'Choose from a variety of College Rugby league and union tops.';
-
-    } else if (reward == "st-gregs-sports-equipment") {
-        currentDescription = 'Choose from a variety of sports equipment including, soccer, rugby and basketballs with the College logo in them. ';
-
-    } else if (reward == "st-gregs-shaving-kit") {
-        currentDescription = 'Small compact St Greg’s shaving kit with shaving cream, saving brush and balm.';
-
-    } else if (reward == "gaming-mouse") {
-        currentDescription = 'Portable gaming mouse with the St Greg’s logo.';
-
-    } else if (reward == "$50-event-cinema-tickets") {
-        currentDescription = '$50 Event Cinema Tickets';
-
-    } else if (reward == "$50-jb-hifi-gift-card") {
-        currentDescription = '$50 JB HiFi Gift Card';
-
-    }
-
-    writeToElement('rewardDescriptionModalText', `<strong>The ${firstLetterUpperCase(reward)} includes:</strong>`);
-    writeToElement('rewardDescriptionModalConfirmationText', `<ul><li>${currentDescription}</li></ul>`);
-
-    clickElement('displayRewardDescriptionModalButton');
-}
+/**
+ * List of all available rewards, their proper name, description and price.
+ * 
+ * [0] Proper names
+ * [1] Description
+ * [2] Price
+ */
+const rewardList = {
+    "vip-gold-card": ['VIP Gold Card', 'Front of the line at the canteen and when boarding the bus. Valid for 12 months.', 1000],
+    "$5-canteen-voucher": ['$5 Canteen Voucher', 'A voucher of credit to spend at the College canteen of the value of $5.', 75],
+    "st-gregs-logo-sticker": ['St Greg\'s Logo Sticker', 'A5 size College crest logo sticker', 50],
+    "canteen-line-pass-1-week": ['Canteen Line Pass - 1 Week', '1 week express entry to the College canteen', 60],
+    "menu-log-lunch": ['Menu Log Lunch', '$10 credit lunch delivery of your choice, hot, ready and waiting for you at lunch!!', 200],
+    "$2-printing-credits": ['$2 Printing Credits', 'Print credit added to your account of $2 to use when photocopying or printing at school', 40],
+    "200-house-points": ['200 House Points', 'To be added to the total of your House or Year Group', 200],
+    "st-gregs-stationary": ['St Greg\'s Stationary', 'A combination of pens, pencils, ruler and USB all presented in a St Greg\'s case', 75],
+    "st-gregs-vintage-college-pin": ['St Greg\'s Vintage College Pin', 'Choose from a variety of College vintage blazer pins from the 70’s, 80’s and 90’s!', 500],
+    "st-gregs-water-bottle": ['St Greg\'s Water Bottle', 'Sports water bottle with College logo.', 175],
+    "wireless-headphones": ['Wireless Headphones', 'Wireless pods in a small case with College logo.', 250],
+    "st-gregs-vintage-rugby-jersey": ['St Greg\'s Vintage Rugby Jersey', 'Choose from a variety of College Rugby league and union tops.', 750],
+    "st-gregs-sports-equipment": ['St Greg\'s Sports Equipment', 'Choose from a variety of sports equipment including, soccer, rugby and basketballs with the College logo in them.', 1000],
+    "st-gregs-shaving-kit": ['St Greg\'s Shaving Kit', 'Small compact St Greg’s shaving kit with shaving cream, saving brush and balm.', 1000],
+    "gaming-mouse": ['Gaming Mouse', 'Portable gaming mouse with the St Greg’s logo.', 1750],
+    "$50-event-cinema-tickets": ['$50 Event Cinema Tickets', '$50 Event Cinema Tickets', 2000],
+    "$50-jb-hifi-gift-card": ['$50 JBHIFI Gift Card', '$50 JB HiFi Gift Card', 2000],
+};
 
 
-var selectedReward = '';
+/**
+ * Loads a list of rewards on the page from the rewardList array.
+ */
+function loadRewardList() {
+    const container = document.getElementById('reward-list');
 
-function redeemReward(reward) {
-    var rewardCost = 0;
+    Object.keys(rewardList).forEach(key => {
+        const reward = rewardList[key];
 
-    // Get the cost of the selected reward
-    if (reward == "vip-gold-card") {
-        rewardCost = 1000;
-
-    } else if (reward == "$5-canteen-voucher") {
-        rewardCost = 75;
-
-    } else if (reward == "st-gregs-logo-sticker") {
-        rewardCost = 50;
-        
-    } else if (reward == "canteen-line-pass-1-week") {
-        rewardCost = 60;
-
-    } else if (reward == "menu-log-lunch") {
-        rewardCost = 200;
-
-    } else if (reward == "$2-printing-credits") {
-        rewardCost = 40;
-
-    } else if (reward == "200-house-points") {
-        rewardCost = 200;
-
-    } else if (reward == "st-gregs-stationary") {
-        rewardCost = 75;
-
-    } else if (reward == "st-gregs-vintage-college-pin") {
-        rewardCost = 500;
-
-    } else if (reward == "st-gregs-water-bottle") {
-        rewardCost = 175;
-
-    } else if (reward == "wireless-headphones") {
-        rewardCost = 250;
-
-    } else if (reward == "st-gregs-vintage-rugby-jersey") {
-        rewardCost = 750;
-
-    } else if (reward == "st-gregs-sports-equipment") {
-        rewardCost = 1000;
-
-    } else if (reward == "st-gregs-shaving-kit") {
-        rewardCost = 1000;
-
-    } else if (reward == "gaming-mouse") {
-        rewardCost = 1750;
-
-    } else if (reward == "$50-event-cinema-tickets") {
-        rewardCost = 2000;
-
-    } else if (reward == "$50-jb-hifi-gift-card") {
-        rewardCost = 2000;
-
-    }
-
-    // Get the current amount of points from the student
-    firebase.database().ref(`/Users/${getUser()}`).once('value', user => {
-          currentPoints = user.val().Points;
-    })
-
-    // Check if the student has enough points to redeem the reward
-    if (currentPoints >= rewardCost) {
-        var balance = currentPoints - rewardCost;
-
-        writeToElement('redeemPointsModalText', 
-            `You will be claiming <strong>${firstLetterUpperCase(reward)}</strong> for <strong>${rewardCost}</strong> points.</br></br>
-            <strong>Current Balance:</strong> ${currentPoints} points</br>
-            <strong>Reward Cost:</strong> ${rewardCost} points</br>
-            <strong>Updated Balance:</strong> ${balance} points</br></br>`
-        );
-
-        selectedReward = reward;
-        clickElement('displayRedeemPointsModalButton');
-    } else {
-        clickElement('displayInsufficientPointsModalButton');
-    }
-}
-
-async function redeemRewardConfirmed() {
-    const uid = firebase.auth().currentUser.uid;
-
-    var settings = {
-        "url": `https://rewards.stgregs.nsw.edu.au/api/v1/action/redeemreward/?originUser${getUser()}&reward=${selectedReward}`,
-        "method": "POST",
-        "timeout": 0,
-        "headers": {
-            "Authorization": `Bearer ${uid}`,
-        },
-      };
-      
-    $.ajax(settings).done(function (response) {
-        if (response == 'Redeemed Reward!') {
-            document.getElementById('successAlert').style.display = "block";
-        } else if (response == 'An incorrect reward was provided!') {
-            alert('You are not permitted to change the price of rewards! This event was logged.');
-        } else {
-            alert('An unexpected error occurred! API Response: ' + response);
-        }
+        container.innerHTML = `
+        <div class="col-sm-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        ${reward[0]}
+                        <button type="button" class="info-button" onclick="loadRewardDescription('${key}')" data-bs-toggle="modal" data-bs-target="#rewardDescriptionModal">?</button>
+                    </h5>
+                    <p class="card-text">${reward[2]} points</p>
+                    <button type="button" class="btn btn-sm btn-primary btn-redeem hidden" onclick="redeemReward('${key}')">Redeem</button>
+                </div>
+            </div>
+        </div>` + container.innerHTML;
     });
+}
+
+
+/**
+ * Loads a modal with a description of the reward
+ * @param {String} key The key for the rewardList array to reference the selected reward
+ */
+function loadRewardDescription(key) {
+    document.getElementById('rewardDescriptionTitle').innerText = rewardList[key][0];
+    document.getElementById('rewardDescriptionBody').innerText = rewardList[key][1];
+}
+
+async function redeemReward(key) {
+    const points = await (
+        await firebase.database().ref(`/Users/${getUser()}/Points`).once('value')
+    ).val();
+
+    const balance = points - rewardList[key][2];
+
+    // Validate the student has enough points to purchase.
+    // Math.sign() will return -1 if the number is negative, check this
+    if (Math.sign(balance) === -1) {
+        return showToast('Insufficient Points', `You don\'t have enough points to redeem the <strong>${rewardList[key][0]}</strong>. You require an additional <strong>${Math.abs(balance)}</strong> point(s).`)
+    }
+
+    return showToast('Coming Soon', 'We are so close to finishing off this feature. Come back next week.');
+
+    // User has enough funds to redeem the reward, show a modal to confirm the purchase.
+    document.getElementById('redeemRewardBody').innerHTML = `
+        You are about to redeem the <strong>${rewardList[key][0]}</strong> for <strong>${rewardList[key][2]}</strong> point(s).
+        <br><br>
+        <strong>Current Balance:</strong> ${points} point(s)
+        <br>
+        <strong>New Balance:</strong> ${balance} point(s)
+        <br><br>`;
+
+    new bootstrap.Modal(document.getElementById('redeemRewardModal')).show();
 }

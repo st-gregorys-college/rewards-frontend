@@ -95,7 +95,6 @@ var profileChart = new Chart(profileChartCanvas, {
 
 //! -------------------------------------------------------------------
 
-
 var stageChartCanvas = document.getElementById('stageChallengeChart').getContext('2d');
 
 // Generate Chart

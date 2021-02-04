@@ -61,13 +61,26 @@ async function loginWithMicrosoft() {
 
 /**
  * Makes a post request to a specified API path.
- * Applies bearer authentication
+ * Applies uid authentication
+ * @param {String} path URL path of the request resource
  */
 async function postRequest(path) {
     const uid = firebase.auth().currentUser.uid;
     const url = API_URL + path;
 
     await axios.post(url + `?uid=${uid}`);
+}
+
+
+/**
+ * Makes a get request to a specified API path
+ * @param {*} path URL path of the request resource
+ */
+async function getRequest(path) {
+    const uid = firebase.auth().currentUser.uid;
+    const url = API_URL + path;
+
+    return await axios.get(url + `?uid=${uid}`);
 }
 
 
@@ -104,7 +117,7 @@ async function verifyAuthentication() {
         if (await isDisabled()) return;
 
         // Show nav links
-        // if (await isStaff()) showElement('staff-link');
+        if (await isStaff()) showElement('staff-link');
         if (await isSystemAdministrator()) showElement('admin-link');
         if (await isStudent()) displayUserPoints();
         // if (await isYearCoordinator()) showElement('yearcoordinator-link');
@@ -116,48 +129,66 @@ async function verifyAuthentication() {
 
         // Dashboard Page
         if (path === '') {
-            if (await isStudent()) {
-                await checkQR();
-                await displayRecentPointsTotalButton();
-                await updateStageChallengeDropdown();
-                await enablePushNotifications();
-            }
-
-            if (await isStaff()) {
-                await checkQR();
-                loadReasons();
-                showElement('search-interface');
-                loadStudentList();
-            }
 
             // Run for all users
             await loadItemLists();
             await getRecentStudentLogs();
-            populateDashboardGraphs();
+            await populateDashboardGraphs();
             await createAuditLog('Accessed dashboard page', 'success');
+            await displayTopTen();
             setFooter();
-            displayTopTen();
+
+            if (await isStudent()) {
+                await checkQR();
+                await displayRecentPointsTotalButton();
+                await updateStageChallengeDropdown();
+                enablePushNotifications();
+            }
+
+            if (await isStaff()) {
+                await checkQR();
+                await loadStudentList();
+                showElement('search-interface');
+            }
+
+            return loadPage();
         }
 
         // Rewards Page
         if (path === 'rewards') {
-            if (await isStudent()) return showRedeemButtons();
+            loadRewardList();
+
+            if (await isStudent()) loadRedeemRewardButtons();
+
+            return loadPage();
         }
 
         // Green Stamps Page
         if (path === 'greenstamps') {
             if (await isStudent()) return unauthorisedAccess(path);
+
+            loadHomeroomList();
+
+            return loadPage();
+        }
+
+        // Homeroom Page
+        if (path.includes('greenstamps') && path.includes('homeroom')) {
+            if (await isStudent()) return unauthorisedAccess(path);
+
+            await loadStudentsList();
+
+            return loadPage();
         }
 
         // Year Coordinator Page
         if (path === 'yearcoordinator') {
             getStudents();
             
-            if (await isYearCoordinator()) return;
-            if (await isAdministrator()) return;
-            if (await isSystemAdministrator()) return;
             if (await isStudent()) return unauthorisedAccess(path);
             if (await isStaff()) return unauthorisedAccess(path);
+
+            return loadPage();
         }
 
         // Administration Page
@@ -165,6 +196,8 @@ async function verifyAuthentication() {
             if (!await isSystemAdministrator()) return unauthorisedAccess(path);
 
             createAuditLog('Accessed administration page', 'success');
+
+            return loadPage();
         }
     });
 }
@@ -445,6 +478,14 @@ async function createAuditLog(action, type) {
     });
 } 
 
+
+/**
+ * Hides the page loader and shows the page content
+ */
+function loadPage() {
+    document.getElementById('page-content').classList.toggle('hidden');
+    document.getElementsByClassName('page-loader')[0].classList.toggle('hidden');
+}
 
 
 // TODO: REFACTOR
