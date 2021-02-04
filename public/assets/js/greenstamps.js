@@ -132,6 +132,7 @@ async function saveGreenStamps() {
     const time = getTime();
 
     let index = 0;
+    let overallPoints = 0;
 
     // Update points and write student logs
     HOMEROOM_STUDENTS.forEach(async student => {
@@ -142,6 +143,7 @@ async function saveGreenStamps() {
         if (input.value == 0) return index++;
 
         const points = input.value * pointMod;
+        overallPoints += points;
 
         updatePoints(points, student.StudentNumber);
 
@@ -159,6 +161,8 @@ async function saveGreenStamps() {
         await createAuditLog(`Awarded Green Stamps for homeroom ${code}`, 'success');
         await writeLog(logData, true);
     });
+
+    if (overallPoints === 0) return showToast('No Points', 'You have not awarded any points to students.');
 
     // Write log for staff member
     await firebase.database().ref(`/Logs/Staff/${getUser()}/`).push({
