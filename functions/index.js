@@ -3,7 +3,6 @@ const firebase = require('firebase-admin');
 const nodeMailer = require('nodemailer');
 const express = require('express');
 const cors = require('cors');
-const ip = require('ip');
 require('dotenv').config();
 
 const REWARDS_URL = process.env.REWARDS_URL;
@@ -32,20 +31,21 @@ exports.API = functions.https.onRequest(main);
 //?	------------------------------------
 //?	 DETERMINE RUNNING ENVIRONMENT
 //? ------------------------------------
-// const SERVICE_ACCOUNT = require('./serviceAccount.json');
-// const PORT = 3000;
+const SERVICE_ACCOUNT = require('./serviceAccount.json');
+const PORT = 3000;
 
-// firebase.initializeApp({
-// 	credential: firebase.credential.cert(SERVICE_ACCOUNT),
-// 	databaseURL: 'https://st-gregs-rewards-production-b8e0c.firebaseio.com/',
-// });
+firebase.initializeApp({
+	credential: firebase.credential.cert(SERVICE_ACCOUNT),
+	databaseURL: 'https://st-gregs-rewards-production-b8e0c.firebaseio.com/',
+});
 
-// main.listen(PORT, () => {
-// 	console.clear();
-// 	console.log('\x1b[33m%s\x1b[0m',  `LOCAL DEVELOPMENT ENVIRONMENT ACTIVE. LISTENING ON PORT ${PORT}`);
-// });
+main.listen(PORT, () => {
+	console.clear();
+	console.log('\x1b[33m%s\x1b[0m',  `LOCAL DEVELOPMENT ENVIRONMENT ACTIVE. LISTENING ON PORT ${PORT}`);
+});
 
-firebase.initializeApp();
+// firebase.initializeApp();
+
 
 //? ------------------------------------
 //?  SEND PUSH NOTIFICATIONS
@@ -83,6 +83,7 @@ exports.pushNotifications = functions.database.ref('Logs/Students/{studentID}/{p
 		return error;
 	}
 });
+
 
 //? ------------------------------------
 //?  POSITIVE MERIT EMAILS
@@ -217,135 +218,115 @@ exports.meritNotifications = functions.database.ref('/Users/{studentID}/TotalPoi
 	}
 });
 
-async function isStudent(userID) {
-	const user = await firebase.auth().getUser(userID);
+
+async function isStudent(uid) {
+	const user = await firebase.auth().getUser(uid);
 
 	return user.customClaims['student'];
 }
 
-function validAuth(headers) {
-	const authHeaders = headers.authorization;
 
-	// Invalid auth header
-	if (!authHeaders) return false;
-	if (!authHeaders.startsWith('Bearer ')) return false;
-
-	return true;
-}
-
-async function validUser(headers, username) {
-	const uid = headers.authorization.split('Bearer ')[1];
-
-	// Check uid against firebase auth
+async function isStaff(uid) {
 	const user = await firebase.auth().getUser(uid);
-	const studentNumber = user.email.split('@')[0];
 
-	// Invalid user
-	if (!user) return false;
-	if (studentNumber != username) return false;
-
-	return true;
+	return user.customClaims['staff'];
 }
+
+
+async function isYearCoordinator(uid) {
+	const user = await firebase.auth().getUser(uid);
+
+	return user.customClaims['yearco'];
+}
+
+
+async function isAdministrator(uid) {
+	const user = await firebase.auth().getUser(uid);
+
+	return user.customClaims['admin'];
+}
+
+
+async function isSystemAdministrator(uid) {
+	const user = await firebase.auth().getUser(uid);
+
+	return user.customClaims['sysadmin'];
+}
+
+
+async function validAuth(uid) {
+	const user = await firebase.auth().getUser(uid);
+
+	if (user) {
+		return true;
+	} else {
+		return false;
+	}
+}
+
 
 async function returnError(res, error) {
 	console.error(error || 'An Unexpected Error Occurred');
-	res.status(400).send(error || 'An Unexpected Error Occurred');
+	res.status(200).send('ERROR:' + error || 'ERROR:' + 'An Unexpected Error Occurred');
 }
 
-//? ------------------------------------
-//?  GET API VERSION
-//? ------------------------------------
-api.get('/version', (req, res) => {
-    try {
-		res.status(200).send('Version 6.7.3');
-    } catch (error) {
-		console.error(error);
-        res.status(400).send('Error');
-    }
-});
-
-//? ------------------------------------
-//?  SEND SECURITY ALERT
-//? ------------------------------------
-api.post('/action/securityalert', async (req, res) => {
-    try {
-        const originUser = req.query.originUser;
-		const alertReason = req.query.reason;
-		
-		if (!originUser || !alertReason) return res.status(400).send('Error');
-		if (!validAuth(req.headers)) return res.status(400).send('Error');
-		if (!await validUser(req.headers, originUser)) return res.status(400).send('Error');
-
-		const mailOptions = {
-			from: `St Greg\'s Rewards <${EMAIL_ADDRESS}>`,
-			to: '63895@stgregs.nsw.edu.au',
-			subject: `Rewards Security Alert`,
-			html: `A security alert has been triggered!
-			</br>
-			</br>
-			<strong>User: </strong>${originUser}
-			</br>
-			<strong>Reason: </strong>${alertReason}
-			</br>
-			</br>
-			Regards,
-			</br>
-			<a href="${REWARDS_URL}">St Greg's Rewards</a>`
-		};
-	
-		await mailTransport.sendMail(mailOptions);
-
-		res.status(200).send('Success');
-    } catch (error) {
-		returnError(res, error.message);
-    }
-});
 
 //? ------------------------------------
 //?  REDEEM REWARDS
 //? ------------------------------------
-api.post('/action/redeemreward', async (req, res) => {
+api.post('/action/redeem', async (req, res) => {
     try {
-		const originUser = req.query.originUser;
+		const uid = req.query.uid;
 		const reward = req.query.reward;
 
-		if (!originUser || !reward) return returnError(res, 'Missing Parameters');
-		if (!validAuth(req.headers)) return returnError(res, 'Authentication Failed');
-		if (!await isStudent(originUser)) return returnError(res, 'Students Only Request');
-		if (!await validUser(req.headers, originUser)) return returnError(res, 'Authentication mismatch');
+		if (!uid || !reward) return returnError(res, 'Missing parameters');
+		if (!validAuth(uid)) return returnError(res, 'Authentication failed');
+		if (!await isStudent(uid)) return returnError(res, 'Student only request');
 
-		// Get user display name, points and rewards cost list
-		const { displayName: userName } = await firebase.auth().getUser(req.headers.authorization.split('Bearer ')[1]);
-		const firstName = userName.substring(0, userName.indexOf(' '));
-		const userPoints = await firebase.database().ref(`/Users/${originUser}/Points`).once('value');
 		const rewardsList = require('./rewards.json');
 
-		// Make sure user has enough points to purchase reward
-		if (userPoints.val() < rewardsList[reward]) return returnError(res, 'Not Enough Points');
+		// Ensure the reward exists and was not modified
+		if (!rewardsList[reward]) {
+			return returnError(res, 'Reward name was modified');
+		}
+
+		const user = await firebase.auth().getUser(uid);
+		const studentID = user.email.split('@')[0];
+		const points = await (
+			await firebase.database().ref(`/Users/${studentID}`).once('value')
+		).val();
+
+		// Make sure the user has enough points to redeem
+		if (points < rewardsList[reward]) {
+			return returnError(res, 'Insufficient points');
+		}
 
 		// Update users points
-		await firebase.database().ref(`/Users/${originUser}/`).update({ Points: userPoints.val() - rewardsList[reward] });
+		await firebase.database().ref(`/Users/${studentID}/`).update({
+			Points: firebase.database.ServerValue.increment(-rewardsList[reward])
+		});
 
 		// Create reward log
-		firebase.database().ref(`Logs/RedeemedRewards/${originUser}`).push({
+		firebase.database().ref(`/Logs/RedeemedRewards/${studentID}/`).push({
 			Time: Date.now(),
-			Name: userName,
+			Name: user.displayName,
 			Reward: reward,
 			Actioned: false,
+			StudentNumber: studentID
 		});
 
 		const mailOptions = {
 			from: `St Greg\'s Rewards <${EMAIL_ADDRESS}>`,
-			to: '63895@stgregs.nsw.edu.au',
-			subject: `${firstName} has redeemed a reward!`,
+			to: 'bvetrano@stgregs.nsw.edu.au',
+			subject: `${user.displayName.split(' ')[0]} has redeemed a reward!`,
 			html: `Hi Mr Vetrano,
 			</br>
 			</br>
-			<strong>${userName} (${originUser})</strong> has redeemed the reward <strong>${reward}</strong>.
+			<strong>${user.displayName} (${studentID})</strong> has redeemed the reward <strong>${reward}</strong>.
 			</br>
 			</br>
 			Let them know when you have actioned their request. </br>
-			<a href="mailto:${originUser}@stgregs.nsw.edu.au">${originUser}@stgregs.nsw.edu.au</a>
+			<a href="mailto:${studentID}@stgregs.nsw.edu.au">${studentID}@stgregs.nsw.edu.au</a>
 			</br>
 			</br>
 			</br>
@@ -356,13 +337,13 @@ api.post('/action/redeemreward', async (req, res) => {
 
 		await mailTransport.sendMail(mailOptions);
 
-		res.status(200).send('Success');
+		return res.status(200).send('Success');
     } catch (error) {
-        returnError(res, error.message);
+        return returnError(res, error.message);
     }
 });
 
-//TODO: REFACTOR THIS CODE
+
 //? ------------------------------------
 //?  GET HOMEROOM STUDENTS
 //? ------------------------------------
@@ -427,6 +408,7 @@ api.get('/homerooms/:homeroomID/students', async (req, res) => {
     }
 });
 
+
 //? ------------------------------------
 //?  SET USER AUTHENTICATION CLAIMS
 //? ------------------------------------
@@ -447,6 +429,7 @@ api.post('/user/set/student', async (req, res) => {
     }
 });
 
+
 api.post('/user/set/staff', async (req, res) => {
     try {
 		const userID = req.query.uid;
@@ -463,6 +446,7 @@ api.post('/user/set/staff', async (req, res) => {
         res.status(400).send('Error');
     }
 });
+
 
 api.post('/user/set/sysadmin', async (req, res) => {
     try {

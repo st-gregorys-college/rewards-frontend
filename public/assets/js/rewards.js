@@ -55,7 +55,7 @@ function loadRewardList() {
                         <button type="button" class="info-button" onclick="loadRewardDescription('${key}')" data-bs-toggle="modal" data-bs-target="#rewardDescriptionModal">?</button>
                     </h5>
                     <p class="card-text">${reward[2]} points</p>
-                    <button type="button" class="btn btn-sm btn-primary btn-redeem hidden" onclick="redeemReward('${key}')">Redeem</button>
+                    <button type="button" class="btn btn-sm btn-primary btn-redeem hidden" onclick="confirmRedeem('${key}')">Redeem</button>
                 </div>
             </div>
         </div>` + container.innerHTML;
@@ -72,29 +72,53 @@ function loadRewardDescription(key) {
     document.getElementById('rewardDescriptionBody').innerText = rewardList[key][1];
 }
 
+
+/**
+ * Determines if the user has enough points to redeem the reward, if so, 
+ * a modal displays to confirm the reward redemption.
+ * @param {String} key Identifier key for the reward item in the rewardsList
+ */
+async function confirmRedeem(key) {
+    if (!rewardList[key]) {
+        createAuditLog('Modification was made to a reward item when trying to redeem rewards', 'security');
+    } else {
+        const points = await (
+            await firebase.database().ref(`/Users/${getUser()}/Points`).once('value')
+        ).val();
+    
+        const balance = points - rewardList[key][2];
+    
+        // Validate the student has enough points to purchase.
+        // Math.sign() will return -1 if the number is negative, check this
+        if (Math.sign(balance) === -1) {
+            return showToast('Insufficient Points', `You don\'t have enough points to redeem the <strong>${rewardList[key][0]}</strong>. You require an additional <strong>${Math.abs(balance)}</strong> point(s).`)
+        }
+    
+        // User has enough funds to redeem the reward, show a modal to confirm the purchase.
+        document.getElementById('redeemRewardBody').innerHTML = `
+            You are about to redeem the <strong>${rewardList[key][0]}</strong> for <strong>${rewardList[key][2]}</strong> point(s).
+            <br><br>
+            <strong>Current Balance:</strong> ${points} point(s)
+            <br>
+            <strong>New Balance:</strong> ${balance} point(s)
+            <br><br>`;
+
+        document.getElementById('btn-redeem').setAttribute('onclick', `redeemReward('${key}')`);
+        new bootstrap.Modal(document.getElementById('redeemRewardModal')).show();
+    }
+}
+
+
+/**
+ * Makes an API request to redeem the reward.
+ * @param {String} key Identifier key for the reward item in the rewardsList
+ */
 async function redeemReward(key) {
-    const points = await (
-        await firebase.database().ref(`/Users/${getUser()}/Points`).once('value')
-    ).val();
+    const { data } = await postRequest(`/action/redeem/?reward=${key}`);
 
-    const balance = points - rewardList[key][2];
-
-    // Validate the student has enough points to purchase.
-    // Math.sign() will return -1 if the number is negative, check this
-    if (Math.sign(balance) === -1) {
-        return showToast('Insufficient Points', `You don\'t have enough points to redeem the <strong>${rewardList[key][0]}</strong>. You require an additional <strong>${Math.abs(balance)}</strong> point(s).`)
+    if (data.startsWith('ERROR:')) {
+        return showToast('Redeem Error', `There was an error while redeeming your reward. Give the following error information to IT to help diagnose the issue: ${data.split('ERROR:')[1]}`);
     }
 
-    return showToast('Coming Soon', 'We are so close to finishing off this feature. Come back next week.');
-
-    // User has enough funds to redeem the reward, show a modal to confirm the purchase.
-    document.getElementById('redeemRewardBody').innerHTML = `
-        You are about to redeem the <strong>${rewardList[key][0]}</strong> for <strong>${rewardList[key][2]}</strong> point(s).
-        <br><br>
-        <strong>Current Balance:</strong> ${points} point(s)
-        <br>
-        <strong>New Balance:</strong> ${balance} point(s)
-        <br><br>`;
-
-    new bootstrap.Modal(document.getElementById('redeemRewardModal')).show();
+    showToast('Redeem Reward', `Congratulations! You successfully redeemed the <strong>${rewardList[key][0]}</strong> for <strong>${rewardList[key][2]}</strong> points! Mr Vetrano will let you know how to collect your reward.`);
 }

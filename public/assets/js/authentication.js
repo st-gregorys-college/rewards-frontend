@@ -67,8 +67,9 @@ async function loginWithMicrosoft() {
 async function postRequest(path) {
     const uid = firebase.auth().currentUser.uid;
     const url = API_URL + path;
+    const auth = (path.includes('?')) ? `&uid=${uid}` : `?uid=${uid}`;
 
-    await axios.post(url + `?uid=${uid}`);
+    return await axios.post(url + auth);
 }
 
 

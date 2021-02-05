@@ -25,7 +25,7 @@ let FIREBASE_CONFIG = {
 
 if (window.location.protocol === 'http:') {
     FIREBASE_CONFIG.databaseURL = DEV_DATABASE;
-    // API_URL = 'http://localhost:3000/api/v1';
+    API_URL = 'http://localhost:3000/api/v1';
     console.log('%c LOCAL DEVELOPMENT ENVIRONMENT ACTIVE!', 'color: orange; font-size: 20px;');
     
 } else {
