@@ -13,9 +13,12 @@
  * Awards a point to specified student when user visits the QR code url
  */
 async function checkQR() {
-    const studentID = pageQuery().value;
-
-    if (pageQuery().key !== 'qr' || !studentID) return; // Page query is incorrect
+    // TODO: CHANGE THIS BACK ONCE STUDENTS GET THEIR NEW ID CARDS
+    // const studentID = pageQuery().value;
+    // if (pageQuery().key !== 'qr' || !studentID) return; // Page query is incorrect
+    
+    const studentID = window.location.href.split('?=')[1];
+    
     if (await isStudent()) return redirect('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
 
     const user = await (

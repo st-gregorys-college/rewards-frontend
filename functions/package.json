@@ -17,6 +17,7 @@
     "express": "^4.17.1",
     "firebase-admin": "^9.4.1",
     "firebase-functions": "^3.11.0",
+    "firebase-tools": "^9.3.0",
     "fs": "0.0.1-security",
     "ip": "^1.1.5",
     "nodemailer": "^6.4.16"
