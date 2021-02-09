@@ -18,6 +18,8 @@ async function checkQR() {
     // if (pageQuery().key !== 'qr' || !studentID) return; // Page query is incorrect
     
     const studentID = window.location.href.split('?=')[1];
+
+    if (!studentID) return; // Page query is incorrect
     
     if (await isStudent()) return redirect('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
 
