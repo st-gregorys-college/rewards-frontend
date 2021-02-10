@@ -475,9 +475,10 @@ async function getPointMod(yearGroup) {
 async function createAuditLog(action, type) {
     firebase.database().ref(`/Logs/Audit/`).push({
         Time: getTime(),
-        User: getUser(),
+        UserID: getUser(),
         Action: action,
-        Type: type
+        Type: type,
+        Username: getUserName(),
     });
 } 
 

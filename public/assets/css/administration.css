@@ -71,11 +71,14 @@
     margin-right: 10px;
 }
 
+.log-type > span {
+    color: black;
+}
+
 .type-success,
 .type-security,
 .type-error {
     font-weight: bold;
-    
 }
 
 .type-success {
