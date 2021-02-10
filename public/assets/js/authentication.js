@@ -1,6 +1,6 @@
 //!  ----------------------------------------------------------------------------------------------
 //!
-//!  auth.js
+//!  authentication.js
 //!  St Gregory's College Rewards System
 //!
 //!  Developed by Cooper Beltrami and Robert Bisset
@@ -184,10 +184,12 @@ async function verifyAuthentication() {
 
         // Year Coordinator Page
         if (path === 'yearcoordinator') {
-            getStudents();
+            await getMerits();
             
-            if (await isStudent()) return unauthorisedAccess(path);
-            if (await isStaff()) return unauthorisedAccess(path);
+            if (!await isSystemAdministrator() ||
+                !await isAdministrator() ||
+                !await isYearCoordinator()
+            ) return unauthorisedAccess(path);
 
             return loadPage();
         }

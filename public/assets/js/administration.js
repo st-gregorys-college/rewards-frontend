@@ -8,23 +8,6 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
-// TODO: REFACTOR. MOVE THIS TO A CLOUD FUNCTION
-function syncProfilePictures() {
-    allStudents.forEach(student => {
-        var studentNumber = student.StudentNumber;
-
-        try {
-            firebase.storage().ref(`student-profile-pictures/${studentNumber}.jpg`).getDownloadURL().then(url => {
-                firebase.database().ref(`/Users/${studentNumber}`).update({
-                    profileUrl: url
-                });
-            });
-        } catch {
-            console.log('Profile picture does not exist!');
-        }
-    });
-}
-
 
 // Standard modals
 const defaultStudentImportModal = new bootstrap.Modal(document.getElementById('default-student-import'));
@@ -310,4 +293,31 @@ async function defaultStudentImport() {
 
 	hideLoadingModal.click();
 	showToast('Import Completed Successfully', 'Default student import complete without errors.');
+}
+
+
+/**
+ * Returns a specified number of logs
+ * @param {Number} num Number of logs to be retrieved
+ * @returns {Object} Audit logs
+ */
+async function getAuditLogs(num) {
+	return await (
+		await firebase.database().ref('/Logs/Audit/').limitToLast(num || 250).once('value')
+	).val();
+}
+
+
+async function displayAuditLogs() {
+	const logs = await getAuditLogs();
+	const auditLogs = document.getElementById('audit-logs');
+
+	Object.keys(logs).forEach(key => {
+		auditLogs.innerHTML += `
+		<div class="log-item" id="${key}">
+			<strong>[ ${Date(logs[key].Time).toString().split('GMT')[0]} ]</strong> 
+			<span class="type-${logs[key].Type}">${logs[key].Type.toUpperCase()}</span> 
+			→ ${logs[key].Action}</div>
+		`;
+	});
 }

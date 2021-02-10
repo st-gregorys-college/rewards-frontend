@@ -1,6 +1,6 @@
 //!  ------------------------------------------------------------------------------------------
 //!
-//!  load.js
+//!  greenstamps.js
 //!  St Gregory's College Rewards System
 //!
 //!  Developed by Cooper Beltrami and Robert Bisset
@@ -9,7 +9,6 @@
 //!  ------------------------------------------------------------------------------------------
 
 
-// Sets the maximum number of points a student can receive at once
 const POINTS_THRESHOLD = 20;
 let HOMEROOM_STUDENTS = null;
 
@@ -123,6 +122,9 @@ function increase(id) {
 }
 
 
+/**
+ * 
+ */
 async function saveGreenStamps() {
     const code = pagePath()
         .replace('greenstamps', '')

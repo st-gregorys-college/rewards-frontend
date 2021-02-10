@@ -498,6 +498,7 @@ function showToast(head, body) {
     new bootstrap.Toast(toastItem, {autohide: true}).show();
 }
 
+
 /**
  * Populates the data for all graphs on the dashboard page
  */
@@ -657,6 +658,28 @@ async function getRecentStudentLogs() {
             });
         });
     }
+}
+
+
+// TODO: FIX STRUCTURE. THIS FUNCTION IS VERY INEFFICIENT
+let meritStudents = null;
+
+async function getMerits(year) {
+    const students = await firebase.database().ref('/Logs/Merits/').once('value');
+
+    // Get all students if meritStudents is not already populated
+    if (!meritStudents) {
+        meritStudents = await (
+            await firebase.database().ref('/Users/').once('value')
+        ).val();
+    }
+
+    // Year group has been specified
+    if (year) {
+        
+    }
+
+
 }
 
 

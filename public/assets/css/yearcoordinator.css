@@ -1,29 +1,9 @@
 /* 
 
-    style.css
+    yearcoordiantor.css
     St Gregory's College Rewards System
 
     Developed by Cooper Beltrami and Robert Bisset
     Copyright (c) 2020-2021 Cooper Beltrami and Robert Bisset. All Rights Reserved.
 
 */
-
-#dateRangeHighestDropdown {
-    padding-right: 15px;
-}
-
-#dateRangeLowestDropdown {
-    padding-right: 15px;
-}
-
-.card-dropdown {
-    display: block;
-    margin-top: 2px;
-    float: right;
-}
-
-.list-item:hover {
-    text-decoration: line-through;
-    color: red;
-    cursor: pointer;
-}

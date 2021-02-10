@@ -1,6 +1,6 @@
 //!  ------------------------------------------------------------------------------------------
 //!
-//!  config.js
+//!  charts.js
 //!  St Gregory's College Rewards System
 //!
 //!  Developed by Cooper Beltrami and Robert Bisset

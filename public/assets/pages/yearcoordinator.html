@@ -1,321 +1,104 @@
-<!--
-  index.html
-  St Gregory's College Rewards System
-
-  Developed by Cooper Beltrami and Robert Bisset
-  Copyright (c) 2020-2021 Cooper Beltrami & Robert Bisset All Rights Reserved
-
- -->
-
- <html>
-     <head>
-        <!-- Required Meta -->
+<html>
+    <head>
+        <!-- Required meta -->
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-        <!-- Meta Images -->
         <link rel="appletouch" href="/assets/img/appletouch.png">
         <link type="image/png" rel="icon" href="/assets/img/favicon.png">
 
         <!-- Title -->
         <title>St Greg's Rewards - Year Coordinator</title>
 
-        <!-- Bootstrap CSS -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <!-- Fonts -->
         <link href="https://fonts.googleapis.com/css?family=Roboto:300&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
 
-        <!-- Bootstrap JS -->
-        <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
-        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+        <!-- Bootstrap -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css">
 
-        <!-- Chart-JS -->
-        <script src="https://cdn.jsdelivr.net/npm/chart.js@2.8.0"></script>
-        <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@0.7.0"></script>
-
-        <!-- Local Styles -->
-        <link rel="stylesheet" href="/assets/css/global.css">
+        <!-- Styles -->
         <link rel="stylesheet" href="/assets/css/yearcoordinator.css">
-
-        <!-- GridStack -->
-        <script src="https://cdn.jsdelivr.net/npm/gridstack@1.1.1/dist/gridstack.all.js"></script>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gridstack@1.1.1/dist/gridstack.min.css" />
-     </head>
+        <link rel="stylesheet" href="/assets/css/global.css">
+    </head>
      
-     <body onload="verifyAuthentication()">
-         
-        <!-- Navbar -->
-        <nav class="navbar navbar-expand-lg navbar-dark" style="min-height: 55px;"> 
-            <img class="d-inline-block align-top navbar-logo" src="/assets/img/logo.png">
-            <a class="navbar-brand">Year Coordinators</a>
-
-            <!-- Collapsed Navbar -->
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarText">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <!-- Navbar Items -->
-            <div class="collapse navbar-collapse" id="navbarText">
-
-                <!-- Leftside Navbar Items -->
-                <ul class="navbar-nav mr-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="/">Dashboard</a>
-                    </li>
-                    <li class="nav-item hidden" id="staff-link">
-                        <a class="nav-link" href="/greenstamps/">Green Stamps</a>
-                    </li>
-                    <li class="nav-item hidden active" id="yearcoordinator-link">
-                        <a class="nav-link" href="/yearcoordinator/">Year Coordinators</a>
-                    </li>
-                    <li class="nav-item hidden" id="admin-link">
-                        <a class="nav-link" href="/administration/">Administration</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/rewards/">Rewards</a>
-                    </li>
-                </ul>
-
-                <!-- Rightside Navbar Items -->
-                <ul class="navbar-nav mr">
-                    <li class="nav-item nav-item-logout">
-                        <a class="nav-link user-points" id="userPoints" style="color: white; cursor: default;">Loading...</a>
-                    </li>
-
-                    <!-- Profile Picture -->
-                    <li class="nav-item dropdown" style="color: white;">
-                        <a class="avatar" id="user-profile-avatar" data-toggle="dropdown">&nbsp</a>
-
-                        <div class="dropdown-menu dropdown-menu-right" id="dropdown-menu">
-                            <a class="dropdown-item" onclick="signOut()" href="/login/">Log Out</a>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </nav>
-
-        <!-- Lighblue Separation Bar -->
-        <div class="navbar-underline" id="navbar-underline"></div>
-
-        <!-- Linear Progress Bar -->
-        <div class="linear-progress-material" id="navbar-loader">
-            <div class="bar bar1"></div>
-            <div class="bar bar2"></div>
-        </div>
-
-        <div class="grid-stack" style="margin-bottom: 10px;" data-gs-animate="true">
-
-            <!-- Lowest Points Grid Item -->
-            <div class="grid-stack-item" data-gs-width="6" data-gs-height="12" data-gs-no-resize="true" data-gs-no-move="true">
-                <div class="grid-stack-item-content grid-item">
-
-                    <!-- Lowest Points Card -->
-                    <div class="card card-panel text-dark" style="margin: 0; height: 100%;">
-                        <div class="card-header card-title">Lowest Points
-                            <div class="card-dropdown">
-                                <select id="cohortLowestDropdown" class="button-box-shadow" onchange="getLowestPoints()" style="display: none !important;">
-                                    <option value="All">All Students</option>
-                                    <option value="7">Year 7</option>
-                                    <option value="8">Year 8</option>
-                                    <option value="9">Year 9</option>
-                                    <option value="10">Year 10</option>
-                                    <option value="11">Year 11</option>
-                                    <option value="12">Year 12</option>
-                                </select>
-                            </div>
-                            <div class="card-dropdown" style="margin-right: 10px;">
-                                <select id="lowestPointsDropdown" class="button-box-shadow" onchange="getLowestPoints()">
-                                    <option value="0">0 Points</option>
-                                    <option value="5"> <5 Points</option>
-                                    <option value="10"> <10 Points</option>
-                                    <option value="15"> <15 Points</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="card-body">
-
-                            <!-- Linear Progress Bar -->
-                            <div class="linear-progress-material" id="lowestpoints-loader" style="margin-top: -20px; margin-left: -20px; margin-right: -40px; width: 1000px;">
-                                <div class="bar bar1"></div>
-                                <div class="bar bar2"></div>
-                            </div>
-
-                            <div id="lowestPointsList" style="max-height: 850px; overflow-y: scroll;"></div>
-                        </div>``
-                    </div>
-                </div>
-            </div>
-
-            <!-- Highest Points Grid Item -->
-            <div class="grid-stack-item" data-gs-width="6" data-gs-height="12" data-gs-no-resize="true" data-gs-no-move="true">
-                <div class="grid-stack-item-content grid-item">
-
-                    <!-- Highest Points Card -->
-                    <div class="card card-panel text-dark" style="margin: 0; height: 100%;">
-                        <div class="card-header card-title">Awards Earned
-                            <div class="card-dropdown">
-                                <select id="meritsYearGroupDropdown" class="button-box-shadow" onchange="getMerits()" style="display: none !important;">
-                                    <option value="All">All Students</option>
-                                    <option value="7">Year 7</option>
-                                    <option value="8">Year 8</option>
-                                    <option value="9">Year 9</option>
-                                    <option value="10">Year 10</option>
-                                    <option value="11">Year 11</option>
-                                    <option value="12">Year 12</option>
-                                </select>
-                            </div>
-
-                            <div class="card-dropdown" id="cohortAwardsDropdown" style="margin-right: 10px;">
-                                <select id="meritsSelection" class="button-box-shadow" onchange="getMerits()">
-                                    <option value="unactioned">Unactioned</option>
-                                    <option value="actioned">Actioned</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <!-- Linear Progress Bar -->
-                            <div class="linear-progress-material" id="merits-loader" style="margin-top: -20px; margin-left: -20px; margin-right: -40px; width: 1000px;">
-                                <div class="bar bar1"></div>
-                                <div class="bar bar2"></div>
-                            </div>
-
-                            <div id="meritsList" style="overflow-y: scroll; max-height: 850px;"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Logout Modal -->
-        <button style="display: none !important" id="logoutModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#logoutModal">Launch Modal</button>
-
-        <!-- Logout Modal -->
-        <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="logoutModalCenterTitle" aria-hidden="true" style="color: black;">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="logoutModalLongTitle">Sign Out</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <h6 id=logoutModalText>Are you sure you would like to sign out of your current session?</h6>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-danger" data-dismiss="modal" onclick="deauthenticateUser()">Sign Out</button>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <body onload="verifyAuthentication()">
         
-        <!-- Student Profile Modal -->
-        <button style="display: none !important" id="profileModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#profileModal">Launch Modal</button>
+         <!-- Page loader -->
+         <div class="page-loader">
+            <div class="spinner-border"></div>
+        </div>
+        <!-- Page loader -->
 
-        <!-- Profile Modal -->
-        <div class="modal fade" id="profileModal" tabindex="-1" role="dialog" aria-labelledby="profileModalCenterTitle" aria-hidden="true" style="color: black; display: none !important;">
-            <div class="modal-dialog modal-dialog-centered" role="document" style="max-width:1000px">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="profileModalLongTitle"></h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div id="profileModal" class="modal-body">
-                        <div id="profile-picture-container">
-                            <img id="profile-picture" src="/assets/img/user.png"></img>
-                        </div>
-
-                        <div id="profile-data">
-                            <p id="profile-name" style="font-size: 15px; margin-bottom: 2px; font-weight: 600; margin-top: -2px;"></p>
-                            <p id="profile-points" style="font-size: 13px; margin-bottom: 2px;"></p>
-                            <p id="profile-total-points" style="font-size: 13px; margin-bottom: 2px;"></p>
-                            <p id="profile-yeargroup" style="font-size: 13px; margin-bottom: 2px;"></p>
-                        </div>
-
-                        <div id="profileChartContainer">                   
-                            <canvas id="profileChart"></canvas>
-                        </div>
-
-                        <div id="history">
-                            <div class="row">
-                                <div class="col-3 sub-title truncate no-padding">Staff Member</div>
-                                <div class="col-4 sub-title truncate no-padding">Reason</div>
-                                <div class="col-5 sub-title truncate no-padding">Time</div>
+        <!-- Page content -->
+        <div id="page-content" class="hidden">
+            <nav class="navbar navbar-expand-lg navbar-dark">
+                <img class="navbar-logo" src="/assets/img/logo.png">
+                <a class="navbar-brand">Administration</a>
+    
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
+                    <i class="fas fa-bars navbar-toggle-icon"></i>
+                </button>
+    
+                <div class="collapse navbar-collapse" id="navbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Dashboard</a>
+                        </li>
+                        <li class="nav-item hidden" id="staff-link">
+                            <a class="nav-link" href="/greenstamps/">Green Stamps</a>
+                        </li>
+                        <li class="nav-item hidden active" id="yearcoordinator-link">
+                            <a class="nav-link" href="/yearcoordinator/">Year Coordinators</a>
+                        </li>
+                        <li class="nav-item hidden" id="admin-link">
+                            <a class="nav-link" href="/administration/">Administration</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/rewards/">Rewards</a>
+                        </li>
+                    </ul>
+                    
+                    <div class="d-flex">
+                        <div class="nav-points hidden"></div>
+    
+                        <div class="nav-profile">
+                            <div class="nav-avatar">
+                                <div class="nav-initials"></div>
                             </div>
-                            <div id="profile-points-list" class="row"></div>
+                            <div class="nav-userinfo">
+                                <div class="nav-username"></div>
+                                <div class="nav-usertype"></div>
+                            </div>
                         </div>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-primary" data-dismiss="modal">Okay</button>
-                    </div>
                 </div>
+            </nav>
+
+            <div class="container">
+                <div id="toast-container"></div>
+
+                
             </div>
         </div>
+        <!-- Page content -->
 
-        <!-- Change User Modal -->
-        <button style="display: none !important" id="changeUserModalButton" type="button" class="btn btn-primary" data-toggle="modal" data-target="#meritModal">Launch Modal</button>
-
-        <!-- Change User Modal -->
-        <div class="modal fade" id="meritModal" tabindex="-1" role="dialog" aria-labelledby="logoutModalCenterTitle" aria-hidden="true" style="color: black;">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="changeUserModalLongTitle">Change User</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <h6 id=changeUserModalText>Please enter a username below. If you select to <strong>Change User</strong>, you will navigate through the site as if that user was logged in.</h6>
-                        <input type="text" placeholder="Username" class="form-control" id="newUsernameInputField">
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                        <button type="button" class="btn btn-danger" data-dismiss="modal" onclick="changeUser(document.getElementById('newUsernameInputField').value)">Change User</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-         <!-- Firebase Core SDK -->
+        <!-- Firebase Core SDK -->
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-app.js"></script>
 
-        <!-- Firebase Componenets SDK -->
+        <!-- Firebase Components SDK -->
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-auth.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-database.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-analytics.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-messaging.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/7.15/firebase-storage.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-performance.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-remote-config.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/7.15/firebase-storage.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/7.15.0/firebase-firestore.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/7.15/firebase-functions.js"></script>
 
-         <!-- Local Scripts -->
-         <script src="/assets/js/global/logging.js"></script>
-         
-         <script src="/assets/js/config/configuration.js"></script>
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
 
-         <script src="/assets/js/global/interface.js"></script>
-         <script src="/assets/js/global/methods.js"></script>
-         <script src="/assets/js/global/data.js"></script>
-         <script src="/assets/js/global/logging.js"></script>
-
-         
-         <script src="/assets/js/authentication/auth.js"></script>
-         
-         <script src="/assets/js/charts/config.js"></script>
-         <script src="/assets/js/charts/data.js"></script>
-         <script src="/assets/js/charts/profile.js"></script>
-
-         <script src="/assets/js/grid/config.js"></script>
-
-         <script src="/assets/js/yearcoordinator/config.js"></script>
-         <script src="/assets/js/yearcoordinator/action.js"></script>
-         <script src="/assets/js/yearcoordinator/yearcoordinator.js"></script>
-     </body>
+        <!-- Local Scripts -->
+        <script src="/assets/js/configuration.js"></script>
+        <script src="/assets/js/authentication.js"></script>
+        <script src="/assets/js/interface.js"></script>
+        <script src="/assets/js/methods.js"></script>
+    </body>
  </html>
