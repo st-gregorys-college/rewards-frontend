@@ -313,11 +313,11 @@ async function displayAuditLogs() {
 	const auditLogs = document.getElementById('audit-logs');
 
 	Object.keys(logs).forEach(key => {
-		auditLogs.innerHTML += `
+		auditLogs.innerHTML = `
 		<div class="log-item" id="${key}">
 			<strong>[ ${Date(logs[key].Time).toString().split('GMT')[0]} ]</strong> 
 			<span class="log-type type-${logs[key].Type}">${logs[key].Type.toUpperCase()} <span>| ${logs[key].Username} (${logs[key].UserID})</span></span> 
 			${logs[key].Action}</div>
-		`;
+		` + auditLogs.innerHTML;
 	});
 }
