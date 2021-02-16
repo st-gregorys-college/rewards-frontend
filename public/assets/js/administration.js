@@ -12,6 +12,7 @@
 // Standard modals
 const defaultStudentImportModal = new bootstrap.Modal(document.getElementById('default-student-import'));
 const fullStudentImportModal = new bootstrap.Modal(document.getElementById('full-student-import'));
+const positiveMeritsImportModal = new bootstrap.Modal(document.getElementById('positive-merits-import'));
 
 
 // Loading modal
@@ -57,6 +58,11 @@ document.getElementById('leave-year-dropdown').innerHTML = `
 				// Show full student import modal
 				if (form.getAttribute('import-type') === 'import-student-full') {
 					fullStudentImportModal.show();
+				}
+
+				// Show positive merits import modal
+				if (form.getAttribute('import-type') === 'import-positive-merits') {
+					positiveMeritsImportModal.show();
 				}
 			}
 
@@ -297,6 +303,56 @@ async function defaultStudentImport() {
 
 
 /**
+ * 
+ */
+async function positiveMeritsImport() {
+	const form = document.getElementById('positive-merits-import-form');
+	const testHeader = ['Student Id', 'Confidential', 'Date Created', 'Date of Incident', 'Day', 'Incident', 'Student Was', 'Incident Time', 'Period', 'Subject', 'Category', 'Type', 'Sub Type', 'Incident Records Description', 'Incident Record Details', 'Incident Record Detail Options', 'Follow Up Action Comment', 'Follow Up Actions', 'Teacher', 'Student Surname', 'Student First Name', 'DOB', 'Years', 'Months', 'School Year', 'House', 'Roll Class', 'Location', 'Agile Domain'];
+
+	const data = await getFileData(form);
+
+	if (!validateHeaders(data[0], testHeader, form)) {
+		return positiveMeritsImportModal.hide();
+	}
+
+	// Hide modal and show loading modal
+	positiveMeritsImportModal.hide();
+	showLoadingModal.click();
+
+	const emailStudent = document.getElementById('email-student-dropdown').value;
+	const positiveMeritValue = await getPositiveMeritValue(); 
+	const pointMod = await getPointMod();
+
+	console.log(data[1]);
+
+	return;
+	for (i = 1; i < data.length - 1; i++) {
+		const staffID = (data[i][18].split(', ')[1][0] + data[i][18].split(' ')[0]).toLowerCase();
+
+		const staff = {
+			Reason: "Positive Merit",
+			Comment: studentMerits[i].TeacherMessage,
+			Subject: studentMerits[i].Subject,
+			Time: getTime(),
+			Points: positiveMeritValue * pointMod,
+			Staff: staffID,
+			Student: studentMerits[i].Name,
+			StudentNumber: studentMerits[i].StudentNumber,
+			Emailed: emailStudent === 'No' ? false : true
+		};
+
+		// firebase.database().ref(`/Logs/Staff/${staffID}`).push({
+			
+		// });
+	}
+}
+
+async function getPositiveMeritValue() {
+
+}
+
+
+/**
  * Returns a specified number of logs
  * @param {Number} num Number of logs to be retrieved
  * @returns {Object} Audit logs
@@ -320,4 +376,22 @@ async function displayAuditLogs() {
 			${logs[key].Action}</div>
 		` + auditLogs.innerHTML;
 	});
+}
+
+// todo: remove this and add to automatically triggered cloud function
+
+async function syncProfilePictures() {
+	const currentStudents = await firebase.database().ref('/Users/').once('value');
+
+    currentStudents.forEach(student => {
+        const { StudentNumber } = student.val();
+
+        firebase.storage().ref(`/student-profile-pictures/${StudentNumber}.jpg`).getDownloadURL().then(url => {
+			firebase.database().ref(`/Users/${StudentNumber}`).update({
+				ProfileURL: url,
+			});
+		}).catch(err => {
+			console.log('Profile Picture for ', StudentNumber,'does not exist');
+		});
+    });
 }

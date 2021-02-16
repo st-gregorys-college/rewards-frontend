@@ -199,6 +199,7 @@ async function verifyAuthentication() {
             if (!await isSystemAdministrator()) return unauthorisedAccess(path);
 
             createAuditLog('Accessed administration page', 'success');
+            await displayAuditLogs();
 
             return loadPage();
         }

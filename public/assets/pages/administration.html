@@ -86,16 +86,18 @@
                                     <a class="nav-link active" id="pills-import-tab" data-bs-toggle="pill" href="#pills-import" role="tab">Import & Export</a>
                                 </li>
                                 <li class="nav-item" role="presentation">
-                                    <a class="nav-link" id="pills-logs-tab" data-bs-toggle="pill" href="#pills-logs" role="tab" onclick="displayAuditLogs()">Audit Logs</a>
+                                    <a class="nav-link" id="pills-logs-tab" data-bs-toggle="pill" href="#pills-logs" role="tab">Audit Logs</a>
                                 </li>
                             </ul>
                         </div>
                         <div class="card-body">
                             <div class="tab-content" id="pills-content">
                                 <div class="tab-pane fade show active" id="pills-import" role="tabpanel">
+
+                                    <!-- Students import -->
                                     <h6 style="margin-top: 16px;">Import Students</h6>
         
-                                    <p class="card-description">Import student data from a <strong>Microsoft Excel CSV</strong> file. The file columns must be in the following order: <strong>| Year Level | Home Room (Class) | First Name | Last Name | Student ID |</strong></p>
+                                    <p class="card-description">Import student data from a <strong>Microsoft Excel CSV</strong> file. The file columns must be in the following order: <strong>Year Level | Home Room (Class) | First Name | Last Name | Student ID</strong></p>
                                                     
                                     <form class="needs-validation" id="student-import-form" novalidate>
                                         <div class="mb-3">
@@ -106,7 +108,22 @@
                                         <button class="btn btn-primary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-default')">Default Import</button>
                                         <button class="btn btn-primary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-full')">Full Import</button>
                                     </form>
+                                    <!-- Students import -->
         
+                                    <!-- Positive merits import -->
+                                    <!-- <h6 style="margin-top: 32px;">Import Positive Merits</h6>
+        
+                                    <p class="card-description">Import student data from a <strong>Microsoft Excel CSV</strong> file. The file columns must include and be in the following order: <strong>Student Id | Confidential | Date Created | Date of Incident | Day | Incident | Student Was | Incident Time | Period | Subject | Category | Type | Sub Type | Incident Records Description | Incident Record Details | Incident Record Detail Options | Follow Up Action Comment | Follow Up Actions | Teacher | Student Surname | Student First Name | DOB | Years | Months | School Year | House | Roll Class | Location | Agile Domain 😁</strong></p>
+                                                    
+                                    <form class="needs-validation" id="positive-merits-import-form" novalidate>
+                                        <div class="mb-3">
+                                            <input type="file" class="form-control file-input" id="import-positive-merits" accept=".csv" required>
+                                            <div class="invalid-feedback">Select a Microsoft Excel CSV file</div>
+                                        </div>
+        
+                                        <button class="btn btn-primary" type="submit" onclick="document.getElementById('positive-merits-import-form').setAttribute('import-type', 'import-positive-merits')">Import</button>
+                                    </form> -->
+                                    <!-- Positive merits import -->
                                 </div>
                                 
                                 <div class="tab-pane fade" id="pills-logs" role="tabpanel">
@@ -133,7 +150,7 @@
                         Clicking on <strong>Default Import</strong> will update student data within the database and is <strong>not reversible</strong>.
                         </br>
                         </br>
-                        Are you are you would like to continue?
+                        Are you sure you would like to continue?
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
@@ -159,7 +176,7 @@
                             <select id="leave-year-dropdown" class="form-select" required></select>
                             <div class="invalid-feedback">Select a leave year</div>
                         </form>
-                        Are you are you would like to continue?
+                        Are you sure you would like to continue?
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
@@ -169,6 +186,38 @@
             </div>
         </div>
         <!-- Full import modal -->
+
+        <!-- Positive merits import modal -->
+        <div class="modal fade" id="positive-merits-import">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Confirm Positive Merits Import</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        Clicking <strong>Import</strong> button will import positive merits for the students listed in the uploaded file, therefore updating their points and adding logs.
+                        </br></br>
+                        Select if a student should be emailed or not
+                        <form class="was-validated mb-3 mt-3">
+                            <select id="email-student-dropdown" class="form-select" required>
+                                <option value="" hidden selected></option>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                            <div class="invalid-feedback">Select an option</div>
+                        </form>
+
+                        Are you sure you would like to continue?
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-danger" onclick="positiveMeritsImport()">Import</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Positive merits import modal -->
 
         <!-- Loading modal -->
         <button id="show-loading-modal" data-bs-toggle="modal" data-bs-target="#loading-modal" style="display: none !important;"></button>
@@ -190,6 +239,7 @@
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-database.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-analytics.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-messaging.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/7.15/firebase-storage.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-performance.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-remote-config.js"></script>
 

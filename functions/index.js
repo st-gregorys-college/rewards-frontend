@@ -99,6 +99,7 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 	const subject = snapshot.after.val().Subject || 'Not Recorded';
 	const teacherComment = snapshot.after.val().Comment;
 	const firstName = snapshot.after.val().Name.split(' ')[0];
+	const agility = snapshot.after.val().Agility;
 
 	// Create email template
 	const mailOptions = {
@@ -108,12 +109,11 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 		html: `Dear ${firstName},
 		</br>
 		</br>
-		<strong>${receivedBy}</strong> has recognised your positive efforts in <strong>${subject}</strong>.
+		${receivedBy} has recognised your ${agility} Agility in ${subject}.
 		</br>
 		</br>
 		Teacher's comment:
-		</br>
-		</strong>${teacherComment}</strong>
+		${teacherComment}
 		</br>
 		</br>
 		Regards,
