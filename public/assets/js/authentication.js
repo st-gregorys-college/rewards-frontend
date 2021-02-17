@@ -99,7 +99,7 @@ async function localAdminLogin() {
 
     await firebase.auth().currentUser.updateProfile({
         displayName: email.value.split('@')[0]
-    })
+    });
 }
 
 
