@@ -22,15 +22,18 @@ function loadHomeroomList() {
 
     // Loop through for each year group and each homeroom letter
     for (i = 7; i <= 12; i++) {
-
+        list.innerHTML += `<div id="year${i}-homerooms" class="yeargroups"></div>`;
+ 
+        const container = document.getElementById(`year${i}-homerooms`);
+ 
         // Year group title
-        list.innerHTML += `<h6>Year ${i}</h6>`;
-
+        container.innerHTML += `<h6>Year ${i}</h6>`;
+ 
         // Year group letter
         letters.forEach(letter => {
             const code = `${i}HR${letter}`;
-
-            list.innerHTML += `
+ 
+            container.innerHTML += `
             <button class="btn btn-primary" onclick="redirect('/greenstamps/${code}/homeroom/')">${code}</button>`;
         });
     }
