@@ -120,5 +120,7 @@ async function redeemReward(key) {
         return showToast('Redeem Error', `There was an error while redeeming your reward. Give the following error information to IT to help diagnose the issue: ${data.split('ERROR:')[1]}`);
     }
 
+    await createAuditLog(`Redeemed the ${rewardList[key][0]} for ${rewardList[key][2]} points`, 'success');
+
     showToast('Redeem Reward', `Congratulations! You successfully redeemed the <strong>${rewardList[key][0]}</strong> for <strong>${rewardList[key][2]}</strong> points! Mr Vetrano will let you know how to collect your reward.`);
 }
