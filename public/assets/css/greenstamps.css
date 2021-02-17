@@ -61,3 +61,17 @@ input[type=number]::-webkit-outer-spin-button {
   -moz-appearance: none;
   appearance: none;
 }
+
+.card-body h6 {
+    margin-top: 0 !important;
+}
+
+.card-body div:not(:first-child) {
+    margin-top: 15px;
+}
+
+.yeargroups {
+    border: 1px solid lightgrey;
+    border-radius: 4px;
+    padding: 10px;
+}
