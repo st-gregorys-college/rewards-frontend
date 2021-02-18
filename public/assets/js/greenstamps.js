@@ -158,7 +158,6 @@ async function saveGreenStamps() {
 
         index++;
 
-        await createAuditLog(`Awarded Green Stamps for homeroom ${code}`, 'success');
         await writeLog(logData, true);
     });
 
@@ -172,6 +171,8 @@ async function saveGreenStamps() {
         Student: `Homeroom - ${code}`,
         StudentNumber: 'N/A',
     });
+
+    await createAuditLog(`Awarded Green Stamps for homeroom ${code}`, 'success');
 
     // Changes have been saved, show toast
     redirect('/');
