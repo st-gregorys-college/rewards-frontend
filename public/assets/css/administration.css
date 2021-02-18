@@ -107,3 +107,7 @@
     right: 0;
     text-align: center;
 }
+
+body {
+    background-attachment: fixed;
+}
