@@ -70,7 +70,7 @@ input[type=number]::-webkit-outer-spin-button {
     margin-top: 15px;
 }
 
-.yeargroups {
+.border {
     border: 1px solid lightgrey;
     border-radius: 4px;
     padding: 10px;

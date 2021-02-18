@@ -22,7 +22,7 @@ function loadHomeroomList() {
 
     // Loop through for each year group and each homeroom letter
     for (i = 7; i <= 12; i++) {
-        list.innerHTML += `<div id="year${i}-homerooms" class="yeargroups"></div>`;
+        list.innerHTML += `<div id="year${i}-homerooms" class="border"></div>`;
  
         const container = document.getElementById(`year${i}-homerooms`);
  
