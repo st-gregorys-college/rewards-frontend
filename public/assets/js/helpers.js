@@ -442,3 +442,13 @@ async function getStudentMerits(currentYear, yearGroup) {
 
     return merits;
 }
+
+
+/**
+ * 
+ * @param {Number} total 
+ * @param {Number} current 
+ */
+function calculatePercentage(total, current) {
+    return parseInt(100 - (((total - current) / total) * 100));
+}

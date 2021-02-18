@@ -366,6 +366,10 @@ async function positiveMeritsImport() {
 			
 			return;
 		}
+
+		// Calculate percentage
+		const percentage = calculatePercentage(data.length, i).toString() + '%';
+		document.getElementsByClassName('loading-text')[0].innerText = percentage;
 	}
 
 	await createAuditLog('Positive merits imported', 'success');
