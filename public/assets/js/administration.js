@@ -355,6 +355,7 @@ async function positiveMeritsImport() {
 		}
 
 		try {
+			await updatePoints(posVal * pointMod, data[i][0]);
 			await firebase.database().ref(`/Logs/Students/${data[i][0]}`).push(log);
 			await firebase.database().ref(`/Logs/PositiveMerits/${staffID}`).push(log);
 		} catch (error) {
@@ -362,6 +363,8 @@ async function positiveMeritsImport() {
 
 			createAuditLog(`${log.Student} (${log.StudentNumber}) did not import successfully`, 'success');
 			showToast('Import Error', `${log.Student} (${log.StudentNumber}) did not import successfully. A log was left in the console`);
+			
+			return;
 		}
 	}
 
