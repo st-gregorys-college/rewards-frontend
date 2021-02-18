@@ -187,7 +187,7 @@ async function fullStudentImport() {
 		const student = {
 			YearGroup: data[i][0],
 			HomeRoom: data[i][1],
-			Name: `${data[i][2]} ${data[i][3]}`,
+			Name: `${data[i][2]} ${data[i][3].toUpperCase()}`,
 			StudentNumber: data[i][4]
 		}
 
@@ -271,7 +271,7 @@ async function defaultStudentImport() {
 		const student = {
 			YearGroup: data[i][0],
 			HomeRoom: data[i][1],
-			Name: `${data[i][2]} ${data[i][3]}`,
+			Name: `${data[i][2]} ${data[i][3].toUpperCase()}`,
 			StudentNumber: data[i][4]
 		}
 

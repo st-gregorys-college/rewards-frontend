@@ -57,7 +57,7 @@ To restore the database to a backup follow the steps below. **NOTE: This will ov
 
 
 ## Realtime Database Structure
-There are two databases for the project. One is used for production (**st-gregs-rewards-production**) and one for development (**st-gregs-rewards-production-b8e0c**). The development database is automatically set when the project runs on insecure addresses including **http**.</br></br>
+There are two databases for the project. One is used for production (**st-gregs-rewards-production**) and one for development (**st-gregs-rewards-production-b8e0c**). The development database is automatically set when the project runs on insecure addresses using **http**. The project is automatically switched to the production environment when **https** is present.</br></br>
 ***NOTE:** None of the Firebase Serverless Functions will run on the development database, nor will API's affect the development database. All Firebase Serverless Function and API's will modify and be triggered by the production database.*
 
 ```json
