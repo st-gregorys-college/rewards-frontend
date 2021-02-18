@@ -229,6 +229,8 @@ async function fullStudentImport() {
 	// Add archived users to /Archive/
 	await firebase.database().ref('/Archive/').update(tempArchiveStudents);
 
+	await createAuditLog('Full student import', 'success');
+
 	// Clear everything ready for a new import 
 	form.querySelectorAll('.file-input')[0].value = null;
 	form.classList.remove('was-validated');
@@ -293,6 +295,8 @@ async function defaultStudentImport() {
 	// Add new users
 	await firebase.database().ref('/Users/').update(tempNewStudents);
 
+	await createAuditLog('Default student import', 'success');
+
 	// Clear everything ready for a new import 
 	form.querySelectorAll('.file-input')[0].value = null;
 	form.classList.remove('was-validated');
@@ -315,40 +319,65 @@ async function positiveMeritsImport() {
 		return positiveMeritsImportModal.hide();
 	}
 
+	const emailStudent = document.getElementById('email-student-dropdown').value;
+
+	if (!emailStudent) return;
+
 	// Hide modal and show loading modal
 	positiveMeritsImportModal.hide();
 	showLoadingModal.click();
 
-	const emailStudent = document.getElementById('email-student-dropdown').value;
-	const positiveMeritValue = await getPositiveMeritValue(); 
-	const pointMod = await getPointMod();
+	const posVal = await getPositiveMeritValue(); 
+	const pointMods = await getPointMod();
 
-	console.log(data[1]);
-
-	return;
 	for (i = 1; i < data.length - 1; i++) {
-		const staffID = (data[i][18].split(', ')[1][0] + data[i][18].split(' ')[0]).toLowerCase();
+		const staffID = (
+			data[i][18].split(', ')[1][0] + data[i][18].split(' ')[0]
+		)
+		.replace(',', '')
+		.replace("'", '')
+		.replace('-', '')
+		.toLowerCase();
 
-		const staff = {
+		const pointMod = pointMods[data[i][26].split('HR')[0]];
+
+		const log = {
 			Reason: "Positive Merit",
-			Comment: studentMerits[i].TeacherMessage,
-			Subject: studentMerits[i].Subject,
+			Comment: data[i][13],
+			Subject: data[i][9],
 			Time: getTime(),
-			Points: positiveMeritValue * pointMod,
+			Points: posVal * pointMod,
 			Staff: staffID,
-			Student: studentMerits[i].Name,
-			StudentNumber: studentMerits[i].StudentNumber,
-			Emailed: emailStudent === 'No' ? false : true
-		};
+			Student: data[i][20] + ' ' + data[i][19],
+			StudentNumber: data[i][0],
+			Email: emailStudent === 'No' ? false : true
+		}
 
-		// firebase.database().ref(`/Logs/Staff/${staffID}`).push({
-			
-		// });
+		try {
+			await firebase.database().ref(`/Logs/Students/${data[i][0]}`).push(log);
+			await firebase.database().ref(`/Logs/PositiveMerits/${staffID}`).push(log);
+		} catch (error) {
+			console.log(error.message, log);
+
+			createAuditLog(`${log.Student} (${log.StudentNumber}) did not import successfully`, 'success');
+			showToast('Import Error', `${log.Student} (${log.StudentNumber}) did not import successfully. A log was left in the console`);
+		}
 	}
+
+	await createAuditLog('Positive merits imported', 'success');
+
+	// Clear everything ready for a new import 
+	form.querySelectorAll('.file-input')[0].value = null;
+	form.classList.remove('was-validated');
+
+	hideLoadingModal.click();
+	showToast('Import Completed Successfully', 'Positive merits have been imported successfully.');
 }
 
 async function getPositiveMeritValue() {
-
+	return await (
+		await firebase.database().ref('/Items/PositiveMerit/Value').once('value')
+	).val();
 }
 
 
