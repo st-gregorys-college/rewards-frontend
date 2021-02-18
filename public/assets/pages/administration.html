@@ -95,34 +95,38 @@
                                 <div class="tab-pane fade show active" id="pills-import" role="tabpanel">
 
                                     <!-- Students import -->
-                                    <h6 style="margin-top: 16px;">Import Students</h6>
+                                    <div class="border">
+                                        <h6 class="mt-0">Import Students</h6>
         
-                                    <p class="card-description">Import student data from a <strong>Microsoft Excel CSV</strong> file. The file columns must be in the following order: <strong>Year Level | Home Room (Class) | First Name | Last Name | Student ID</strong></p>
-                                                    
-                                    <form class="needs-validation" id="student-import-form" novalidate>
-                                        <div class="mb-3">
-                                            <input type="file" class="form-control file-input" id="import-students" accept=".csv" required>
-                                            <div class="invalid-feedback">Select a Microsoft Excel CSV file</div>
-                                        </div>
-        
-                                        <button class="btn btn-primary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-default')">Default Import</button>
-                                        <button class="btn btn-primary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-full')">Full Import</button>
-                                    </form>
+                                        <p class="card-description">Import student data from a <strong>Microsoft Excel CSV</strong> file. The file columns must be in the following order: <strong>Year Level | Home Room (Class) | First Name | Last Name | Student ID</strong></p>
+                                                        
+                                        <form class="needs-validation" id="student-import-form" novalidate>
+                                            <div class="mb-3">
+                                                <input type="file" class="form-control file-input" id="import-students" accept=".csv" required>
+                                                <div class="invalid-feedback">Select a Microsoft Excel CSV file</div>
+                                            </div>
+            
+                                            <button class="btn btn-primary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-default')">Default Import</button>
+                                            <button class="btn btn-primary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-full')">Full Import</button>
+                                        </form>
+                                    </div>
                                     <!-- Students import -->
         
                                     <!-- Positive merits import -->
-                                    <h6 style="margin-top: 32px;">Import Positive Merits</h6>
+                                    <div class="border">
+                                        <h6 class="mt-0">Import Positive Merits</h6>
         
-                                    <p class="card-description">Import student data from a <strong>Microsoft Excel CSV</strong> file. The file columns must include and be in the following order: <strong>Student Id | Confidential | Date Created | Date of Incident | Day | Incident | Student Was | Incident Time | Period | Subject | Category | Type | Sub Type | Incident Records Description | Incident Record Details | Incident Record Detail Options | Follow Up Action Comment | Follow Up Actions | Teacher | Student Surname | Student First Name | DOB | Years | Months | School Year | House | Roll Class | Location | Agile Domain 😁</strong></p>
-                                                    
-                                    <form class="needs-validation" id="positive-merits-import-form" novalidate>
-                                        <div class="mb-3">
-                                            <input type="file" class="form-control file-input" id="import-positive-merits" accept=".csv" required>
-                                            <div class="invalid-feedback">Select a Microsoft Excel CSV file</div>
-                                        </div>
-        
-                                        <button class="btn btn-primary" type="submit" onclick="document.getElementById('positive-merits-import-form').setAttribute('import-type', 'import-positive-merits')">Import</button>
-                                    </form>
+                                        <p class="card-description">Import student data from a <strong>Microsoft Excel CSV</strong> file. The file columns must include and be in the following order: <strong>Student Id | Confidential | Date Created | Date of Incident | Day | Incident | Student Was | Incident Time | Period | Subject | Category | Type | Sub Type | Incident Records Description | Incident Record Details | Incident Record Detail Options | Follow Up Action Comment | Follow Up Actions | Teacher | Student Surname | Student First Name | DOB | Years | Months | School Year | House | Roll Class | Location | Agile Domain 😁</strong></p>
+                                        
+                                        <form class="needs-validation" id="positive-merits-import-form" novalidate>
+                                            <div class="mb-3">
+                                                <input type="file" class="form-control file-input" id="import-positive-merits" accept=".csv" required>
+                                                <div class="invalid-feedback">Select a Microsoft Excel CSV file</div>
+                                            </div>
+            
+                                            <button class="btn btn-primary" type="submit" onclick="document.getElementById('positive-merits-import-form').setAttribute('import-type', 'import-positive-merits')">Import</button>
+                                        </form>
+                                    </div>
                                     <!-- Positive merits import -->
                                 </div>
                                 
@@ -257,6 +261,7 @@
         <script src="/assets/js/authentication.js"></script>
         <script src="/assets/js/interface.js"></script>
         <script src="/assets/js/methods.js"></script>
+        <script src="/assets/js/helpers.js"></script>
         <script src="/assets/js/administration.js"></script>
     </body>
 </html>

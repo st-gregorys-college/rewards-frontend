@@ -32,7 +32,7 @@
         <div id="page-content" class="hidden">
             <nav class="navbar navbar-expand-lg navbar-dark">
                 <img class="navbar-logo" src="/assets/img/logo.png">
-                <a class="navbar-brand">Administration</a>
+                <a class="navbar-brand">Year Coordinator</a>
     
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
                     <i class="fas fa-bars navbar-toggle-icon"></i>
@@ -73,10 +73,35 @@
                 </div>
             </nav>
 
-            <div class="container">
+            <div class="container-fluid">
                 <div id="toast-container"></div>
-
-                
+    
+                <div class="container" style="margin-top: 32px;">
+                    <div class="card admin-card">
+                        <div class="card-header">
+                            <ul class="nav nav-pills" id="pills-tab" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link active" id="pills-merits-tab" data-bs-toggle="pill" href="#pills-merits" role="tab">Merit Awards</a>
+                                    
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-lowpoints-tab" data-bs-toggle="pill" href="#pills-lowpoints" role="tab">Lowest Points</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="card-body">
+                            <div class="tab-content" id="pills-content">
+                                <div class="tab-pane fade show active" id="pills-merits" role="tabpanel">
+                                    <div id="merit-list"></div>
+                                </div>
+                                
+                                <div class="tab-pane fade" id="pills-lowpoints" role="tabpanel">
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
         <!-- Page content -->
@@ -100,5 +125,6 @@
         <script src="/assets/js/authentication.js"></script>
         <script src="/assets/js/interface.js"></script>
         <script src="/assets/js/methods.js"></script>
+        <script src="/assets/js/helpers.js"></script>
     </body>
  </html>

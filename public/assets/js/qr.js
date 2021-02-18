@@ -30,7 +30,7 @@ async function checkQR() {
     const reason = await isStudentServices() && user.YearGroup == 8 ? 'Office Boy' : 'QR'
 
     const log = {
-        Staff: getUserName(),
+        Staff: getUser(),
         Student: user.Name,
         Points: points,
         Time: getTime(),

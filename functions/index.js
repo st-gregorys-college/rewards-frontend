@@ -94,6 +94,10 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 	// Is log a positive merit
 	if (!logReason == 'Positive Merit') return;
 
+	const sendEmail = snapshot.after.val().Email;
+
+	if (!sendEmail) return; 
+
 	const receivedBy = snapshot.after.val().Staff;
 	const studentNumber = snapshot.after.val().StudentNumber;
 	const subject = snapshot.after.val().Subject || 'Not Recorded';
@@ -162,14 +166,19 @@ exports.meritNotifications = functions.database.ref('/Users/{studentID}/TotalPoi
 
 	// Determine merits to give out
 	for (let i = 1; i <= meritsToGiveOut; i++) {
-		if (lastMerit == 'Blue Merit')
-			return meritsList.push('White Merit'), lastMerit = 'White Merit';
+		if (lastMerit == 'Blue Merit') {
+			meritsList.push('White Merit')
+			return lastMerit = 'White Merit';
 
-		if (lastMerit == 'White Merit')
-			return meritsList.push('Maroon Merit'), lastMerit = 'Maroon Merit';
-			
-		if (lastMerit == 'Maroon Merit')
-			return meritsList.push('Blue Merit'), lastMerit = 'Blue Merit';
+		} else if (lastMerit == 'White Merit') {
+			meritsList.push('Maroon Merit');
+			return lastMerit = 'Maroon Merit';
+
+		} else if (lastMerit == 'Maroon Merit') {
+			meritsList.push('Blue Merit');
+			return lastMerit = 'Blue Merit';
+
+		}
 	}
 
 	try {
@@ -181,10 +190,11 @@ exports.meritNotifications = functions.database.ref('/Users/{studentID}/TotalPoi
 
 		// TODO: Make single object containing all merits and push once
 		let meritText = '';
+		const currentYear = new Date().getFullYear().toString();
 
 		// Add merits to database
 		meritsList.forEach(merit => {
-			firebase.database().ref(`Logs/Merits/${studentID}`).push({
+			firebase.database().ref(`Logs/Merits/${currentYear}/${studentID}`).push({
 				Name: studentName,
 				Merit: merit,
 				Time: Date.now(),

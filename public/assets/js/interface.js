@@ -205,35 +205,6 @@ async function updateStageChallengeDropdown() {
 
 
 /**
- * Gets all student logs and calculates the total for each category of point type
- * @param {String} student Students student number
- * @returns {Object} Grouped total of each category of point type
- */
-async function getStudentTotaledPoints(student) {
-    const logs = await firebase.database().ref(`/Logs/Students/${student}/`).once('value');
-    let totals = {GreenStamps: 0, PositiveMerits: 0, RewardPoints: 0, Logs: []};
-
-    logs.forEach(log => {
-        let reason = log.val().Reason;
-        let points = Math.floor(parseInt(log.val().Points));
-
-        // Sort and total each type of log item
-        if (reason === 'Positive Merit') {
-            totals.PositiveMerits += points;
-        } else if (reason === 'Green Stamp') {
-            totals.GreenStamps += points;
-        } else {
-            totals.RewardPoints += points;
-        }
-
-        totals.Logs.push(log.val());
-    });
-
-    return totals;
-}
-
-
-/**
  * Determines what type of log item was clicked, either a green stamp or student.
  * Loads a profile of the student with their total points, this years points, profile
  * picture and a full history of all their logs
@@ -281,16 +252,6 @@ async function loadStudentProfile(id) {
     profileChart.update();
 
     clickElement('profileModalButton');
-}
-
-
-/**
- * Converts the lower case staff username to a formatted version
- * @param {String} user Username of a staff member
- * @returns {String} Formatted version of staff username
- */
-function formatStaffName(user) {
-    return `${user[0].toUpperCase()} ${user[1].toUpperCase() + user.substring(2)}`;
 }
 
 
@@ -658,28 +619,6 @@ async function getRecentStudentLogs() {
             });
         });
     }
-}
-
-
-// TODO: FIX STRUCTURE. THIS FUNCTION IS VERY INEFFICIENT
-let meritStudents = null;
-
-async function getMerits(year) {
-    const students = await firebase.database().ref('/Logs/Merits/').once('value');
-
-    // Get all students if meritStudents is not already populated
-    if (!meritStudents) {
-        meritStudents = await (
-            await firebase.database().ref('/Users/').once('value')
-        ).val();
-    }
-
-    // Year group has been specified
-    if (year) {
-        
-    }
-
-
 }
 
 

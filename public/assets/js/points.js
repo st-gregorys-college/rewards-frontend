@@ -59,23 +59,6 @@ async function updatePoints(points, studentID) {
 }
 
 
-// TODO: REFACTOR - THIS FUNCTION CAN EVENTUALLY BE REMOVED
-async function updateGreenStampPoints(pointsValue, StudentNumber) {
-    firebase.database().ref(`/Users/${StudentNumber}`).once('value', async user => {
-        var pointMod = await getPointMod(user.val().YearGroup);
-        var pointsToGive = parseInt(pointsValue) * pointMod;
-
-        firebase.database().ref(`/Users/${StudentNumber}`).update({
-            Points: firebase.database.ServerValue.increment(pointsToGive),
-            TotalPoints: firebase.database.ServerValue.increment(pointsToGive),
-            [getYear()]: firebase.database.ServerValue.increment(pointsToGive)
-        });
-
-    });
-}
-
-
-// TODO: Remove the need to list the green stamp parameter
 /**
  * 
  * @param {String} logData 

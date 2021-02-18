@@ -47,7 +47,8 @@ function loadHomeroomList() {
 async function loadStudentsList() {
     const code = pagePath()
         .replace('greenstamps', '')
-        .replace('homeroom', '');
+        .replace('homeroom', '')
+        .toUpperCase();
 
     document.getElementById('homeroom-title').innerText = `Homeroom ${code}`;
 
@@ -63,7 +64,7 @@ async function loadStudentsList() {
         list.innerHTML += `
         <div class="student-item">
             <div class="student-info">
-                <div class="student-name" onclick="coming()" id="student${index}" studentnumber="${student.StudentNumber}"><strong>${student.LastName + ' ' + student.FirstName}</strong> (${student.StudentNumber}) - ${student.TotalPoints} point(s)</div>
+                <div class="student-name" id="student${index}" studentnumber="${student.StudentNumber}"><strong>${student.LastName + ' ' + student.FirstName}</strong> (${student.StudentNumber}) - ${student.TotalPoints} point(s)</div>
                 <div class="student-lastreceived"><strong>Last Received: </strong>${student.LastGreenStamp}</div>
             </div>
             <div class="student-points">
@@ -79,12 +80,6 @@ async function loadStudentsList() {
     list.innerHTML += `
     <button class="btn btn-primary mt-3" onclick="saveGreenStamps()">Save Changes</button>
     <button class="btn btn-secondary mt-3" onclick="redirect('/greenstamps/')">Cancel</button>`;
-}
-
-
-// TODO: REMOVE FUNCTION
-function coming() {
-    showToast('Coming Soon', 'We are still working on this page. This functionality will be back soon, sorry for the inconvenience.');
 }
 
 
