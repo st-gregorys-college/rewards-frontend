@@ -348,9 +348,10 @@ async function positiveMeritsImport() {
 			Time: getTime(),
 			Points: posVal * pointMod,
 			Staff: staffID,
-			Student: data[i][20] + ' ' + data[i][19],
+			Student: data[i][20] + ' ' + data[i][19].toUpperCase(),
 			StudentNumber: data[i][0],
-			Email: emailStudent === 'No' ? false : true
+			Email: emailStudent === 'No' ? false : true,
+			Agility: data[i][15]
 		}
 
 		try {
@@ -401,7 +402,7 @@ async function displayAuditLogs() {
 		auditLogs.innerHTML = `
 		<div class="log-item" id="${key}">
 			<strong>[ ${new Date(logs[key].Time).toString().split('GMT')[0]} ]</strong> 
-			<span class="log-type type-${logs[key].Type}">${logs[key].Type.toUpperCase()} <span>| ${logs[key].Username} (${logs[key].UserID})</span></span> 
+			<span class="log-type type-${logs[key].Type}">${logs[key].Type.toUpperCase()} <span>| ${logs[key].Username[0].toUpperCase() + logs[key].Username.substring(1)} (${logs[key].UserID})</span></span> 
 			${logs[key].Action}</div>
 		` + auditLogs.innerHTML;
 	});
