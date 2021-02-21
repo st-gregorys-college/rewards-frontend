@@ -161,7 +161,7 @@ function createNewStudentTemplate(student) {
 async function fullStudentImport() {
 	const form = document.getElementById('student-import-form');
 	const leaveYear = document.getElementById('leave-year-dropdown');
-	const testHeaders = ['Year Level', 'Class', 'First Name', 'Surname', 'Student ID', 'House'];
+	const testHeaders = ['Year', 'Home Room', 'First Name', 'Surname', 'Student ID', 'House'];
 
 	if (leaveYear.value === "") return;
 
@@ -252,7 +252,7 @@ async function fullStudentImport() {
  */
 async function defaultStudentImport() {
 	const form = document.getElementById('student-import-form');
-	const testHeaders = ['Year Level', 'Class', 'First Name', 'Surname', 'Student ID', 'House'];
+	const testHeaders = ['Year', 'Home Room', 'First Name', 'Surname', 'Student ID', 'House'];
 
 	const data = await getFileData(form);
 
