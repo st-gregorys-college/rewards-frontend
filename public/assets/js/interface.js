@@ -541,7 +541,7 @@ function populateHouseTotalsGraph(houseTotals) {
 
     houseChart.update();
 
-    //document.getElementById('houseTotalsChart').style = 'display: flex !important';
+    document.getElementById('houseTotalsChart').style = 'display: flex !important';
 }
 
 

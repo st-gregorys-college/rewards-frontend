@@ -228,10 +228,15 @@ select {
     display: none;
 }
 
-#totalsChart {
+#yearTotalsChart {
+    height: 100%;
+}
+
+#houseTotalsChart {
     height: 100%;
 }
 
 .nav-item {
     font-size: 16px;
+    line-height: 1;
 }
