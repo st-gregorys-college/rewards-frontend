@@ -231,3 +231,7 @@ select {
 #totalsChart {
     height: 100%;
 }
+
+.nav-item {
+    font-size: 16px;
+}
