@@ -225,9 +225,26 @@
 
                         <!-- Year totals panel -->
                         <div class="card card-full">
-                            <div class="card-header card-header-text">Year Totals</div>
+                            <div class="card-header card-header-text">
+                                <ul class="nav nav-pills" id="pills-tab" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link active" id="pills-year-total-tab" data-bs-toggle="pill" href="#pills-yearTotal" role="tab">Year Totals</a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-house-total-tab" data-bs-toggle="pill" href="#pills-houseTotal" role="tab">House Totals</a>
+                                </li>
+                            </ul></div>
                             <div class="card-body">
-                                <canvas id="yearTotalsChart" class="hidden"></canvas>
+                                <div class="tab-content" id="pills-content">
+                                    <div class="tab-pane fade show active" id="pills-yearTotal" role="tabpanel">
+                                        <canvas id="yearTotalsChart" class="hidden"></canvas>
+                                    </div>
+                                </div>
+                                <div class="tab-content" id="pills-content">
+                                    <div class="tab-pane fade" id="pills-houseTotal" role="tabpanel">
+                                        <canvas id="houseTotalsChart" class="hidden"></canvas>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <!-- Year totals panel -->
