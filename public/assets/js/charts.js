@@ -281,8 +281,8 @@ var houseChart = new Chart(houseChartCanvas, {
         labels: ['Molloy', 'Laurentian', 'Donovan', 'Kilian'],
         datasets: [{
             label: '',
-            backgroundColor: ['rgba(105, 224, 105, 0.4)','rgb(123, 180, 223, 0.4)','rgba(136, 0, 36, 0.4)','rgba(136, 0, 36, 0.4)'],
-            borderColor: ['rgb(105, 224, 105)','rgb(123, 180, 223)','rgba(136, 0, 36)','rgba(136, 0, 36)'],
+            backgroundColor: ['rgba(2, 84, 165, 0.4)','rgb(238, 64, 53, 0.4)','rgba(255, 223, 1, 0.4)','rgba(1, 135, 82, 0.4)'],
+            borderColor: ['rgb(2, 84, 165)','rgb(238, 64, 53)','rgba(255, 223, 1)','rgba(1, 135, 82)'],
             pointBackgroundColor:  'rgb(238, 179, 20)',
             borderWidth: '2',
             data: [],
