@@ -316,12 +316,7 @@ var houseChart = new Chart(houseChartCanvas, {
                 beginAtZero: true,
                 precision:0
             }     
-        }]
-        },
-        plugins:{
-            datalabels: {
-                display: false
-            }
+            }]
         }
     }
 })
