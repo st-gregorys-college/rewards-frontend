@@ -204,7 +204,7 @@ async function fullStudentImport() {
 			HomeRoom: data[i][1],
 			Name: `${data[i][2]} ${data[i][3].toUpperCase()}`,
 			StudentNumber: data[i][4],
-			House: data[1][5].toUpperCase()
+			House: data[i][5].toUpperCase()
 		}
 
 		if (!currentStudents.val()[student.StudentNumber]) {
