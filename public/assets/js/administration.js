@@ -157,7 +157,7 @@ function createNewStudentTemplate(student) {
 		HomeRoom: student.HomeRoom,
 		Name: student.Name,
 		StudentNumber: student.StudentNumber,
-		House: student.House,
+		House: student.House.toUpperCase(),
 		Points: 0,
 		TotalPoints: 0,
 		MeritPoints: 0,
@@ -204,7 +204,7 @@ async function fullStudentImport() {
 			HomeRoom: data[i][1],
 			Name: `${data[i][2]} ${data[i][3].toUpperCase()}`,
 			StudentNumber: data[i][4],
-			House: data[1][5]
+			House: data[i][5].toUpperCase()
 		}
 
 		if (!currentStudents.val()[student.StudentNumber]) {
@@ -215,7 +215,6 @@ async function fullStudentImport() {
 
 			// Student already exists, only needs updating
 			tempStudents[student.StudentNumber] = currentStudents.val()[student.StudentNumber];
-			
 			tempStudents[student.StudentNumber].YearGroup = student.YearGroup;
 			tempStudents[student.StudentNumber].Name = student.Name;
 			tempStudents[student.StudentNumber].HomeRoom = student.HomeRoom;
@@ -291,7 +290,7 @@ async function defaultStudentImport() {
 			HomeRoom: data[i][1],
 			Name: `${data[i][2]} ${data[i][3].toUpperCase()}`,
 			StudentNumber: data[i][4],
-			House: data[i][5]
+			House: data[i][5].toUpperCase()
 		}
 
 		if (!currentStudents.val()[student.StudentNumber]) {
@@ -302,7 +301,6 @@ async function defaultStudentImport() {
 
 			// Student already exists, only needs updating
 			tempStudents[student.StudentNumber] = currentStudents.val()[student.StudentNumber];
-			
 			tempStudents[student.StudentNumber].YearGroup = student.YearGroup;
 			tempStudents[student.StudentNumber].Name = student.Name;
 			tempStudents[student.StudentNumber].HomeRoom = student.HomeRoom;
@@ -323,7 +321,7 @@ async function defaultStudentImport() {
 	form.classList.remove('was-validated');
 
 	hideLoadingModal.click();
-	showToast('Import Completed Successfully', 'Default student import complete without errors.');
+	showToast('Import Completed Successfully', 'Default student import completed successfully.');
 }
 
 
@@ -335,6 +333,8 @@ async function positiveMeritsImport() {
 	const testHeader = ['Student Id', 'Confidential', 'Date Created', 'Date of Incident', 'Day', 'Incident', 'Student Was', 'Incident Time', 'Period', 'Subject', 'Category', 'Type', 'Sub Type', 'Incident Records Description', 'Incident Record Details', 'Incident Record Detail Options', 'Follow Up Action Comment', 'Follow Up Actions', 'Teacher', 'Student Surname', 'Student First Name', 'DOB', 'Years', 'Months', 'School Year', 'House', 'Roll Class', 'Location', 'Agile Domain'];
 
 	const data = await getFileData(form);
+
+	let successfulPositiveMerits = 0
 
 	if (!validateHeaders(data[0], testHeader, form)) {
 		return positiveMeritsImportModal.hide();
@@ -348,7 +348,7 @@ async function positiveMeritsImport() {
 	positiveMeritsImportModal.hide();
 	showLoadingModal.click();
 
-	const posVal = await getPositiveMeritValue(); 
+	const posVal = await getPositiveMeritValue();
 	const pointMods = await getPointMod();
 
 	for (i = 1; i < data.length - 1; i++) {
@@ -390,6 +390,8 @@ async function positiveMeritsImport() {
 		// Calculate percentage
 		const percentage = calculatePercentage(data.length, i).toString() + '%';
 		document.getElementsByClassName('loading-text')[0].innerText = percentage;
+
+		successfulPositiveMerits++
 	}
 
 
@@ -410,7 +412,7 @@ async function positiveMeritsImport() {
 	form.classList.remove('was-validated');
 
 	hideLoadingModal.click();
-	showToast('Import Completed Successfully', 'Positive merits have been imported successfully.');
+	showToast('Import Completed Successfully', `${successfulPositiveMerits} / ${data.length} positive merits imported successfully.`);
 }
 
 async function getPositiveMeritValue() {
