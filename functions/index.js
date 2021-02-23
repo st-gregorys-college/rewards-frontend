@@ -368,50 +368,41 @@ api.get('/homerooms/:homeroomID/students', async (req, res) => {
 			var homeroomStudents = [];
 
 			// Make sure students exist
-			if (students.val()) {
+			if (!students.val()) return returnError(res, 'No students exist in homeroom');;
+			
+			let index = 0;
+			let studentListLength = Object.keys(students.val()).length - 1;
 
-				var index = 0;
-				var studentListLength = Object.keys(students.val()).length - 1;
+			// Iterate through all students
+			students.forEach(student => {
+				const { StudentNumber, TotalPoints, Name } = student.val();
 
-				// Iterate through all students
-				students.forEach(student => {
-					const FirstName = student.val().Name.substring(0, student.val().Name.indexOf(' '));
-					const LastName = student.val().Name.substring(student.val().Name.indexOf(' '), student.val().Name.length);
-					const StudentNumber = student.val().StudentNumber;
-					const TotalPoints = student.val().TotalPoints;
-					const YearPoints = student.val()[new Date().getFullYear()];
+				firebase.database().ref(`/Logs/Students/${StudentNumber}/`).orderByChild('Reason').equalTo('Green Stamp').limitToLast(1).once('value', log => {
+					let lastGreenStampTime = null;
 
-					firebase.database().ref(`/Logs/Students/${StudentNumber}/`).orderByChild('Reason').equalTo('Green Stamp').limitToLast(1).once('value', log => {
-						var lastGreenStampTime = '';
+					if (log.val()) {
+						log.forEach(logTime => {
+							lastGreenStampTime = new Date(logTime.val().Time).toString().substring(0, 10);
+						});
+					}
 
-						if (log.val()) {
-							log.forEach(logTime => {
-								lastGreenStampTime = new Date(logTime.val().Time).toString().substring(0, 10);
-							});
-						} else {
-							lastGreenStampTime = null;
-						}
+					homeroomStudents[index] = {
+						FirstName: Name.split(' ')[0],
+						LastName: Name.substring(Name.indexOf(' ')),
+						StudentNumber: StudentNumber,
+						TotalPoints: TotalPoints,
+						YearPoints: student.val()[new Date().getFullYear()] || 0,
+						LastGreenStamp: lastGreenStampTime || 'N/A',
+					};
 
-						homeroomStudents[index] = {
-							FirstName: FirstName,
-							LastName: LastName,
-							StudentNumber: StudentNumber,
-							TotalPoints: TotalPoints,
-							YearPoints: YearPoints,
-							LastGreenStamp: (lastGreenStampTime) ? lastGreenStampTime : 'N/A',
-						};
+					// If there are no more students
+					if (index == studentListLength) {
+						res.status(200).send(homeroomStudents);
+					}
 
-						// If there are no more students
-						if (index == studentListLength) {
-							res.status(200).send(homeroomStudents);
-						}
-
-						index++;
-					});
+					index++;
 				});
-			} else {
-				returnError(res, 'No students exist in homeroom');
-			}
+			});
 		});
     } catch (error) {
 		returnError(res, error.message);
