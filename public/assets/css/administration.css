@@ -109,8 +109,6 @@
 }
 
 #last-import-date{
-    float: right;
-    font-size: 12px;
-    bottom: 0
-    
+    font-size: 13px;
+    padding-left: 2px;
 }

@@ -175,6 +175,7 @@ async function verifyAuthentication() {
 
             createAuditLog('Accessed administration page', 'success');
             await displayAuditLogs();
+            await displayLastImport();
 
             return loadPage();
         }

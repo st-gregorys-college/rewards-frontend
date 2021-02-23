@@ -119,13 +119,14 @@
                                             
                                         
                                         <form class="needs-validation" id="positive-merits-import-form" novalidate>
-                                            <div class="mb-3">
+                                            <div class="mb-1">
                                                 <input type="file" class="form-control file-input" id="import-positive-merits" accept=".csv" required>
                                                 <div class="invalid-feedback">Select a Microsoft Excel CSV file</div>
                                             </div>
-            
+                                            <div id="last-import-date" class="mb-3">Last imported: </div>
+
                                             <button class="btn btn-primary" type="submit" onclick="document.getElementById('positive-merits-import-form').setAttribute('import-type', 'import-positive-merits')">Import</button>
-                                            <div id="last-import-date">Last imported: </div>
+                                            
                                         </form>
                                     </div>
                                     <!-- Positive merits import -->

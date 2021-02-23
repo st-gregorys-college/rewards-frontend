@@ -8,13 +8,6 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
-// Last Positive Merit Import Date
-const lastImportDate = firebase.database().ref('/Logs/Imports').limitToLast(1).once('value', snapshot => {
-	writeToElement("last-import-date", "Last imported by " + snapshot.val()[Object.keys(snapshot.val())].Staff + " - "+ new Date(snapshot.val()[Object.keys(snapshot.val())].Time).toString().substring(0,25))
-});
-
-
-
 
 // Standard modals
 const defaultStudentImportModal = new bootstrap.Modal(document.getElementById('default-student-import'));
@@ -78,6 +71,20 @@ document.getElementById('leave-year-dropdown').innerHTML = `
 		}, false);  
 	});
 })();
+
+
+/**
+ * 
+ */
+async function displayLastImport() {
+	const log = await (
+		await firebase.database().ref('/Logs/Imports/').limitToLast(1).once('value')
+	).val();
+
+	const { Staff, Time } = log[Object.keys(log)[0]];
+	
+	document.getElementById('last-import-date').innerText = `Last imported by ${formatStaffName(Staff)} - ${new Date(Time).toUTCString()}`;
+}
 
 
 /**
@@ -386,16 +393,15 @@ async function positiveMeritsImport() {
 	}
 
 
-	const importLog = {
+	await firebase.database().ref(`/Logs/Imports/`).push({
 		NumberOfMerits: data.length,
 		PositiveMeritWorth: posVal,
 		Staff: getUser(),
 		Time: getTime(),
 		Type: "POSITIVEMERITS",
-	}
-	await firebase.database().ref(`/Logs/Imports/`).push(importLog);
+	});
 
-	writeToElement("last-import-date", "Last imported by " + getUser() + " - "+ (new Date()).toString().substring(0,25))
+	document.getElementById("last-import-date").innerText = `Last imported by ${formatStaffName(getUser())} - ${new Date(getTime()).toUTCString()}`;
 
 	await createAuditLog('Positive merits imported', 'success');
 
