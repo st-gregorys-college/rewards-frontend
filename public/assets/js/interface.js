@@ -346,7 +346,8 @@ async function loadStudentList() {
                                 </select>
                                 <div class="invalid-feedback">Please select a reason</div>
                             </div>
-                            <div class="col-sm-6"></div>
+                            <div class="col-sm-4 other" style="margin-left: 12px;"></div>
+                            <div class="col-sm-2 points" style="margin-left: 12px;"></div>
                         </div>
 
                         <button class="btn btn-primary mt-3" id="save${i}">Save</button>
@@ -382,13 +383,14 @@ async function loadStudentList() {
 function showOtherReasonInput(id) {
     const index = id.substring(id.length - 1);
     const form = document.getElementById(`form${index}`);
-    const col = form.querySelectorAll('.col-sm-6')[0];
+    const colOther = form.querySelectorAll('.other')[0];
+    const colPoints = form.querySelectorAll('.points')[0];
     const select = form.querySelectorAll('SELECT')[0];
 
     form.classList.add('was-validated');
 
     if (select.value == 'Other') {
-        col.innerHTML += `
+        colOther.innerHTML += `
         <label for="otherReason${index}" class="form-label">Other</label>
         <input type="text" class="form-control" id="otherReason${index}" required maxlength="75" minlength="5" oninput="document.getElementById('form${index}').classList.add('was-validated')">
         <div class="invalid-feedback">Please enter a reason. Must be at least 5 characters</div>`;

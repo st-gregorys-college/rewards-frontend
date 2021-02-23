@@ -382,6 +382,10 @@ async function positiveMeritsImport() {
 	showToast('Import Completed Successfully', 'Positive merits have been imported successfully.');
 }
 
+
+/**
+ * 
+ */
 async function getPositiveMeritValue() {
 	return await (
 		await firebase.database().ref('/Items/PositiveMerit/Value').once('value')
@@ -430,5 +434,17 @@ async function syncProfilePictures() {
 		}).catch(err => {
 			console.log('Profile Picture for ', StudentNumber,'does not exist');
 		});
+    });
+}
+
+async function getStudentsWithoutPhotos() {
+	const currentStudents = await firebase.database().ref('/Users/').once('value');
+
+    currentStudents.forEach(student => {
+        const { ProfileURL } = student.val();
+
+		if (!ProfileURL) {
+			return console.log(student.val().StudentNumber);
+		}
     });
 }

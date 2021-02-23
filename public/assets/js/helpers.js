@@ -418,11 +418,6 @@ async function getStudentMerits(currentYear, yearGroup) {
 
         yearStudentsTemp.forEach(student => { yearStudents.push(student.StudentNumber) });
 
-        const merits = {
-            Actioned: [],
-            Unactioned: [],
-        };
-
         meritStudents.forEach(student => {
             if (!yearStudents.includes(student.key)) return;
 
@@ -437,7 +432,9 @@ async function getStudentMerits(currentYear, yearGroup) {
     } else {
         const students = await firebase.database().ref(`/Logs/Merits/${currentYear}/`).once('value');
 
-        
+        students.forEach(student => {
+            // if ()
+        });
     }
 
     return merits;

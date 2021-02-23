@@ -36,16 +36,13 @@ const PORT = 3000;
 
 firebase.initializeApp({
 	credential: firebase.credential.cert(SERVICE_ACCOUNT),
-	databaseURL: 'https://st-gregs-rewards-production-b8e0c.firebaseio.com/',
+	databaseURL: 'https://st-gregs-rewards-production.firebaseio.com/',
 });
 
 main.listen(PORT, () => {
 	console.clear();
 	console.log('\x1b[33m%s\x1b[0m',  `LOCAL DEVELOPMENT ENVIRONMENT ACTIVE. LISTENING ON PORT ${PORT}`);
 });
-
-// firebase.initializeApp();
-
 
 //? ------------------------------------
 //?  SEND PUSH NOTIFICATIONS
