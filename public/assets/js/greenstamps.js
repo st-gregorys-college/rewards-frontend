@@ -39,7 +39,6 @@ function loadHomeroomList() {
     }
 }
 
-
 /**
  * Get a list of students from the selected homeroom and 
  * display a list of them
@@ -58,13 +57,14 @@ async function loadStudentsList() {
     
     let index = 0;
 
-    HOMEROOM_STUDENTS = students;
+    HOMEROOM_STUDENTS = students.sort(sortArrayByKey('LastName', 'asc'));
+    console.log(HOMEROOM_STUDENTS)
 
     students.forEach(student => {
         list.innerHTML += `
         <div class="student-item">
             <div class="student-info">
-                <div class="student-name" id="student${index}" studentnumber="${student.StudentNumber}"><strong>${student.LastName + ' ' + student.FirstName}</strong> (${student.StudentNumber}) - ${student.TotalPoints} point(s)</div>
+                <div class="student-name" id="student${index}" studentnumber="${student.StudentNumber}"><strong>${student.LastName + ' ' + student.FirstName}</strong> (${student.StudentNumber}) - ${student.YearPoints} point(s)</div>
                 <div class="student-lastreceived"><strong>Last Received: </strong>${student.LastGreenStamp}</div>
             </div>
             <div class="student-points">

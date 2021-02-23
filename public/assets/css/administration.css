@@ -107,3 +107,10 @@
     right: 0;
     text-align: center;
 }
+
+#last-import-date{
+    float: right;
+    font-size: 12px;
+    bottom: 0
+    
+}

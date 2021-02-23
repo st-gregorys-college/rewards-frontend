@@ -8,6 +8,13 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
+// Last Positive Merit Import Date
+const lastImportDate = firebase.database().ref('/Logs/Imports').limitToLast(1).once('value', snapshot => {
+	writeToElement("last-import-date", "Last imported by " + snapshot.val()[Object.keys(snapshot.val())].Staff + " - "+ new Date(snapshot.val()[Object.keys(snapshot.val())].Time).toString().substring(0,25))
+});
+
+
+
 
 // Standard modals
 const defaultStudentImportModal = new bootstrap.Modal(document.getElementById('default-student-import'));
@@ -358,7 +365,7 @@ async function positiveMeritsImport() {
 			Student: data[i][20] + ' ' + data[i][19].toUpperCase(),
 			StudentNumber: data[i][0],
 			Email: emailStudent === 'No' ? false : true,
-			Agility: data[i][15]
+			Agility: data[i][15] || ""
 		}
 
 		try {
@@ -373,11 +380,22 @@ async function positiveMeritsImport() {
 			
 			return;
 		}
-
 		// Calculate percentage
 		const percentage = calculatePercentage(data.length, i).toString() + '%';
 		document.getElementsByClassName('loading-text')[0].innerText = percentage;
 	}
+
+
+	const importLog = {
+		NumberOfMerits: data.length,
+		PositiveMeritWorth: posVal,
+		Staff: getUser(),
+		Time: getTime(),
+		Type: "POSITIVEMERITS",
+	}
+	await firebase.database().ref(`/Logs/Imports/`).push(importLog);
+
+	writeToElement("last-import-date", "Last imported by " + getUser() + " - "+ (new Date()).toString().substring(0,25))
 
 	await createAuditLog('Positive merits imported', 'success');
 
@@ -439,3 +457,4 @@ async function syncProfilePictures() {
 		});
     });
 }
+
