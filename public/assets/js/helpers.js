@@ -358,6 +358,9 @@ async function getRequest(path) {
  * @returns {String} Formatted version of staff username
  */
 function formatStaffName(user) {
+
+    if(user.substring(1,3) == 'mc') return `${user[0].toUpperCase()} ${user[1].toUpperCase() + user[2] + user[3].toUpperCase() + user.substring(4)}`;
+    if(user == 'mobrien' || user == 'boflynn') return `${user[0].toUpperCase()} ${user[1].toUpperCase() + "'" + user[2].toUpperCase() + user.substring(3)}`;
     return `${user[0].toUpperCase()} ${user[1].toUpperCase() + user.substring(2)}`;
 }
 
