@@ -378,6 +378,7 @@ api.get('/homerooms/:homeroomID/students', async (req, res) => {
 					const LastName = student.val().Name.substring(student.val().Name.indexOf(' '), student.val().Name.length);
 					const StudentNumber = student.val().StudentNumber;
 					const TotalPoints = student.val().TotalPoints;
+					const YearPoints = student.val()[getYear()];
 
 					firebase.database().ref(`/Logs/Students/${StudentNumber}/`).orderByChild('Reason').equalTo('Green Stamp').limitToLast(1).once('value', log => {
 						var lastGreenStampTime = '';
@@ -395,6 +396,7 @@ api.get('/homerooms/:homeroomID/students', async (req, res) => {
 							LastName: LastName,
 							StudentNumber: StudentNumber,
 							TotalPoints: TotalPoints,
+							YearPoints: YearPoints,
 							LastGreenStamp: (lastGreenStampTime) ? lastGreenStampTime : 'N/A',
 						};
 

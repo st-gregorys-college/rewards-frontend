@@ -265,3 +265,58 @@ var yearChart = new Chart(yearChartCanvas, {
         }
     }
 })
+
+//! -------------------------------------------------------------------
+
+
+var houseChartCanvas = document.getElementById('houseTotalsChart').getContext('2d')
+
+// Generate chart
+var houseChart = new Chart(houseChartCanvas, {
+    // Chart type
+    type: 'bar',
+
+    // Chart data
+    data: {
+        labels: ['Molloy', 'Laurentian', 'Donovan', 'Kilian'],
+        datasets: [{
+            label: '',
+            backgroundColor: ['rgba(2, 84, 165, 0.4)','rgb(238, 64, 53, 0.4)','rgba(255, 223, 1, 0.4)','rgba(1, 135, 82, 0.4)'],
+            borderColor: ['rgb(2, 84, 165)','rgb(238, 64, 53)','rgba(255, 223, 1)','rgba(1, 135, 82)'],
+            pointBackgroundColor:  'rgb(238, 179, 20)',
+            borderWidth: '2',
+            data: [],
+        }]
+    },
+
+    // Chart configuration
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        
+        legend: {
+            display: false,
+        },
+        elements: {
+            point: {
+                backgroundColor: 'rgba(126, 0, 1)'
+            }
+        },
+        scales: {
+            xAxes: [{
+            gridLines: {
+                display: false,
+            }
+            }],
+            yAxes: [{
+            gridLines: {
+                display:false
+            },
+            ticks: {
+                beginAtZero: true,
+                precision:0
+            }     
+            }]
+        }
+    }
+})

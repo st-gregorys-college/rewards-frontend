@@ -468,14 +468,18 @@ function showToast(head, body) {
 async function populateDashboardGraphs() {
     await firebase.database().ref('/Users/').on('value', students => {
         const totals = {Year7: 0, Year8: 0, Year9: 0, Year10: 0, Year11: 0, Year12: 0};
+        const housePoints = {MOLLOY: 0, LAURENTIAN: 0, DONOVAN: 0, KILIAN: 0}
 
         students.forEach(student => {
+            
             if (!student.val()[getYear()]) return;
             totals[`Year${student.val().YearGroup}`] += Math.floor(parseInt(student.val()[getYear()]));
+            housePoints[student.val().House] += Math.floor(parseInt(student.val()[getYear()]));
         });
 
         populateStageChallengeGraph(totals);
         populateYearTotalsGraph(totals);
+        populateHouseTotalsGraph(housePoints);
     });
 }
 
@@ -525,6 +529,21 @@ function populateYearTotalsGraph(yearGroupTotals) {
     yearChart.update();
 
     document.getElementById('yearTotalsChart').style = 'display: flex !important';
+}
+
+/**
+ * Populates the data for the house totals graph
+ * @param {Object} houseTotals Calculated totals of each sporting houses points
+ */
+function populateHouseTotalsGraph(houseTotals) {
+    houseChart.data.datasets[0].data[0] = houseTotals['MOLLOY'];
+    houseChart.data.datasets[0].data[1] = houseTotals['LAURENTIAN'];
+    houseChart.data.datasets[0].data[2] = houseTotals['DONOVAN'];
+    houseChart.data.datasets[0].data[3] = houseTotals['KILIAN'];
+
+    houseChart.update();
+
+    document.getElementById('houseTotalsChart').style = 'display: flex !important';
 }
 
 

@@ -108,6 +108,9 @@
     text-align: center;
 }
 
-body {
-    background-attachment: fixed;
+#last-import-date{
+    float: right;
+    font-size: 12px;
+    bottom: 0
+    
 }

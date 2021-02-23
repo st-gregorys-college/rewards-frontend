@@ -66,7 +66,7 @@ input[type=number]::-webkit-outer-spin-button {
     margin-top: 0 !important;
 }
 
-.card-body div:not(:first-child) {
+#homeroom-list div:not(:first-child) {
     margin-top: 15px;
 }
 
