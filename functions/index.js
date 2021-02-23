@@ -36,15 +36,13 @@ const PORT = 3000;
 
 firebase.initializeApp({
 	credential: firebase.credential.cert(SERVICE_ACCOUNT),
-	databaseURL: 'https://st-gregs-rewards-production-b8e0c.firebaseio.com/',
+	databaseURL: 'https://st-gregs-rewards-production.firebaseio.com/',
 });
 
 main.listen(PORT, () => {
 	console.clear();
 	console.log('\x1b[33m%s\x1b[0m',  `LOCAL DEVELOPMENT ENVIRONMENT ACTIVE. LISTENING ON PORT ${PORT}`);
 });
-
-// firebase.initializeApp();
 
 
 //? ------------------------------------
@@ -381,7 +379,7 @@ api.get('/homerooms/:homeroomID/students', async (req, res) => {
 					const LastName = student.val().Name.substring(student.val().Name.indexOf(' '), student.val().Name.length);
 					const StudentNumber = student.val().StudentNumber;
 					const TotalPoints = student.val().TotalPoints;
-					const YearPoints = student.val()[getYear()];
+					const YearPoints = student.val()[new Date().getFullYear()];
 
 					firebase.database().ref(`/Logs/Students/${StudentNumber}/`).orderByChild('Reason').equalTo('Green Stamp').limitToLast(1).once('value', log => {
 						var lastGreenStampTime = '';
