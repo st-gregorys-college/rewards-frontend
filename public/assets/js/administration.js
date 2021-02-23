@@ -412,7 +412,7 @@ async function positiveMeritsImport() {
 	form.classList.remove('was-validated');
 
 	hideLoadingModal.click();
-	showToast('Import Completed Successfully', `${successfulPositiveMerits} / ${data.length} + '' + ' positive merits imported successfully.`);
+	showToast('Import Completed Successfully', `${successfulPositiveMerits} / ${data.length} positive merits imported successfully.`);
 }
 
 async function getPositiveMeritValue() {
