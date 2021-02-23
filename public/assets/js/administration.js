@@ -8,6 +8,13 @@
 //!
 //!  ------------------------------------------------------------------------------------------
 
+// Last Positive Merit Import Date
+const lastImportDate = firebase.database().ref('/Logs/Imports').limitToLast(1).once('value', snapshot => {
+	writeToElement("last-import-date", "Last imported by " + snapshot.val()[Object.keys(snapshot.val())].Staff + " - "+ new Date(snapshot.val()[Object.keys(snapshot.val())].Time).toString().substring(0,25))
+});
+
+
+
 
 // Standard modals
 const defaultStudentImportModal = new bootstrap.Modal(document.getElementById('default-student-import'));
@@ -143,6 +150,7 @@ function createNewStudentTemplate(student) {
 		HomeRoom: student.HomeRoom,
 		Name: student.Name,
 		StudentNumber: student.StudentNumber,
+		House: student.House,
 		Points: 0,
 		TotalPoints: 0,
 		MeritPoints: 0,
@@ -160,7 +168,7 @@ function createNewStudentTemplate(student) {
 async function fullStudentImport() {
 	const form = document.getElementById('student-import-form');
 	const leaveYear = document.getElementById('leave-year-dropdown');
-	const testHeaders = ['Year Level', 'Class', 'First Name', 'Last Name', 'Student ID'];
+	const testHeaders = ['Year', 'Home Room', 'First Name', 'Surname', 'Student ID', 'House'];
 
 	if (leaveYear.value === "") return;
 
@@ -188,7 +196,8 @@ async function fullStudentImport() {
 			YearGroup: data[i][0],
 			HomeRoom: data[i][1],
 			Name: `${data[i][2]} ${data[i][3].toUpperCase()}`,
-			StudentNumber: data[i][4]
+			StudentNumber: data[i][4],
+			House: data[1][5]
 		}
 
 		if (!currentStudents.val()[student.StudentNumber]) {
@@ -201,7 +210,9 @@ async function fullStudentImport() {
 			tempStudents[student.StudentNumber] = currentStudents.val()[student.StudentNumber];
 			
 			tempStudents[student.StudentNumber].YearGroup = student.YearGroup;
+			tempStudents[student.StudentNumber].Name = student.Name;
 			tempStudents[student.StudentNumber].HomeRoom = student.HomeRoom;
+			tempStudents[student.StudentNumber].House = student.House;
 		}
 	}
 
@@ -248,7 +259,7 @@ async function fullStudentImport() {
  */
 async function defaultStudentImport() {
 	const form = document.getElementById('student-import-form');
-	const testHeaders = ['Year Level', 'Class', 'First Name', 'Last Name', 'Student ID'];
+	const testHeaders = ['Year', 'Home Room', 'First Name', 'Surname', 'Student ID', 'House'];
 
 	const data = await getFileData(form);
 
@@ -272,7 +283,8 @@ async function defaultStudentImport() {
 			YearGroup: data[i][0],
 			HomeRoom: data[i][1],
 			Name: `${data[i][2]} ${data[i][3].toUpperCase()}`,
-			StudentNumber: data[i][4]
+			StudentNumber: data[i][4],
+			House: data[i][5]
 		}
 
 		if (!currentStudents.val()[student.StudentNumber]) {
@@ -285,7 +297,9 @@ async function defaultStudentImport() {
 			tempStudents[student.StudentNumber] = currentStudents.val()[student.StudentNumber];
 			
 			tempStudents[student.StudentNumber].YearGroup = student.YearGroup;
+			tempStudents[student.StudentNumber].Name = student.Name;
 			tempStudents[student.StudentNumber].HomeRoom = student.HomeRoom;
+			tempStudents[student.StudentNumber].House = student.House;
 		}
 	}
 
@@ -351,7 +365,7 @@ async function positiveMeritsImport() {
 			Student: data[i][20] + ' ' + data[i][19].toUpperCase(),
 			StudentNumber: data[i][0],
 			Email: emailStudent === 'No' ? false : true,
-			Agility: data[i][15]
+			Agility: data[i][15] || ""
 		}
 
 		try {
@@ -366,11 +380,22 @@ async function positiveMeritsImport() {
 			
 			return;
 		}
-
 		// Calculate percentage
 		const percentage = calculatePercentage(data.length, i).toString() + '%';
 		document.getElementsByClassName('loading-text')[0].innerText = percentage;
 	}
+
+
+	const importLog = {
+		NumberOfMerits: data.length,
+		PositiveMeritWorth: posVal,
+		Staff: getUser(),
+		Time: getTime(),
+		Type: "POSITIVEMERITS",
+	}
+	await firebase.database().ref(`/Logs/Imports/`).push(importLog);
+
+	writeToElement("last-import-date", "Last imported by " + getUser() + " - "+ (new Date()).toString().substring(0,25))
 
 	await createAuditLog('Positive merits imported', 'success');
 
@@ -382,10 +407,6 @@ async function positiveMeritsImport() {
 	showToast('Import Completed Successfully', 'Positive merits have been imported successfully.');
 }
 
-
-/**
- * 
- */
 async function getPositiveMeritValue() {
 	return await (
 		await firebase.database().ref('/Items/PositiveMerit/Value').once('value')
@@ -437,14 +458,3 @@ async function syncProfilePictures() {
     });
 }
 
-async function getStudentsWithoutPhotos() {
-	const currentStudents = await firebase.database().ref('/Users/').once('value');
-
-    currentStudents.forEach(student => {
-        const { ProfileURL } = student.val();
-
-		if (!ProfileURL) {
-			return console.log(student.val().StudentNumber);
-		}
-    });
-}
