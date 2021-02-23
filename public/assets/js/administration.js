@@ -157,7 +157,7 @@ function createNewStudentTemplate(student) {
 		HomeRoom: student.HomeRoom,
 		Name: student.Name,
 		StudentNumber: student.StudentNumber,
-		House: student.House,
+		House: student.House.toUpperCase(),
 		Points: 0,
 		TotalPoints: 0,
 		MeritPoints: 0,
@@ -204,7 +204,7 @@ async function fullStudentImport() {
 			HomeRoom: data[i][1],
 			Name: `${data[i][2]} ${data[i][3].toUpperCase()}`,
 			StudentNumber: data[i][4],
-			House: data[1][5]
+			House: data[1][5].toUpperCase()
 		}
 
 		if (!currentStudents.val()[student.StudentNumber]) {
@@ -215,7 +215,6 @@ async function fullStudentImport() {
 
 			// Student already exists, only needs updating
 			tempStudents[student.StudentNumber] = currentStudents.val()[student.StudentNumber];
-			
 			tempStudents[student.StudentNumber].YearGroup = student.YearGroup;
 			tempStudents[student.StudentNumber].Name = student.Name;
 			tempStudents[student.StudentNumber].HomeRoom = student.HomeRoom;
@@ -291,7 +290,7 @@ async function defaultStudentImport() {
 			HomeRoom: data[i][1],
 			Name: `${data[i][2]} ${data[i][3].toUpperCase()}`,
 			StudentNumber: data[i][4],
-			House: data[i][5]
+			House: data[i][5].toUpperCase()
 		}
 
 		if (!currentStudents.val()[student.StudentNumber]) {
@@ -302,7 +301,6 @@ async function defaultStudentImport() {
 
 			// Student already exists, only needs updating
 			tempStudents[student.StudentNumber] = currentStudents.val()[student.StudentNumber];
-			
 			tempStudents[student.StudentNumber].YearGroup = student.YearGroup;
 			tempStudents[student.StudentNumber].Name = student.Name;
 			tempStudents[student.StudentNumber].HomeRoom = student.HomeRoom;
