@@ -83,7 +83,7 @@ async function displayLastImport() {
 
 	const { Staff, Time } = log[Object.keys(log)[0]];
 	
-	document.getElementById('last-import-date').innerText = `Last imported by ${formatStaffName(Staff)} - ${new Date(Time).toUTCString()}`;
+	document.getElementById('last-import-date').innerText = `Last imported by ${formatStaffName(Staff)} - ${new Date(Time).toString().split(' GMT')[0]}`;
 }
 
 
@@ -401,7 +401,7 @@ async function positiveMeritsImport() {
 		Type: "POSITIVEMERITS",
 	});
 
-	document.getElementById("last-import-date").innerText = `Last imported by ${formatStaffName(getUser())} - ${new Date(getTime()).toUTCString()}`;
+	document.getElementById("last-import-date").innerText = `Last imported by ${formatStaffName(getUser())} - ${new Date(getTime()).toString().split(' GMT')[0]}`;
 
 	await createAuditLog('Positive merits imported', 'success');
 
