@@ -321,7 +321,7 @@ async function defaultStudentImport() {
 	form.classList.remove('was-validated');
 
 	hideLoadingModal.click();
-	showToast('Import Completed Successfully', 'Default student import complete without errors.');
+	showToast('Import Completed Successfully', 'Default student import completed successfully.');
 }
 
 
@@ -333,6 +333,8 @@ async function positiveMeritsImport() {
 	const testHeader = ['Student Id', 'Confidential', 'Date Created', 'Date of Incident', 'Day', 'Incident', 'Student Was', 'Incident Time', 'Period', 'Subject', 'Category', 'Type', 'Sub Type', 'Incident Records Description', 'Incident Record Details', 'Incident Record Detail Options', 'Follow Up Action Comment', 'Follow Up Actions', 'Teacher', 'Student Surname', 'Student First Name', 'DOB', 'Years', 'Months', 'School Year', 'House', 'Roll Class', 'Location', 'Agile Domain'];
 
 	const data = await getFileData(form);
+
+	let successfulPositiveMerits = 0
 
 	if (!validateHeaders(data[0], testHeader, form)) {
 		return positiveMeritsImportModal.hide();
@@ -346,7 +348,7 @@ async function positiveMeritsImport() {
 	positiveMeritsImportModal.hide();
 	showLoadingModal.click();
 
-	const posVal = await getPositiveMeritValue(); 
+	const posVal = await getPositiveMeritValue();
 	const pointMods = await getPointMod();
 
 	for (i = 1; i < data.length - 1; i++) {
@@ -388,6 +390,8 @@ async function positiveMeritsImport() {
 		// Calculate percentage
 		const percentage = calculatePercentage(data.length, i).toString() + '%';
 		document.getElementsByClassName('loading-text')[0].innerText = percentage;
+
+		successfulPositiveMerits++
 	}
 
 
@@ -408,7 +412,7 @@ async function positiveMeritsImport() {
 	form.classList.remove('was-validated');
 
 	hideLoadingModal.click();
-	showToast('Import Completed Successfully', 'Positive merits have been imported successfully.');
+	showToast('Import Completed Successfully', `${successfulPositiveMerits} / ${data.length} + '' + ' positive merits imported successfully.`);
 }
 
 async function getPositiveMeritValue() {
