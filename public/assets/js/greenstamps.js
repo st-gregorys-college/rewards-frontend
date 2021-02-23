@@ -58,7 +58,6 @@ async function loadStudentsList() {
     let index = 0;
 
     HOMEROOM_STUDENTS = students.sort(sortArrayByKey('LastName', 'asc'));
-    console.log(HOMEROOM_STUDENTS)
 
     students.forEach(student => {
         list.innerHTML += `
