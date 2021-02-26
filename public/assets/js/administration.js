@@ -388,7 +388,7 @@ async function positiveMeritsImport() {
 			return;
 		}
 		// Calculate percentage
-		const percentage = calculatePercentage(data.length, i).toString() + '%';
+		const percentage = calculatePercentage(data.length - 2, i).toString() + '%';
 		document.getElementsByClassName('loading-text')[0].innerText = percentage;
 
 		successfulPositiveMerits++
@@ -396,7 +396,7 @@ async function positiveMeritsImport() {
 
 
 	await firebase.database().ref(`/Logs/Imports/`).push({
-		NumberOfMerits: data.length,
+		NumberOfMerits: data.length - 2,
 		PositiveMeritWorth: posVal,
 		Staff: getUser(),
 		Time: getTime(),
@@ -412,7 +412,7 @@ async function positiveMeritsImport() {
 	form.classList.remove('was-validated');
 
 	hideLoadingModal.click();
-	showToast('Import Completed Successfully', `${successfulPositiveMerits} / ${data.length} positive merits imported successfully.`);
+	showToast('Import Completed Successfully', `${successfulPositiveMerits} / ${data.length - 2} positive merits imported successfully.`);
 }
 
 async function getPositiveMeritValue() {
@@ -466,3 +466,12 @@ async function syncProfilePictures() {
     });
 }
 
+
+async function exportPositiveMerits() {
+
+	const logs = await (
+		await firebase.database().ref('/Logs/Students/').once('value')
+	).val();
+
+	console.log(logs)
+}
