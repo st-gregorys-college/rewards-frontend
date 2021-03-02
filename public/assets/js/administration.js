@@ -469,9 +469,10 @@ async function syncProfilePictures() {
 
 async function exportPositiveMerits() {
 
-	const logs = await (
-		await firebase.database().ref('/Logs/Students/').once('value')
-	).val();
+	// const logs = await (
+	// 	await firebase.database().ref('/Logs/Students/').once('value')
+	// ).val();
 
-	console.log(logs)
+	// for (i, i < logs.length){}
+
 }

@@ -95,6 +95,8 @@ async function getYearTopTen() {
         return;
     }
 
+    // Cut the array down to 10.
+    tempTopTen.length = 10;
     let index = 1;
 
     showElement('last10PointsHeadings');
@@ -642,6 +644,7 @@ async function getRecentStudentLogs() {
 
 
 // TODO: REFACTOR
+//! I THINK WE COULD JUST REMOVE THIS.
 function switchTableAndChart(heading) {
 
     // Change Stage Challenge chart view
