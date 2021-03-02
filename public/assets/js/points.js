@@ -18,13 +18,20 @@ async function savePoints(id) {
     const form = document.getElementById(`form${index}`);
     const select = form.querySelectorAll('SELECT')[0];
     const input = form.querySelectorAll('INPUT')[0];
+    const pointsSelected = document.getElementById(`pointsSelect${index}`).value
 
     const name = getElementAttribute(`studentName${index}`, 'name');
     const yearGroup = getElementAttribute(`studentName${index}`, 'yeargroup');
     const studentID = getElementAttribute(`studentName${index}`, 'studentid');
 
-    const points = await getPointMod(yearGroup) * 1;
-    const reason = (select.value == 'Other') ? input.value : select.value;
+    const points = await getPointMod(yearGroup) * pointsSelected;
+    let reason = (select.value == 'Other') ? input.value : select.value;
+    const reasonWording = reason
+    let pointsWording = "point has"
+    if (points != 1) {
+        pointsWording = "points have"
+        reason += " x" + points
+    }
 
     const logData = {
         Staff: getUser(),
@@ -37,7 +44,8 @@ async function savePoints(id) {
 
     await writeLog(logData, false);
     await updatePoints(points, studentID);
-    showToast('Points Successfully Added', `<b>1</b> point has been added to <b>${name} (${studentID})</b> in <b>Year ${yearGroup}</b> for <b>${reason}</b>.`);
+
+    showToast('Points Successfully Added', `<b>${points}</b> ${pointsWording} been added to <b>${name} (${studentID})</b> in <b>Year ${yearGroup}</b> for <b>${reasonWording}</b>.`);
 
     document.getElementById('inputField').value = ""; // Clear search field
     loadStudentList(); // Clears the inputs

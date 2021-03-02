@@ -347,15 +347,22 @@ async function loadStudentList() {
                                     <option value="" hidden selected>Select...</option>
                                 </select>
                                 <div class="invalid-feedback">Please select a reason</div>
+                                <label id="pointsSelect" for="pointsSelect${i}" class="form-label" hidden>Points</label>
+                                <input type="number" class="form-control" id="pointsSelect${i}" max="15" min="1" value="1" hidden>
+                                <div class="invalid-feedback">Please select a value between 1 and 15</div>
                             </div>
                             <div class="col-sm-6"></div>
                         </div>
-
                         <button class="btn btn-primary mt-3" id="save${i}">Save</button>
                     </form>
                 </div>
             </div>
         </div>`;
+
+        if (getUser() == 'dsherd' || getUser() == 'rbisset'){
+            showElement("pointsSelect");
+            showElement(`pointsSelect${i}`)
+        }
     }
 
     // Fetch all the forms we want to apply custom Bootstrap validation styles to
