@@ -151,8 +151,10 @@ exports.meritNotifications = functions.database.ref('/Users/{studentID}/TotalPoi
 	const meritsToGiveOut = Math.floor(yearPoints - meritPoints / 25);
 	const coordinatorEmail = `year${yearGroup}coordinator@stgregs.nsw.edu.au`;
 
+	console.log(`${studentID}. Year Points: ${yearPoints}. Merit Points ${meritPoints}.`)
+
 	// Does student need a merit
-	if (!meritsToGiveOut > 0 && !meritPoints <= 75) return;
+	if (!meritsToGiveOut > 0 && !meritPoints <= 75) return console.log(`No merits for ${studentID}. Year Points: ${yearPoints}. Merit Points ${meritPoints}.`);
 
 	const meritsList = [];
 	let lastMerit = null;
@@ -166,18 +168,20 @@ exports.meritNotifications = functions.database.ref('/Users/{studentID}/TotalPoi
 	for (let i = 1; i <= meritsToGiveOut; i++) {
 		if (lastMerit == 'Blue Merit') {
 			meritsList.push('White Merit')
-			return lastMerit = 'White Merit';
+			lastMerit = 'White Merit';
 
 		} else if (lastMerit == 'White Merit') {
 			meritsList.push('Maroon Merit');
-			return lastMerit = 'Maroon Merit';
+			lastMerit = 'Maroon Merit';
 
 		} else if (lastMerit == 'Maroon Merit') {
 			meritsList.push('Blue Merit');
-			return lastMerit = 'Blue Merit';
+			lastMerit = 'Blue Merit';
 
 		}
 	}
+
+	console.log(`${studentID} will be receiving ${meritsList}.`)
 
 	try {
 		// Update merit point totals
@@ -203,6 +207,8 @@ exports.meritNotifications = functions.database.ref('/Users/{studentID}/TotalPoi
 			meritText += `- ${merit}</br>`;
 		});
 
+		console.log(`Merits awarded.`)
+
 		const mailOptions = {
 			from: `St Greg\'s Rewards <${EMAIL_ADDRESS}>`,
 			to: `${studentID}@stgregs.nsw.edu.au`,
@@ -219,6 +225,8 @@ exports.meritNotifications = functions.database.ref('/Users/{studentID}/TotalPoi
 			</br>
 			<a href="${REWARDS_URL}">St Greg's Rewards</a>`
 		};
+
+		console.log(`Email will be sent to ${coordinatorEmail}.`)
 
 		return await mailTransport.sendMail(mailOptions);
 	} catch (error) {
