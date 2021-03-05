@@ -104,13 +104,13 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 	const studentName = snapshot.after.val().Student;
 	const firstName = studentName.substring(0, studentName.indexOf(' '));
 	const agility = snapshot.after.val().Agility || 'Responsible';
-	let receivedBy = snapshot.after.val().Staff;
+	const staff = snapshot.after.val().Staff;
+	let receivedBy = receivedBy = `${staff[0].toUpperCase()} ${staff[1].toUpperCase() + staff.substring(2)}`;
 
 	// Format staff name
-	if(receivedBy.substring(1,3) == 'mc') receivedBy = `${receivedBy[0].toUpperCase()} ${receivedBy[1].toUpperCase() + receivedBy[2] + receivedBy[3].toUpperCase() + receivedBy.substring(4)}`;
-    if(receivedBy == 'mobrien' || receivedBy == 'boflynn') receivedBy = `${receivedBy[0].toUpperCase()} ${receivedBy[1].toUpperCase() + "'" + receivedBy[2].toUpperCase() + receivedBy.substring(3)}`;
-    receivedBy = `${receivedBy[0].toUpperCase()} ${receivedBy[1].toUpperCase() + receivedBy.substring(2)}`;
-
+	if(staff.substring(1,3) == 'mc') receivedBy = `${staff[0].toUpperCase()} ${staff[1].toUpperCase() + staff[2] + staff[3].toUpperCase() + staff.substring(4)}`;
+    if(staff == 'mobrien' || staff == 'boflynn') receivedBy = `${staff[0].toUpperCase()} ${staff[1].toUpperCase() + "'" + staff[2].toUpperCase() + staff.substring(3)}`;
+    
 	console.log(`Email will be sent to ${studentNumber} for ${subject}.`)
 
 	// Create email template
