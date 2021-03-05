@@ -99,7 +99,7 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 	const receivedBy = snapshot.after.val().Staff;
 	const studentNumber = snapshot.after.val().StudentNumber;
 	const subject = snapshot.after.val().Subject.toLowerCase() || 'class';
-	const teacherComment = snapshot.after.val().Comment;
+	const teacherComment = "</br></br>Teacher's comment: " + snapshot.after.val().Comment || '';
 	const firstName = snapshot.after.val().Name.split(' ')[0];
 	const agility = snapshot.after.val().Agility || 'Responsible';
 
@@ -126,7 +126,6 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 		Agile Domain identified: ${agility}
 		</br>
 		</br>
-		Teacher's comment: 
 		${teacherComment}
 		</br>
 		</br>
