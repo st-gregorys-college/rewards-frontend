@@ -90,7 +90,7 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 	const logReason = snapshot.after.val().Reason
 	
 	// Is log a positive merit
-	if (!logReason == 'Positive Merit') return;
+	if (!logReason == 'Positive Merit') return console.info(`Log is a ${logReason} for ${snapshot.after.val().StudentNumber}. Exiting function.`);
 
 	const sendEmail = snapshot.after.val().Email;
 
@@ -103,6 +103,8 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 	const firstName = snapshot.after.val().Name.split(' ')[0];
 	const agility = snapshot.after.val().Agility;
 
+	console.info(`Email will be sent to ${studentNumber} for ${subject}.`)
+
 	// Create email template
 	const mailOptions = {
 		from: `St Greg\'s Rewards <${EMAIL_ADDRESS}>`,
@@ -111,10 +113,20 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 		html: `Dear ${firstName},
 		</br>
 		</br>
-		${receivedBy} has recognised your ${agility} Agility in ${subject}.
+		Congratulations in receiving a positive merit.
 		</br>
 		</br>
-		Teacher's comment:
+		The College and your teacher has acknowledged you for your fine work and contribution.
+		</br>
+		Please keep up the good work and don’t forget to show this message to your parents!
+		</br>
+		</br>
+		${receivedBy} has recognised your agility in ${subject}.
+		</br>
+		Agile Domain identified: ${agility}
+		</br>
+		</br>
+		Teacher's comment: 
 		${teacherComment}
 		</br>
 		</br>
@@ -151,7 +163,7 @@ exports.meritNotifications = functions.database.ref('/Users/{studentID}/TotalPoi
 	const meritsToGiveOut = Math.floor(yearPoints - meritPoints / 25);
 	const coordinatorEmail = `year${yearGroup}coordinator@stgregs.nsw.edu.au`;
 
-	console.log(`${studentID}. Year Points: ${yearPoints}. Merit Points ${meritPoints}.`)
+	console.info(`${studentID}. Year Points: ${yearPoints}. Merit Points ${meritPoints}.`)
 
 	// Does student need a merit
 	if (!meritsToGiveOut > 0 && !meritPoints <= 75) return console.log(`No merits for ${studentID}. Year Points: ${yearPoints}. Merit Points ${meritPoints}.`);
