@@ -98,10 +98,10 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 
 	const receivedBy = snapshot.after.val().Staff;
 	const studentNumber = snapshot.after.val().StudentNumber;
-	const subject = snapshot.after.val().Subject.toLowerCase() || 'Not Recorded';
+	const subject = snapshot.after.val().Subject.toLowerCase() || 'class';
 	const teacherComment = snapshot.after.val().Comment;
 	const firstName = snapshot.after.val().Name.split(' ')[0];
-	const agility = snapshot.after.val().Agility;
+	const agility = snapshot.after.val().Agility || 'Responsible';
 
 	console.info(`Email will be sent to ${studentNumber} for ${subject}.`)
 
