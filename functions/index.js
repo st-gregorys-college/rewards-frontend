@@ -107,7 +107,7 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 	const staff = snapshot.after.val().Staff;
 	let receivedBy = `${staff[0].toUpperCase()} ${staff[1].toUpperCase() + staff.substring(2)}`;
 
-	// Format staff name
+	// Format staff name is last name starts with Mc or O'.
 	if(staff.substring(1,3) == 'mc') receivedBy = `${staff[0].toUpperCase()} ${staff[1].toUpperCase() + staff[2] + staff[3].toUpperCase() + staff.substring(4)}`;
     if(staff == 'mobrien' || staff == 'boflynn') receivedBy = `${staff[0].toUpperCase()} ${staff[1].toUpperCase() + "'" + staff[2].toUpperCase() + staff.substring(3)}`;
     
