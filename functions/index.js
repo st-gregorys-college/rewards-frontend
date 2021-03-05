@@ -90,20 +90,23 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 	const logReason = snapshot.after.val().Reason
 	
 	// Is log a positive merit
-	if (!logReason == 'Positive Merit') return console.info(`Log is a ${logReason} for ${snapshot.after.val().StudentNumber}. Exiting function.`);
+	if (!logReason == 'Positive Merit') return console.log(`Log is for a ${logReason} for student ${snapshot.after.val().StudentNumber}. Exiting function.`);
 
 	const sendEmail = snapshot.after.val().Email;
 
-	if (!sendEmail) return; 
+	if (!sendEmail) return console.log(`Send email is false for student ${snapshot.after.val().StudentNumber}. Exiting function.`); 
+
+	console.log(`Email will be sent for ${snapshot.after.val().StudentNumber}. Name ${snapshot.after.val().Name}.`)
 
 	const receivedBy = snapshot.after.val().Staff;
 	const studentNumber = snapshot.after.val().StudentNumber;
-	const subject = snapshot.after.val().Subject.toLowerCase() || 'class';
+	const subject = snapshot.after.val().Subject || 'class';
 	const teacherComment = "</br></br>Teacher's comment: " + snapshot.after.val().Comment || '';
-	const firstName = snapshot.after.val().Name.split(' ')[0];
+	const studentName = snapshot.after.val().Name;
+	const firstName = studentName.substring(0, studentName.indexOf(' '));
 	const agility = snapshot.after.val().Agility || 'Responsible';
 
-	console.info(`Email will be sent to ${studentNumber} for ${subject}.`)
+	console.log(`Email will be sent to ${studentNumber} for ${subject}.`)
 
 	// Create email template
 	const mailOptions = {
@@ -159,10 +162,10 @@ exports.meritNotifications = functions.database.ref('/Users/{studentID}/TotalPoi
 	const totalAwards =  student.val().TotalAwards;
 	const meritPoints = student.val().MeritPoints;
 
-	const meritsToGiveOut = Math.floor(yearPoints - meritPoints / 25);
+	const meritsToGiveOut = Math.floor((yearPoints - meritPoints) / 25);
 	const coordinatorEmail = `year${yearGroup}coordinator@stgregs.nsw.edu.au`;
 
-	console.info(`${studentID}. Year Points: ${yearPoints}. Merit Points ${meritPoints}.`)
+	console.log(`${studentID}. Year Points: ${yearPoints}. Merit Points ${meritPoints}. Merits to give out is ${meritsToGiveOut}`)
 
 	// Does student need a merit
 	if (!meritsToGiveOut > 0 && !meritPoints <= 75) return console.log(`No merits for ${studentID}. Year Points: ${yearPoints}. Merit Points ${meritPoints}.`);
@@ -175,19 +178,24 @@ exports.meritNotifications = functions.database.ref('/Users/{studentID}/TotalPoi
 	if ((totalAwards % 3) == 1) lastMerit = "Blue Merit";
 	if ((totalAwards % 3) == 2) lastMerit = "White Merit";
 
+	console.log(`${studentID}'s last merit was ${lastMerit}.`)
+
 	// Determine merits to give out
 	for (let i = 1; i <= meritsToGiveOut; i++) {
 		if (lastMerit == 'Blue Merit') {
 			meritsList.push('White Merit')
 			lastMerit = 'White Merit';
+			console.log(`${studentID} has earned a ${lastMerit}.`)
 
 		} else if (lastMerit == 'White Merit') {
 			meritsList.push('Maroon Merit');
 			lastMerit = 'Maroon Merit';
+			console.log(`${studentID} has earned a ${lastMerit}.`)
 
 		} else if (lastMerit == 'Maroon Merit') {
 			meritsList.push('Blue Merit');
 			lastMerit = 'Blue Merit';
+			console.log(`${studentID} has earned a ${lastMerit}.`)
 
 		}
 	}
@@ -218,7 +226,7 @@ exports.meritNotifications = functions.database.ref('/Users/{studentID}/TotalPoi
 			meritText += `- ${merit}</br>`;
 		});
 
-		console.log(`Merits awarded.`)
+		console.log(`Merits awarded to ${studentID}.`)
 
 		const mailOptions = {
 			from: `St Greg\'s Rewards <${EMAIL_ADDRESS}>`,
