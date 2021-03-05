@@ -98,7 +98,7 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 
 	const receivedBy = snapshot.after.val().Staff;
 	const studentNumber = snapshot.after.val().StudentNumber;
-	const subject = snapshot.after.val().Subject || 'Not Recorded';
+	const subject = snapshot.after.val().Subject.toLowerCase() || 'Not Recorded';
 	const teacherComment = snapshot.after.val().Comment;
 	const firstName = snapshot.after.val().Name.split(' ')[0];
 	const agility = snapshot.after.val().Agility;
@@ -113,7 +113,7 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 		html: `Dear ${firstName},
 		</br>
 		</br>
-		Congratulations in receiving a positive merit.
+		Congratulations on receiving a positive merit.
 		</br>
 		</br>
 		The College and your teacher has acknowledged you for your fine work and contribution.
