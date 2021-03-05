@@ -102,7 +102,7 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 	const studentNumber = snapshot.after.val().StudentNumber;
 	const subject = snapshot.after.val().Subject || 'class';
 	const teacherComment = "</br></br>Teacher's comment: " + snapshot.after.val().Comment || '';
-	const studentName = snapshot.after.val().Name;
+	const studentName = snapshot.after.val().Student;
 	const firstName = studentName.substring(0, studentName.indexOf(' '));
 	const agility = snapshot.after.val().Agility || 'Responsible';
 
