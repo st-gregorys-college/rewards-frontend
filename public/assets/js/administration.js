@@ -364,7 +364,7 @@ async function positiveMeritsImport() {
 
 		const log = {
 			Reason: "Positive Merit",
-			Comment: data[i][13],
+			Comment: data[i][14],
 			Subject: data[i][9],
 			Time: getTime(),
 			Points: posVal * pointMod,

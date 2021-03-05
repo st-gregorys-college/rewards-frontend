@@ -98,13 +98,18 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 
 	console.log(`Email will be sent for ${snapshot.after.val().StudentNumber}. Name ${snapshot.after.val().Name}.`)
 
-	const receivedBy = snapshot.after.val().Staff;
 	const studentNumber = snapshot.after.val().StudentNumber;
 	const subject = snapshot.after.val().Subject || 'class';
 	const teacherComment = "</br></br>Teacher's comment: " + snapshot.after.val().Comment || '';
 	const studentName = snapshot.after.val().Student;
 	const firstName = studentName.substring(0, studentName.indexOf(' '));
 	const agility = snapshot.after.val().Agility || 'Responsible';
+	let receivedBy = snapshot.after.val().Staff;
+
+	// Format staff name
+	if(receivedBy.substring(1,3) == 'mc') receivedBy = `${receivedBy[0].toUpperCase()} ${receivedBy[1].toUpperCase() + receivedBy[2] + receivedBy[3].toUpperCase() + receivedBy.substring(4)}`;
+    if(receivedBy == 'mobrien' || receivedBy == 'boflynn') receivedBy = `${receivedBy[0].toUpperCase()} ${receivedBy[1].toUpperCase() + "'" + receivedBy[2].toUpperCase() + receivedBy.substring(3)}`;
+    receivedBy = `${receivedBy[0].toUpperCase()} ${receivedBy[1].toUpperCase() + receivedBy.substring(2)}`;
 
 	console.log(`Email will be sent to ${studentNumber} for ${subject}.`)
 
@@ -127,8 +132,6 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 		${receivedBy} has recognised your agility in ${subject}.
 		</br>
 		Agile Domain identified: ${agility}
-		</br>
-		</br>
 		${teacherComment}
 		</br>
 		</br>
