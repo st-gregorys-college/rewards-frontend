@@ -22,12 +22,12 @@ The St Greg's Rewards system began development in December 2019. This system rec
 
 ## Manual Production Deployment
 1. Download and Install [NodeJs](https://nodejs.org/en/download/current/)
-2. Create a folder called 'Firebase'
-3. Open the Command Prompt and navigate to the location of the folder
-4. Run ``` npm install -g firebase-tools``` to install the Firebase CLI reference tools
+2. In the project directory (usually c:\users\USERNAME\Github\St-Gregs-Rewards\) create a folder called 'Firebase' (not .Firebase)
+3. Open the Command Prompt and navigate to the location of the folder (or open the project in VS Code and use the built in Command Prompt)
+4. Run ``` npm install -g firebase-tools``` to install the Firebase CLI reference tools (if not already installed)
 5. Run ``` firebase login``` and login with the credentials linked with the Firebase account
 6. Run ``` firebase init``` and follow the prompts, selecting Hosting and Functions
-7. Run ``` firebase deploy --only hosting OR functions``` to deploy code to Firebase
+7. Run ``` firebase deploy --only hosting ``` OR ``` firebase deploy --only functions``` to deploy code to Firebase
 
 ***NOTE:** When manually deploying to Firebase you must ensure the firebase.json file is in the root directory. This file ensures the API's are pointed to the correct URL. (rewards.stgregs.nsw.edu.au/api/v1/\*\*). This file can can be downloaded [here](https://rewards.stgregs.nsw.edu.au/info/firebase.json).*
 
