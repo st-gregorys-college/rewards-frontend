@@ -464,6 +464,10 @@ api.post('/user/set/staff', async (req, res) => {
 
 		if (!userID) return returnError(res, 'Missing Parameters');
 
+		const { email } = await firebase.auth().getUser(userID);
+
+		if (!isNaN(email.split('@')[0])) return returnError(res, 'User does not meet staff requirements');
+
 		await firebase.auth().setCustomUserClaims(userID, {
 			staff: true
 		});

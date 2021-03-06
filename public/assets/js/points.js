@@ -17,20 +17,21 @@ async function savePoints(id) {
     const index = id.substring(id.length - 1);
     const form = document.getElementById(`form${index}`);
     const select = form.querySelectorAll('SELECT')[0];
-    const input = form.querySelectorAll('INPUT')[0];
-    const pointsSelected = document.getElementById(`pointsSelect${index}`).value
+    const input = form.querySelectorAll('INPUT')[1];
+    const pointsField = form.querySelectorAll(`#pointsField${index}`)[0];
 
     const name = getElementAttribute(`studentName${index}`, 'name');
     const yearGroup = getElementAttribute(`studentName${index}`, 'yeargroup');
     const studentID = getElementAttribute(`studentName${index}`, 'studentid');
 
-    const points = await getPointMod(yearGroup) * pointsSelected;
-    let reason = (select.value == 'Other') ? input.value : select.value;
-    const reasonWording = reason
-    let pointsWording = "point has"
-    if (points != 1) {
-        pointsWording = "points have"
-        reason += " x" + points
+    const points = await getPointMod(yearGroup) * pointsField.value;
+
+    let reasonWording = select.value === 'Other' ? input.value : select.value;
+    let pointsWording = 'point has';
+
+    if (points !== 1) {
+        pointsWording = 'points have';
+        reasonWording += ' x' + points;
     }
 
     const logData = {
@@ -38,7 +39,7 @@ async function savePoints(id) {
         Student: name,
         Points: points,
         Time: getTime(),
-        Reason: reason,
+        Reason: reasonWording,
         StudentNumber: studentID
     };
 

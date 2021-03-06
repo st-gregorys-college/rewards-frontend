@@ -518,3 +518,19 @@ canvas {
   margin-left: 6px;
   font-weight: bold;
 }
+
+.profile-item {
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+.student-selection div:not(:first-child) {
+  margin-left: 6px;
+}
+
+@media only screen and (max-width: 500px) {
+  .student-selection div {
+    margin-left: 0 !important;
+    margin-top: 8px;
+  }
+}
