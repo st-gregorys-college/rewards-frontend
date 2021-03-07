@@ -28,7 +28,7 @@ function searchForStudents() {
     // Clear all inputs and hide all dropdowns before searching again
     for (i = 1; i <= 5; i++) {
         hideElement(`studentItem${i}`);
-        document.getElementById(`form${i}`).querySelectorAll('.col-sm-6')[0].innerHTML = '';
+        document.getElementById(`form${i}`).querySelectorAll('.col-sm-4')[1].innerHTML = '';
         document.getElementById(`form${i}`).classList.remove('was-validated');
         document.getElementById(`reasonSelect${i}`).value = "";
         document.getElementById(`collapse${i}`).classList.remove('show');

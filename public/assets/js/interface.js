@@ -236,11 +236,26 @@ async function loadStudentProfile(id) {
         ` + document.getElementById('profile-points-list').innerHTML;
     });
 
-    writeToElement('profileModalLongTitle', `${student.Name.split(' ')[0]}'s Profile`);
-    writeToElement('profile-yeargroup', `<strong>Year Group: </strong>${student.YearGroup}`);
-    writeToElement('profile-name', `${student.Name} (${student.StudentNumber})`);
-    writeToElement('profile-points', `<strong>${getYear()} Points: </strong>${student[getYear()] || 0}`);
-    writeToElement('profile-total-points', `<strong>Total Points: </strong>${student.TotalPoints || 0}`);
+    document.getElementById('profileModalLongTitle').innerText = `${student.Name.split(' ')[0]}'s Profile`;
+
+    if (await isSystemAdministrator() || await isAdministrator()) {
+        document.getElementById('profile-data').innerHTML = `
+        <p class="profile-item profile-name"><strong style="font-size: 14px;">${student.Name} (${student.StudentNumber})</strong></p>
+        <p class="profile-item"><strong>${getYear()} Points:</strong> ${student[getYear()] || 0}</p>
+        <p class="profile-item"><strong>Total/Points: </strong>${student.TotalPoints || 0} / ${student.Points || 0}</p>
+        <p class="profile-item"><strong>Home Room: </strong>${student.HomeRoom}</p>
+        <p class="profile-item"><strong>Year Group: </strong>${student.YearGroup}</p>
+        <p class="profile-item"><strong>Rewards Redeemed: </strong>${student.RedeemedRewards || 0}</p>
+        <p class="profile-item"><strong>Awards Earned: </strong>${student.TotalAwards || 0}</p>
+    `;
+    } else {
+        document.getElementById('profile-data').innerHTML = `
+        <p class="profile-item profile-name"><strong style="font-size: 14px;">${student.Name} (${student.StudentNumber})</strong></p>
+        <p class="profile-item"><strong>${getYear()} Points:</strong> ${student[getYear()] || 0}</p>
+        <p class="profile-item"><strong>Total Points: </strong>${student.TotalPoints || 0}</p>
+        <p class="profile-item"><strong>Year Group: </strong>${student.YearGroup}</p>
+    `;
+    }
 
     document.getElementById('profile-picture').setAttribute('src', student.ProfileURL || '/assets/img/user.png');
 
@@ -340,18 +355,20 @@ async function loadStudentList() {
             <div id="collapse${i}" class="accordion-collapse collapse" data-bs-parent="#student-list">
                 <div class="accordion-body">
                     <form class="needs-validation" id="form${i}" novalidate>
-                        <div class="row" style="margin: 0">
+                        <div class="row student-selection" style="margin: 0">
                             <div class="col-sm-4">
                                 <label for="reasonSelect${i}" class="form-label">Select Reason</label>
                                 <select type="button" id="reasonSelect${i}" class="form-select" onchange="showOtherReasonInput(this.id)" required>
                                     <option value="" hidden selected>Select...</option>
                                 </select>
                                 <div class="invalid-feedback">Please select a reason</div>
-                                <label id="pointsSelect" for="pointsSelect${i}" class="form-label" hidden>Points</label>
-                                <input type="number" class="form-control" id="pointsSelect${i}" max="15" min="1" value="1" hidden>
+                            </div>
+                            <div class="col-sm-2 hidden" id="pointsFieldItem${i}">
+                                <label for="pointsField${i}" class="form-label">Points</label>
+                                <input type="number" id="pointsField${i}" class="form-control" max="15" min="1" value="1" required>
                                 <div class="invalid-feedback">Please select a value between 1 and 15</div>
                             </div>
-                            <div class="col-sm-6"></div>
+                            <div class="col-sm-4"></div>
                         </div>
                         <button class="btn btn-primary mt-3" id="save${i}">Save</button>
                     </form>
@@ -359,9 +376,9 @@ async function loadStudentList() {
             </div>
         </div>`;
 
-        if (getUser() == 'dsherd' || getUser() == 'rbisset'){
-            showElement("pointsSelect");
-            showElement(`pointsSelect${i}`)
+        // Show points selection dropdown
+        if (await isSystemAdministrator() || await isStudentServices()) {
+            document.getElementById(`pointsFieldItem${i}`).classList.remove('hidden');
         }
     }
 
@@ -391,7 +408,7 @@ async function loadStudentList() {
 function showOtherReasonInput(id) {
     const index = id.substring(id.length - 1);
     const form = document.getElementById(`form${index}`);
-    const col = form.querySelectorAll('.col-sm-6')[0];
+    const col = form.querySelectorAll('.col-sm-4')[1];
     const select = form.querySelectorAll('SELECT')[0];
 
     form.classList.add('was-validated');
