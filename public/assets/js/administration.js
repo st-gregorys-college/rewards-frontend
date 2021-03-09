@@ -467,12 +467,131 @@ async function syncProfilePictures() {
 }
 
 
-async function exportPositiveMerits() {
+/**
+ * Export selected data from dropdown
+ */
+function exportCSV() {
+    const dropdown = document.getElementById('exportDropdown');
 
-	// const logs = await (
-	// 	await firebase.database().ref('/Logs/Students/').once('value')
-	// ).val();
+    if (dropdown.value === 'merits') { 
+        exportMerits();
 
-	// for (i, i < logs.length){}
+    } else if (dropdown.value === 'studentlogs') {
+        exportStudentLogs();
 
+    } else if (dropdown.value === 'stafflogs') {
+        exportStaffLogs();
+        
+    } else if (dropdown.value === 'students') {
+        exportStudents();
+        
+    } else if (dropdown.value === 'auditlogs') {
+        exportAuditLogs();
+        
+    } else if (dropdown.value === 'archivestudents') {
+		exportArchivedStudents();
+
+	}
+}
+
+
+/**
+ * Export a CSV containing a list of archived students
+ */
+async function exportArchivedStudents() {
+	const users = await (
+        await firebase.database().ref('/Archive/').once('value')
+    ).val();
+
+    exportToCSV(users, 'archived_students_export.csv');
+}
+
+
+/**
+ * Export a CSV containing a list of audit logs
+ */
+async function exportAuditLogs() {
+	const logs = await (
+        await firebase.database().ref('/Logs/Audit/').once('value')
+    ).val();
+
+    exportToCSV(logs, 'audit_logs_export.csv');
+}
+
+
+/**
+ * Export a CSV containing a list of students
+ */
+async function exportStudents() {
+	const users = await (
+        await firebase.database().ref('/Users/').once('value')
+    ).val();
+
+    exportToCSV(users, 'student_export.csv');
+}
+
+
+/**
+ * Export a CSV containing a list of staff logs
+ */
+async function exportStaffLogs() {
+    const users = await (
+        await firebase.database().ref('/Logs/Staff/').once('value')
+    ).val();
+
+    const array = {};
+
+    for (user in users) {
+        const keys = Object.keys(users[user]);
+    
+        keys.forEach(key => {
+            array[key] = users[user][key];
+        });
+    }
+
+    exportToCSV(array, 'staff_logs_export.csv');
+}
+
+
+/**
+ * Export a CSV containing a list of student logs
+ */
+async function exportStudentLogs() {
+    const users = await (
+        await firebase.database().ref('/Logs/Students/').once('value')
+    ).val();
+
+	const array = {};
+
+    for (user in users) {
+        const keys = Object.keys(users[user]);
+    
+        keys.forEach(key => {
+            array[key] = users[user][key];
+        });
+    }
+
+    exportToCSV(array, 'student_log_export.csv');
+}
+
+
+/**
+ * Export a CSV containing a list of student merits
+ */
+async function exportMerits() {
+    const users = await (
+        await firebase.database().ref('/Logs/Merits/').once('value')
+    ).val();
+
+    const array = {};
+        
+    for (user in users) {
+        const keys = Object.keys(users[user]);
+    
+        keys.forEach(key => {
+            array[key] = users[user][key];
+        });
+    }
+
+    exportToCSV(array, 'merits_export.csv');
 }

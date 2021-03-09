@@ -456,3 +456,80 @@ async function getStudentMerits(currentYear, yearGroup) {
 function calculatePercentage(total, current) {
     return parseInt(100 - (((total - current) / total) * 100));
 }
+
+
+/**
+ * Converts an object into a csv format ready for download
+ * 
+ * Must be in the following format:
+ * - nodeID
+ *      - key
+ *      - key 
+ * 
+ * @param {*} data
+ */
+function exportToCSV(data, filename) {
+    const ids = Object.keys(data);
+    const array = ['\n'];
+
+    // Find the longest header group to use a default
+    let tempLongest = 0;
+    let tempHeaders = [];
+
+    ids.forEach(id => {
+        const keys = Object.keys(data[id]);
+
+        if (keys.length > tempLongest) {
+            tempLongest = keys.length;
+            tempHeaders = keys;
+        }
+    });
+
+    // Add headers to the start of the array
+    array.unshift(tempHeaders.join(','));
+    array.unshift(' ');
+
+    // Add values to the array with new lines after each student
+    ids.forEach(id => {
+
+        // Check to see if the headers match with the model
+        let tempValues = [];
+
+        tempHeaders.forEach(header => {
+            let index = data[id][header];
+
+            if (index) {
+                tempValues.push(index);
+            } else {
+                tempValues.push('');
+            }
+        });
+
+        tempValues.push('\n');
+
+        // Remove first element which is blank and join array
+        array.push(tempValues.join(','));
+    });
+
+    const csv = array.join(',');
+
+    downloadFile(csv, filename);
+}
+
+
+/**
+ * Downloads a file with specified data, filename and format
+ * @param {String} data 
+ * @param {String} filename 
+ */
+function downloadFile(data, filename) {
+    const blob = new Blob([data]);
+    const element = window.document.createElement("A");
+
+    element.href = window.URL.createObjectURL(blob, {type: "text/plain"});
+    element.download = filename;
+
+    document.body.appendChild(element);
+    element.click();
+    document.body.removeChild(element);
+}

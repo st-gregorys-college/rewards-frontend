@@ -115,9 +115,7 @@
                                         <h6 class="mt-0">Import Positive Merits</h6>
         
                                         <p class="card-description">Import Positive Merit data from a Sentral Wellbeing module export. File must be converted to <strong>CSV</strong> first.</p>
-                                        <!-- The file columns must include and be in the following order: <strong>Student Id | Confidential | Date Created | Date of Incident | Day | Incident | Student Was | Incident Time | Period | Subject | Category | Type | Sub Type | Incident Records Description | Incident Record Details | Incident Record Detail Options | Follow Up Action Comment | Follow Up Actions | Teacher | Student Surname | Student First Name | DOB | Years | Months | School Year | House | Roll Class | Location | Agile Domain 😁</strong> -->
-                                            
-                                        
+
                                         <form class="needs-validation" id="positive-merits-import-form" novalidate>
                                             <div class="mb-1">
                                                 <input type="file" class="form-control file-input" id="import-positive-merits" accept=".csv" required>
@@ -129,14 +127,30 @@
                                             
                                         </form>
                                     </div>
-                                    <div class="border">
-                                        <h6 class="mt-0">Export Positive Merits (not working)</h6>
-        
-                                        <p class="card-description">Export a list of all positive merits awarded for the current year.</p>                                            
-                                        
-                                        <button class="btn btn-primary" type="submit" onclick="exportPositiveMerits()">Export</button>
-                                    </div>
                                     <!-- Positive merits import -->
+
+                                    <!-- Database export -->
+                                    <div class="border">
+                                        <h6 class="mt-0">Export from Database</h6>
+                                        <p class="card-description">Select data to export from the database. All exports are converted a CSV file. idk what to put here. please change description thanks.</p>
+
+                                        <form class="needs-validation mb-0" action="submit" onsubmit="exportCSV()" novalidate>
+                                            <select class="form-select" id="exportDropdown" required>
+                                                <option value="" hidden selected>Select Export Type</option>
+                                                <option value="merits">Student Merits</option>
+                                                <option value="studentlogs">Student Logs</option>
+                                                <option value="stafflogs">Staff Logs</option>
+                                                <option value="students">Students</option>
+                                                <option value="auditlogs">Audit Logs</option>
+                                                <option value="archivestudents">Archived Students</option>
+                                            </select>
+                                            <div class="invalid-feedback">Please select an export type</div>
+
+                                            <button class="btn btn-primary mt-3" type="submit">Export</button>
+                                        </form>
+                                    </div>
+                                    <!-- Database export -->
+
                                 </div>
                                 
                                 <div class="tab-pane fade" id="pills-logs" role="tabpanel">
