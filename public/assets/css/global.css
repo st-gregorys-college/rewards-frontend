@@ -534,3 +534,10 @@ canvas {
     margin-top: 8px;
   }
 }
+
+.highlight {
+  background-color: gainsboro;
+  font-weight: bold;
+  padding-top: 0;
+  font-size: 15px;
+}

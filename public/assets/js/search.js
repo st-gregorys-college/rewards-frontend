@@ -51,6 +51,8 @@ function searchForStudents() {
             setElementAttribute(`studentProfile${index}`, 'studentNumber', student.StudentNumber);
             showElement(`studentItem${index}`);
 
+            highlightText(input.value, `studentName${index}`);
+
             index++;
         });
     } else {
@@ -67,6 +69,9 @@ function searchForStudents() {
             if (student.FirstName.startsWith(half1) && student.LastName.startsWith(half2) ||
                 student.FirstName.startsWith(half2) && student.LastName.startsWith(half1))
                 {
+                    const first = firstCase(lowerInput.split(' ')[0]);
+                    const last = lowerInput.substring(lowerInput.indexOf(' ') + 1).toUpperCase();
+
                     writeToElement(`studentName${index}`, `${student.Name} (${student.StudentNumber}/${student.YearGroup})`);
                     setElementAttribute(`studentName${index}`, 'name', student.Name);
                     setElementAttribute(`studentName${index}`, 'yeargroup', student.YearGroup);
@@ -74,8 +79,20 @@ function searchForStudents() {
                     setElementAttribute(`studentProfile${index}`, 'studentNumber', student.StudentNumber);
                     showElement(`studentItem${index}`);
 
+                    highlightText(last, `studentName${index}`);
+                    highlightText(first, `studentName${index}`);
+
                     index++;
                 }
         });
+    }
+}
+
+function highlightText(text, id) {
+    const name = document.getElementById(id);
+    const textIndex = name.innerHTML.indexOf(text);
+
+    if (textIndex >= 0) { 
+        name.innerHTML = `${name.innerHTML.substring(0, textIndex)}<span class='highlight'>${name.innerHTML.substring(textIndex, textIndex + text.length)}</span>${name.innerHTML.substring(textIndex + text.length)}`;
     }
 }
