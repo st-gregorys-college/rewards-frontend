@@ -455,3 +455,50 @@ async function getStudentMerits(currentYear, yearGroup) {
 function calculatePercentage(total, current) {
     return parseInt(100 - (((total - current) / total) * 100));
 }
+
+
+/**
+ * 
+ */
+async function exportStudents() {
+    const students = await (
+        await firebase.database().ref('/Users/').once('value')
+    ).val();
+
+    for (student in students) {
+        console.log(students[student]);
+    }
+
+    // exportToCSV('student_export.csv', students);
+}
+
+
+function exportToCSV(filename, data) {
+    const ids = Object.keys(data);
+    const columns = Object.keys(data[ids[0]]);
+    const array = columns;
+
+    array.push('\n');
+
+    ids.forEach(id => {
+        const student = data[id];
+        const values = Object.values(student);
+
+        values.forEach(value => {
+            array.push(value);
+        });
+
+        array.push('\n');
+    });
+
+    const csv = array.join(',');
+
+    const blob = new Blob([csv]);
+    const element = window.document.createElement("A");
+
+    element.href = window.URL.createObjectURL(blob, {type: "text/plain"});
+    element.download = filename;
+    document.body.appendChild(element);
+    element.click();
+    document.body.removeChild(element);
+}

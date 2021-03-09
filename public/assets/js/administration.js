@@ -465,14 +465,3 @@ async function syncProfilePictures() {
 		});
     });
 }
-
-
-async function exportPositiveMerits() {
-
-	// const logs = await (
-	// 	await firebase.database().ref('/Logs/Students/').once('value')
-	// ).val();
-
-	// for (i, i < logs.length){}
-
-}
