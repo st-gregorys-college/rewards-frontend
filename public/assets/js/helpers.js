@@ -458,46 +458,76 @@ function calculatePercentage(total, current) {
 
 
 /**
+ * Converts an object into a csv format ready for download
  * 
+ * Must be in the following format:
+ * - nodeID
+ *      - key
+ *      - key 
+ * 
+ * @param {*} data
  */
-async function exportStudents() {
-    const students = await (
-        await firebase.database().ref('/Users/').once('value')
-    ).val();
-
-    for (student in students) {
-        console.log(students[student]);
-    }
-
-    // exportToCSV('student_export.csv', students);
-}
-
-
-function exportToCSV(filename, data) {
+function exportToCSV(data, filename) {
     const ids = Object.keys(data);
-    const columns = Object.keys(data[ids[0]]);
-    const array = columns;
+    const array = ['\n'];
 
-    array.push('\n');
+    // Find the longest header group to use a default
+    let tempLongest = 0;
+    let tempHeaders = [];
 
     ids.forEach(id => {
-        const student = data[id];
-        const values = Object.values(student);
+        const keys = Object.keys(data[id]);
 
-        values.forEach(value => {
-            array.push(value);
+        if (keys.length > tempLongest) {
+            tempLongest = keys.length;
+            tempHeaders = keys;
+        }
+    });
+
+    // Add headers to the start of the array
+    array.unshift(tempHeaders.join(','));
+    array.unshift(' ');
+
+    // Add values to the array with new lines after each student
+    ids.forEach(id => {
+
+        // Check to see if the headers match with the model
+        let tempValues = [];
+
+        tempHeaders.forEach(header => {
+            let index = data[id][header];
+
+            if (index) {
+                tempValues.push(index);
+            } else {
+                tempValues.push('');
+            }
         });
 
-        array.push('\n');
+        tempValues.push('\n');
+
+        // Remove first element which is blank and join array
+        array.push(tempValues.join(','));
     });
 
     const csv = array.join(',');
 
-    const blob = new Blob([csv]);
+    downloadFile(csv, filename);
+}
+
+
+/**
+ * Downloads a file with specified data, filename and format
+ * @param {String} data 
+ * @param {String} filename 
+ */
+function downloadFile(data, filename) {
+    const blob = new Blob([data]);
     const element = window.document.createElement("A");
 
     element.href = window.URL.createObjectURL(blob, {type: "text/plain"});
     element.download = filename;
+
     document.body.appendChild(element);
     element.click();
     document.body.removeChild(element);
