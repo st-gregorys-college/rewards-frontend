@@ -8,7 +8,7 @@
 //!
 //!  ----------------------------------------------------------------------------------------------
 
-
+"ignore this"
 /**
  * Handles the authentication states for all pages.
  * Redirects the user to the login page when unauthenticated
