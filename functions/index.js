@@ -224,6 +224,7 @@ exports.meritNotifications = functions.database.ref('/Users/{studentID}/TotalPoi
 				Time: Date.now(),
 				Actioned: false,
 				StudentNumber: studentID,
+				Year: yearGroup,
 			});
 
 			meritText += `- ${merit}</br>`;
