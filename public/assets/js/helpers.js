@@ -499,7 +499,7 @@ function exportToCSV(data, filename) {
             let index = data[id][header];
 
             if (index) {
-                tempValues.push(index);
+                tempValues.push('"' + index + '"');
             } else {
                 tempValues.push('');
             }

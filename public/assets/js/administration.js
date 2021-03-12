@@ -476,7 +476,10 @@ function exportCSV() {
     if (dropdown.value === 'merits') { 
         exportMerits();
 
-    } else if (dropdown.value === 'studentlogs') {
+    } else if (dropdown.value === 'positivemerits') {
+		exportPositiveMerits();
+
+	} else if (dropdown.value === 'studentlogs') {
         exportStudentLogs();
 
     } else if (dropdown.value === 'stafflogs') {
@@ -594,4 +597,25 @@ async function exportMerits() {
     }
 
     exportToCSV(array, 'merits_export.csv');
+}
+
+/**
+ * Export a CSV containing a list of positive merits given by staff
+ */
+async function exportPositiveMerits() {
+    const users = await (
+        await firebase.database().ref('/Logs/PositiveMerits/').once('value')
+    ).val();
+
+    const array = {};
+        
+    for (user in users) {
+        const keys = Object.keys(users[user]);
+    
+        keys.forEach(key => {
+            array[key] = users[user][key];
+        });
+    }
+
+    exportToCSV(array, 'positive_merits_export.csv');
 }
