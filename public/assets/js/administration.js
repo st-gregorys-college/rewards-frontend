@@ -474,9 +474,12 @@ function exportCSV() {
     const dropdown = document.getElementById('exportDropdown');
 
     if (dropdown.value === 'merits') { 
-        exportMerits();
+        exportAllMerits();
 
-    } else if (dropdown.value === 'positivemerits') {
+    } else if (dropdown.value === 'currentmerits') {
+		exportCurrentYearMerits();
+
+	} else if (dropdown.value === 'positivemerits') {
 		exportPositiveMerits();
 
 	} else if (dropdown.value === 'studentlogs') {
@@ -494,7 +497,7 @@ function exportCSV() {
     } else if (dropdown.value === 'archivestudents') {
 		exportArchivedStudents();
 
-	}
+	} 
 }
 
 
@@ -581,7 +584,7 @@ async function exportStudentLogs() {
 /**
  * Export a CSV containing a list of student merits
  */
-async function exportMerits() {
+async function exportAllMerits() {
     const users = await (
         await firebase.database().ref('/Logs/Merits/').once('value')
     ).val();
@@ -617,5 +620,25 @@ async function exportPositiveMerits() {
         });
     }
 
-    exportToCSV(array, 'positive_merits_export.csv');
+	exportToCSV(array, 'positive_merits_export.csv');
+}
+
+async function exportCurrentYearMerits() {
+    const users = await (
+        await firebase.database().ref(`/Logs/Merits/${getYear()}/`).once('value')
+    ).val();
+
+	console.log(users)
+
+    const array = {};
+        
+    for (user in users) {
+        const keys = Object.keys(users[user]);
+    
+        keys.forEach(key => {
+            array[key] = users[user][key];
+        });
+    }
+	
+    exportToCSV(array, 'merits_export.csv');
 }

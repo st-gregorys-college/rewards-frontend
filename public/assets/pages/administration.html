@@ -132,12 +132,13 @@
                                     <!-- Database export -->
                                     <div class="border">
                                         <h6 class="mt-0">Export from Database</h6>
-                                        <p class="card-description">Select data to export from the database. All exports are converted a CSV file. idk what to put here. please change description thanks.</p>
+                                        <p class="card-description">Select data to export from the database. All exports are downloaded as a CSV file.</p>
 
                                         <form class="needs-validation mb-0" action="submit" onsubmit="exportCSV()" novalidate>
                                             <select class="form-select" id="exportDropdown" required>
                                                 <option value="" hidden selected>Select Export Type</option>
-                                                <option value="merits">Student Merits</option>
+                                                <option value="merits">Past Merits</option>
+                                                <option value="currentmerits">Current Merits</option>
                                                 <option value="positivemerits">Positive Merits</option>
                                                 <option value="studentlogs">Student Logs</option>
                                                 <option value="stafflogs">Staff Logs</option>
