@@ -473,14 +473,12 @@ function exportToCSV(data, filename) {
     const array = ['\n'];
 
     // Find the longest header group to use a default
-    let tempLongest = 0;
     let tempHeaders = [];
 
     ids.forEach(id => {
         const keys = Object.keys(data[id]);
 
-        if (keys.length > tempLongest) {
-            tempLongest = keys.length;
+        if (keys.length > tempHeaders.length) {
             tempHeaders = keys;
         }
     });
@@ -499,7 +497,15 @@ function exportToCSV(data, filename) {
             let index = data[id][header];
 
             if (index) {
-                tempValues.push('"' + index + '"');
+
+                // Convert epoch to standard time
+                if (header === 'Time') {
+                    tempValues.push(new Date(index).toString().split('GMT')[0]);
+                } else {
+                    tempValues.push(
+                        '"' + index.toString().replace('\r\n', '') + '"'
+                    );
+                }
             } else {
                 tempValues.push('');
             }
