@@ -24,10 +24,10 @@ The St Greg's Rewards system began development in December 2019. This system rec
 1. Download and Install [NodeJs](https://nodejs.org/en/download/current/)
 2. Make sure serviceAccount.json is in the ```functions``` folder.
 3. Open the Terminal (command prompt) within VS Code and make sure you are in the root of the project folder
-4. Run ``` npm install -g firebase-tools``` to install the Firebase CLI reference tools (if not already installed) 
-5. Run ``` cd functions``` and ``` npm install``` then ```cd..``` to return to the root of project folder
+4. (First time only) Run ``` npm install -g firebase-tools``` to install the Firebase CLI reference tools (if not already installed) 
+5. (First time only) Run ``` cd functions``` and ``` npm install``` then ```cd..``` to return to the root of project folder
 6. Run ``` firebase login``` and login with the credentials linked with the Firebase account
-7. Run ``` firebase init``` and follow the prompts, selecting Hosting and Functions
+7. (First time only) Run ``` firebase init``` and follow the prompts, selecting Hosting and Functions
 8. Run ``` firebase deploy --only hosting ``` OR ``` firebase deploy --only functions``` to deploy code to Firebase
 
 ***NOTE:** When manually deploying to Firebase you must ensure the firebase.json file is in the root directory. This file ensures the API's are pointed to the correct URL. (rewards.stgregs.nsw.edu.au/api/v1/\*\*). This file can can be downloaded [here](https://rewards.stgregs.nsw.edu.au/info/firebase.json).*
