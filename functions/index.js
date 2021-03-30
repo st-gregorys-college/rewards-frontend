@@ -96,7 +96,7 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 
 	if (!sendEmail) return console.log(`Send email is false for student ${snapshot.after.val().StudentNumber}. Exiting function.`); 
 
-	console.log(`Email will be sent for ${snapshot.after.val().StudentNumber}. Name ${snapshot.after.val().Name}.`)
+	console.log(`Email will be sent for ${snapshot.after.val().StudentNumber}. Name ${snapshot.after.val().Student}.`)
 
 	const studentNumber = snapshot.after.val().StudentNumber;
 	const subject = snapshot.after.val().Subject || 'class';
