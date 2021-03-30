@@ -74,16 +74,16 @@ document.getElementById('leave-year-dropdown').innerHTML = `
 
 
 /**
- * 
+ * Displays information about the last time Positive Merits were imported in to the system. Shows in the Import Positive Merits section.
  */
 async function displayLastImport() {
 	const log = await (
 		await firebase.database().ref('/Logs/Imports/').limitToLast(1).once('value')
 	).val();
 
-	const { Staff, Time } = log[Object.keys(log)[0]];
+	const { Staff, Time, LastMeritDate } = log[Object.keys(log)[0]];
 	
-	document.getElementById('last-import-date').innerText = `Last imported by ${formatStaffName(Staff)} - ${new Date(Time).toString().split(' GMT')[0]}`;
+	document.getElementById('last-import-date').innerText = `Last imported by ${formatStaffName(Staff)} - ${new Date(Time).toString().split(' GMT')[0]}. Most recent merit date: ${LastMeritDate}`;
 }
 
 
@@ -401,9 +401,10 @@ async function positiveMeritsImport() {
 		Staff: getUser(),
 		Time: getTime(),
 		Type: "POSITIVEMERITS",
+		LastMeritDate: data[1][2],
 	});
 
-	document.getElementById("last-import-date").innerText = `Last imported by ${formatStaffName(getUser())} - ${new Date(getTime()).toString().split(' GMT')[0]}`;
+	document.getElementById("last-import-date").innerText = `Last imported by ${formatStaffName(getUser())} - ${new Date(getTime()).toString().split(' GMT')[0]}. Most recent merit date - ${data[1][2]}`;
 
 	await createAuditLog('Positive merits imported', 'success');
 
