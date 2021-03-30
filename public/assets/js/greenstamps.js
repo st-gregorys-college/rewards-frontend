@@ -56,14 +56,19 @@ async function loadStudentsList() {
     const list = document.getElementById('students-list');
     
     let index = 0;
+    let index2 = 0
 
     HOMEROOM_STUDENTS = students.sort(sortArrayByKey('LastName', 'asc'));
 
+    
+
+    // Load the majority of the data in first.
     students.forEach(student => {
+
         list.innerHTML += `
         <div class="student-item">
             <div class="student-info">
-                <div class="student-name" id="student${index}" studentnumber="${student.StudentNumber}"><strong>${student.LastName + ' ' + student.FirstName}</strong> (${student.StudentNumber}) - ${student.YearPoints} point(s)</div>
+                <div class="student-name" id="student${index}" studentnumber="${student.StudentNumber}" onclick="loadStudentProfile(this.id)"><strong>${student.LastName + ' ' + student.FirstName}</strong> (${student.StudentNumber})</div>
                 <div class="student-lastreceived"><strong>Last Received: </strong>${student.LastGreenStamp}</div>
             </div>
             <div class="student-points">
@@ -76,11 +81,19 @@ async function loadStudentsList() {
         index++;
     });
 
+    // This needs to run after the structure is there as it is async. Running this in the previous loop will put the HTML out.
+    students.forEach(async student => {
+
+        let greenstamps = await getStudentGreenStamps(student.StudentNumber)
+
+        document.getElementById(`student${index2}`).innerHTML += ` - ${greenstamps} green stamp(s)`
+        index2++;
+    });
+
     list.innerHTML += `
     <button class="btn btn-primary mt-3" onclick="saveGreenStamps()">Save Changes</button>
     <button class="btn btn-secondary mt-3" onclick="redirect('/greenstamps/')">Cancel</button>`;
 }
-
 
 /**
  * 

@@ -113,6 +113,44 @@
             <!-- Content container -->
 
         </div>
+
+        <!-- Student Profile Modal -->
+        <button style="display: none !important" id="profileModalButton" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#profileModal">Launch Modal</button>
+
+        <!-- Profile Modal -->
+        <div class="modal fade" id="profileModal" tabindex="-1" role="dialog" aria-labelledby="profileModalCenterTitle" aria-hidden="true" style="color: black; display: none !important;">
+            <div class="modal-dialog modal-dialog-centered" role="document" style="max-width:1000px">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="profileModalLongTitle"></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div id="profileModal" class="modal-body">
+                        <div id="profile-picture-container">
+                            <img id="profile-picture" src="/assets/img/user.png"></img>
+                        </div>
+
+                        <div id="profile-data"></div>
+
+                        <div id="profileChartContainer">                   
+                            <canvas id="profileChart"></canvas>
+                        </div>
+
+                        <div id="history">
+                            <div class="row">
+                                <div class="col-3 sub-title truncate no-padding">Staff Member</div>
+                                <div class="col-4 sub-title truncate no-padding">Reason</div>
+                                <div class="col-5 sub-title truncate no-padding">Time</div>
+                            </div>
+                            <div id="profile-points-list" class="row">efwee</div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Okay</button>
+                    </div>
+                </div>
+            </div>
+        </div>
         <!-- Page content -->
 
         <!-- Firebase Core SDK -->
@@ -143,5 +181,6 @@
         <script src="/assets/js/helpers.js"></script>
         <script src="/assets/js/methods.js"></script>
         <script src="/assets/js/points.js"></script>
+        <script src="/assets/js/charts.js"></script>
     </body>
 </html>

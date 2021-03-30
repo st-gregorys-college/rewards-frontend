@@ -96,7 +96,7 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 
 	if (!sendEmail) return console.log(`Send email is false for student ${snapshot.after.val().StudentNumber}. Exiting function.`); 
 
-	console.log(`Email will be sent for ${snapshot.after.val().StudentNumber}. Name ${snapshot.after.val().Student}.`)
+	console.log(`Email will be sent to ${snapshot.after.val().StudentNumber}. Name ${snapshot.after.val().Student}.`)
 
 	const studentNumber = snapshot.after.val().StudentNumber;
 	const subject = snapshot.after.val().Subject || 'class';
@@ -111,7 +111,7 @@ exports.positiveMerits = functions.database.ref('Logs/Students/{studentID}/{push
 	if(staff.substring(1,3) == 'mc') receivedBy = `${staff[0].toUpperCase()} ${staff[1].toUpperCase() + staff[2] + staff[3].toUpperCase() + staff.substring(4)}`;
     if(staff == 'mobrien' || staff == 'boflynn') receivedBy = `${staff[0].toUpperCase()} ${staff[1].toUpperCase() + "'" + staff[2].toUpperCase() + staff.substring(3)}`;
     
-	console.log(`Email will be sent to ${studentNumber} for ${subject}.`)
+	console.log(`Email will be sent to ${studentNumber} for ${subject} from ${staff}.`)
 
 	// Create email template
 	const mailOptions = {

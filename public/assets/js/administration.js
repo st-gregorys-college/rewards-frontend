@@ -254,7 +254,7 @@ async function fullStudentImport() {
 	leaveYear.value = null;
 
 	hideLoadingModal.click();
-	showToast('Import Completed Successfully', 'Full student import completed without errors!');
+	showToast('Import Completed Successfully', 'Full student import completed successfully!');
 }
 
 

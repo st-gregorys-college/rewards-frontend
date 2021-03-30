@@ -398,6 +398,29 @@ async function getStudentTotaledPoints(student) {
 
 
 /**
+ * Get a tally of a students Green Stamps for the current year.
+ */
+async function getStudentGreenStamps(student) {
+    const logs = await firebase.database().ref(`/Logs/Students/${student}/`).once('value');
+    const currentYear = (new Date()).getFullYear()
+    let greenStamps = 0
+
+    logs.forEach(log => {
+        const reason = log.val().Reason;
+        const year = (new Date(log.val().Time)).toString().substring(11,15);
+        let points = Math.floor(parseInt(log.val().Points));
+
+        // Sort and total each type of log item
+        if (reason === 'Green Stamp' && year == currentYear) {
+            greenStamps += points;
+        }
+    });
+
+    return greenStamps;
+}
+
+
+/**
  * Returns a list of merits from the specified year from a specified year group
  * and sorts them into actioned and unactioned arrays
  * 
