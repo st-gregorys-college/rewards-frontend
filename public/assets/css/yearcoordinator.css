@@ -7,3 +7,53 @@
     Copyright (c) 2020-2021 Cooper Beltrami and Robert Bisset. All Rights Reserved.
 
 */
+
+.alert {
+    padding: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+
+.alert > span:last-child {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin-left: 8px;
+    float: right;
+}
+
+.alert:hover > span:first-child {
+    color: red !important;
+    text-decoration: line-through !important;
+}
+
+.blue-merit {
+    background-color: #7CB6E1;
+}
+
+.white-merit {
+    background-color: white;
+}
+
+.maroon-merit {
+    background-color: #820024 ;
+}
+
+.border {
+    border: 1px solid lightgrey;
+    border-radius: 4px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.card-body h6 {
+    margin-top: 30px;
+    font-weight: bold;
+    font-size: 17px;
+    color: black;
+}

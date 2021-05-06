@@ -404,6 +404,10 @@ canvas {
   text-align: center;
 }
 
+.footer > a {
+  color: white;
+}
+
 .footer, span {
   padding-top: 10px;
   font-size: 14px;

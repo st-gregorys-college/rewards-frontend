@@ -85,6 +85,10 @@ async function verifyAuthentication() {
     firebase.auth().onAuthStateChanged(async user => {
         const path = pagePath();
 
+        // If username has a hashtag, this indicates a very old login session.
+        // It should be fixed if a reauth is completed.
+        if (user.displayName.includes('#')) return await signOut();
+
         // Refresh user auth claims, more for when a never before authenticated user logs in
         if (!await (await getUserAuth()).length) await firebase.auth().currentUser.getIdToken(true);
 
@@ -96,7 +100,7 @@ async function verifyAuthentication() {
         if (await isStaff()) showElement('staff-link');
         if (await isSystemAdministrator()) showElement('admin-link');
         if (await isStudent()) displayUserPoints();
-        // if (await isYearCoordinator()) showElement('yearcoordinator-link');
+        if (await isYearCoordinator()) showElement('yearcoordinator-link');
 
         // Run for all users
         await displayUserType();
@@ -164,8 +168,8 @@ async function verifyAuthentication() {
                 !await isYearCoordinator()
             ) return unauthorisedAccess(path);
 
-            await getStudentMerits();
-
+            await loadStudentMerits();
+            
             return loadPage();
         }
 

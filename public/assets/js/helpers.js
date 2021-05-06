@@ -424,56 +424,6 @@ async function getStudentGreenStamps(student) {
 
 
 /**
- * Returns a list of merits from the specified year from a specified year group
- * and sorts them into actioned and unactioned arrays
- * 
- * @param {String} currentYear Current calendar year
- * @param {String} yearGroup Year group to query
- * @returns {Object} List of actioned and unactioned merits
- */
-async function getStudentMerits(currentYear, yearGroup) {
-    if (!currentYear) currentYear = getYear();
-
-    const merits = {
-        Actioned: [],
-        Unactioned: [],
-    };
-
-    if (yearGroup) {
-        const yearStudentsTemp = await getStudents('Name', 'asc', yearGroup);
-        const meritStudents = await firebase.database().ref(`/Logs/Merits/${currentYear}/`).once('value');
-
-        const yearStudents = [];
-
-        yearStudentsTemp.forEach(student => { yearStudents.push(student.StudentNumber) });
-
-        const merits = {
-            Actioned: [],
-            Unactioned: [],
-        };
-
-        meritStudents.forEach(student => {
-            if (!yearStudents.includes(student.key)) return;
-
-            student.forEach(merit => {
-                if (merit.val().Actioned) {
-                    merits.Actioned.push(merit.val());
-                } else {
-                    merits.Unactioned.push(merit.val());
-                }
-            });
-        });
-    } else {
-        const students = await firebase.database().ref(`/Logs/Merits/${currentYear}/`).once('value');
-
-        
-    }
-
-    return merits;
-}
-
-
-/**
  * Calculate the percentage of two numbers
  *  
  * @param {Number} total Total
