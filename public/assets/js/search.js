@@ -12,6 +12,7 @@
 let studentList = null;
 
 
+// Gets a list of students when the page loads
 window.addEventListener('load', async () => {
     if (!studentList) return studentList = await getStudents();
 });
@@ -88,6 +89,13 @@ function searchForStudents() {
     }
 }
 
+
+/**
+ * Highlight text within an element
+ * 
+ * @param {String} text Text to highlight
+ * @param {String} id Element Id
+ */
 function highlightText(text, id) {
     const name = document.getElementById(id);
     const textIndex = name.innerHTML.indexOf(text);

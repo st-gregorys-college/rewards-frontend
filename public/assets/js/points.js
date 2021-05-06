@@ -11,6 +11,7 @@
 
 /**
  * Adds a point to a student from the search bar
+ * 
  * @param {String} id ID of the save button element
  */
 async function savePoints(id) {
@@ -56,6 +57,7 @@ async function savePoints(id) {
 
 /**
  * Updates the total of a specified students points by a specified amount
+ * 
  * @param {Number} points Number of point to award the student
  * @param {String} studentID Student number of the student being awarded points
  */
@@ -69,9 +71,10 @@ async function updatePoints(points, studentID) {
 
 
 /**
+ * Create logs in all necessary locations when a student receives a point
  * 
- * @param {String} logData 
- * @param {Boolean} greenStamps 
+ * @param {String} logData The data required for each log object
+ * @param {Boolean} greenStamps Were the points from greenstamps
  */
 async function writeLog(logData, greenStamps) {
     if (greenStamps == false) {

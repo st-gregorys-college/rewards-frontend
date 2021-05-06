@@ -17,6 +17,7 @@ async function checkQR() {
 
     if (!studentID) return;
     
+    // Rick roll student
     if (await isStudent()) return redirect('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
 
     const user = await (

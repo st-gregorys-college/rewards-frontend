@@ -65,6 +65,7 @@ function loadRewardList() {
 
 /**
  * Loads a modal with a description of the reward
+ * 
  * @param {String} key The key for the rewardList array to reference the selected reward
  */
 function loadRewardDescription(key) {
@@ -76,6 +77,7 @@ function loadRewardDescription(key) {
 /**
  * Determines if the user has enough points to redeem the reward, if so, 
  * a modal displays to confirm the reward redemption.
+ * 
  * @param {String} key Identifier key for the reward item in the rewardsList
  */
 async function confirmRedeem(key) {
@@ -111,6 +113,7 @@ async function confirmRedeem(key) {
 
 /**
  * Makes an API request to redeem the reward.
+ * 
  * @param {String} key Identifier key for the reward item in the rewardsList
  */
 async function redeemReward(key) {

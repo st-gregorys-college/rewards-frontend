@@ -27,6 +27,7 @@ function getYear() {
 
 /**
  * Sorts an object via a specified key either ascending or descending
+ * 
  * @param {String} key The key that will be used to sort the array 
  * @param {String} order The order of the sorted array, asc or desc
  */
@@ -49,9 +50,11 @@ function sortArrayByKey(key, order = 'asc') {
     }
 }
 
+
  /**
  * Gets and returns a list of all students and sorts them based
  * on the parameters passed.
+ * 
  * @param {String} key The key used to order the object of students
  * @param {String} order Either ascending or descending order
  * @param {Number} year Year group of students to return
@@ -84,42 +87,58 @@ async function getStudents(key, order, year) {
     return students.sort(sortArrayByKey(key || 'LastName', order || 'asc'));
 }
 
+
 function writeToElement(elementID, text) {
     document.getElementById(elementID).innerHTML = text;
 }
+
 
 function showElement(elementID) {
     document.getElementById(elementID).style = 'display: block !important;';
 }
 
+
 function hideElement(elementID) {
     document.getElementById(elementID).style = 'display: none !important;';
 }
+
 
 function clickElement(elementID) {
     document.getElementById(elementID).click();
 }
 
+
 function setLocalStorageItem(key, value) {
     window.localStorage.setItem(key, value);
 }
+
 
 function removeLocalStorageItem(key) {
     window.localStorage.removeItem(key);
 }
 
+
 function getLocalStorageItem(key) {
     return window.localStorage.getItem(key)
 }
+
 
 function setElementAttribute(elementID, key, value) {
     document.getElementById(elementID).setAttribute(key, value);
 }
 
+
 function getElementAttribute(elementID, key) {
     return document.getElementById(elementID).getAttribute(key);
 }
 
+
+/**
+ * Convert 24 hour time to 12 hour time
+ * 
+ * @param {String} time 24 hour time 
+ * @returns 12 hour time
+ */
 function convertTime(time) {
     time = time.toString().match(/^([01]\d|2[0-3])(:)([0-5]\d)(:[0-5]\d)?$/) || [time];
   
@@ -133,17 +152,29 @@ function convertTime(time) {
     return time.join('');
 }
 
+
+/**
+ * Determines if the current device is a mobile or not
+ * 
+ * @returns Is the device mobile
+ */
 function isMobile() {
     return isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 }
 
+
+/**
+ * Make the first letter of each word in a string uppercase
+ * 
+ * @param {String} str Text 
+ * @returns Text with first letter of each word uppercase
+ */
 function firstCase(str) {
-    var splitStr = str.toLowerCase().split(' ');
-    for (var i = 0; i < splitStr.length; i++) {
-        // You do not need to check if i is larger than splitStr length, as your for does that for you
-        // Assign it back to the array
+    let splitStr = str.toLowerCase().split(' ');
+
+    for (i = 0; i < splitStr.length; i++) {
         splitStr[i] = splitStr[i].charAt(0).toUpperCase() + splitStr[i].substring(1);     
     }
-    // Directly return the joined string
+    
     return splitStr.join(' ');
 }

@@ -184,6 +184,7 @@ async function verifyAuthentication() {
 
 
 // TODO: REFACTOR
+//! This can be removed when a new system is put in place
 function showMicrosoftLogin(showMicrosoft) {
     const loginSwitch = document.getElementsByClassName('center-container');
 

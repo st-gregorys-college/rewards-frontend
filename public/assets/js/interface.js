@@ -210,6 +210,8 @@ async function updateStageChallengeDropdown() {
  * Determines what type of log item was clicked, either a green stamp or student.
  * Loads a profile of the student with their total points, this years points, profile
  * picture and a full history of all their logs
+ * 
+ * @param {String} id Id of the element to attach the student number attribute
  */
 async function loadStudentProfile(id) {
     const studentNumber = document.getElementById(id).getAttribute('studentnumber');
@@ -276,10 +278,12 @@ async function loadStudentProfile(id) {
  * Loads a list of students who were awarded green stamps in a particular entry.
  * Uses the timestamp of the entry to determine which logs are together with the 
  * main log the staff member has
+ * 
+ * @param {String} id Id of the element to get the homeroom code from
  */
-async function displayGreenStampStudents(elementID) {
-    const homeroomCode = document.getElementById(elementID).innerText.split('Homeroom - ')[1];
-    const awardedTime = parseInt(document.getElementById(elementID.substring(0, 15) + 'Time').getAttribute('fulltime'));
+async function displayGreenStampStudents(id) {
+    const homeroomCode = document.getElementById(id).innerText.split('Homeroom - ')[1];
+    const awardedTime = parseInt(document.getElementById(id.substring(0, 15) + 'Time').getAttribute('fulltime'));
 
     const logs = await firebase.database().ref(`/Logs/GreenStamps/${getUser()}/`).orderByChild('Time').equalTo(awardedTime).once('value');
 
@@ -403,6 +407,7 @@ async function loadStudentList() {
 
 /**
  * If the user selects "Other" in the select input, a Other Reason input will show
+ * 
  * @param {String} id ID of the select input for a particular student item
  */
 function showOtherReasonInput(id) {
@@ -465,6 +470,7 @@ function toastHandler() {
 /**
  * Handles the state of the toast. Displays the data in the toast
  * and shows it with an automatic hide delay
+ * 
  * @param {String} head Heading text
  * @param {String} body Body content
  */
@@ -510,6 +516,7 @@ async function populateDashboardGraphs() {
 
 /**
  * Populates the data for the stage challenge graph
+ * 
  * @param {Object} yearGroupTotals Calculated totals of each year groups points
  */
 function populateStageChallengeGraph(yearGroupTotals) {
@@ -543,6 +550,7 @@ function populateStageChallengeGraph(yearGroupTotals) {
 
 /**
  * Populates the data for the year totals graph
+ * 
  * @param {Object} yearGroupTotals Calculated totals of each year groups points      
  */
 function populateYearTotalsGraph(yearGroupTotals) {
@@ -557,6 +565,7 @@ function populateYearTotalsGraph(yearGroupTotals) {
 
 /**
  * Populates the data for the house totals graph
+ * 
  * @param {Object} houseTotals Calculated totals of each sporting houses points
  */
 function populateHouseTotalsGraph(houseTotals) {

@@ -269,7 +269,6 @@ async function getProfilePicture(user) {
  * Gets the point modifiers for each year group
  * 
  * @param {String} yearGroup Specify year group
- * 
  * @return {Number} Point modifier for specified year group
  * @return {Array} Array of point modifiers for each year group
  */
@@ -354,15 +353,20 @@ async function getRequest(path) {
  * Converts the lower case staff username to a formatted version
  * 
  * @param {String} user Username of a staff member
- * 
  * @returns {String} Formatted version of staff username
  */
 function formatStaffName(user) {
+    const special = ['mobrien', 'boflynn'];
 
-    if(user.substring(1,3) == 'mc') return `${user[0].toUpperCase()} ${user[1].toUpperCase() + user[2] + user[3].toUpperCase() + user.substring(4)}`;
-    if(user == 'mobrien' || user == 'boflynn') return `${user[0].toUpperCase()} ${user[1].toUpperCase() + "'" + user[2].toUpperCase() + user.substring(3)}`;
+    if (user.substring(1,3) == 'mc') {
+        return `${user[0].toUpperCase()} ${user[1].toUpperCase() + user[2] + user[3].toUpperCase() + user.substring(4)}`;
+    }
+
+    if (user.includes(special)) {
+        return `${user[0].toUpperCase()} ${user[1].toUpperCase() + "'" + user[2].toUpperCase() + user.substring(3)}`;
+    }
+
     return `${user[0].toUpperCase()} ${user[1].toUpperCase() + user.substring(2)}`;
-    
 }
 
 
@@ -370,12 +374,11 @@ function formatStaffName(user) {
  * Gets all student logs and calculates the total for each category of point type
  * 
  * @param {String} student Students student number
- * 
  * @returns {Object} Grouped total of each category of point type
  */
 async function getStudentTotaledPoints(student) {
     const logs = await firebase.database().ref(`/Logs/Students/${student}/`).once('value');
-    let totals = {GreenStamps: 0, PositiveMerits: 0, RewardPoints: 0, Logs: []};
+    const totals = {GreenStamps: 0, PositiveMerits: 0, RewardPoints: 0, Logs: []};
 
     logs.forEach(log => {
         let reason = log.val().Reason;
@@ -426,7 +429,6 @@ async function getStudentGreenStamps(student) {
  * 
  * @param {String} currentYear Current calendar year
  * @param {String} yearGroup Year group to query
- * 
  * @returns {Object} List of actioned and unactioned merits
  */
 async function getStudentMerits(currentYear, yearGroup) {
@@ -472,9 +474,10 @@ async function getStudentMerits(currentYear, yearGroup) {
 
 
 /**
- * 
- * @param {Number} total 
- * @param {Number} current 
+ * Calculate the percentage of two numbers
+ *  
+ * @param {Number} total Total
+ * @param {Number} current Current number
  */
 function calculatePercentage(total, current) {
     return parseInt(100 - (((total - current) / total) * 100));
@@ -489,7 +492,7 @@ function calculatePercentage(total, current) {
  *      - key
  *      - key 
  * 
- * @param {*} data
+ * @param {String} data JSON data from the database
  */
 function exportToCSV(data, filename) {
     const ids = Object.keys(data);
@@ -548,8 +551,9 @@ function exportToCSV(data, filename) {
 
 /**
  * Downloads a file with specified data, filename and format
- * @param {String} data 
- * @param {String} filename 
+ * 
+ * @param {String} data Text data to be downloaded in file
+ * @param {String} filename Filename including extension
  */
 function downloadFile(data, filename) {
     const blob = new Blob([data]);

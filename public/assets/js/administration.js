@@ -88,17 +88,8 @@ async function displayLastImport() {
 
 
 /**
- * Clears file from input associated with the modal that was loaded
- * @param {String} id 
- */
-function cancelImport(id) {
-	// document.getElementById(id).querySelectorAll('.file-input')[0].value = null;
-	redirect('./');
-}
-
-
-/**
  * Gets the file contents from the input in text form
+ * 
  * @param {HTMLElement} form Form from which the input resides
  * @returns {Object} Unparsed file contents and form which the input resides
  */
@@ -113,6 +104,7 @@ async function getFileData(form) {
 /**
  * Validates that the headers of the imported CSV are
  * matched up with the array of temp headers provided
+ * 
  * @param {Array} headers Headers from the CSV file
  * @param {Array} testHeaders Test headers which wil test headers
  * @param {HTMLElement} form Form from which the file input resides
@@ -147,6 +139,7 @@ function validateHeaders(headers, testHeaders, form) {
 /**
  * Returns and object which contains the default database keys and
  * values to generate a new student
+ * 
  * @param {Object} student Contains the student full name, student number,
  * yeargroup and homeroom
  * @returns {Object} New student template
@@ -326,7 +319,7 @@ async function defaultStudentImport() {
 
 
 /**
- * 
+ * Import positive merits from a CSV file
  */
 async function positiveMeritsImport() {
 	const form = document.getElementById('positive-merits-import-form');
@@ -416,6 +409,12 @@ async function positiveMeritsImport() {
 	showToast('Import Completed Successfully', `${successfulPositiveMerits} / ${data.length - 2} positive merits imported successfully.`);
 }
 
+
+/**
+ * Get the positive merit multiplier
+ * 
+ * @returns Positive merit multiplyer
+ */
 async function getPositiveMeritValue() {
 	return await (
 		await firebase.database().ref('/Items/PositiveMerit/Value').once('value')
@@ -425,6 +424,7 @@ async function getPositiveMeritValue() {
 
 /**
  * Returns a specified number of logs
+ * 
  * @param {Number} num Number of logs to be retrieved
  * @returns {Object} Audit logs
  */
@@ -435,36 +435,25 @@ async function getAuditLogs(num) {
 }
 
 
+/**
+ * Retreives and displays audit logs
+ */
 async function displayAuditLogs() {
 	const logs = await getAuditLogs();
 	const auditLogs = document.getElementById('audit-logs');
 
 	Object.keys(logs).forEach(key => {
+		const { Time, Type, Username, Action, UserID } = logs[key];
+
 		auditLogs.innerHTML = `
-		<div class="log-item" id="${key}">
-			<strong>[ ${new Date(logs[key].Time).toString().split('GMT')[0]} ]</strong> 
-			<span class="log-type type-${logs[key].Type}">${logs[key].Type.toUpperCase()} <span>| ${logs[key].Username[0].toUpperCase() + logs[key].Username.substring(1)} (${logs[key].UserID})</span></span> 
-			${logs[key].Action}</div>
-		` + auditLogs.innerHTML;
+			<div class="log-item" id="${key}">
+				<strong>[ ${new Date(Time).toString().split('GMT')[0]} ]</strong> 
+				<span class="log-type type-${Type}">${Type.toUpperCase()} <span>| ${Username[0].toUpperCase() + Username.substring(1)} (${UserID})</span></span> 
+				${Action}
+			</div>
+			`.trim()
+		+ auditLogs.innerHTML;
 	});
-}
-
-// todo: remove this and add to automatically triggered cloud function
-
-async function syncProfilePictures() {
-	const currentStudents = await firebase.database().ref('/Users/').once('value');
-
-    currentStudents.forEach(student => {
-        const { StudentNumber } = student.val();
-
-        firebase.storage().ref(`/student-profile-pictures/${StudentNumber}.jpg`).getDownloadURL().then(url => {
-			firebase.database().ref(`/Users/${StudentNumber}`).update({
-				ProfileURL: url,
-			});
-		}).catch(err => {
-			console.log('Profile Picture for ', StudentNumber,'does not exist');
-		});
-    });
 }
 
 
@@ -603,6 +592,7 @@ async function exportAllMerits() {
     exportToCSV(array, 'merits_export.csv');
 }
 
+
 /**
  * Export a CSV containing a list of positive merits given by staff
  */
@@ -624,12 +614,14 @@ async function exportPositiveMerits() {
 	exportToCSV(array, 'positive_merits_export.csv');
 }
 
+
+/**
+ * Export student merits for the current year
+ */
 async function exportCurrentYearMerits() {
     const users = await (
         await firebase.database().ref(`/Logs/Merits/${getYear()}/`).once('value')
     ).val();
-
-	console.log(users)
 
     const array = {};
         
@@ -642,4 +634,22 @@ async function exportCurrentYearMerits() {
     }
 	
     exportToCSV(array, 'merits_export.csv');
+}
+
+
+// TODO: Remove this and add to automatically triggered cloud function
+async function syncProfilePictures() {
+	const currentStudents = await firebase.database().ref('/Users/').once('value');
+
+    currentStudents.forEach(student => {
+        const { StudentNumber } = student.val();
+
+        firebase.storage().ref(`/student-profile-pictures/${StudentNumber}.jpg`).getDownloadURL().then(url => {
+			firebase.database().ref(`/Users/${StudentNumber}`).update({
+				ProfileURL: url,
+			});
+		}).catch(err => {
+			console.log('Profile Picture for ', StudentNumber,'does not exist');
+		});
+    });
 }
