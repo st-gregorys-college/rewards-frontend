@@ -62,9 +62,7 @@ const yearDropdown = document.getElementById('year-dropdown');
  * 
  */ 
 async function loadStudentMerits() {
-    // const yearGroup = await (await getUserAuthValue('yearco')).toString();
-    const yearGroup = '9';
-
+    const yearGroup = await (await getUserAuthValue('yearco')).toString();
     const meritsList = await getStudentMerits(currentYear, (yearGroup === 'true') ? null : yearGroup);
 
     meritsList.forEach(merit => {
