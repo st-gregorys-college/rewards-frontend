@@ -362,7 +362,7 @@ function formatStaffName(user) {
         return `${user[0].toUpperCase()} ${user[1].toUpperCase() + user[2] + user[3].toUpperCase() + user.substring(4)}`;
     }
 
-    if (user.includes(special)) {
+    if (special.includes(user)) {
         return `${user[0].toUpperCase()} ${user[1].toUpperCase() + "'" + user[2].toUpperCase() + user.substring(3)}`;
     }
 
