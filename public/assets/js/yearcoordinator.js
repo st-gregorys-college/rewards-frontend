@@ -16,7 +16,6 @@ const actionedMeritsList = document.getElementById('actioned-merits-list');
 // Data
 let currentYear = getYear();
 
-
 // Add options to year dropdown
 const yearDropdown = document.getElementById('year-dropdown');
 
@@ -44,7 +43,7 @@ const yearDropdown = document.getElementById('year-dropdown');
     meritStudents.forEach(student => {
 
         // If yearGroup is not speficied, no filter is applied and all student merits are returned
-        if (!yearStudents.includes(student.key) && yearGroup) return;
+        //if (!yearStudents.includes(student.key) && yearGroup) return;
 
         student.forEach(merit => {
             merits.push({
