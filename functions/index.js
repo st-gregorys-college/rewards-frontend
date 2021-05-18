@@ -332,8 +332,17 @@ api.post('/action/redeem', async (req, res) => {
 		const user = await firebase.auth().getUser(uid);
 		const studentID = user.email.split('@')[0];
 		const points = await (
-			await firebase.database().ref(`/Users/${studentID}`).once('value')
+			await firebase.database().ref(`/Users/${studentID}/Points`).once('value')
 		).val();
+		const yearGroup = await (
+			await firebase.database().ref(`/Users/${studentID}/YearGroup`).once('value')
+		).val();
+
+		// Check if the reward points are for a dynamic item like the cap and change the points value.
+		if (reward == 'st-gregs-cap') {
+			price = await firebase.database().ref(`/Items/RewardsPriceList/Caps/${"Year" + yearGroup}`).once('value')
+			rewardsList[reward] = price.val()
+		}
 
 		// Make sure the user has enough points to redeem
 		if (points < rewardsList[reward]) {
@@ -351,8 +360,19 @@ api.post('/action/redeem', async (req, res) => {
 			Name: user.displayName,
 			Reward: reward,
 			Actioned: false,
-			StudentNumber: studentID
+			StudentNumber: studentID,
+			YearGroup: yearGroup
 		});
+
+		//Decrement available caps if that was chosen.
+
+		if (reward == 'st-gregs-cap') {
+			await firebase.database().ref(`/Items/AvailableCaps/`).update({
+				["Year" + yearGroup]: firebase.database.ServerValue.increment(-1)
+			});
+		}
+
+		//! END TODO
 
 		const mailOptions = {
 			from: `St Greg\'s Rewards <${EMAIL_ADDRESS}>`,

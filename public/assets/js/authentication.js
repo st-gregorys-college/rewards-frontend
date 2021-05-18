@@ -138,7 +138,10 @@ async function verifyAuthentication() {
         if (path === 'rewards') {
             loadRewardList();
 
-            if (await isStudent()) loadRedeemRewardButtons();
+            if (await isStudent()) { 
+                loadRedeemRewardButtons(); 
+                changeRewardsListPerYearGroup(); 
+            }
 
             return loadPage();
         }

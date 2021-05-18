@@ -16,7 +16,7 @@
  * [1] Description
  * [2] Price
  */
-const rewardList = {
+var rewardList = {
     "vip-gold-card": ['VIP Gold Card', 'Front of the line at the canteen and when boarding the bus. Valid for 12 months.', 1000],
     "$5-canteen-voucher": ['$5 Canteen Voucher', 'A voucher of credit to spend at the College canteen of the value of $5.', 75],
     "st-gregs-logo-sticker": ['St Greg\'s Logo Sticker', 'A5 size College crest logo sticker', 50],
@@ -33,9 +33,25 @@ const rewardList = {
     "st-gregs-shaving-kit": ['St Greg\'s Shaving Kit', 'Small compact St Greg’s shaving kit with shaving cream, saving brush and balm.', 1000],
     "gaming-mouse": ['Gaming Mouse', 'Portable gaming mouse with the St Greg’s logo.', 1750],
     "$50-event-cinema-tickets": ['$50 Event Cinema Tickets', '$50 Event Cinema Tickets', 2000],
-    "$50-jb-hifi-gift-card": ['$50 JBHIFI Gift Card', '$50 JB HiFi Gift Card', 2000],
+    "$50-jb-hifi-gift-card": ['$50 JB HI-FI Gift Card', '$50 JB HiFi Gift Card', 2000],
+    "st-gregs-cap": ['St Greg\'s Cap', 'A cap with the College colours and the St Greg\'s crest.', 500]
 };
 
+async function changeRewardsListPerYearGroup() {
+        const student = await firebase.database().ref(`/Users/${getUser()}/`).once('value');
+        const yearGroup = "Year" + student.val().YearGroup;
+
+        // St Greg's Cap
+        const price = await firebase.database().ref(`/Items/RewardsPriceLists/Caps/${yearGroup}`).once('value');
+        const capsAvailable = await firebase.database().ref(`/Items/AvailableCaps/${yearGroup}`).once('value');
+
+        rewardList['st-gregs-cap'][2] = price.val()
+
+        if (capsAvailable.val() == 0) {
+            document.getElementById('St Greg\'s Cap').classList.toggle('hidden')
+        }
+        
+}
 
 /**
  * Loads a list of rewards on the page from the rewardList array.
@@ -55,7 +71,7 @@ function loadRewardList() {
                         <button type="button" class="info-button" onclick="loadRewardDescription('${key}')" data-bs-toggle="modal" data-bs-target="#rewardDescriptionModal">?</button>
                     </h5>
                     <p class="card-text">${reward[2]} points</p>
-                    <button type="button" class="btn btn-sm btn-primary btn-redeem hidden" onclick="confirmRedeem('${key}')">Redeem</button>
+                    <button type="button" id="${reward[0]}" class="btn btn-sm btn-primary btn-redeem hidden" onclick="confirmRedeem('${key}')">Redeem</button>
                 </div>
             </div>
         </div>` + container.innerHTML;
