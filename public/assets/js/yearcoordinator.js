@@ -71,7 +71,7 @@ async function loadStudentMerits() {
 
         (Actioned ? actionedMeritsList : unactionedMeritsList).innerHTML += `
             <div class="alert alert-${Actioned ? 'success' : 'primary'}" id="${MeritID}" onclick="${Actioned ? `unactionMerit('${MeritID}', '${StudentNumber}')` : `actionMerit('${MeritID}', '${StudentNumber}')`}">
-                <span>${Name} (${StudentNumber}) ${(yearGroup === 'true') ? `- Year ${Year}` : ''}</span>
+                <span>${Name} (${StudentNumber}) ${(yearGroup === 'all') ? `- Year ${Year}` : ''}</span>
                 <span class="${Merit}-merit"></span>
             </div>
         `.trim();
