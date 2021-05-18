@@ -17,6 +17,7 @@
  * [2] Price
  */
 var rewardList = {
+    "st-gregs-cap": ['St Greg\'s Cap', 'A cap with the College colours and the St Greg\'s crest. Limited amounts available!', 500],
     "vip-gold-card": ['VIP Gold Card', 'Front of the line at the canteen and when boarding the bus. Valid for 12 months.', 1000],
     "$5-canteen-voucher": ['$5 Canteen Voucher', 'A voucher of credit to spend at the College canteen of the value of $5.', 75],
     "st-gregs-logo-sticker": ['St Greg\'s Logo Sticker', 'A5 size College crest logo sticker', 50],
@@ -33,8 +34,7 @@ var rewardList = {
     "st-gregs-shaving-kit": ['St Greg\'s Shaving Kit', 'Small compact St Greg’s shaving kit with shaving cream, saving brush and balm.', 1000],
     "gaming-mouse": ['Gaming Mouse', 'Portable gaming mouse with the St Greg’s logo.', 1750],
     "$50-event-cinema-tickets": ['$50 Event Cinema Tickets', '$50 Event Cinema Tickets', 2000],
-    "$50-jb-hifi-gift-card": ['$50 JB HI-FI Gift Card', '$50 JB HiFi Gift Card', 2000],
-    "st-gregs-cap": ['St Greg\'s Cap', 'A cap with the College colours and the St Greg\'s crest.', 500]
+    "$50-jb-hifi-gift-card": ['$50 JB HI-FI Gift Card', '$50 JB HiFi Gift Card', 2000]
 };
 
 async function changeRewardsListPerYearGroup() {
@@ -62,7 +62,7 @@ function loadRewardList() {
     Object.keys(rewardList).forEach(key => {
         const reward = rewardList[key];
 
-        container.innerHTML = `
+        container.innerHTML += `
         <div class="col-sm-3">
             <div class="card">
                 <div class="card-body">
@@ -74,8 +74,12 @@ function loadRewardList() {
                     <button type="button" id="${reward[0]}" class="btn btn-sm btn-primary btn-redeem hidden" onclick="confirmRedeem('${key}')">Redeem</button>
                 </div>
             </div>
-        </div>` + container.innerHTML;
+        </div>`;
     });
+
+
+
+
 }
 
 
@@ -87,6 +91,10 @@ function loadRewardList() {
 function loadRewardDescription(key) {
     document.getElementById('rewardDescriptionTitle').innerText = rewardList[key][0];
     document.getElementById('rewardDescriptionBody').innerText = rewardList[key][1];
+
+    if (key == 'st-gregs-cap'){
+        document.getElementById('rewardDescriptionBody').innerHTML += "<div style='text-align: center; padding: 20px'><img src='/assets/img/cap.png' alt='St Gregs Cap' width='50%'></div>"
+    }
 }
 
 

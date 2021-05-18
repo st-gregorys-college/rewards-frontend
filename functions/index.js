@@ -365,14 +365,11 @@ api.post('/action/redeem', async (req, res) => {
 		});
 
 		//Decrement available caps if that was chosen.
-
 		if (reward == 'st-gregs-cap') {
 			await firebase.database().ref(`/Items/AvailableCaps/`).update({
 				["Year" + yearGroup]: firebase.database.ServerValue.increment(-1)
 			});
 		}
-
-		//! END TODO
 
 		const mailOptions = {
 			from: `St Greg\'s Rewards <${EMAIL_ADDRESS}>`,
