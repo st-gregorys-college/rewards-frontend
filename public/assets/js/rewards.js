@@ -20,11 +20,11 @@ var rewardList = {
     "st-gregs-cap": ['St Greg\'s Cap', 'A cap with the College colours and the St Greg\'s crest. Limited amounts available!', 500],
     "vip-gold-card": ['VIP Gold Card', 'Front of the line at the canteen and when boarding the bus. Valid for 12 months.', 1000],
     "$5-canteen-voucher": ['$5 Canteen Voucher', 'A voucher of credit to spend at the College canteen of the value of $5.', 75],
-    "st-gregs-logo-sticker": ['St Greg\'s Logo Sticker', 'A5 size College crest logo sticker', 50],
-    "canteen-line-pass-1-week": ['Canteen Line Pass - 1 Week', '1 week express entry to the College canteen', 60],
+    "st-gregs-logo-sticker": ['St Greg\'s Logo Sticker', 'A5 size College crest logo sticker.', 50],
+    "canteen-line-pass-1-week": ['Canteen Line Pass - 1 Week', '1 week express entry to the College canteen.', 60],
     "menu-log-lunch": ['Menu Log Lunch', '$10 credit lunch delivery of your choice, hot, ready and waiting for you at lunch!!', 200],
-    "$2-printing-credits": ['$2 Printing Credits', 'Print credit added to your account of $2 to use when photocopying or printing at school', 40],
-    "200-house-points": ['200 House Points', 'To be added to the total of your House or Year Group', 200],
+    "$2-printing-credits": ['$2 Printing Credits', 'Print credit added to your account of $2 to use when photocopying or printing at school.', 40],
+    "200-house-points": ['200 House Points', 'To be added to the total of your House or Year Group.', 200],
     "st-gregs-stationary": ['St Greg\'s Stationary', 'A combination of pens, pencils, ruler and USB all presented in a St Greg\'s case', 75],
     "st-gregs-vintage-college-pin": ['St Greg\'s Vintage College Pin', 'Choose from a variety of College vintage blazer pins from the 70’s, 80’s and 90’s!', 500],
     "st-gregs-water-bottle": ['St Greg\'s Water Bottle', 'Sports water bottle with College logo.', 175],
@@ -33,8 +33,8 @@ var rewardList = {
     "st-gregs-sports-equipment": ['St Greg\'s Sports Equipment', 'Choose from a variety of sports equipment including, soccer, rugby and basketballs with the College logo in them.', 1000],
     "st-gregs-shaving-kit": ['St Greg\'s Shaving Kit', 'Small compact St Greg’s shaving kit with shaving cream, saving brush and balm.', 1000],
     "gaming-mouse": ['Gaming Mouse', 'Portable gaming mouse with the St Greg’s logo.', 1750],
-    "$50-event-cinema-tickets": ['$50 Event Cinema Tickets', '$50 Event Cinema Tickets', 2000],
-    "$50-jb-hifi-gift-card": ['$50 JB HI-FI Gift Card', '$50 JB HiFi Gift Card', 2000]
+    "$50-event-cinema-tickets": ['$50 Event Cinema Gift Card', '$50 Event Cinema Gift Card.', 2000],
+    "$50-jb-hifi-gift-card": ['$50 JB HI-FI Gift Card', '$50 JB HiFi Gift Card.', 2000]
 };
 
 async function changeRewardsListPerYearGroup() {
