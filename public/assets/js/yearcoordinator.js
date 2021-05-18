@@ -75,8 +75,6 @@ async function loadStudentMerits() {
                 <span class="${Merit}-merit"></span>
             </div>
         `.trim();
-
-        console.log(Actioned);
     });
 }
 
@@ -109,17 +107,19 @@ function actionMerit(merit_id, student_number) {
  * @param {String} merit_id Merit Id 
  */
 function unactionMerit(merit_id, student_number) {
-    const meritDom = document.getElementById(merit_id);
+    //! Commented out as actioning and then unactioning a merit causes the next refresh of the page to hang.
 
-    actionedMeritsList.removeChild(meritDom);
-    unactionedMeritsList.appendChild(meritDom);
+    // const meritDom = document.getElementById(merit_id);
 
-    meritDom.classList.remove('alert-success');
-    meritDom.classList.add('alert-primary');
+    // actionedMeritsList.removeChild(meritDom);
+    // unactionedMeritsList.appendChild(meritDom);
 
-    meritDom.setAttribute('onclick', `actionMerit('${merit_id}')`);
+    // meritDom.classList.remove('alert-success');
+    // meritDom.classList.add('alert-primary');
 
-    firebase.database().ref(`/Logs/Merits/${currentYear}/${student_number}/${merit_id}`).update({
-        Actioned: false
-    });
+    // meritDom.setAttribute('onclick', `actionMerit('${merit_id}')`);
+
+    // firebase.database().ref(`/Logs/Merits/${currentYear}/${student_number}/${merit_id}`).update({
+    //     Actioned: false
+    // });
 }

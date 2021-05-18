@@ -361,7 +361,8 @@ api.post('/action/redeem', async (req, res) => {
 			Reward: reward,
 			Actioned: false,
 			StudentNumber: studentID,
-			YearGroup: yearGroup
+			YearGroup: yearGroup,
+			Price: rewardsList[reward]
 		});
 
 		//Decrement available caps if that was chosen.
