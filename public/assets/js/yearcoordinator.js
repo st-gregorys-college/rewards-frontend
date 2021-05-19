@@ -32,11 +32,10 @@ const yearDropdown = document.getElementById('year-dropdown');
  */
  async function getStudentMerits(yearGroup) {
     const merits = [];
-    
     const meritStudents = await firebase.database().ref(`/Logs/Merits/${getYear()}/`).once('value');
 
     meritStudents.forEach(student => {
-        if (yearGroup) return; // Return students of a specified year group
+        if (yearGroup != student.Year) return;
 
         student.forEach(merit => {
             merits.push({
@@ -56,8 +55,6 @@ const yearDropdown = document.getElementById('year-dropdown');
 async function loadStudentMerits() {
     const yearGroup = await (await getUserAuthValue('yearco')).toString();
     const meritsList = await getStudentMerits(yearGroup === 'true' ? null : yearGroup);
-
-    console.log(meritsList);
 
     meritsList.sort(sortArrayByKey('Name','asc'));
 
