@@ -306,7 +306,8 @@ async function validAuth(uid) {
 
 async function returnError(res, error) {
 	console.error(error || 'An Unexpected Error Occurred');
-	res.status(200).send('ERROR:' + error || 'ERROR:' + 'An Unexpected Error Occurred');
+	
+	res.status(400).json(error);
 }
 
 
@@ -520,5 +521,44 @@ api.post('/user/set/sysadmin', async (req, res) => {
     } catch (error) {
 		console.error(error);
         res.status(400).send('Error');
+    }
+});
+
+
+api.get('/users/delete/archived', async (req, res) => {
+    try {
+		const userID = req.query.uid;
+
+		if (!userID) return returnError(res, 'Missing Parameters');
+
+		const { customClaims: { sysadmin:isSystemAdministrator } } = await firebase.auth().getUser(userID);
+
+		if (!isSystemAdministrator) return returnError(res, 'User must be a system administrator');
+
+		const userList = await (await firebase.auth().listUsers()).users;
+		const studentList = Object.keys(await (await firebase.database().ref('/Users/').once('value')).val());
+
+		const deleteUids = [];
+
+		userList.forEach(user => {
+			const { email, customClaims, uid } = user;
+
+			const StudentNumber = email.split('@')[0];
+
+			// User has no custom claims. Delete user account to fix issue
+			if (!customClaims) return deleteUids.push(uid);
+
+			const isStudent = Object.keys(customClaims).includes('student');
+
+			// Check if the student is in the database. If they aren't, they are most likely archived
+			if (isStudent && !studentList.includes(StudentNumber)) deleteUids.push(uid);
+		});
+
+		// Delete students who are not present in the database
+		await firebase.auth().deleteUsers(deleteUids);
+
+		res.status(200).json(`Sucessfully deleted ${deleteUids.length} user(s).`);
+    } catch (error) {
+        res.status(400).json(error.message);
     }
 });
