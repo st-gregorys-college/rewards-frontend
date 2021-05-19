@@ -445,8 +445,6 @@ async function displayAuditLogs() {
 	Object.keys(logs).forEach(key => {
 		const { Time, Type, Username, Action, UserID } = logs[key];
 
-		if (Username.split(' ').length > 2) return;
-
 		auditLogs.innerHTML = `
 			<div class="log-item" id="${key}">
 				<strong>[ ${new Date(Time).toString().split('GMT')[0]} ]</strong> 
