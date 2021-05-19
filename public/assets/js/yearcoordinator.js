@@ -36,12 +36,21 @@ const yearDropdown = document.getElementById('year-dropdown');
     const meritStudents = await firebase.database().ref(`/Logs/Merits/${getYear()}/`).once('value');
 
     meritStudents.forEach(student => {
+<<<<<<< Updated upstream
         if (yearGroup) return; // Return students of a specified year group
+=======
+        if (!(yearGroup == 'all' || yearGroup == 'true' || student.Year == yearGroup)) return;
+
+        // const firstname = student.Username.split())
+        // const lastname = 
+>>>>>>> Stashed changes
 
         student.forEach(merit => {
             merits.push({
                 ...merit.val(),
-                MeritID: merit.key
+                MeritID: merit.key,
+                // FirstName: lastname,
+                // LastName: firstname
             });
         });
     });
@@ -51,11 +60,11 @@ const yearDropdown = document.getElementById('year-dropdown');
 
 
 /**
- * 
+ * Load the merits in to the interface
  */ 
 async function loadStudentMerits() {
     const yearGroup = await (await getUserAuthValue('yearco')).toString();
-    const meritsList = await getStudentMerits(yearGroup === 'true' ? null : yearGroup);
+    const meritsList = await getStudentMerits(yearGroup);
 
     console.log(meritsList);
 
