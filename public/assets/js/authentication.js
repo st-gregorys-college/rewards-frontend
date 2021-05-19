@@ -140,7 +140,7 @@ async function verifyAuthentication() {
 
             if (await isStudent()) { 
                 loadRedeemRewardButtons(); 
-                changeRewardsListPerYearGroup(); 
+                await changeRewardsListPerYearGroup(); 
             }
 
             return loadPage();

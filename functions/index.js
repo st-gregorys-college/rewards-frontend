@@ -323,11 +323,17 @@ api.post('/action/redeem', async (req, res) => {
 		if (!await isStudent(uid)) return returnError(res, 'Student only request');
 
 		const rewardsList = require('./rewards.json');
-
+		const user = await firebase.auth().getUser(uid);
+		const studentID = user.email.split('@')[0];
+		
+		const { YearGroup, Points } = await (
+			await firebase.database().ref(`/Users/${studentID}/`).once('value')
+		).val();
+		
 		// Check if the reward points are for a dynamic item like the cap and change the points value.
 		if (reward == 'st-gregs-cap') {
-			const price = await firebase.database().ref(`/Items/RewardsPriceList/Caps/${"Year" + yearGroup}`).once('value')
-			rewardsList[reward] = price.val()
+			const price = await firebase.database().ref(`/Items/RewardsPriceList/Caps/Year${YearGroup}`).once('value');
+			rewardsList[reward] = price.val();
 		}
 
 		// Ensure the reward exists and was not modified
@@ -335,14 +341,8 @@ api.post('/action/redeem', async (req, res) => {
 			return returnError(res, 'Reward name was modified');
 		}
 
-		const user = await firebase.auth().getUser(uid);
-		const studentID = user.email.split('@')[0];
-		const student = await (
-			await firebase.database().ref(`/Users/${studentID}/`).once('value')
-		).val();
-
 		// Make sure the user has enough points to redeem
-		if (student.Points < rewardsList[reward]) {
+		if (Points < rewardsList[reward]) {
 			return returnError(res, 'Insufficient points');
 		}
 
@@ -358,14 +358,14 @@ api.post('/action/redeem', async (req, res) => {
 			Reward: reward,
 			Actioned: false,
 			StudentNumber: studentID,
-			YearGroup: student.YearGroup,
+			YearGroup: YearGroup,
 			Price: rewardsList[reward]
 		});
 
 		//Decrement available caps if that was chosen.
 		if (reward == 'st-gregs-cap') {
 			await firebase.database().ref(`/Items/AvailableCaps/`).update({
-				["Year" + student.YearGroup]: firebase.database.ServerValue.increment(-1)
+				["Year" + YearGroup]: firebase.database.ServerValue.increment(-1)
 			});
 		}
 

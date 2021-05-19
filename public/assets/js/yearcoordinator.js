@@ -30,20 +30,13 @@ const yearDropdown = document.getElementById('year-dropdown');
  * @param {String} yearGroup Year group to query
  * @returns {Object} List of actioned and unactioned merits
  */
- async function getStudentMerits(currentYear, yearGroup) {
+ async function getStudentMerits(yearGroup) {
     const merits = [];
-
-    const yearStudentsTemp = await getStudents('LastName', 'asc', yearGroup);
-    const meritStudents = await firebase.database().ref(`/Logs/Merits/${currentYear}/`).once('value');
-
-    const yearStudents = [];
-
-    yearStudentsTemp.forEach(student => { yearStudents.push(student.StudentNumber) });
+    
+    const meritStudents = await firebase.database().ref(`/Logs/Merits/${getYear()}/`).once('value');
 
     meritStudents.forEach(student => {
-
-        // If yearGroup is not speficied, no filter is applied and all student merits are returned
-        if (!yearStudents.includes(student.key) && yearGroup) return;
+        if (yearGroup) return; // Return students of a specified year group
 
         student.forEach(merit => {
             merits.push({
@@ -62,15 +55,14 @@ const yearDropdown = document.getElementById('year-dropdown');
  */ 
 async function loadStudentMerits() {
     const yearGroup = await (await getUserAuthValue('yearco')).toString();
-    const meritsList = await getStudentMerits(currentYear, (yearGroup === 'true') ? null : yearGroup);
+    const meritsList = await getStudentMerits(yearGroup === 'true' ? null : yearGroup);
 
-    console.log(meritsList)
+    console.log(meritsList);
+
     meritsList.sort(sortArrayByKey('Name','asc'));
 
     meritsList.forEach(merit => {
-        
         const { Merit:tempMerit, Name, StudentNumber, Year, MeritID, Actioned } = merit;
-
         const Merit = tempMerit.split(' ')[0].toLowerCase();
 
         (Actioned ? actionedMeritsList : unactionedMeritsList).innerHTML += `
