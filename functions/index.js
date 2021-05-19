@@ -324,6 +324,12 @@ api.post('/action/redeem', async (req, res) => {
 
 		const rewardsList = require('./rewards.json');
 
+		// Check if the reward points are for a dynamic item like the cap and change the points value.
+		if (reward == 'st-gregs-cap') {
+			const price = await firebase.database().ref(`/Items/RewardsPriceList/Caps/${"Year" + yearGroup}`).once('value')
+			rewardsList[reward] = price.val()
+		}
+
 		// Ensure the reward exists and was not modified
 		if (!rewardsList[reward]) {
 			return returnError(res, 'Reward name was modified');
@@ -331,21 +337,12 @@ api.post('/action/redeem', async (req, res) => {
 
 		const user = await firebase.auth().getUser(uid);
 		const studentID = user.email.split('@')[0];
-		const points = await (
-			await firebase.database().ref(`/Users/${studentID}/Points`).once('value')
+		const student = await (
+			await firebase.database().ref(`/Users/${studentID}/`).once('value')
 		).val();
-		const yearGroup = await (
-			await firebase.database().ref(`/Users/${studentID}/YearGroup`).once('value')
-		).val();
-
-		// Check if the reward points are for a dynamic item like the cap and change the points value.
-		if (reward == 'st-gregs-cap') {
-			price = await firebase.database().ref(`/Items/RewardsPriceList/Caps/${"Year" + yearGroup}`).once('value')
-			rewardsList[reward] = price.val()
-		}
 
 		// Make sure the user has enough points to redeem
-		if (points < rewardsList[reward]) {
+		if (student.Points < rewardsList[reward]) {
 			return returnError(res, 'Insufficient points');
 		}
 
@@ -361,14 +358,14 @@ api.post('/action/redeem', async (req, res) => {
 			Reward: reward,
 			Actioned: false,
 			StudentNumber: studentID,
-			YearGroup: yearGroup,
+			YearGroup: student.YearGroup,
 			Price: rewardsList[reward]
 		});
 
 		//Decrement available caps if that was chosen.
 		if (reward == 'st-gregs-cap') {
 			await firebase.database().ref(`/Items/AvailableCaps/`).update({
-				["Year" + yearGroup]: firebase.database.ServerValue.increment(-1)
+				["Year" + student.YearGroup]: firebase.database.ServerValue.increment(-1)
 			});
 		}
 

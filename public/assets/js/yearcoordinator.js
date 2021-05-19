@@ -33,7 +33,7 @@ const yearDropdown = document.getElementById('year-dropdown');
  async function getStudentMerits(currentYear, yearGroup) {
     const merits = [];
 
-    const yearStudentsTemp = await getStudents('Name', 'asc', yearGroup);
+    const yearStudentsTemp = await getStudents('LastName', 'asc', yearGroup);
     const meritStudents = await firebase.database().ref(`/Logs/Merits/${currentYear}/`).once('value');
 
     const yearStudents = [];
@@ -43,7 +43,7 @@ const yearDropdown = document.getElementById('year-dropdown');
     meritStudents.forEach(student => {
 
         // If yearGroup is not speficied, no filter is applied and all student merits are returned
-        //if (!yearStudents.includes(student.key) && yearGroup) return;
+        if (!yearStudents.includes(student.key) && yearGroup) return;
 
         student.forEach(merit => {
             merits.push({
@@ -64,7 +64,11 @@ async function loadStudentMerits() {
     const yearGroup = await (await getUserAuthValue('yearco')).toString();
     const meritsList = await getStudentMerits(currentYear, (yearGroup === 'true') ? null : yearGroup);
 
+    console.log(meritsList)
+    meritsList.sort(sortArrayByKey('Name','asc'));
+
     meritsList.forEach(merit => {
+        
         const { Merit:tempMerit, Name, StudentNumber, Year, MeritID, Actioned } = merit;
 
         const Merit = tempMerit.split(' ')[0].toLowerCase();
