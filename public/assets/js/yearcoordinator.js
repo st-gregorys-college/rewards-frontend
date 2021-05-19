@@ -35,12 +35,17 @@ const yearDropdown = document.getElementById('year-dropdown');
     const meritStudents = await firebase.database().ref(`/Logs/Merits/${getYear()}/`).once('value');
 
     meritStudents.forEach(student => {
-        if (yearGroup != student.Year) return;
+        if (!(yearGroup == 'all' || yearGroup == 'true' || student.Year == yearGroup)) return;
+
+        // const firstname = student.Username.split())
+        // const lastname = 
 
         student.forEach(merit => {
             merits.push({
                 ...merit.val(),
-                MeritID: merit.key
+                MeritID: merit.key,
+                // FirstName: lastname,
+                // LastName: firstname
             });
         });
     });
@@ -50,11 +55,11 @@ const yearDropdown = document.getElementById('year-dropdown');
 
 
 /**
- * 
+ * Load the merits in to the interface
  */ 
 async function loadStudentMerits() {
     const yearGroup = await (await getUserAuthValue('yearco')).toString();
-    const meritsList = await getStudentMerits(yearGroup === 'true' ? null : yearGroup);
+    const meritsList = await getStudentMerits(yearGroup);
 
     meritsList.sort(sortArrayByKey('Name','asc'));
 
