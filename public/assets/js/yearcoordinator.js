@@ -36,14 +36,10 @@ const yearDropdown = document.getElementById('year-dropdown');
     const meritStudents = await firebase.database().ref(`/Logs/Merits/${getYear()}/`).once('value');
 
     meritStudents.forEach(student => {
-<<<<<<< Updated upstream
-        if (yearGroup) return; // Return students of a specified year group
-=======
         if (!(yearGroup == 'all' || yearGroup == 'true' || student.Year == yearGroup)) return;
 
         // const firstname = student.Username.split())
         // const lastname = 
->>>>>>> Stashed changes
 
         student.forEach(merit => {
             merits.push({
