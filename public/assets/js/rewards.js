@@ -17,7 +17,7 @@
  * [2] Price
  */
 var rewardList = {
-    "st-gregs-cap": ['St Greg\'s Cap', 'A cap with the College colours and the St Greg\'s crest. Limited amounts available!', 200],
+    "st-gregs-cap": ['St Greg\'s Cap', 'A cap with the College colours and the St Greg\'s crest. Limited amounts available!', 250],
     "vip-gold-card": ['VIP Gold Card', 'Front of the line at the canteen and when boarding the bus. Valid for 12 months.', 1000],
     "$5-canteen-voucher": ['$5 Canteen Voucher', 'A voucher of credit to spend at the College canteen of the value of $5.', 75],
     "st-gregs-logo-sticker": ['St Greg\'s Logo Sticker', 'A5 size College crest logo sticker.', 50],
