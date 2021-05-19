@@ -329,12 +329,16 @@ api.post('/action/redeem', async (req, res) => {
 		const { YearGroup, Points } = await (
 			await firebase.database().ref(`/Users/${studentID}/`).once('value')
 		).val();
+
+		console.log('BEFORE: ', YearGroup, Points);
 		
 		// Check if the reward points are for a dynamic item like the cap and change the points value.
 		if (reward == 'st-gregs-cap') {
-			const price = await firebase.database().ref(`/Items/RewardsPriceList/Caps/Year${YearGroup}`).once('value');
+			const price = await firebase.database().ref(`/Items/RewardsPriceLists/Caps/Year${YearGroup}`).once('value');
+			console.log("Price = " + price.val())
 			rewardsList[reward] = price.val();
 		}
+		console.log('AFTER: ', rewardsList);
 
 		// Ensure the reward exists and was not modified
 		if (!rewardsList[reward]) {
