@@ -31,24 +31,32 @@ const yearDropdown = document.getElementById('year-dropdown');
  * @returns {Object} List of actioned and unactioned merits
  */
  async function getStudentMerits(yearGroup) {
-    const merits = [];
+    const years = { Year7: [], Year8: [], Year9: [], Year10: [], Year11: [], Year12: [] };
     const meritStudents = await firebase.database().ref(`/Logs/Merits/${getYear()}/`).once('value');
 
     meritStudents.forEach(student => {
-        if (!(yearGroup == 'all' || yearGroup == 'true' || student.Year == yearGroup)) return;
+        const { Year } = student.val();
 
-        // const firstname = student.Username.split())
-        // const lastname = 
+        if (!(yearGroup == 'all' || yearGroup == 'true' || yearGroup == Year)) return;
 
         student.forEach(merit => {
-            merits.push({
+            const { Name, Year } = merit.val();
+
+            years['Year' + Year].push({
                 ...merit.val(),
                 MeritID: merit.key,
-                // FirstName: lastname,
-                // LastName: firstname
+                FirstName: Name.split(' ')[0],
+                LastName: Name.substring(Name.indexOf(' ') + 1)
             });
         });
     });
+
+    const merits = [];
+
+    for (i = 7; i <= 12; i++) {
+        years['Year' + i].sort(sortArrayByKey('LastName', 'asc'));
+        years['Year' + i].forEach(merit => merits.push(merit));
+    }
 
     return merits;
 }
@@ -61,15 +69,13 @@ async function loadStudentMerits() {
     const yearGroup = await (await getUserAuthValue('yearco')).toString();
     const meritsList = await getStudentMerits(yearGroup);
 
-    meritsList.sort(sortArrayByKey('Name','asc'));
-
     meritsList.forEach(merit => {
         const { Merit:tempMerit, Name, StudentNumber, Year, MeritID, Actioned } = merit;
         const Merit = tempMerit.split(' ')[0].toLowerCase();
 
         (Actioned ? actionedMeritsList : unactionedMeritsList).innerHTML += `
             <div class="alert alert-${Actioned ? 'success' : 'primary'}" id="${MeritID}" onclick="${Actioned ? `unactionMerit('${MeritID}', '${StudentNumber}')` : `actionMerit('${MeritID}', '${StudentNumber}')`}">
-                <span>${Name} (${StudentNumber}) ${(yearGroup === 'all') ? `- Year ${Year}` : ''}</span>
+                <span>${Name} (${StudentNumber}) ${(yearGroup === 'all' || yearGroup === 'true') ? `- Year ${Year}` : ''}</span>
                 <span class="${Merit}-merit"></span>
             </div>
         `.trim();
