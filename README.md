@@ -1,5 +1,5 @@
 # St Greg's Rewards Dashboard
-The St Greg's Rewards system began development in December 2019. This system record student achievements within the school environment, such as community service, green stamps or positive merits etc. This system will replace existing software and procedures to provide a new interface for awarding points to students and for students to redeem points in exchange for a reward.
+The St Greg's Rewards system began development in December 2019. The St Greg's Rewards Dashboard records student achievements within the school environment, such as community service, green stamps or positive merits. The St Greg's Rewards Dashboard will replace existing software and procedures to provide a new interface for awarding points to students and for students to redeem points in exchange for a reward.
 
 **System developed by Cooper Beltrami and Robert Bisset.**
 
