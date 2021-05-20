@@ -11,7 +11,6 @@ require('dotenv').config();
 const REWARDS_URL = process.env.REWARDS_URL;
 const EMAIL_ADDRESS = process.env.REWARDS_EMAIL_ADDRESS;
 const PORT = 3000;
-const REGION = 'australia-southeast1';
 
 // Create mail transport for nodemailer
 let mailTransport = nodeMailer.createTransport({
@@ -38,7 +37,7 @@ const main = express();
 main.use(cors());
 main.use('/api/v1/', api);
 
-exports.API = functions.region(REGION).https.onRequest(main);
+exports.API = functions.https.onRequest(main);
 
 // Start dev environment
 main.listen(PORT, () => {
@@ -50,7 +49,7 @@ main.listen(PORT, () => {
 /**
  * Sends push notifications when a student receives a point
  */
-exports.PushNotificationHandler = functions.region(REGION).database.ref('Logs/Students/{StudentNumber}/{pushID}').onWrite(async (snapshot, context) => {
+exports.PushNotificationHandler = functions.database.ref('Logs/Students/{StudentNumber}/{pushID}').onWrite(async (snapshot, context) => {
 	const { Points, Staff, Reason } = snapshot.after.val();
 	const { StudentNumber } = context.params;
 
@@ -83,7 +82,7 @@ exports.PushNotificationHandler = functions.region(REGION).database.ref('Logs/St
 /**
  * 
  */
-exports.PositiveMeritHandler = functions.region(REGION).database.ref('Logs/Students/{StudentNumber}/{pushID}').onWrite(async (snapshot, context) => {
+exports.PositiveMeritHandler = functions.database.ref('Logs/Students/{StudentNumber}/{pushID}').onWrite(async (snapshot, context) => {
 	const { Reason, Email, StudentNumber, Subject, Comment, Student, Agility, Staff } = snapshot.after.val();
 
 	if (Reason !== 'Positive Merit') return;
@@ -140,7 +139,7 @@ exports.PositiveMeritHandler = functions.region(REGION).database.ref('Logs/Stude
 /**
  * 
  */
-exports.MeritHandler = functions.region(REGION).database.ref('/Users/{StudentNumber}/TotalPoints').onUpdate(async (snapshot, context) => {
+exports.MeritHandler = functions.database.ref('/Users/{StudentNumber}/TotalPoints').onUpdate(async (snapshot, context) => {
 	const { StudentNumber } = context.params; 
 
 	const studentProfile = await (
@@ -288,7 +287,7 @@ async function returnError(res, error) {
 /** 
  * 
  */
-api.get('ping', (req, res) => {
+api.get('/ping', (req, res) => {
 	res.status(200).json('Pong!');
 });
 
