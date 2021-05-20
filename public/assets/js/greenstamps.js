@@ -42,54 +42,88 @@ function loadHomeroomList() {
 
 
 /**
+ * 
+ * @param {String} HomeroomID Homeroom ID
+ * @returns Students from specified homeroom
+ */
+async function getHomeroomStudents(HomeroomID) {
+    const students = await (
+        await firebase.database().ref('/Users/').orderByChild('HomeRoom').equalTo(HomeroomID).once('value')
+    ).val();
+
+    const numberOfStudents = Object.keys(students).length;
+    const homeroomStudents = [];
+
+    let index = 0;
+
+    for (student in students) {
+        const { StudentNumber, TotalPoints, Name } = students[student];
+
+        // Get last greenstamp award date
+        const _lastGreenStamp = await (
+            await firebase.database().ref(`/Logs/Students/${StudentNumber}`).orderByChild('Reason').equalTo('Green Stamp').limitToLast(1).once('value')
+        ).val();
+
+        const numberOfGreenstamps = await getStudentGreenStamps(StudentNumber);
+        const lastGreenStamp = new Date(_lastGreenStamp[Object.keys(_lastGreenStamp)[0]].Time).toString().substring(0, 10);
+        const currentYear = new Date().getFullYear().toString();
+
+        homeroomStudents.push({
+            FirstName: Name.split(' ')[0],
+            LastName: Name.substring(Name.indexOf(' ') + 1),
+            StudentNumber: StudentNumber,
+            TotalPoints: TotalPoints || 0,
+            YearPoints: students[student][currentYear] || 0,
+            LastGreenStamp: lastGreenStamp,
+            NumberOfGreenStamps: numberOfGreenstamps
+        });
+
+        // Show percent complete on loading page
+        const percentComplete = calculatePercentage(numberOfStudents, index);
+
+        document.querySelector('.loading-message-indicator').innerText = `${percentComplete}% loaded`;
+
+        index++;
+    }
+
+    // Sort by last name
+    homeroomStudents.sort(sortArrayByKey('LastName'));
+
+    return homeroomStudents;
+}
+
+
+/**
  * Get a list of students from the selected homeroom and 
  * display a list of them
  */
 async function loadStudentsList() {
-    const code = pagePath()
-        .replace('greenstamps', '')
-        .replace('homeroom', '')
-        .toUpperCase();
+    const code = pagePath().replace('greenstamps', '').replace('homeroom', '').toUpperCase();
 
+    // Set title
     document.getElementById('homeroom-title').innerText = `Homeroom ${code}`;
 
     // Get students list and display
-    const { data: students } = await getRequest(`/homerooms/${code}/students/`);
+    const students = await getHomeroomStudents(code);
     const list = document.getElementById('students-list');
-    
-    let index = 0;
 
-    HOMEROOM_STUDENTS = students.sort(sortArrayByKey('LastName', 'asc'));
+    for (i = 0; i < students.length; i++) {
+        const { StudentNumber, FirstName, LastName, LastGreenStamp, NumberOfGreenStamps } = students[i];
 
-    // Load the majority of the data in first.
-    students.forEach(student => {
         list.innerHTML += `
             <div class="student-item">
                 <div class="student-info">
-                    <div class="student-name" id="student${index}" studentnumber="${student.StudentNumber}" onclick="loadStudentProfile(this.id)"><strong>${student.LastName + ' ' + student.FirstName}</strong> (${student.StudentNumber})</div>
-                    <div class="student-lastreceived"><strong>Last Received: </strong>${student.LastGreenStamp}</div>
+                    <div class="student-name" id="student${i}" studentnumber="${StudentNumber}" onclick="loadStudentProfile(this.id)"><strong>${FirstName} ${LastName}</strong> (${StudentNumber}) - ${NumberOfGreenStamps} green stamp(s)</div>
+                    <div class="student-lastreceived"><strong>Last Received: </strong>${LastGreenStamp}</div>
                 </div>
                 <div class="student-points">
-                    <button class="btn btn-secondary btn-sm btn-decrease" id="decrease${index}" disabled onclick="decrease(this.id)">-</button>
-                    <input type="number" class="points-input" id="input${index}" disabled value="0">
-                    <button class="btn btn-primary btn-sm btn-increase" id="increase${index}" onclick="increase(this.id)">+</button>
+                    <button class="btn btn-secondary btn-sm btn-decrease" id="decrease${i}" disabled onclick="decrease(this.id)">-</button>
+                    <input type="number" class="points-input" id="input${i}" disabled value="0">
+                    <button class="btn btn-primary btn-sm btn-increase" id="increase${i}" onclick="increase(this.id)">+</button>
                 </div>
             </div>
         `.trim();
-
-        index++;
-    });
-
-    // This needs to run after the structure is there as it is async. Running this in the previous loop will put the HTML out.
-    let index2 = 0;
-
-    students.forEach(async student => {
-        const greenstamps = await getStudentGreenStamps(student.StudentNumber);
-
-        document.getElementById(`student${index2}`).innerHTML += ` - ${greenstamps} green stamp(s)`;
-
-        index2++;
-    });
+    }
 
     list.innerHTML += `
         <button class="btn btn-primary mt-3" onclick="saveGreenStamps()">Save Changes</button>

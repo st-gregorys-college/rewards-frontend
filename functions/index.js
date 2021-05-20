@@ -83,7 +83,7 @@ exports.PushNotificationHandler = functions.region(REGION).database.ref('Logs/St
 /**
  * 
  */
-exports.PositiveMeritHandler = functions.region(REGION).database.ref('Logs/Students/{studentID}/{pushID}').onWrite(async (snapshot, context) => {
+exports.PositiveMeritHandler = functions.region(REGION).database.ref('Logs/Students/{StudentNumber}/{pushID}').onWrite(async (snapshot, context) => {
 	const { Reason, Email, StudentNumber, Subject, Comment, Student, Agility, Staff } = snapshot.after.val();
 
 	if (Reason !== 'Positive Merit') return;
@@ -229,6 +229,7 @@ exports.MeritHandler = functions.region(REGION).database.ref('/Users/{StudentNum
 
 
 /**
+ * Checks if the user has a particular authentication claim
  * 
  * @param {String} type Custom authentication claim
  * @param {String} uid User ID 
@@ -241,6 +242,7 @@ async function isUserOf(uid, type) {
 }
 
 /**
+ * Check if the user exists
  * 
  * @param {String} uid User ID 
  * @returns If the user exists
@@ -251,6 +253,7 @@ async function isUserValid(uid) {
 
 
 /**
+ * Checks if the email address is from a student
  * 
  * @param {String} email Email address
  * @returns Is a students email address
@@ -261,6 +264,7 @@ function isEmailStudent(email) {
 
 
 /**
+ * Set authentication claims for user
  * 
  * @param {String} uid User ID
  * @param {Object} claims Authentication claims object 
@@ -271,6 +275,7 @@ async function setAuthClaims(uid, claims) {
 
 
 /**
+ * Returns an error based on the current response object
  * 
  * @param {Object} res Response object from Express endpoint
  * @param {String} error Error message
@@ -278,6 +283,15 @@ async function setAuthClaims(uid, claims) {
 async function returnError(res, error) {
 	res.status(400).json(error);
 }
+
+
+/** 
+ * 
+ */
+api.get('ping', (req, res) => {
+	res.status(200).json('Pong!');
+});
+
 
 
 /**
@@ -364,63 +378,6 @@ api.post('/action/redeem', async (req, res) => {
 	await mailTransport.sendMail(mailOptions);
 
 	return res.status(200).json('Success');
-});
-
-
-/**
- * 
- */
-api.get('/homerooms/:HomeroomID/students', async (req, res) => {
-	const { uid } = req.query;
-	const { HomeroomID } = req.params;
-
-	if (!HomeroomID || !uid) return returnError(res, 'Missing Parameters');
-	if (await isUserOf(uid, 'staff')) return returnError(res, 'Staff Only Request');
-
-	// Get students in specified homeroom
-	firebase.database().ref('Users/').orderByChild('HomeRoom').equalTo(HomeroomID).once('value', students => {
-		if (!students.val()) return returnError(res, 'No students exist in homeroom');
-
-		const homeroomStudents = [];
-		const numberOfStudents = Object.keys(students.val()).length - 1;
-
-		let index = 0;
-		
-		students.forEach(student => {
-			const { StudentNumber, TotalPoints, Name } = student.val();
-
-			// Get last greenstamp award date
-			firebase.database().ref(`/Logs/Students/${StudentNumber}/`).orderByChild('Reason').equalTo('Green Stamp').limitToLast(1).once('value', log => {
-				let lastGreenStamp = null;
-
-				if (log.val()) {
-					log.forEach(logTime => {
-						const { Time } = logTime.val();
-
-						lastGreenStamp = new Date(Time).toString().substring(0, 10);
-					});
-				}
-
-				const currentYear = new Date().getFullYear().toString();
-
-				homeroomStudents[index] = {
-					FirstName: Name.split(' ')[0],
-					LastName: Name.substring(Name.indexOf(' ')),
-					StudentNumber: StudentNumber,
-					TotalPoints: TotalPoints,
-					YearPoints: student.val()[currentYear] || 0,
-					LastGreenStamp: lastGreenStamp || 'N/A',
-				};
-
-				// If there are no more students
-				if (index === numberOfStudents) {
-					res.status(200).json(homeroomStudents);
-				}
-
-				index++;
-			});
-		});
-	});
 });
 
 
