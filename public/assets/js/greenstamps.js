@@ -65,7 +65,7 @@ async function getHomeroomStudents(HomeroomID) {
         ).val();
 
         const numberOfGreenstamps = await getStudentGreenStamps(StudentNumber);
-        const lastGreenStamp = new Date(_lastGreenStamp[Object.keys(_lastGreenStamp)[0]].Time).toString().substring(0, 10);
+        const lastGreenStamp = _lastGreenStamp ? new Date(_lastGreenStamp[Object.keys(_lastGreenStamp)[0]].Time).toString().substring(0, 10) : 'N/A';
         const currentYear = new Date().getFullYear().toString();
 
         homeroomStudents.push({
