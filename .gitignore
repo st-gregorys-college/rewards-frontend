@@ -14,3 +14,5 @@ node_modules/
 .env.test
 
 serviceAccount.json
+
+/.firebase
