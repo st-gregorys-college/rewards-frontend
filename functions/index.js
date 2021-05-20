@@ -7,9 +7,13 @@ const cors = require('cors');
 
 require('dotenv').config();
 
+// Set defaults for functions
 const REWARDS_URL = process.env.REWARDS_URL;
 const EMAIL_ADDRESS = process.env.REWARDS_EMAIL_ADDRESS;
+const PORT = 3000;
+const REGION = 'australia-southeast1';
 
+// Create mail transport for nodemailer
 let mailTransport = nodeMailer.createTransport({
     service: 'gmail',
     auth: {
@@ -18,6 +22,15 @@ let mailTransport = nodeMailer.createTransport({
     },
 });
 
+// Initialise Firebase
+const SERVICE_ACCOUNT = require('./serviceAccount.json');
+
+firebase.initializeApp({
+	credential: firebase.credential.cert(SERVICE_ACCOUNT),
+	databaseURL: 'https://st-gregs-rewards-production.firebaseio.com/',
+});
+
+// Set defaults for API
 const api = express();
 const main = express();
 
@@ -25,16 +38,9 @@ const main = express();
 main.use(cors());
 main.use('/api/v1/', api);
 
-exports.API = functions.https.onRequest(main);
+exports.API = functions.region(REGION).https.onRequest(main);
 
-const SERVICE_ACCOUNT = require('./serviceAccount.json');
-const PORT = 3000;
-
-firebase.initializeApp({
-	credential: firebase.credential.cert(SERVICE_ACCOUNT),
-	databaseURL: 'https://st-gregs-rewards-production.firebaseio.com/',
-});
-
+// Start dev environment
 main.listen(PORT, () => {
 	console.clear();
 	console.log('\x1b[33m%s\x1b[0m',  `LISTENING ON PORT ${PORT}`);
@@ -44,7 +50,7 @@ main.listen(PORT, () => {
 /**
  * Sends push notifications when a student receives a point
  */
-exports.PushNotificationHandler = functions.database.ref('Logs/Students/{StudentNumber}/{pushID}').onWrite(async (snapshot, context) => {
+exports.PushNotificationHandler = functions.region(REGION).database.ref('Logs/Students/{StudentNumber}/{pushID}').onWrite(async (snapshot, context) => {
 	const { Points, Staff, Reason } = snapshot.after.val();
 	const { StudentNumber } = context.params;
 
@@ -77,7 +83,7 @@ exports.PushNotificationHandler = functions.database.ref('Logs/Students/{Student
 /**
  * 
  */
-exports.PositiveMeritHandler = functions.database.ref('Logs/Students/{studentID}/{pushID}').onWrite(async (snapshot, context) => {
+exports.PositiveMeritHandler = functions.region(REGION).database.ref('Logs/Students/{studentID}/{pushID}').onWrite(async (snapshot, context) => {
 	const { Reason, Email, StudentNumber, Subject, Comment, Student, Agility, Staff } = snapshot.after.val();
 
 	if (Reason !== 'Positive Merit') return;
@@ -134,7 +140,7 @@ exports.PositiveMeritHandler = functions.database.ref('Logs/Students/{studentID}
 /**
  * 
  */
-exports.MeritHandler = functions.database.ref('/Users/{StudentNumber}/TotalPoints').onUpdate(async (snapshot, context) => {
+exports.MeritHandler = functions.region(REGION).database.ref('/Users/{StudentNumber}/TotalPoints').onUpdate(async (snapshot, context) => {
 	const { StudentNumber } = context.params; 
 
 	const studentProfile = await (
