@@ -8,9 +8,3 @@ node_modules/
 
 # Stores VSCode editor settings
 /.vscode
-
-# dotenv environment variables file
-.env
-.env.test
-
-serviceAccount.json
