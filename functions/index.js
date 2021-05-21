@@ -146,7 +146,7 @@ exports.MeritHandler = functions.database.ref('/Users/{StudentNumber}/TotalPoint
 		await firebase.database().ref(`/Users/${StudentNumber}`).once('value')
 	).val();
 
-	const currentYear = new Date.getFullYear().toString();
+	const currentYear = new Date().getFullYear().toString();
 
 	const { Name, YearGroup, TotalAwards, MeritPoints } = studentProfile;
 	const YearPoints = studentProfile[currentYear];
