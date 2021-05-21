@@ -182,8 +182,8 @@ exports.MeritHandler = functions.database.ref('/Users/{StudentNumber}/TotalPoint
 	}
 
 	await firebase.database().ref(`/Users/${StudentNumber}`).update({
-		TotalAwards: totalAwards + meritsToGiveOut,
-		MeritPoints: meritPoints + meritsToGiveOut * 25,
+		TotalAwards: TotalAwards + meritsToGiveOut,
+		MeritPoints: MeritPoints + meritsToGiveOut * 25,
 	});
 
 	const meritText = [];
