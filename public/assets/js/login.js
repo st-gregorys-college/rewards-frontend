@@ -1,0 +1,101 @@
+
+//!  ----------------------------------------------------------------------------------------------
+//!
+//!  login.js
+//!  St Gregory's College Rewards System
+//!
+//!  Developed by Cooper Beltrami and Robert Bisset
+//!  Copyright (c) 2020-2021 Cooper Beltrami & Robert Bisset. All Rights Reserved
+//!
+//!  ----------------------------------------------------------------------------------------------
+
+
+/**
+ * Focuses on the email input
+ */
+window.onload = () => {
+    document.getElementById('email').focus();
+}
+
+
+/**
+ * Attempts to login user if enter key is pressed within input
+ */
+document.getElementById('email').onkeydown = event => {
+    if (event.key === 'Enter') loginWithMicrosoft();
+}
+
+
+/**
+ * Show error message for login page
+ * 
+ * @param {String} message Error message 
+ */
+function showLoginError(message) {
+    document.getElementById('login-error').innerText = message;
+}
+
+
+/**
+ * Clear error message for login page
+ */
+function clearLoginError() {
+    document.getElementById('login-error').innerText = '';
+}
+
+
+/**
+ * Handles the microsoft login popup
+ */
+ async function loginWithMicrosoft() {
+    const provider = new firebase.auth.OAuthProvider('microsoft.com');
+    const email = document.getElementById('email'); 
+
+    let loginHint = email.value;
+
+    clearLoginError();
+
+    if (!loginHint) return showLoginError('Email or Student Number is required.');
+    if (!loginHint.includes('@')) loginHint += '@stgregs.nsw.edu.au';
+
+    if (!validateEmail(loginHint)) return showLoginError('Invalid Email or Student Number format.');
+
+    disableInput('email');
+    disableInput('login-button');
+
+    // Link Azure AD
+    provider.setCustomParameters({
+        tenant: 'de214aaf-7042-482c-a00c-fab6d7cae45f',
+        login_hint: loginHint
+    });
+
+    try {
+        const {
+            additionalUserInfo: {
+                profile: {
+                    givenName,
+                    surname,
+                    jobTitle,
+                },
+                credential: {
+                    accessToken,
+                    idToken
+                }
+            }
+        } = await firebase.auth().signInWithPopup(provider);
+
+        // TODO: Save microsoft graph api auth token
+        // TODO: Update authentication claims
+
+        // Update profile
+        await firebase.auth().currentUser.updateProfile({
+            displayName: `${givenName} ${surname}`,
+        });
+    } catch (error) {
+        if (error.code === 'auth/popup-closed-by-user') {
+            email.value = '';
+            enableInput('email');
+            enableInput('login-button');
+        }
+    }
+}

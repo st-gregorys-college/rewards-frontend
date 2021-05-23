@@ -18,10 +18,11 @@ firebase.auth().onAuthStateChanged(async user => {
     if (!user && pagePath() !== 'login') return redirect('/login/');
 
     if (user && pagePath() === 'login') {
-        createAuditLog('Authenticated via Microsoft OAuth', 'success');
+        createAuditLog('Authenticated', 'success');
 
         if (await (await getUserAuth()).length) return redirect('/'); // User already has claims set
 
+        // TODO: Possibly move this to a cloud function triggered by new auth object
         // Determine what the user type is and set it using the API
         if (isNaN(getUser())) {
             await postRequest('/user/set/staff');
@@ -32,32 +33,6 @@ firebase.auth().onAuthStateChanged(async user => {
         redirect('/');
     }
 });
-
-
-/**
- * Handles the microsoft login popup
- */
-async function loginWithMicrosoft() {
-    const provider = new firebase.auth.OAuthProvider('microsoft.com');
-
-    // Link Azure AD
-    provider.setCustomParameters({
-        tenant: 'de214aaf-7042-482c-a00c-fab6d7cae45f'
-    });
-
-    const {
-        additionalUserInfo: {
-            profile: result
-        }
-    } = await firebase.auth().signInWithPopup(provider);
-
-    const name = `${result.givenName} ${result.surname}`;
-
-    // Update profile
-    await firebase.auth().currentUser.updateProfile({
-        displayName: name,
-    });
-}
 
 
 /**
