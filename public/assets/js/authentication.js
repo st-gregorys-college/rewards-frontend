@@ -61,24 +61,6 @@ async function loginWithMicrosoft() {
 
 
 /**
- * Handles the local admin login using email and password
- */
-async function localAdminLogin() {
-    const email = document.getElementsByTagName('input')[0];
-    const password = document.getElementsByTagName('input')[1];
-
-    await firebase.auth().signInWithEmailAndPassword(
-        email.value,
-        password.value
-    );
-
-    await firebase.auth().currentUser.updateProfile({
-        displayName: email.value.split('@')[0]
-    });
-}
-
-
-/**
  * Handles the authentication of a user when trying to access various pages
  */
 async function verifyAuthentication() {
@@ -186,19 +168,4 @@ async function verifyAuthentication() {
             return loadPage();
         }
     });
-}
-
-
-// TODO: REFACTOR
-//! This can be removed when a new system is put in place
-function showMicrosoftLogin(showMicrosoft) {
-    const loginSwitch = document.getElementsByClassName('center-container');
-
-    if (showMicrosoft) {
-        loginSwitch[0].style = "display: block";
-        loginSwitch[1].style = "display: none !important";
-    } else {
-        loginSwitch[0].style = "display: none !important";
-        loginSwitch[1].style = "display: block";
-    }
 }
