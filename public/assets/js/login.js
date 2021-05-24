@@ -48,7 +48,6 @@ function clearLoginError() {
  * Handles the microsoft login popup
  */
  async function loginWithMicrosoft() {
-    const provider = new firebase.auth.OAuthProvider('microsoft.com');
     const email = document.getElementById('email'); 
 
     let loginHint = email.value;
@@ -63,13 +62,23 @@ function clearLoginError() {
     disableInput('email');
     disableInput('login-button');
 
-    // Link Azure AD
-    provider.setCustomParameters({
-        tenant: 'de214aaf-7042-482c-a00c-fab6d7cae45f',
-        login_hint: loginHint
-    });
-
     try {
+        const provider = new firebase.auth.OAuthProvider('microsoft.com');
+
+        // Link Azure AD
+        provider.setCustomParameters({
+            tenant: 'de214aaf-7042-482c-a00c-fab6d7cae45f',
+            login_hint: loginHint
+        });
+
+        // Set persistence
+        const rememberSwitch = document.getElementById('rememberMeSwitch');
+        const switchCheckState = rememberSwitch.getAttribute('checked');
+
+        await firebase.auth().setPersistence(
+            firebase.auth.Auth.Persistence[switchCheckState ? 'LOCAL' : 'SESSION']
+        );
+    
         const {
             additionalUserInfo: {
                 profile: {

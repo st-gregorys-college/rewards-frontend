@@ -516,3 +516,25 @@ function downloadFile(data, filename) {
     element.click();
     document.body.removeChild(element);
 }
+
+
+/**
+ * Gets all switches and 
+ */
+ (() => {
+	'use strict'
+
+	// Fetch all the switches we want to apply functionality to
+	const switches = document.querySelectorAll('.form-check-input');
+
+	// Loop over them and prevent submission
+	Array.prototype.slice.call(switches).forEach(sw => {
+		sw.onclick = () => {
+            if (sw.getAttribute('checked')) {
+                sw.removeAttribute('checked');
+            } else {
+                sw.setAttribute('checked', true);
+            }
+        }
+	});
+})();
