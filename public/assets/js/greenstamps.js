@@ -107,6 +107,8 @@ async function loadStudentsList() {
     const students = await getHomeroomStudents(code);
     const list = document.getElementById('students-list');
 
+    HOMEROOM_STUDENTS = students;
+
     for (i = 0; i < students.length; i++) {
         const { StudentNumber, FirstName, LastName, LastGreenStamp, NumberOfGreenStamps } = students[i];
 
