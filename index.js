@@ -36,6 +36,15 @@ website.get('/greenstamps/:code/homeroom', (req, res) => {
     res.status(200).sendFile(sitePath + '/assets/pages/homeroom.html');
 });
 
+website.get('/account', (req, res) => {
+    res.status(301).redirect('/account/general');
+});
+
+website.get('/account/general', (req, res) => {
+    res.status(200).sendFile(sitePath + '/assets/pages/account/general.html');
+});
+
+
 //? -----------------------------------------
 //? WEB SERVER
 //? -----------------------------------------

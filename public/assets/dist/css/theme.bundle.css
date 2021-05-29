@@ -4788,6 +4788,7 @@ fieldset:disabled .btn {
 }
 
 .nav-link {
+	cursor: pointer;
 	color: #335eea;
 	display: block;
 	padding: .5rem 1rem;
@@ -4946,7 +4947,8 @@ fieldset:disabled .btn {
 .navbar-collapse {
 	align-items: center;
 	flex-basis: 100%;
-	flex-grow: 1
+	flex-grow: 1;
+	margin-left: 20px;
 }
 
 .navbar-toggler {
@@ -19442,7 +19444,7 @@ code {
 }
 
 .navbar-brand-img {
-	max-height: 2.4rem;
+	max-height: 3rem;
 	width: auto
 }
 
@@ -19890,7 +19892,7 @@ a.card:hover {
 }
 
 .card-list .list-link:before {
-	border-right: 2px solid #335eea;
+	border-right: 3px solid #335eea;
 	bottom: 0;
 	content: "";
 	display: none;
@@ -22846,4 +22848,12 @@ a.card:hover {
 .ql-editor img {
 	height: auto;
 	max-width: 100%
+}
+
+
+
+
+/* CUSTOM */
+.hidden {
+	display: none;
 }
