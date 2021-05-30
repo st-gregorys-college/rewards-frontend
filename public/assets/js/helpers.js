@@ -519,7 +519,7 @@ function downloadFile(data, filename) {
 
 
 /**
- * Gets all switches and 
+ * 
  */
  (() => {
 	'use strict'

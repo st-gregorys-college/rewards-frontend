@@ -4586,7 +4586,8 @@ fieldset:disabled .btn {
 	padding: 0 1.75rem;
 	text-align: inherit;
 	white-space: nowrap;
-	width: 100%
+	width: 100%;
+	cursor: pointer;
 }
 
 .dropdown-item.active,

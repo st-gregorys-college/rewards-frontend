@@ -4,7 +4,7 @@
         <meta name="description" content="The St Greg's Rewards Dashboard records student achievements within the school environment, such as community service, green stamps or positive merits etc.">
         <link rel="apple-touch-startup-image" href="/assets/img/appletouch.png">
         <link rel="appletouch" href="/assets/img/appletouch.png">
-        <link rel="manifest" href="manifest.json">
+        <link rel="manifest" href="/manifest.json">
         <link type="image/png" rel="icon" href="/assets/img/favicon.png">
 
         <link rel="stylesheet" href="/assets/css/new/styles.css">    
@@ -123,14 +123,14 @@
                                     <h6 class="fw-bold text-uppercase mb-2">Account</h6>
 
                                     <!-- List -->
-                                    <ul class="card-list list text-gray-700 mb-3">
+                                    <ul class="card-list list text-gray-700 mb-6">
                                         <li class="list-item active">
                                             <a class="list-link text-reset" href="/account/general">General</a>
                                         </li>
-                                        <li class="list-item hidden">
+                                        <li class="list-item">
                                             <a class="list-link text-reset" href="/account/security">Security</a>
                                         </li>
-                                        <li class="list-item hidden">
+                                        <li class="list-item">
                                             <a class="list-link text-reset" href="/account/notifications">Notifications</a>
                                         </li>
                                     </ul>
@@ -141,11 +141,11 @@
                     <div class="col-12 col-md-9">
 
                         <!-- Card -->
-                        <div class="card card-bleed shadow-light-lg mb-6">
+                        <div class="card card-bleed shadow-light-lg mb-5">
                             <div class="card-header">
 
                                 <!-- Heading -->
-                                <h4 class="mb-0">Basic Information</h4>
+                                <h4 class="mb-0">My Information</h4>
                             </div>
                             <div class="card-body">
 
@@ -195,11 +195,11 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="row">
+                                    <div class="row mt-5">
                                         <div class="col-12 col-md-12">
 
                                             <!-- Email -->
-                                            <button class="btn btn-sm btn-primary mt-5" disabled>Save changes</button>
+                                            <button class="btn btn-sm btn-primary" disabled>Save changes</button>
                                         </div>
                                     </div>
                                 </div>
@@ -235,7 +235,7 @@
                                             <div class="col-12 col-md-auto">
 
                                                 <!-- Button -->
-                                                <button class="btn btn-xs w-100 btn-primary mt-5 mt-md-0" disabled>Upload</button>
+                                                <button class="btn btn-xs w-100 btn-primary mt-5 mt-md-0" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="Tooltip on top" disabled>Upload</button>
                                             </div>
                                         </div>
                                     </div>
@@ -245,78 +245,56 @@
 
                         <!-- Card -->
                         <div class="card card-bleed shadow-light-lg mb-8">
-                        <div class="card-header">
+                            <div class="card-header">
 
-                            <!-- Title -->
-                            <h4 class="mb-0">
-                            Privacy
-                            </h4>
+                                <!-- Title -->
+                                <h4 class="mb-0">Beta Testing</h4>
+                            </div>
+                            <div class="card-body">
 
-                        </div>
-                        <div class="card-body">
+                                <!-- List group -->
+                                <div class="list-group list-group-flush">
+                                    <div class="list-group-item">
+                                        <div class="row align-items-center">
+                                            <div class="col">
 
-                            <!-- List group -->
-                            <div class="list-group list-group-flush">
-                            <div class="list-group-item">
-                                <div class="row align-items-center">
-                                <div class="col">
+                                                <!-- Heading -->
+                                                <p class="mb-0">Opt into beta tests</p>
 
-                                    <!-- Heading -->
-                                    <p class="mb-0">
-                                    Public Profile
-                                    </p>
+                                                <!-- Text -->
+                                                <small class="text-gray-700">See the newest features before everyone else and leave feedback.</small>
+                                            </div>
+                                            <div class="col-auto">
 
-                                    <!-- Text -->
-                                    <small class="text-gray-700">
-                                    Making your profile public means anyone can see your information.
-                                    </small>
-
-                                </div>
-                                <div class="col-auto">
-
-                                    <!-- Switch -->
-                                    <div class="form-check form-switch">
-                                    <input class="form-check-input" type="checkbox" id="switchOne" checked>
+                                                <!-- Switch -->
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="switchOne">
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
+                                    <div class="list-group-item">
+                                        <div class="row align-items-center">
+                                            <div class="col">
 
-                                </div>
-                                </div>
-                            </div>
-                            <div class="list-group-item">
-                                <div class="row align-items-center">
-                                <div class="col">
+                                                <!-- Heading -->
+                                                <p class="mb-0">Opt out of redesign</p>
 
-                                    <!-- Heading -->
-                                    <p class="mb-0">
-                                    Expose your email
-                                    </p>
+                                                <!-- Text -->
+                                                <small class="text-gray-700">Revert back to the old rewards dashboard interface (this won't last forever).</small>
+                                            </div>
+                                            <div class="col-auto">
 
-                                    <!-- Text -->
-                                    <small class="text-gray-700">
-                                    This lets users find you by your email address.
-                                    </small>
-
-                                </div>
-                                <div class="col-auto">
-
-                                    <!-- Switch -->
-                                    <div class="form-check form-switch">
-                                    <input class="form-check-input" type="checkbox" id="switchTwo" checked>
+                                                <!-- Switch -->
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="switchTwo">
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
-
-                                </div>
                                 </div>
                             </div>
-                            </div>
-
                         </div>
-                        </div>
-
-                        <!-- Text -->
-                        <p class="text-center mb-0">
-                        <small class="text-muted">If you no longer want to use Landkit, you can <a class="text-danger" href="#!">delete your account</a>.</small>
-                        </p>
-
                     </div>
                 </div>
             </div>
@@ -324,194 +302,18 @@
 
         <!-- CURVE -->
         <div class="position-relative">
-        <div class="shape shape-bottom shape-fluid-x text-dark">
-            <svg viewBox="0 0 2880 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 48h2880V0h-720C1442.5 52 720 0 720 0H0v48z" fill="currentColor"/></svg>      </div>
+            <div class="shape shape-bottom shape-fluid-x text-dark">
+                <svg viewBox="0 0 2880 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 48h2880V0h-720C1442.5 52 720 0 720 0H0v48z" fill="currentColor"/>
+                </svg>
+            </div>
         </div>
 
         <!-- FOOTER -->
-        <footer class="py-8 py-md-11 bg-dark">
-        <div class="container">
-            <div class="row">
-            <div class="col-12 col-md-4 col-lg-3">
-        
-                <!-- Brand -->
-                <img src="./assets/img/brand.svg" alt="..." class="footer-brand img-fluid mb-2">
-        
-                <!-- Text -->
-                <p class="text-gray-700 mb-2">
-                A better way to build.
-                </p>
-        
-                <!-- Social -->
-                <ul class="list-unstyled list-inline list-social mb-6 mb-md-0">
-                <li class="list-inline-item list-social-item me-3">
-                    <a href="#!" class="text-decoration-none">
-                    <img src="./assets/img/icons/social/instagram.svg" class="list-social-icon" alt="...">
-                    </a>
-                </li>
-                <li class="list-inline-item list-social-item me-3">
-                    <a href="#!" class="text-decoration-none">
-                    <img src="./assets/img/icons/social/facebook.svg" class="list-social-icon" alt="...">
-                    </a>
-                </li>
-                <li class="list-inline-item list-social-item me-3">
-                    <a href="#!" class="text-decoration-none">
-                    <img src="./assets/img/icons/social/twitter.svg" class="list-social-icon" alt="...">
-                    </a>
-                </li>
-                <li class="list-inline-item list-social-item">
-                    <a href="#!" class="text-decoration-none">
-                    <img src="./assets/img/icons/social/pinterest.svg" class="list-social-icon" alt="...">
-                    </a>
-                </li>
-                </ul>
-        
-            </div>
-            <div class="col-6 col-md-4 col-lg-2">
-        
-                <!-- Heading -->
-                <h6 class="fw-bold text-uppercase text-gray-700">
-                Products
-                </h6>
-        
-                <!-- List -->
-                <ul class="list-unstyled text-muted mb-6 mb-md-8 mb-lg-0">
-                <li class="mb-3">
-                    <a href="#!" class="text-reset">
-                    Page Builder
-                    </a>
-                </li>
-                <li class="mb-3">
-                    <a href="#!" class="text-reset">
-                    UI Kit
-                    </a>
-                </li>
-                <li class="mb-3">
-                    <a href="#!" class="text-reset">
-                    Styleguide
-                    </a>
-                </li>
-                <li class="mb-3">
-                    <a href="#!" class="text-reset">
-                    Documentation
-                    </a>
-                </li>
-                <li>
-                    <a href="#!" class="text-reset">
-                    Changelog
-                    </a>
-                </li>
-                </ul>
-        
-            </div>
-            <div class="col-6 col-md-4 col-lg-2">
-        
-                <!-- Heading -->
-                <h6 class="fw-bold text-uppercase text-gray-700">
-                Services
-                </h6>
-        
-                <!-- List -->
-                <ul class="list-unstyled text-muted mb-6 mb-md-8 mb-lg-0">
-                <li class="mb-3">
-                    <a href="#!" class="text-reset">
-                    Documentation
-                    </a>
-                </li>
-                <li class="mb-3">
-                    <a href="#!" class="text-reset">
-                    Changelog
-                    </a>
-                </li>
-                <li class="mb-3">
-                    <a href="#!" class="text-reset">
-                    Pagebuilder
-                    </a>
-                </li>
-                <li>
-                    <a href="#!" class="text-reset">
-                    UI Kit
-                    </a>
-                </li>
-                </ul>
-        
-            </div>
-            <div class="col-6 col-md-4 offset-md-4 col-lg-2 offset-lg-0">
-        
-                <!-- Heading -->
-                <h6 class="fw-bold text-uppercase text-gray-700">
-                Connect
-                </h6>
-        
-                <!-- List -->
-                <ul class="list-unstyled text-muted mb-0">
-                <li class="mb-3">
-                    <a href="#!" class="text-reset">
-                    Page Builder
-                    </a>
-                </li>
-                <li class="mb-3">
-                    <a href="#!" class="text-reset">
-                    UI Kit
-                    </a>
-                </li>
-                <li class="mb-3">
-                    <a href="#!" class="text-reset">
-                    Styleguide
-                    </a>
-                </li>
-                <li class="mb-3">
-                    <a href="#!" class="text-reset">
-                    Documentation
-                    </a>
-                </li>
-                <li class="mb-3">
-                    <a href="#!" class="text-reset">
-                    Changelog
-                    </a>
-                </li>
-                <li class="mb-3">
-                    <a href="#!" class="text-reset">
-                    Documentation
-                    </a>
-                </li>
-                <li>
-                    <a href="#!" class="text-reset">
-                    Changelog
-                    </a>
-                </li>
-                </ul>
-        
-            </div>
-            <div class="col-6 col-md-4 col-lg-2">
-        
-                <!-- Heading -->
-                <h6 class="fw-bold text-uppercase text-gray-700">
-                Legal
-                </h6>
-        
-                <!-- List -->
-                <ul class="list-unstyled text-muted mb-0">
-                <li class="mb-3">
-                    <a href="#!" class="text-reset">
-                    Documentation
-                    </a>
-                </li>
-                <li class="mb-3">
-                    <a href="#!" class="text-reset">
-                    Changelog
-                    </a>
-                </li>
-                <li>
-                    <a href="#!" class="text-reset">
-                    Pagebuilder
-                    </a>
-                </li>
-                </ul>
-        
-            </div>
-            </div> <!-- / .row -->
-        </div> <!-- / .container -->
+        <footer class="py-5 pt-6 bg-dark">
+            
+            <!-- Text -->
+            <p class="text-center text-white mb-0">Copyright &copy; 2021. All Rights Reserved. Developed by Cooper Beltrami & Robert Bisset.</p>
         </footer>
 
         <!-- Firebase Core SDK -->
@@ -527,6 +329,7 @@
 		<!-- Vendor JS -->
 		<script src="/assets/dist/js/vendor.bundle.js"></script>
 		<script src="/assets/dist/js/theme.bundle.js"></script>
+        <script src="/assets/dist/js/popper.bundle.js"></script>
 
 		<!-- Axios -->
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js"></script>
