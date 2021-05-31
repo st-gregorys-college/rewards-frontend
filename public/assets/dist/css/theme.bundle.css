@@ -4371,10 +4371,11 @@ fieldset:disabled .btn {
 	list-style: none;
 	margin: 0;
 	min-width: 14rem;
-	padding: 1.625rem 1.75rem;
+	padding: 1rem 0.9rem;
 	position: absolute;
 	text-align: left;
-	z-index: 1000
+	z-index: 1000;
+	margin-left: -80px;
 }
 
 .dropdown-menu[data-bs-popper] {
@@ -4792,7 +4793,7 @@ fieldset:disabled .btn {
 	cursor: pointer;
 	color: #335eea;
 	display: block;
-	padding: .5rem 1rem;
+	padding: .2rem 1rem;
 	transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out
 }
 
@@ -4894,7 +4895,7 @@ fieldset:disabled .btn {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: space-between;
-	padding: 1.25rem 0;
+	padding: .9rem 0;
 	position: relative
 }
 
@@ -5899,7 +5900,8 @@ fieldset:disabled .btn {
 	color: #1b2a4e;
 	display: block;
 	padding: 1.5rem 2rem;
-	position: relative
+	position: relative;
+	cursor: pointer;
 }
 
 .list-group-item:first-child {
@@ -10131,6 +10133,13 @@ fieldset:disabled .btn {
 
 .bg-dark {
 	background-color: #1b2a4e!important
+}
+
+.bg-image {
+	background-image: url('/assets/img/login_background.jpg');
+	background-position: center;
+	background-size: cover;
+	filter: brightness(30%);
 }
 
 .bg-primary-desat {
@@ -22857,4 +22866,24 @@ a.card:hover {
 /* CUSTOM */
 .hidden {
 	display: none;
+}
+
+.banner-image {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	right: 0;
+}
+
+.text-danger-hover:hover {
+	color: #df4759!important
+}
+
+.nav-div {
+	border-bottom: 1px solid #f1f4f8;
+	margin-left: -26px;
+	margin-right: -26px;
+	margin-bottom: 12px;
+	margin-top: 12px;
 }
