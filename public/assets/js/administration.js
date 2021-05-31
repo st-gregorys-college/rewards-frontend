@@ -353,13 +353,19 @@ async function positiveMeritsImport() {
 		.replace('-', '')
 		.toLowerCase();
 
+		// Change date to a epoch date
+		const Day = data[i][3].substring(0,2)
+		const Month = data[i][3].substring(3,5)
+		const Year = data[i][3].substring(6,10)
+		const dateReceived = new Date(Year + "-" + Month + "-" + Day).getTime()
+
 		const pointMod = pointMods[data[i][26].split('HR')[0]];
 
 		const log = {
 			Reason: "Positive Merit",
 			Comment: data[i][13],
 			Subject: data[i][9],
-			Time: getTime(),
+			Time: dateReceived,
 			Points: posVal * pointMod,
 			Staff: staffID,
 			Student: data[i][20] + ' ' + data[i][19].toUpperCase(),
