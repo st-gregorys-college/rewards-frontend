@@ -475,20 +475,24 @@ function toastHandler() {
  * @param {String} body Body content
  */
 function showToast(head, body) {
-    const toastContainer = document.getElementsByClassName('toast-container')[0];
+    const toast = document.createElement('div');
 
-    toastContainer.innerHTML = `
-    <div class="toast" data-bs-delay=5000>
+    // Create new toast
+    toast.classList = 'toast';
+    toast.setAttribute('data-bs-delay', 5000);
+    toast.innerHTML = `
         <div class="toast-header">
-            <strong class="me-auto">${head}</strong>
+            <strong class="me-auto text-dark">${head}</strong>
             <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
         </div>
         <div class="toast-body">${body}</div>
-    </div>`;
+    `;
 
-    const toastItem = document.getElementsByClassName('toast')[0];
-
-    new bootstrap.Toast(toastItem, {autohide: true}).show();
+    // Add toast to container
+    document.querySelector('.toast-container').appendChild(toast);
+    
+    // Show toast with autohide
+    new bootstrap.Toast(toast, { autohide: true }).show();
 }
 
 

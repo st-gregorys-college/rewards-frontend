@@ -12,6 +12,10 @@ website.get('/', (req, res) => {
     res.status(200).sendFile(sitePath + '/assets/pages/dashboard.html');
 });
 
+website.get('/dashboard', (req, res) => {
+    res.status(200).sendFile(sitePath + '/assets/pages/dashboard.html');
+});
+
 website.get('/login', (req, res) => {
     res.status(200).sendFile(sitePath + '/assets/pages/login.html');
 });

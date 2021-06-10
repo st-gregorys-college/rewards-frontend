@@ -9,6 +9,10 @@
 //!  ----------------------------------------------------------------------------------------------
 
 
+// Verify authentication when page loads
+window.onload = () => verifyAuthentication();
+
+
 /**
  * Handles the authentication states for all pages.
  * Redirects the user to the login page when unauthenticated
@@ -54,18 +58,18 @@ async function verifyAuthentication() {
         if (await isDisabled()) return;
 
         // Show nav links
-        if (await isStaff()) showElement('staff-link');
-        if (await isSystemAdministrator()) showElement('admin-link');
+        if (await isStaff()) showElement('nav-staff');
+        if (await isYearCoordinator()) showElement('nav-yearco');
+        if (await isSystemAdministrator()) showElement('nav-sysadmin');
         if (await isStudent()) displayUserPoints();
-        if (await isYearCoordinator()) showElement('yearcoordinator-link');
 
         // Run for all users
-        await displayUserType();
-        await displayUserAvatar();
+        // await displayUserType();
+        displayUserAvatar();
         toastHandler();
 
         // Dashboard Page
-        if (path === '') {
+        if (path === '' || path === 'dashboard') {
 
             // Run for all users
             await loadItemLists();
@@ -142,5 +146,14 @@ async function verifyAuthentication() {
 
             return loadPage();
         }
+
+        // General - Accounts Page
+        if (path === 'accountgeneral') {
+            await loadAccountInformation();
+
+            return loadPage();
+        }
+
+        console.log(path);
     });
 }

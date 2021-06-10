@@ -15,299 +15,269 @@
     </head>
     <body class="bg-light">
 
-        <!-- NAVBAR -->
-        <nav class="navbar navbar-expand-lg navbar-light bg-white">
-            <div class="container-md">
-        
-                <!-- Brand -->
-                <a class="navbar-brand" href="/">
-                    <img src="/assets/img/logo.png" class="navbar-brand-img" alt=" ">
-                </a>
+        <!-- Page loader -->
+        <div class="page-loader">
+            <div class="spinner-border text-primary"></div>
+        </div>
+        <!-- Page loader -->
+
+        <div id="page-content" class="hidden">
+
+            <!-- Navbar -->
+            <nav class="navbar navbar-expand-lg navbar-light bg-white">
+                <div class="container-md">
             
-                <!-- Toggler -->
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-            
-                <!-- Collapse -->
-                <div class="collapse navbar-collapse" id="navbarCollapse">
-            
+                    <!-- Brand -->
+                    <a class="navbar-brand" href="/">
+                        <img src="/assets/img/logo.png" class="navbar-brand-img" alt=" ">
+                    </a>
+                
                     <!-- Toggler -->
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-                        <i class="fe fe-x"></i>
+                        <span class="navbar-toggler-icon"></span>
                     </button>
                 
-                    <!-- Navigation -->
-                    <ul class="navbar-nav" style="flex: 1;">
-                        <li class="nav-item">
-                            <a class="nav-link" href="/dashboard/">Dashboard</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/greenstamps/">Green Stamps</a>
-                        </li>
-                        <li class="nav-item" href="/yearcoordinators/">
-                            <a class="nav-link">Year Coordinators</a>
-                        </li>
-                        <li class="nav-item" href="/rewards/">
-                            <a class="nav-link">Rewards</a>
-                        </li>
-                    </ul>
-                    <ul class="navbar-nav">
-                        <li class="nav-item dropdown">
-                            <img class="navbar-brand-img dropdown-toggle" src="https://ui-avatars.com/api/?name=Training+05&rounded=true&background=random&bold=true" alt=" " id="navbarAvatar" data-bs-toggle="dropdown">
-                            
-                            <!-- Dropdown -->
-                            <ul class="dropdown-menu">
-
-                                <li class="nav-item">
-                                    <a class="nav-link" href="/profile/general/">Profile</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link" href="/account/general/">Account</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link" href="/admin/general/">Administration</a>
-                                </li>
-                                <li class="nav-div"></li>
-                                <li class="nav-item">
-                                    <a class="nav-link text-danger-hover">Sign out</a>
-                                </li>
-                            </ul>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-
-        <!-- BREADCRUMB -->
-        <nav class="bg-dark d-md-none">
-            <div class="container-md">
-                <div class="row align-items-center">
-                    <div class="col">
-
-                        <!-- Breadcrumb -->
-                        <ol class="breadcrumb">
-                            <li class="breadcrumb-item">
-                                <span class="text-white">Account</span>
-                            </li>
-                            <li class="breadcrumb-item active">
-                                <span class="text-white">General</span>
-                            </li>
-                        </ol>
-                    </div>
-                    <div class="col-auto">
-
+                    <!-- Collapse -->
+                    <div class="collapse navbar-collapse" id="navbarCollapse">
+                
                         <!-- Toggler -->
-                        <div class="navbar-dark">
-                            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidenavCollapse">
-                                <span class="navbar-toggler-icon"></span>
-                            </button>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                            <i class="fe fe-x"></i>
+                        </button>
+                    
+                        <!-- Navigation -->
+                        <ul class="navbar-nav" style="flex: 1;">
+                            <li class="nav-item">
+                                <a class="nav-link" href="/dashboard/">Dashboard</a>
+                            </li>
+                            <li class="nav-item hidden" id="nav-staff">
+                                <a class="nav-link" href="/greenstamps/">Green Stamps</a>
+                            </li>
+                            <li class="nav-item hidden" id="nav-yearco">
+                                <a class="nav-link" href="/yearcoordinators/">Year Coordinators</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/rewards/">Rewards</a>
+                            </li>
+                        </ul>
+                        <ul class="navbar-nav">
+                            <li class="nav-item dropdown">
+                                <img class="navbar-brand-img dropdown-toggle" id="nav-avatar" alt=" " data-bs-toggle="dropdown">
+                                
+                                <!-- Dropdown -->
+                                <ul class="dropdown-menu shadow">
+                                    <li class="nav-item hidden">
+                                        <a class="nav-link" href="/profile/general/">Profile</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="/account/general/">Account</a>
+                                    </li>
+                                    <li class="nav-item hidden" id="nav-sysadmin">
+                                        <a class="nav-link" href="/administration/">Administration</a>
+                                    </li>
+                                    <li class="nav-div"></li>
+                                    <li class="nav-item">
+                                        <a class="nav-link text-danger-hover" onclick="signOut()">Sign out</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- BREADCRUMB -->
+            <nav class="bg-dark d-md-none">
+                <div class="container-md">
+                    <div class="row align-items-center">
+                        <div class="col">
+
+                            <!-- Breadcrumb -->
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item">
+                                    <span class="text-white">Account</span>
+                                </li>
+                                <li class="breadcrumb-item active">
+                                    <span class="text-white">General</span>
+                                </li>
+                            </ol>
+                        </div>
+                        <div class="col-auto">
+
+                            <!-- Toggler -->
+                            <div class="navbar-dark">
+                                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidenavCollapse">
+                                    <span class="navbar-toggler-icon"></span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </nav>
+            </nav>
 
-        <!-- HEADER -->
-        <header class="pt-9 pb-11 d-none d-md-block" style="position: relative;">
-            <div class="bg-image banner-image"></div>
-            <div class="container-md">
-                <div class="row align-items-center">
-                    <div class="col-12 col-md-3"></div>
-                    <div class="col-12 col-md-9">
+            <!-- Toasts -->
+            <div id="toast-container"></div>
 
-                        <!-- Heading -->
-                        <h1 class="fw-bold text-white mb-2">My Account</h1>
+            <!-- Header -->
+            <header class="pt-9 pb-11 d-none d-md-block" style="position: relative;">
+                <div class="bg-image banner-image"></div>
+                <div class="container-md">
+                    <div class="row align-items-center">
+                        <div class="col-12 col-md-3"></div>
+                        <div class="col-12 col-md-9">
 
-                        <!-- Text -->
-                        <p class="fs-lg text-white-75 mb-0">63895@stgregs.nsw.edu.au</p>
+                            <!-- Heading -->
+                            <h1 class="fw-bold text-white mb-2">My Account</h1>
+
+                            <!-- Text -->
+                            <p class="fs-lg text-white mb-0" id="account"></p>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </header>
+            </header>
 
-        <!-- MAIN -->
-        <main class="pb-8 pb-md-11 mt-md-n6">
-            <div class="container-md">
-                <div class="row">
-                    <div class="col-12 col-md-3">
+            <!-- Main -->
+            <main class="pb-8 pb-md-11 mt-md-n6">
+                <div class="container-md">
+                    <div class="row">
+                        <div class="col-12 col-md-3">
 
-                        <!-- Card -->
-                        <div class="card card-bleed border-bottom border-bottom-md-0 shadow-light-lg">
+                            <!-- Card -->
+                            <div class="card card-bleed border-bottom border-bottom-md-0 shadow-light-lg">
 
-                            <!-- Collapse -->
-                            <div class="collapse d-md-block" id="sidenavCollapse">
-                                <div class="card-body">
+                                <!-- Collapse -->
+                                <div class="collapse d-md-block" id="sidenavCollapse">
+                                    <div class="card-body">
+
+                                        <!-- Heading -->
+                                        <h6 class="fw-bold text-uppercase mb-2">Account</h6>
+
+                                        <!-- List -->
+                                        <ul class="card-list list text-gray-700 mb-6">
+                                            <li class="list-item active">
+                                                <a class="list-link text-reset" href="/account/general">General</a>
+                                            </li>
+                                            <li class="list-item">
+                                                <a class="list-link text-reset" href="/account/security">Security</a>
+                                            </li>
+                                            <li class="list-item">
+                                                <a class="list-link text-reset" href="/account/notifications">Notifications</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-9">
+
+                            <!-- Card -->
+                            <div class="card card-bleed shadow-light-lg mb-5">
+                                <div class="card-header">
 
                                     <!-- Heading -->
-                                    <h6 class="fw-bold text-uppercase mb-2">Account</h6>
-
-                                    <!-- List -->
-                                    <ul class="card-list list text-gray-700 mb-6">
-                                        <li class="list-item active">
-                                            <a class="list-link text-reset" href="/account/general">General</a>
-                                        </li>
-                                        <li class="list-item">
-                                            <a class="list-link text-reset" href="/account/security">Security</a>
-                                        </li>
-                                        <li class="list-item">
-                                            <a class="list-link text-reset" href="/account/notifications">Notifications</a>
-                                        </li>
-                                    </ul>
+                                    <h4 class="mb-0">My Information</h4>
                                 </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-9">
+                                <div class="card-body">
 
-                        <!-- Card -->
-                        <div class="card card-bleed shadow-light-lg mb-5">
-                            <div class="card-header">
+                                    <!-- Form -->
+                                    <div>
+                                        <div class="row">
+                                            <div class="col-12 col-md-7">
 
-                                <!-- Heading -->
-                                <h4 class="mb-0">My Information</h4>
-                            </div>
-                            <div class="card-body">
-
-                                <!-- Form -->
-                                <div>
-                                    <div class="row">
-                                        <div class="col-12 col-md-8">
-
-                                            <!-- Name -->
-                                            <div class="form-group">
-                                                <label class="form-label" for="name">Name</label>
-                                                <input class="form-control" id="name" type="text" disabled value="Cooper BELTRAMI">
-                                            </div>
-                                        </div>
-                                        <div class="col-12 col-md-4">
-
-                                            <!-- Role -->
-                                            <div class="form-group">
-                                                <label class="form-label" for="role">Role</label>
-                                                <input class="form-control" id="role" type="text" disabled value="Student">
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-12 col-md-3">
-
-                                            <!-- Email -->
-                                            <div class="form-group">
-                                                <label class="form-label" for="homeroom">Homeroom</label>
-                                                <input class="form-control" id="homeroom" type="text" disabled value="7HRB">
-                                            </div>
-                                        </div>
-                                        <div class="col-12 col-md-3">
-
-                                            <!-- Name -->
-                                            <div class="form-group">
-                                                <label class="form-label" for="yeargroup">Year Group</label>
-                                                <input class="form-control" id="yeargroup" type="text" disabled value="7">
-                                            </div>
-                                        </div>
-                                        <div class="col-12 col-md-6">
-
-                                            <!-- Email -->
-                                            <div class="form-group">
-                                                <label class="form-label" for="email">Email</label>
-                                                <input class="form-control" id="email" type="email" disabled value="63895@stgregs.nsw.edu.au">
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row mt-5">
-                                        <div class="col-12 col-md-12">
-
-                                            <!-- Email -->
-                                            <button class="btn btn-sm btn-primary" disabled>Save changes</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card -->
-                        <div class="card card-bleed shadow-light-lg mb-6">
-                            <div class="card-header">
-
-                                <!-- Heading -->
-                                <h4 class="mb-0">Your media</h4>
-
-                            </div>
-                            <div class="card-body">
-
-                                <!-- List group -->
-                                <div class="list-group list-group-flush">
-                                    <div class="list-group-item">
-                                        <div class="row align-items-center">
-                                            <div class="col-auto">
-
-                                                <!-- Avatar -->
-                                                <div class="avatar avatar-xl">
-                                                    <img class="avatar-img rounded-circle" src="assets/img/avatars/avatar-1.jpg" alt="...">
+                                                <!-- Name -->
+                                                <div class="form-group">
+                                                    <label class="form-label" for="name">Name</label>
+                                                    <input class="form-control" id="name" type="text" disabled>
                                                 </div>
                                             </div>
-                                            <div class="col ms-n5">
+                                            <div class="col-12 col-md-5">
 
-                                                <!-- Heading -->
-                                                <p class="mb-0">Your avatar</p>
-                                            </div>
-                                            <div class="col-12 col-md-auto">
-
-                                                <!-- Button -->
-                                                <button class="btn btn-xs w-100 btn-primary mt-5 mt-md-0" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="Tooltip on top" disabled>Upload</button>
+                                                <!-- Role -->
+                                                <div class="form-group">
+                                                    <label class="form-label" for="role">Role</label>
+                                                    <input class="form-control" id="role" type="text" disabled>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                                        <div class="row mt-5">
+                                            <div class="col-12 col-md-3">
 
-                        <!-- Card -->
-                        <div class="card card-bleed shadow-light-lg mb-8">
-                            <div class="card-header">
-
-                                <!-- Title -->
-                                <h4 class="mb-0">Beta Testing</h4>
-                            </div>
-                            <div class="card-body">
-
-                                <!-- List group -->
-                                <div class="list-group list-group-flush">
-                                    <div class="list-group-item">
-                                        <div class="row align-items-center">
-                                            <div class="col">
-
-                                                <!-- Heading -->
-                                                <p class="mb-0">Opt into beta tests</p>
-
-                                                <!-- Text -->
-                                                <small class="text-gray-700">See the newest features before everyone else and leave feedback.</small>
-                                            </div>
-                                            <div class="col-auto">
-
-                                                <!-- Switch -->
-                                                <div class="form-check form-switch">
-                                                    <input class="form-check-input" type="checkbox" id="switchOne">
+                                                <!-- Save changes -->
+                                                <div data-bs-toggle="tooltip" data-bs-placement="right" data-bs-original-title="Your administrator has disabled this option">
+                                                    <button class="btn btn-sm btn-primary" id="info-save-btn" disabled>Save changes</button>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="list-group-item">
-                                        <div class="row align-items-center">
-                                            <div class="col">
+                                </div>
+                            </div>
 
-                                                <!-- Heading -->
-                                                <p class="mb-0">Opt out of redesign</p>
+                            <!-- Card -->
+                            <div class="card card-bleed shadow-light-lg mb-6">
+                                <div class="card-header">
 
-                                                <!-- Text -->
-                                                <small class="text-gray-700">Revert back to the old rewards dashboard interface (this won't last forever).</small>
+                                    <!-- Heading -->
+                                    <h4 class="mb-0">Your media</h4>
+
+                                </div>
+                                <div class="card-body">
+
+                                    <!-- List group -->
+                                    <div class="list-group list-group-flush">
+                                        <div class="list-group-item">
+                                            <div class="row align-items-center">
+                                                <div class="col-auto">
+
+                                                    <!-- Avatar -->
+                                                    <div class="avatar avatar-xl">
+                                                        <img class="avatar-img rounded-circle" alt="..." id="avatar_upload">
+                                                    </div>
+                                                </div>
+                                                <div class="col ms-n5">
+
+                                                    <!-- Heading -->
+                                                    <p class="mb-0">Your avatar</p>
+                                                </div>
+                                                <div class="col-12 col-md-auto">
+
+                                                    <!-- Button -->
+                                                    <div data-bs-toggle="tooltip" data-bs-placement="left" data-bs-original-title="Your administrator has disabled this option">
+                                                        <button class="btn btn-xs w-100 btn-primary mt-5 mt-md-0" id="avatar-upload-btn" disabled>Upload</button>
+                                                    </div>
+                                                </div>
                                             </div>
-                                            <div class="col-auto">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
-                                                <!-- Switch -->
-                                                <div class="form-check form-switch">
-                                                    <input class="form-check-input" type="checkbox" id="switchTwo">
+                            <!-- Card -->
+                            <div class="card card-bleed shadow-light-lg mb-8">
+                                <div class="card-header">
+
+                                    <!-- Title -->
+                                    <h4 class="mb-0">Beta Testing</h4>
+                                </div>
+                                <div class="card-body">
+
+                                    <!-- List group -->
+                                    <div class="list-group list-group-flush">
+                                        <div class="list-group-item">
+                                            <div class="row align-items-center">
+                                                <div class="col">
+
+                                                    <!-- Heading -->
+                                                    <p class="mb-0">Opt into beta tests</p>
+
+                                                    <!-- Text -->
+                                                    <small class="text-gray-700">See the newest features before everyone else and leave feedback.</small>
+                                                </div>
+                                                <div class="col-auto">
+
+                                                    <!-- Switch -->
+                                                    <div class="form-check form-switch">
+                                                        <input class="form-check-input" type="checkbox" id="beta-switch">
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -317,24 +287,24 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </main>
+            </main>
 
-        <!-- CURVE -->
-        <div class="position-relative">
-            <div class="shape shape-bottom shape-fluid-x text-dark">
-                <svg viewBox="0 0 2880 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0 48h2880V0h-720C1442.5 52 720 0 720 0H0v48z" fill="currentColor"/>
-                </svg>
+            <!-- CURVE -->
+            <div class="position-relative">
+                <div class="shape shape-bottom shape-fluid-x text-dark">
+                    <svg viewBox="0 0 2880 48" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0 48h2880V0h-720C1442.5 52 720 0 720 0H0v48z" fill="currentColor"/>
+                    </svg>
+                </div>
             </div>
+
+            <!-- FOOTER -->
+            <footer class="py-5 pt-6 bg-dark">
+                
+                <!-- Text -->
+                <p class="text-center text-white mb-0">Copyright &copy; 2021. All Rights Reserved. Developed by Cooper Beltrami & Robert Bisset.</p>
+            </footer>
         </div>
-
-        <!-- FOOTER -->
-        <footer class="py-5 pt-6 bg-dark">
-            
-            <!-- Text -->
-            <p class="text-center text-white mb-0">Copyright &copy; 2021. All Rights Reserved. Developed by Cooper Beltrami & Robert Bisset.</p>
-        </footer>
 
         <!-- Firebase Core SDK -->
 		<script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-app.js"></script>
@@ -353,12 +323,16 @@
 		<!-- Axios -->
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js"></script>
 
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.min.js"></script>
+
 		<!-- Local Scripts -->
 		<script src="/assets/js/configuration.js"></script>
 		<script src="/assets/js/authentication.js"></script>
 		<script src="/assets/js/interface.js"></script>
 		<script src="/assets/js/helpers.js"></script>
 		<script src="/assets/js/methods.js"></script>
-        <script src="/assets/js/account.js"></script>
+        
+        <script src="/assets/js/app/account/general.js"></script>
     </body>
 </html>

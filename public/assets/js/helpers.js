@@ -232,21 +232,9 @@ async function displayUserType() {
  * Displays the users avatar in the navbar
  */
 async function displayUserAvatar() {
-    const initials = document.getElementsByClassName('nav-initials')[0];
-    const avatar = document.getElementsByClassName('nav-avatar')[0];
-    const username = document.getElementsByClassName('nav-username')[0];
-
-    const displayName = firebase.auth().currentUser.displayName;
-
-    username.innerText = displayName[0].toUpperCase() + displayName.substring(1);
+    const avatar = document.getElementById('nav-avatar');
     
-    if (await isStaff()) {
-        return initials.innerText = getUser().substring(0, 2).toUpperCase();
-    }
-
-    if (await isStudent()) {
-        avatar.style = `background-image: url(${await getProfilePicture()});`;
-    }
+    avatar.src = await getProfilePicture();
 }
 
 
@@ -261,7 +249,9 @@ async function getProfilePicture(user) {
         await firebase.database().ref(`/Users/${profileUser}/ProfileURL/`).once('value')
     ).val();
 
-    return profileURL || '/assets/img/user.png';
+    const { displayName } = firebase.auth().currentUser;
+
+    return profileURL || `https://ui-avatars.com/api/?name=${displayName}&rounded=true&background=random&bold=true`;
 }
 
 
@@ -520,6 +510,19 @@ function downloadFile(data, filename) {
 
 /**
  * 
+ * @param {*} sw 
+ */
+ function toggleSwitch(sw) {
+    if (sw.getAttribute('checked')) {
+        sw.removeAttribute('checked');
+    } else {
+        sw.setAttribute('checked', true);
+    }
+}
+
+
+/**
+ * 
  */
  (() => {
 	'use strict'
@@ -529,12 +532,6 @@ function downloadFile(data, filename) {
 
 	// Loop over them and prevent submission
 	Array.prototype.slice.call(switches).forEach(sw => {
-		sw.onclick = () => {
-            if (sw.getAttribute('checked')) {
-                sw.removeAttribute('checked');
-            } else {
-                sw.setAttribute('checked', true);
-            }
-        }
+		sw.onclick = () => toggleSwitch(sw);
 	});
 })();
