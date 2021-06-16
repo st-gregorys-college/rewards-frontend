@@ -61,11 +61,9 @@ async function verifyAuthentication() {
         if (await isStaff()) showElement('nav-staff');
         if (await isYearCoordinator()) showElement('nav-yearco');
         if (await isSystemAdministrator()) showElement('nav-sysadmin');
-        if (await isStudent()) displayUserPoints();
 
         // Run for all users
-        // await displayUserType();
-        displayUserAvatar();
+        displayNavInfo();
         toastHandler();
 
         // Dashboard Page
@@ -150,6 +148,13 @@ async function verifyAuthentication() {
         // General - Accounts Page
         if (path === 'accountgeneral') {
             await loadAccountInformation();
+
+            return loadPage();
+        }
+
+        // Security - Accounts Page
+        if (path === 'accountsecurity') {
+            await loadSecurityInformation();
 
             return loadPage();
         }

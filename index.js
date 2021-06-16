@@ -48,6 +48,14 @@ website.get('/account/general', (req, res) => {
     res.status(200).sendFile(sitePath + '/assets/pages/account/general.html');
 });
 
+website.get('/account/security', (req, res) => {
+    res.status(200).sendFile(sitePath + '/assets/pages/account/security.html');
+});
+
+website.get('/account/notifications', (req, res) => {
+    res.status(200).sendFile(sitePath + '/assets/pages/account/notifications.html');
+});
+
 
 //? -----------------------------------------
 //? WEB SERVER

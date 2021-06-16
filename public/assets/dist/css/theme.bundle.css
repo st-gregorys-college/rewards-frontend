@@ -4370,12 +4370,12 @@ fieldset:disabled .btn {
 	font-size: .9375rem;
 	list-style: none;
 	margin: 0;
-	min-width: 14rem;
+	min-width: 18rem;
 	padding: 1rem 0.9rem;
 	position: absolute;
 	text-align: left;
 	z-index: 1000;
-	margin-left: -80px;
+	margin-left: -7rem;
 }
 
 .dropdown-menu[data-bs-popper] {
@@ -20532,14 +20532,6 @@ a.card:hover {
 	width: 20%
 }
 
-.avatar-offline .avatar-img,
-.avatar-online .avatar-img {
-	-webkit-mask-image: url(../img/masks/avatar-status.svg);
-	mask-image: url(../img/masks/avatar-status.svg);
-	-webkit-mask-size: 100% 100%;
-	mask-size: 100% 100%
-}
-
 .avatar-online:before {
 	background-color: #42ba96
 }
@@ -20563,8 +20555,8 @@ a.card:hover {
 .avatar-lg,
 .avatar-xl {
 	font-size: .75rem;
-	height: 2.25rem;
-	width: 2.25rem
+	height: 3rem;
+	width: 3rem
 }
 
 @media (min-width:992px) {
@@ -22905,8 +22897,12 @@ background-color: white;
 	bottom: 0;
 }
 
-.toast-container {
+#toast-container {
 	z-index: 100;
+	position: fixed;
+	top: 82px;
+	left: 0;
+	right: 0;
 }
 
 .toast {
@@ -22919,4 +22915,11 @@ background-color: white;
 
 .toast-header .btn-close {
 	margin-right: 4px;
+}
+
+.nav-text {
+	color: #506690;
+	display: block;
+	padding: .2rem 1.5rem;
+	margin: 0;
 }

@@ -62,11 +62,18 @@
                         </ul>
                         <ul class="navbar-nav">
                             <li class="nav-item dropdown">
-                                <img class="navbar-brand-img dropdown-toggle" id="nav-avatar" alt=" " data-bs-toggle="dropdown">
+                                <div class="dropdown-toggle avatar avatar-lg" data-bs-toggle="dropdown">
+                                    <img alt=" " id="nav-avatar" class="avatar-img rounded-circle">
+                                </div>
                                 
                                 <!-- Dropdown -->
                                 <ul class="dropdown-menu shadow">
-                                    <li class="nav-item hidden">
+                                    <li class="nav-item">
+                                        <h5 class="nav-text fw-bold" id="nav-name"></h5>
+                                        <p class="nav-text" id="nav-info"></p>
+                                    </li>
+                                    <li class="nav-div"></li>
+                                    <li class="nav-item">
                                         <a class="nav-link" href="/profile/general/">Profile</a>
                                     </li>
                                     <li class="nav-item">

@@ -196,45 +196,35 @@ async function signOut() {
 
 
 /**
- * Displays the students points balance in the navbar
+ * Displays information for the navigation bar
  */
-function displayUserPoints() {
-    const points = document.getElementsByClassName('nav-points')[0];
+async function displayNavInfo() {
+    let navInfo = null;
 
-    firebase.database().ref(`/Users/${getUser()}/Points`).on('value', rawPoints => {
-        points.innerText = `Points: ${Math.floor(rawPoints.val())}`;
-        points.classList.remove('hidden');
-    });
-}
-
-
-/**
- * Displays the users authentication type in the navbar
- */
-async function displayUserType() {
-    const label = document.getElementsByClassName('nav-usertype')[0];
-
-    if (await isSystemAdministrator()) return label.innerText = 'System Administrator';
-    if (await isAdministrator()) return label.innerText = 'Administrator';
-    if (await isStudentServices()) return label.innerText = 'Student Services';
-    if (await isYearCoordinator()) return label.innerText = 'Year Coordinator';
-    if (await isStaff()) return label.innerText = 'Staff';
+    // Role / Points
+    if (await isStaff()) navInfo = 'Staff';
+    if (await isYearCoordinator()) navInfo = 'Year Coordinator';
+    if (await isStudentServices()) navInfo = 'Student Services';
+    if (await isAdministrator()) navInfo = 'Administrator';
+    if (await isSystemAdministrator()) navInfo = 'System Administrator';
 
     if (await isStudent()) {
-        const student = await (await firebase.database().ref(`/Users/${getUser()}/`).once('value')).val();
+        const { Points } = await (
+            await firebase.database().ref(`/Users/${getUser()}/`).once('value')
+        ).val();
 
-        label.innerText = `Year ${student.YearGroup} | ${student.HomeRoom}`;
+        navInfo = 'Points: ' + Math.floor(Points);
     }
-}
 
+    document.getElementById('nav-info').innerText = navInfo;
 
-/**
- * Displays the users avatar in the navbar
- */
-async function displayUserAvatar() {
-    const avatar = document.getElementById('nav-avatar');
+    // Username
+    const { displayName } = firebase.auth().currentUser;
+
+    document.getElementById('nav-name').innerText = displayName;
     
-    avatar.src = await getProfilePicture();
+    // Avatar
+    document.getElementById('nav-avatar').src = await getProfilePicture();
 }
 
 

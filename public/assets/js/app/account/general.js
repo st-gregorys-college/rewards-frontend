@@ -36,9 +36,9 @@ async function loadAccountInformation() {
 
     role.value = userType;
 
-    const profile = await firebase.database().ref(`${await isStudent() ? '/Users' : '/Staff'}/`).once('value')
+    const profile = await firebase.database().ref(`${await isStudent() ? '/Users' : '/Staff'}/${getUser()}/`).once('value')
 
-    if (profile.val()) toggleSwitch(betaSwitch);
+    if (profile.val().Beta) toggleSwitch(betaSwitch);
 }
 
 
@@ -52,7 +52,7 @@ async function betaOptIn(optin) {
     if (!await isStudent()) path = `/Staff/${getUser()}`;
 
     await firebase.database().ref(path).update({
-        beta: optin
+        Beta: optin
     });
 
     let message = optin ? 'Successfully opted into the beta program' : 'Sucessfully opted out of the beta program';
