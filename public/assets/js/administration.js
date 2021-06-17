@@ -335,8 +335,6 @@ async function positiveMeritsImport() {
 
 	const emailStudent = document.getElementById('email-student-dropdown').value;
 
-	if (!emailStudent) return;
-
 	// Hide modal and show loading modal
 	positiveMeritsImportModal.hide();
 	showLoadingModal.click();
@@ -353,7 +351,7 @@ async function positiveMeritsImport() {
 		.replace('-', '')
 		.toLowerCase();
 
-		// Change date to a epoch date
+		// Change date to an epoch date
 		const Day = data[i][3].substring(0,2)
 		const Month = data[i][3].substring(3,5)
 		const Year = data[i][3].substring(6,10)
