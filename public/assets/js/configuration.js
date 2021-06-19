@@ -9,7 +9,7 @@
 //!  ------------------------------------------------------------------------------------------
 
 
-const API_URL = 'https://rewards.stgregs.nsw.edu.au/api/v1';
+const API_URL = isDev() ? 'http://localhost:3000/api/v1' : 'https://rewards.stgregs.nsw.edu.au/api/v1';
 const USER_AUTH_LEVELS = ['staff', 'sysadmin', 'admin', 'yearco', 'studsvcs', 'student', 'disabled'];
 const DEV_DATABASE = "https://st-gregs-rewards-production-b8e0c.firebaseio.com/";
 const PROD_DATABASE = "https://st-gregs-rewards-production.firebaseio.com";

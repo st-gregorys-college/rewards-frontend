@@ -46,6 +46,8 @@ async function verifyAuthentication() {
     firebase.auth().onAuthStateChanged(async user => {
         const path = pagePath();
 
+        if (path === 'login') return;
+
         // If username has a hashtag, this indicates a very old login session.
         // It should be fixed if a reauth is completed.
         if (user.displayName.includes('#')) return await signOut();
@@ -155,6 +157,7 @@ async function verifyAuthentication() {
         // Security - Accounts Page
         if (path === 'accountsecurity') {
             await loadSecurityInformation();
+            await loadLoginHistory();
 
             return loadPage();
         }

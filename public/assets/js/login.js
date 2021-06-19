@@ -79,26 +79,19 @@ function clearLoginError() {
             firebase.auth.Auth.Persistence[switchCheckState ? 'LOCAL' : 'SESSION']
         );
     
-        const {
-            additionalUserInfo: {
-                profile: {
-                    givenName,
-                    surname,
-                    jobTitle,
-                },
-                credential: {
-                    accessToken,
-                    idToken
-                }
-            }
-        } = await firebase.auth().signInWithPopup(provider);
+        firebase.auth().signInWithPopup(provider).then(async auth => {
+            const { additionalUserInfo: { profile: { givenName, surname } } } = auth;
 
-        // TODO: Save microsoft graph api auth token
-        // TODO: Update authentication claims
+            // TODO: Save microsoft graph api auth token
+            // TODO: Update authentication claims
+            addLoginHistory();
 
-        // Update profile
-        await firebase.auth().currentUser.updateProfile({
-            displayName: `${givenName} ${surname}`,
+            // Update profile
+            await firebase.auth().currentUser.updateProfile({
+                displayName: `${givenName} ${surname}`,
+            });
+
+            redirect('/');
         });
     } catch (error) {
         if (error.code === 'auth/popup-closed-by-user') {

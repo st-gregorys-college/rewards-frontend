@@ -324,8 +324,9 @@ async function postRequest(path) {
 async function getRequest(path) {
     const uid = firebase.auth().currentUser.uid;
     const url = API_URL + path;
+    const auth = (path.includes('?')) ? `&uid=${uid}` : `?uid=${uid}`;
 
-    return await axios.get(url + `?uid=${uid}`);
+    return await axios.get(url + auth);
 }
 
 
@@ -525,3 +526,17 @@ function downloadFile(data, filename) {
 		sw.onclick = () => toggleSwitch(sw);
 	});
 })();
+
+
+/**
+ * 
+ * @param {*} month 
+ * @returns 
+ */
+function getMonth(month) {
+    const months = [
+        "January","February","March","April","May","June","July", "August","September","October","November","December"
+    ];
+
+    return months[month];
+}

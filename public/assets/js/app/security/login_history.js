@@ -12,36 +12,21 @@
 /**
  * 
  */
-async function addLoginDeviceItem() {
-    const { city, query, region } = await getNetworkingInformation();
-    const { engine, version } = getBrowserType();
+async function addLoginHistory() {
+    const browser = getBrowserType();
     const os = getOperatingSystem();
 
-    const epoch = Date.now();
-
-    return {
-        city: city,
-        ip: query,
-        region: region,
-        time: epoch,
-        operating_system: os,
-        browser: `${engine} v${version}`
-    }
+    await postRequest(`/login_history/add?os=${os}&browser=${browser}`);
 }
 
 
 /**
  * 
+ * @param {*} number 
  * @returns 
  */
-async function getNetworkingInformation() {
-    const { data: {
-        city, query, region
-    } } = await axios('http://ip-api.com/json');
-
-    return {
-        city, query, region
-    }
+async function getLoginHistory(number) {
+    return await (await getRequest(`/login_history/list?number=${number}`)).data;
 }
 
 
@@ -72,9 +57,7 @@ function getBrowserType() {
         version = userAgent.split('Safari/')[1];
     }
 
-    return {
-        engine, version
-    }
+    return `${engine} v${version}`;
 }
 
 
@@ -85,7 +68,7 @@ function getBrowserType() {
 function getOperatingSystem() {
     const { appVersion } = navigator;
 
-    let operating_system = '';
+    let os = null;
 
     const strings = [
         {s:'Windows 10', r:/(Windows 10.0|Windows NT 10.0)/},
@@ -117,11 +100,11 @@ function getOperatingSystem() {
         {s:'Search Bot', r:/(nuhk|Googlebot|Yammybot|Openbot|Slurp|MSNBot|Ask Jeeves\/Teoma|ia_archiver)/}
     ];
 
-    strings.forEach(os => {
-        if (os.r.test(appVersion)) {
-            return operating_system = os.s;
-        }
-    });
+    strings.reverse();
 
-    return operating_system;
+    strings.forEach(string => {
+        if (string.r.test(appVersion)) os = string.s;
+    });
+        
+    return os;
 }
