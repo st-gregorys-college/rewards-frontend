@@ -13,11 +13,11 @@
  * 
  */
 async function loadAccountInformation() {
-    const account = document.getElementById('account');
-    const name = document.getElementById('name');
-    const role = document.getElementById('role');
-    const avatar = document.getElementById('avatar_upload'); 
-    const betaSwitch = document.getElementById('beta-switch');
+    const account = document.querySelector('#account');
+    const name = document.querySelector('#name');
+    const role = document.querySelector('#role');
+    const avatar = document.querySelector('#avatar_upload'); 
+    const betaSwitch = document.querySelector('#betaSwitch');
 
     const { email, displayName } = firebase.auth().currentUser;
     
@@ -36,35 +36,27 @@ async function loadAccountInformation() {
 
     role.value = userType;
 
-    const profile = await firebase.database().ref(`${await isStudent() ? '/Users' : '/Staff'}/${getUser()}/`).once('value')
+    const beta = await (
+        await firebase.database().ref(`/Settings/${getUser()}/Interface/`).once('value')
+    ).val()
 
-    if (profile.val().Beta) toggleSwitch(betaSwitch);
+    if (beta) toggleSwitch(betaSwitch);
 }
 
 
-/**
- * 
- * @param {*} optin 
- */
-async function betaOptIn(optin) {
-    let path = `/Users/${getUser()}`;
+document.querySelector('#betaSwitch').onclick = e => {
+    toggleSwitch(e.target);
+    
+    const checked = e.target.getAttribute('checked');
 
-    if (!await isStudent()) path = `/Staff/${getUser()}`;
-
-    await firebase.database().ref(path).update({
-        Beta: optin
+    firebase.database().ref(`/Settings/${getUser()}`).update({
+        Interface: {
+            Beta: checked ? true : false
+        }
     });
 
-    let message = optin ? 'Successfully opted into the beta program' : 'Sucessfully opted out of the beta program';
-
-    showToast('Beta Program', message);
-}
-
-
-document.getElementById('beta-switch').onclick = event => {
-    toggleSwitch(event.target);
-
-    const checked = event.target.getAttribute('checked');
-
-    betaOptIn(checked);
+    showToast(
+        'Beta Program',
+        `Successfully opted ${checked ? 'into' : 'out of'} the beta program`
+    );
 }

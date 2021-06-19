@@ -1,0 +1,100 @@
+{
+	"rules": {
+		".write": "auth !== null && auth.token.staff === true",
+
+		"Logs": {
+			"Students": {
+				".read": "auth !== null",
+				"$user_id": {
+					".indexOn": "Reason"
+				}
+			},
+
+			"Staff": {
+				".read": "auth !== null && auth.token.staff === true"
+			},
+
+			"GreenStamps": {
+				".read": "auth !== null && auth.token.staff === true",
+				"$user_id": {
+					".indexOn": "Time"
+				}
+			},
+
+			"Merits": {
+				".read": "auth !== null && auth.token.staff === true"
+			},
+
+			"PositiveMerits": {
+				".read": "auth !== null && auth.token.staff === true"
+			},
+
+			"PositiveMeritImports": {
+				".read": "auth !== null && auth.token.staff === true"
+			},
+
+			"Imports": {
+				".read": "auth !== null && auth.token.staff === true",
+				".indexOn": "POSITIVEMERITS"
+			},
+
+			"Audit": {
+				".read": "auth !== null",
+				".write": "auth !== null"
+			},
+
+			"Security": {
+				".read": "auth !== null"
+			}
+		},
+
+		"Users": {
+			".read": "auth !== null",
+			".indexOn": [
+				"HomeRoom",
+				"MeritPoints",
+				"Points",
+				"TotalAwards",
+				"TotalPoints",
+				"YearGroup"
+			],
+			"$user_id": {
+				"FCMToken": {
+					".write": "auth !== null"
+				}
+			}
+		},
+
+		"Archive": {
+			".read": "auth !== null && auth.token.staff === true"
+		},
+
+		"Staff": {
+			".read": "auth !== null && auth.token.staff === true",
+			".write": "auth !== null && auth.token.staff === true"
+		},
+
+		"Items": {
+			".read": "auth !== null && auth.token.staff === true",
+
+			"PointModifiers": {
+				".write": "auth !== null && auth.token.sysadmin === true"
+			},
+
+			"AvailableCaps": {
+				".read": "auth !== null"
+			},
+
+			"RewardsPriceLists": {
+				"Caps": {
+					".read": "auth !== null"
+				}
+			}
+		},
+
+		"Settings": {
+			".write": "auth !== null",
+			".read": "auth !== null"
+		}
+	}
+}

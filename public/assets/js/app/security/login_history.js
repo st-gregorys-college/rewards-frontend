@@ -15,8 +15,9 @@
 async function addLoginHistory() {
     const browser = getBrowserType();
     const os = getOperatingSystem();
+    const epoch = Date.now();
 
-    await postRequest(`/login_history/add?os=${os}&browser=${browser}`);
+    await postRequest(`/login_history/add?os=${os}&browser=${browser}&time=${epoch}`);
 }
 
 

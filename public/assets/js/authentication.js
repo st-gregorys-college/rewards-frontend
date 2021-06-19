@@ -162,6 +162,11 @@ async function verifyAuthentication() {
             return loadPage();
         }
 
-        console.log(path);
+        // Notifications - Accounts Page
+        if (path === 'accountnotifications') {
+            await loadNotificationInformation();
+
+            return loadPage();
+        }
     });
 }
