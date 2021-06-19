@@ -67,6 +67,7 @@ async function verifyAuthentication() {
         // Run for all users
         displayNavInfo();
         toastHandler();
+        displayAccount();
 
         // Dashboard Page
         if (path === '' || path === 'dashboard') {
@@ -89,7 +90,7 @@ async function verifyAuthentication() {
             if (await isStaff()) {
                 await checkQR();
                 await loadStudentList();
-                showElement('search-interface');
+                showElement('searchInterface');
             }
 
             return loadPage();
@@ -156,7 +157,6 @@ async function verifyAuthentication() {
 
         // Security - Accounts Page
         if (path === 'accountsecurity') {
-            await loadSecurityInformation();
             await loadLoginHistory();
 
             return loadPage();

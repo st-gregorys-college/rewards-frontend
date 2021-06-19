@@ -1,0 +1,24 @@
+/* 
+
+    /css/new/styles.css
+    St Gregory's College Rewards System
+
+    Developed by Cooper Beltrami and Robert Bisset
+    Copyright (c) 2020-2021 Cooper Beltrami and Robert Bisset. All Rights Reserved.
+
+*/
+
+/* --------------------------------------
+    DASHBOARD
+-------------------------------------- */
+#studentList
+.accordion-button {
+    padding: 0.6rem 0.8rem;
+    cursor: pointer;
+}
+
+#studentList
+.accordion-button:after,
+.accordion-button:not(.collapsed):after {
+    display: none;
+}

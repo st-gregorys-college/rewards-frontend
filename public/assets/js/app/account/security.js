@@ -12,17 +12,6 @@
 /**
  * 
  */
-function loadSecurityInformation() {
-    const { email } = firebase.auth().currentUser;
-    const account = document.getElementById('account');
-    
-    account.innerText = email;
-}
-
-
-/**
- * 
- */
 async function loadLoginHistory() {
     const items = await getLoginHistory(5);
     const list = document.querySelector('#loginHistoryList');

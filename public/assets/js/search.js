@@ -24,7 +24,7 @@ window.addEventListener('load', async () => {
  * match the search criteria
  */
 function searchForStudents() {
-    const input = document.getElementById('inputField');
+    const input = document.getElementById('searchInput');
 
     // Clear all inputs and hide all dropdowns before searching again
     for (i = 1; i <= 5; i++) {

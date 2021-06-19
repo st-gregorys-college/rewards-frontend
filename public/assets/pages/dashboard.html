@@ -9,28 +9,22 @@
         <link type="image/png" rel="icon" href="/assets/img/favicon.png">
 
         <!-- Title -->
-        <title>St Greg's Rewards</title>
+        <title>Dashboard</title>
 
         <!-- Fonts -->
         <link href="https://fonts.googleapis.com/css?family=Roboto:300&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
 
-        <!-- Bootstrap -->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css">
-        
-        <!-- GridStack -->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gridstack@1.1.1/dist/gridstack.min.css" />
-
-        <!-- Local styles -->
-        <link rel="stylesheet" href="/assets/css/global.css">
-        <link rel="stylesheet" href="/assets/css/dashboard.css">
+        <link rel="stylesheet" href="/assets/css/new/styles.css">
+        <link rel="stylesheet" href="/assets/dist/css/libs.bundle.css">
+        <link rel="stylesheet" href="/assets/dist/css/theme.bundle.css">
     </head>
     
-    <body>
+    <body class="bg-light">
 
         <!-- Page loader -->
         <div class="page-loader">
-            <div class="spinner-border"></div>
+            <div class="spinner-border text-primary"></div>
         </div>
         <!-- Page loader -->
 
@@ -38,91 +32,126 @@
         <div id="page-content" class="hidden">
 
             <!-- Navbar -->
-            <nav class="navbar navbar-expand-lg navbar-dark">
+            <nav class="navbar navbar-expand-lg navbar-light bg-white">
+                <div class="container-md">
+            
+                    <!-- Brand -->
+                    <a class="navbar-brand" href="/">
+                        <img src="/assets/img/logo.png" class="navbar-brand-img" alt=" ">
+                    </a>
+                
+                    <!-- Toggler -->
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                
+                    <!-- Collapse -->
+                    <div class="collapse navbar-collapse" id="navbarCollapse">
+                
+                        <!-- Toggler -->
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                            <i class="fe fe-x"></i>
+                        </button>
+                    
+                        <!-- Navigation -->
+                        <ul class="navbar-nav" style="flex: 1;">
+                            <li class="nav-item">
+                                <a class="nav-link" href="/dashboard/">Dashboard</a>
+                            </li>
+                            <li class="nav-item hidden" id="nav-staff">
+                                <a class="nav-link" href="/greenstamps/">Green Stamps</a>
+                            </li>
+                            <li class="nav-item hidden" id="nav-yearco">
+                                <a class="nav-link" href="/yearcoordinators/">Year Coordinators</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/rewards/">Rewards</a>
+                            </li>
+                        </ul>
+                        <ul class="navbar-nav">
+                            <li class="nav-item dropdown">
+                                <div class="dropdown-toggle avatar avatar-lg" data-bs-toggle="dropdown">
+                                    <img alt=" " id="nav-avatar" class="avatar-img rounded-circle">
+                                </div>
+                                
+                                <!-- Dropdown -->
+                                <ul class="dropdown-menu shadow">
+                                    <li class="nav-item">
+                                        <h5 class="nav-text fw-bold" id="nav-name"></h5>
+                                        <p class="nav-text" id="nav-info"></p>
+                                    </li>
+                                    <li class="nav-div"></li>
+                                    <li class="nav-item hidden">
+                                        <a class="nav-link" href="/profile/general/">Profile</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="/account/general/">Account</a>
+                                    </li>
+                                    <li class="nav-item hidden" id="nav-sysadmin">
+                                        <a class="nav-link" href="/administration/">Administration</a>
+                                    </li>
+                                    <li class="nav-div"></li>
+                                    <li class="nav-item">
+                                        <a class="nav-link text-danger-hover" onclick="signOut()">Sign out</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
 
-                <!-- Brand -->
-                <img class="navbar-logo" src="/assets/img/logo.png">
-                <a class="navbar-brand">Dashboard</a>
-                <!-- Brand -->
+            <!-- Toasts -->
+            <div id="toast-container"></div>
 
-                <!-- Mobile toggle -->
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
-                    <i class="fas fa-bars navbar-toggle-icon"></i>
-                </button>
-                <!-- Mobile toggle -->
+            <!-- Header -->
+            <header class="pt-9 pb-11 d-none d-md-block" style="position: relative;">
+                <div class="bg-image banner-image"></div>
+                <div class="container-md">
+                    <div class="row align-items-center">
+                        <div class="col-12 col-md-12">
 
-                <!-- Nav links -->
-                <div class="collapse navbar-collapse" id="navbar">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li class="nav-item active">
-                            <a class="nav-link" href="/">Dashboard</a>
-                        </li>
-                        <li class="nav-item hidden" id="staff-link">
-                            <a class="nav-link" href="/greenstamps/">Green Stamps</a>
-                        </li>
-                        <li class="nav-item hidden" id="yearcoordinator-link">
-                            <a class="nav-link" href="/yearcoordinator/">Year Coordinators</a>
-                        </li>
-                        <li class="nav-item hidden" id="admin-link">
-                            <a class="nav-link" href="/administration/">Administration</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/rewards/">Rewards</a>
-                        </li>
-                    </ul>
-                    <!-- Nav links -->
+                            <!-- Heading -->
+                            <h1 class="fw-bold text-white mb-2">Dashboard</h1>
 
-                    <!-- User profile -->
-                    <div class="d-flex">
-                        <div class="nav-points hidden"></div>
+                            <!-- Text -->
+                            <p class="fs-lg text-white mb-0" id="account"></p>
+                        </div>
+                    </div>
+                </div>
+            </header>
 
-                        <div class="nav-profile" onclick="signOut()">
-                            <div class="nav-avatar">
-                                <div class="nav-initials"></div>
+            <!-- Main -->
+            <main class="pb-8 pb-md-11 mt-md-n6">
+                <div class="container-xl">
+                    <div class="col-12 col-md-12">
+
+                        <!-- Card -->
+                        <div class="card card-bleed shadow-light-lg mb-5 hidden" id="searchInterface">
+                            <div class="card-header">
+
+                                <!-- Heading -->
+                                <h4 class="mb-2">Search Student's</h4>
+                                <small class="text-gray-700">Enter a student's first name, last name or student number. You can also use terms such as "jo sm" or "sm jo".</small>
                             </div>
-                            <div class="nav-userinfo">
-                                <div class="nav-username"></div>
-                                <div class="nav-usertype"></div>
+                            <div class="card-body">
+                                
+                                <!-- Search -->
+                                <div class="form-group mb-0">
+                                    <input type="text" class="form-control" id="searchInput" maxlength="30" oninput="searchForStudents()" placeholder="John Smith">
+                                </div>
+
+                                <!-- Student List -->
+                                <div class="accordion" id="studentList"></div>
                             </div>
                         </div>
                     </div>
-                    <!-- User profile -->
-
                 </div>
-            </nav>
-            <!-- Navbar -->
+            </main>
+
 
             <!-- Content container -->
             <div class="container-fluid dashboard grid-layout">
-
-                <div id="toast-container"></div>
-
-                <!-- Row -->
-                <div class="row">
-                    <div class="col-sm-12">
-
-                        <!-- Student search panel -->
-                        <div class="card hidden" id="search-interface">
-                            <div class="card-header">
-                                <div class="card-header-text">Student Search</div>
-                                <div class="card-description mt-1">Enter a students first name, last name or student number. E.g "jo sm" or "sm jo" will result in "John Smith"</div>
-                            </div>
-                            <div class="card-body">
-                                <div class="input-group">
-                                    <input type="text" class="form-control student-search-input" id="inputField" maxlength="30" oninput="searchForStudents()" onfocus="loadStudentList()" placeholder="Search">
-                                </div>
-
-                                <!-- Students list -->
-                                <div class="accordion" id="student-list"></div>
-                                <!-- Student list -->
-
-                            </div>
-                        </div>
-                        <!-- Student search panel -->
-
-                    </div>
-                </div>
-                <!-- Row -->
 
                 <!-- Row -->
                 <div class="row">
@@ -352,16 +381,17 @@
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-remote-config.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-messaging.js"></script>
 
+        <!-- Vendor JS -->
+		<script src="/assets/dist/js/vendor.bundle.js"></script>
+		<script src="/assets/dist/js/theme.bundle.js"></script>
+
         <!-- Chart JS -->
         <script src="https://cdn.jsdelivr.net/npm/chart.js@2.8.0"></script>
         <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@0.7.0"></script>
 
         <!-- Axios -->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js"></script>
-
-        <!-- Bootstrap JS -->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
-
+        
         <!-- Local Scripts -->
         <script src="/assets/js/configuration.js"></script>
         <script src="/assets/js/authentication.js"></script>

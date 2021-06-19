@@ -49,7 +49,7 @@ async function savePoints(id) {
 
     showToast('Points Successfully Added', `<b>${points}</b> ${pointsWording} been added to <b>${name} (${studentID})</b> in <b>Year ${yearGroup}</b> for <b>${reasonWording}</b>.`);
 
-    document.getElementById('inputField').value = ""; // Clear search field
+    document.getElementById('searchInput').value = ""; // Clear search field
     loadStudentList(); // Clears the inputs
     loadReasons(); // Loads the reasons back
 }

@@ -13,16 +13,14 @@
  * 
  */
 async function loadAccountInformation() {
-    const account = document.querySelector('#account');
     const name = document.querySelector('#name');
     const role = document.querySelector('#role');
     const avatar = document.querySelector('#avatar_upload'); 
     const betaSwitch = document.querySelector('#betaSwitch');
 
-    const { email, displayName } = firebase.auth().currentUser;
+    const { displayName } = firebase.auth().currentUser;
     
     avatar.src = await getProfilePicture();
-    account.innerText = email;
     name.value = displayName;
 
     let userType = null;

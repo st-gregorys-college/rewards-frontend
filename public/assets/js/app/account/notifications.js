@@ -10,7 +10,6 @@
 
 
 async function loadNotificationInformation() {
-    const account = document.querySelector('#account');
     const inboxSwitch = document.querySelector('#inboxSwitch');
     const announcementSwitch = document.querySelector('#announcementSwitch');
     const milestoneSwitch = document.querySelector('#milestoneSwitch');
@@ -24,8 +23,6 @@ async function loadNotificationInformation() {
     if (Announcements === false) toggleSwitch(announcementSwitch);
     if (Milestones === false) toggleSwitch(milestoneSwitch);
     if (Alerts === false) toggleSwitch(alertSwitch);
-
-    account.innerText = firebase.auth().currentUser.email;
 }
 
 

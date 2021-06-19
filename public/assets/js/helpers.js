@@ -540,3 +540,11 @@ function getMonth(month) {
 
     return months[month];
 }
+
+
+/**
+ * 
+ */
+function displayAccount() {
+    document.querySelector('#account').innerText = firebase.auth().currentUser.email;
+}

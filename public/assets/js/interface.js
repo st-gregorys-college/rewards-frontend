@@ -343,20 +343,26 @@ function loadDropdownItems() {
  * When a search is made, these are populated with student info
  */
 async function loadStudentList() {
-    const studentList = document.getElementById('student-list');
+    const studentList = document.getElementById('studentList');
 
     studentList.innerHTML = '';
 
     for (i = 1; i <= 5; i++) {
         studentList.innerHTML += `
         <div class="accordion-item hidden" id="studentItem${i}">
+
+            <!-- Header -->
             <h2 class="accordion-header" id="heading${i}">
-                <div class="accordion-button collapsed" style="cursor: pointer">
-                    <div class="accordion-text" data-bs-toggle="collapse" data-bs-target="#collapse${i}" id="studentName${i}"></div>
-                    <button class="btn btn-primary btn-sm" onclick="loadStudentProfile(this.id)" id="studentProfile${i}">Profile</button>
+
+                <!-- Button -->
+                <div class="accordion-button collapsed">
+                    <div class="text-gray-800 col-11" id="studentName${i}" data-bs-toggle="collapse" data-bs-target="#collapse${i}"></div>
+                    <button class="btn btn-primary-soft btn-xs col-auto" onclick="loadStudentProfile(this.id)" id="studentProfile${i}">Profile</button>
                 </div>
             </h2>
-            <div id="collapse${i}" class="accordion-collapse collapse" data-bs-parent="#student-list">
+
+            <!-- Body -->
+            <div id="collapse${i}" class="accordion-collapse collapse" data-bs-parent="#studentList">
                 <div class="accordion-body">
                     <form class="needs-validation" id="form${i}" novalidate>
                         <div class="row student-selection" style="margin: 0">
