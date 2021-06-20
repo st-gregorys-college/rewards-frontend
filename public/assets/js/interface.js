@@ -16,7 +16,7 @@
 async function displayTopTen() {
     hideElement('schoolTopTen-subHeading');
 
-    const yearGroup = document.getElementById('cohortSelection').value;
+    const yearGroup = document.querySelector('#toptenDropdown').getAttribute('value');
 
     for (i = 1; i < 11; i ++) {
         writeToElement(`top10InCohort-${i}-Name`, '');
@@ -24,11 +24,9 @@ async function displayTopTen() {
         writeToElement(`top10InCohort-${i}-Year`, '');
     }
 
-    if (yearGroup === 'All') {
-        await getSchoolTopTen();
-    } else {
-        await getYearTopTen();
-    } 
+    if (yearGroup === 'all') return getSchoolTopTen();
+
+    getYearTopTen(yearGroup); 
 }
 
 
@@ -50,7 +48,7 @@ async function getSchoolTopTen() {
             showElement('schoolTopTen-subHeading'); // Displays a message mentioning no students have received points yet
             hideElement(`top10InCohortUI-${index}`); // This hides the the other students and keeps the top 10 students on top
         } else {
-            showElement('cohortSelection') // Since there are no students with points this year, there is no reason to show the selection
+            showElement('toptenDropdown') // Since there are no students with points this year, there is no reason to show the selection
             hideElement('schoolTopTen-subHeading');
             showElement('last10PointsHeadings');
         }
@@ -69,9 +67,7 @@ async function getSchoolTopTen() {
 /**
  * Gets 10 students in a specified year group with the most points of the current year
  */
-async function getYearTopTen() {
-    const yearGroup = document.getElementById('cohortSelection').value; // Get selected year group
-
+async function getYearTopTen(yearGroup) {
     const students = await firebase.database().ref('/Users/').orderByChild('YearGroup').equalTo(yearGroup).once('value');
 
     hideElement(`top-ten-year`) // Year group header is not required
@@ -356,40 +352,65 @@ async function loadStudentList() {
 
                 <!-- Button -->
                 <div class="accordion-button collapsed">
-                    <div class="text-gray-800 col-11" id="studentName${i}" data-bs-toggle="collapse" data-bs-target="#collapse${i}"></div>
+
+                    <!-- Student Info -->
+                    <div class="text-gray-800 col" id="studentName${i}" data-bs-toggle="collapse" data-bs-target="#collapse${i}"></div>
+
+                    <!-- Profile Button -->
                     <button class="btn btn-primary-soft btn-xs col-auto" onclick="loadStudentProfile(this.id)" id="studentProfile${i}">Profile</button>
                 </div>
             </h2>
 
             <!-- Body -->
             <div id="collapse${i}" class="accordion-collapse collapse" data-bs-parent="#studentList">
+
+                <!-- Accordion Body -->
                 <div class="accordion-body">
-                    <form class="needs-validation" id="form${i}" novalidate>
-                        <div class="row student-selection" style="margin: 0">
+
+                    <!-- Form -->
+                    <form class="needs-validation mb-0" id="form${i}" novalidate>
+
+                        <!-- Row -->
+                        <div class="row mb-6">
+
+                            <!-- Reason -->
                             <div class="col-sm-4">
+
+                                <!-- Label -->
                                 <label for="reasonSelect${i}" class="form-label">Select Reason</label>
-                                <select type="button" id="reasonSelect${i}" class="form-select" onchange="showOtherReasonInput(this.id)" required>
+
+                                <!-- Dropdown -->
+                                <select type="button" id="reasonSelect${i}" class="form-select form-select-sm" onchange="showOtherReasonInput(this.id)" required>
                                     <option value="" hidden selected>Select...</option>
                                 </select>
+                                
+                                <!-- Error -->
                                 <div class="invalid-feedback">Please select a reason</div>
                             </div>
-                            <div class="col-sm-2 hidden" id="pointsFieldItem${i}">
+
+                            <!-- Points -->
+                            <div class="col-sm-2 ${(await isSystemAdministrator() || await isStudentServices()) ? '' : 'hidden'}" id="pointsFieldItem${i}">
+
+                                <!-- Label -->
                                 <label for="pointsField${i}" class="form-label">Points</label>
-                                <input type="number" id="pointsField${i}" class="form-control" max="15" min="1" value="1" required>
+
+                                <!-- Input -->
+                                <input type="number" id="pointsField${i}" class="form-control form-control-sm" max="15" min="1" value="1" required>
+                                
+                                <!-- Error -->
                                 <div class="invalid-feedback">Please select a value between 1 and 15</div>
                             </div>
+
+                            <!-- Other -->
                             <div class="col-sm-4"></div>
                         </div>
-                        <button class="btn btn-primary mt-3" id="save${i}">Save</button>
+                        
+                        <!-- Save Button -->
+                        <button class="btn btn-primary btn-xs" id="save${i}">Apply</button>
                     </form>
                 </div>
             </div>
         </div>`;
-
-        // Show points selection dropdown
-        if (await isSystemAdministrator() || await isStudentServices()) {
-            document.getElementById(`pointsFieldItem${i}`).classList.remove('hidden');
-        }
     }
 
     // Fetch all the forms we want to apply custom Bootstrap validation styles to
@@ -426,7 +447,7 @@ function showOtherReasonInput(id) {
 
     if (select.value == 'Other') {
         col.innerHTML += `
-        <label for="otherReason${index}" class="form-label">Other</label>
+        <label for="otherReason${index}" class="form-label">Reason</label>
         <input type="text" class="form-control" id="otherReason${index}" required maxlength="75" minlength="5" oninput="document.getElementById('form${index}').classList.add('was-validated')">
         <div class="invalid-feedback">Please enter a reason. Must be at least 5 characters</div>`;
     } else {

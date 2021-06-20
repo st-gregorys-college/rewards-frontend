@@ -131,18 +131,75 @@
                             <div class="card-header">
 
                                 <!-- Heading -->
-                                <h4 class="mb-2">Search Student's</h4>
+                                <h4 class="mb-2">Search</h4>
                                 <small class="text-gray-700">Enter a student's first name, last name or student number. You can also use terms such as "jo sm" or "sm jo".</small>
                             </div>
                             <div class="card-body">
                                 
                                 <!-- Search -->
                                 <div class="form-group mb-0">
-                                    <input type="text" class="form-control" id="searchInput" maxlength="30" oninput="searchForStudents()" placeholder="John Smith">
+                                    <input type="text" class="form-control" id="searchInput" maxlength="30" oninput="searchForStudents()" placeholder="Search">
                                 </div>
 
                                 <!-- Student List -->
                                 <div class="accordion" id="studentList"></div>
+                            </div>
+                        </div>
+
+                        <!-- Card -->
+                        <div class="card card-bleed shadow-light-lg mb-5">
+                            <div class="card-header">
+
+                                <div class="row align-items-center">
+                                    <div class="col">
+
+                                        <!-- Heading -->
+                                        <h4 class="mb-0">Top Ten</h4>
+                                    </div>
+
+                                    <div class="col-auto">
+                                        <div class="dropdown dropdown-select me-1 mb-1" id="toptenDropdown" value="all">
+                                            <button class="btn btn-primary btn-xs dropdown-toggle" data-bs-toggle="dropdown">All</button>
+
+                                            <!-- Dropdown -->
+                                            <div class="dropdown-menu dropdown-std" data-popper-placement="bottom-start">
+                                                <a class="dropdown-item" value="all" onclick="displayTopTen()">All</a>
+                                                <a class="dropdown-item" value="7" onclick="displayTopTen()">Year 7</a>
+                                                <a class="dropdown-item" value="8" onclick="displayTopTen()">Year 8</a>
+                                                <a class="dropdown-item" value="9" onclick="displayTopTen()">Year 9</a>
+                                                <a class="dropdown-item" value="10" onclick="displayTopTen()">Year 10</a>
+                                                <a class="dropdown-item" value="11" onclick="displayTopTen()">Year 11</a>
+                                                <a class="dropdown-item" value="12" onclick="displayTopTen()">Year 12</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+
+                                <!--  -->
+                                <p class="card-description hidden left-padding" id="schoolTopTen-subHeading">No one has received any points yet...</p>
+
+                                <div class="recent-points-subheadings hidden" id="last10PointsHeadings">
+                                    <div class="row last-ten-points-headings">
+                                        <div class="col-6 sub-title truncate" id="top-ten-name">Name</div>
+                                        <div class="col-3 sub-title truncate" id="top-ten-points">Points</div>
+                                        <div class="col-3 sub-title truncate" id="top-ten-year">Year</div>
+                                    </div>
+                                </div>
+
+                                <div class="top-ten-list">
+                                    <div id="loadTopTen-1" class="list-padding student-first"></div>
+                                    <div id="loadTopTen-2" class="list-padding student-second"></div>
+                                    <div id="loadTopTen-3" class="list-padding student-third"></div>
+                                    <div id="loadTopTen-4" class="list-padding"></div>
+                                    <div id="loadTopTen-5" class="list-padding"></div>
+                                    <div id="loadTopTen-6" class="list-padding"></div>
+                                    <div id="loadTopTen-7" class="list-padding"></div>
+                                    <div id="loadTopTen-8" class="list-padding"></div>
+                                    <div id="loadTopTen-9" class="list-padding"></div>
+                                    <div id="loadTopTen-10" class="list-padding"></div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -192,57 +249,6 @@
                             </div>
                         </div>
                         <!-- Recent points panel -->
-
-                    </div>
-                    <div class="col-sm-6">
-
-                        <!-- School top ten panel -->
-                        <div class="card card-full">
-
-                            <div class="card-header">
-                                <div class="card-header-text">
-                                    Top Ten
-
-                                    <div class="keep-right" id="cohortSelectionDropdown">
-                                        <select id="cohortSelection" class="hidden input-shadow" onchange="displayTopTen()">
-                                            <option value="All">All Students</option>
-                                            <option value="7">Year 7</option>
-                                            <option value="8">Year 8</option>
-                                            <option value="9">Year 9</option>
-                                            <option value="10">Year 10</option>
-                                            <option value="11">Year 11</option>
-                                            <option value="12">Year 12</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="card-body no-padding">
-                                <p class="card-description hidden left-padding" id="schoolTopTen-subHeading">No one has received any points yet...</p>
-
-                                <div class="recent-points-subheadings hidden" id="last10PointsHeadings">
-                                    <div class="row last-ten-points-headings">
-                                        <div class="col-6 sub-title truncate" id="top-ten-name">Name</div>
-                                        <div class="col-3 sub-title truncate" id="top-ten-points">Points</div>
-                                        <div class="col-3 sub-title truncate" id="top-ten-year">Year</div>
-                                    </div>
-                                </div>
-
-                                <div class="top-ten-list">
-                                    <div id="loadTopTen-1" class="list-padding student-first"></div>
-                                    <div id="loadTopTen-2" class="list-padding student-second"></div>
-                                    <div id="loadTopTen-3" class="list-padding student-third"></div>
-                                    <div id="loadTopTen-4" class="list-padding"></div>
-                                    <div id="loadTopTen-5" class="list-padding"></div>
-                                    <div id="loadTopTen-6" class="list-padding"></div>
-                                    <div id="loadTopTen-7" class="list-padding"></div>
-                                    <div id="loadTopTen-8" class="list-padding"></div>
-                                    <div id="loadTopTen-9" class="list-padding"></div>
-                                    <div id="loadTopTen-10" class="list-padding"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- School top ten panel -->
 
                     </div>
                 </div>
@@ -303,7 +309,7 @@
             </div>
 
             <!-- Footer -->
-            <div id="footer"></div>
+            <div id="footer" class="hidden"></div>
             <!-- Footer -->
 
         </div>

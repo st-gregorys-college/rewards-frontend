@@ -528,6 +528,25 @@ function downloadFile(data, filename) {
 })();
 
 
+(() => {
+    'use strict'
+
+    const dropdowns = document.querySelectorAll('.dropdown-select');
+
+    Array.prototype.slice.call(dropdowns).forEach(dropdown => {
+        const items = dropdown.querySelectorAll('.dropdown-item');
+        const button = dropdown.querySelector('button');
+
+        Array.prototype.slice.call(items).forEach(item => {
+            item.addEventListener('click', () => {
+                button.innerText = item.innerText;
+                dropdown.setAttribute('value', item.getAttribute('value'));
+            });
+        });
+    });
+})();
+
+
 /**
  * 
  * @param {*} month 

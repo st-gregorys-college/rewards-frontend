@@ -13,12 +13,24 @@
 -------------------------------------- */
 #studentList
 .accordion-button {
-    padding: 0.6rem 0.8rem;
+    padding: 1rem 1.2rem;
+    padding-right: 0.8rem;
     cursor: pointer;
+    user-select: none;
 }
 
 #studentList
 .accordion-button:after,
 .accordion-button:not(.collapsed):after {
     display: none;
+}
+
+#studentList
+.accordion-body {
+    border-top: 1px solid #f1f4f8;
+    padding: 24px 32px;
+}
+
+.dropdown-std {
+    min-width: 0 !important;
 }
