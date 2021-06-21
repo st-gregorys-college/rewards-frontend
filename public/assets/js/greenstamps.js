@@ -11,6 +11,7 @@
 
 const POINTS_THRESHOLD = 20;
 let HOMEROOM_STUDENTS = null;
+let LAST_UPDATED = new Date(0);
 
 
 /**
@@ -65,8 +66,11 @@ async function getHomeroomStudents(HomeroomID) {
         ).val();
 
         const numberOfGreenstamps = await getStudentGreenStamps(StudentNumber);
+        const lastGreenStampAsDate = _lastGreenStamp ? new Date(_lastGreenStamp[Object.keys(_lastGreenStamp)[0]].Time) : new Date(0);
         const lastGreenStamp = _lastGreenStamp ? new Date(_lastGreenStamp[Object.keys(_lastGreenStamp)[0]].Time).toString().substring(0, 10) : 'N/A';
         const currentYear = new Date().getFullYear().toString();
+
+        if (lastGreenStampAsDate > LAST_UPDATED) LAST_UPDATED = lastGreenStampAsDate;
 
         homeroomStudents.push({
             FirstName: Name.split(' ')[0],
@@ -100,12 +104,12 @@ async function getHomeroomStudents(HomeroomID) {
 async function loadStudentsList() {
     const code = pagePath().replace('greenstamps', '').replace('homeroom', '').toUpperCase();
 
-    // Set title
-    document.getElementById('homeroom-title').innerText = `Homeroom ${code}`;
-
     // Get students list and display
     const students = await getHomeroomStudents(code);
     const list = document.getElementById('students-list');
+
+    // Set title
+    document.getElementById('homeroom-title').innerText = `Homeroom ${code} - Last Updated: ${LAST_UPDATED.toString().substring(0,10)}`;
 
     HOMEROOM_STUDENTS = students;
 
