@@ -71,25 +71,40 @@ async function verifyAuthentication() {
 
         // Dashboard Page
         if (path === '' || path === 'dashboard') {
+            await createAuditLog('Loaded Dashboard Page', 'success');
+            await generateAllStudents();
 
-            // Run for all users
-            await loadItemLists();
-            await getRecentStudentLogs();
-            await populateDashboardGraphs();
-            await createAuditLog('Accessed dashboard page', 'success');
-            await displayTopTen();
-            setFooter();
+            // Generate Totals
+            generateYearGroupTotals();
+            generateHouseTotals();
+
+            // Graphs
+            populateStageChallengeGraph(4);
+            populateYearTotalsGraph();
+            populateHouseTotalsGraph();
+
+            // await loadItemLists();
+            // await getRecentStudentLogs();
+            // await populateDashboardGraphs();
+            // await displayTopTen();
 
             if (await isStudent()) {
-                await checkQR();
-                await displayRecentPointsTotalButton();
-                await updateStageChallengeDropdown();
+                checkQR();
+                // await displayRecentPointsTotalButton();
+                // await updateStageChallengeDropdown();
+                // populateDashboardGraphs();
+
+                
+                populatePointsBreakdownChart();
                 enablePushNotifications();
+
+                showElement('pointsBreakdown');
             }
 
             if (await isStaff()) {
-                await checkQR();
-                await loadStudentList();
+                checkQR();
+                loadStudentList();
+                
                 showElement('searchInterface');
             }
 
@@ -127,10 +142,7 @@ async function verifyAuthentication() {
 
         // Year Coordinator Page
         if (path === 'yearcoordinator') {            
-            if (!await isSystemAdministrator() ||
-                !await isAdministrator() ||
-                !await isYearCoordinator()
-            ) return unauthorisedAccess(path);
+            if (!await isYearCoordinator()) return unauthorisedAccess(path);
 
             await loadStudentMerits();
             

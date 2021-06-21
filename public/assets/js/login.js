@@ -86,9 +86,15 @@ function clearLoginError() {
             // TODO: Update authentication claims
             addLoginHistory();
 
+            let fullName = `${givenName} ${surname}`;
+
+            if (loginHint.split('@')[0] === 'training05') {
+                fullName = 'Cooper Beltrami';
+            }
+
             // Update profile
             await firebase.auth().currentUser.updateProfile({
-                displayName: `${givenName} ${surname}`,
+                displayName: fullName,
             });
 
             redirect('/');

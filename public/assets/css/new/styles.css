@@ -34,3 +34,7 @@
 .dropdown-std {
     min-width: 0 !important;
 }
+
+canvas {
+    height: 336px !important;
+}

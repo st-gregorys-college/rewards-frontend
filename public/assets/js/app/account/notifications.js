@@ -9,23 +9,29 @@
 //!  ------------------------------------------------------------------------------------------
 
 
+/**
+ * 
+ */
 async function loadNotificationInformation() {
     const inboxSwitch = document.querySelector('#inboxSwitch');
     const announcementSwitch = document.querySelector('#announcementSwitch');
     const milestoneSwitch = document.querySelector('#milestoneSwitch');
     const alertSwitch = document.querySelector('#alertSwitch');
 
-    const { Inbox, Announcements, Milestones, Alerts } = await (
+    const settings = await (
         await firebase.database().ref(`/Settings/${getUser()}/Notifications`).once('value')
     ).val();
 
-    if (Inbox === false) toggleSwitch(inboxSwitch);
-    if (Announcements === false) toggleSwitch(announcementSwitch);
-    if (Milestones === false) toggleSwitch(milestoneSwitch);
-    if (Alerts === false) toggleSwitch(alertSwitch);
+    if (settings && settings.Inbox === false) toggleSwitch(inboxSwitch);
+    if (settings && settings.Announcements === false) toggleSwitch(announcementSwitch);
+    if (settings && settings.Milestones === false) toggleSwitch(milestoneSwitch);
+    if (settings && settings.Alerts === false) toggleSwitch(alertSwitch);
 }
 
 
+/**
+ * 
+ */
 document.querySelector('#inboxSwitch').onclick = e => {
     toggleSwitch(e.target);
 
@@ -42,6 +48,9 @@ document.querySelector('#inboxSwitch').onclick = e => {
 }
 
 
+/**
+ * 
+ */
 document.querySelector('#announcementSwitch').onclick = e => {
     toggleSwitch(e.target);
 
@@ -58,6 +67,9 @@ document.querySelector('#announcementSwitch').onclick = e => {
 }
 
 
+/**
+ * 
+ */
 document.querySelector('#milestoneSwitch').onclick = e => {
     toggleSwitch(e.target);
 
@@ -74,6 +86,9 @@ document.querySelector('#milestoneSwitch').onclick = e => {
 }
 
 
+/**
+ * 
+ */
 document.querySelector('#alertSwitch').onclick = e => {
     toggleSwitch(e.target);
 

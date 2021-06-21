@@ -152,10 +152,10 @@ var stageChart = new Chart(stageChartCanvas, {
 //! -------------------------------------------------------------------
 
 
-var totalsChartCanvas = document.getElementById('totalsChart').getContext('2d');
+var pointsBreakdownChartCanvas = document.getElementById('pointsBreakdownChart').getContext('2d');
 
 // Generate chart
-var totalsChart = new Chart(totalsChartCanvas, {
+var pointsBreakdownChart = new Chart(pointsBreakdownChartCanvas, {
     // Chart type
     type: 'bar',
 
@@ -177,7 +177,7 @@ var totalsChart = new Chart(totalsChartCanvas, {
     options: {
         responsive: true,
         maintainAspectRatio: false,
-        
+
         legend: {
             display: false,
         },
@@ -187,20 +187,20 @@ var totalsChart = new Chart(totalsChartCanvas, {
             }
         },
         scales: {
-        xAxes: [{
-            gridLines: {
-            display: false,
-            }
-        }],
-        yAxes: [{
-            gridLines: {
-                display:false
-            },
-            ticks: {
-            beginAtZero: true,
-            precision:0
-            }   
-        }]
+            xAxes: [{
+                gridLines: {
+                display: false,
+                }
+            }],
+            yAxes: [{
+                gridLines: {
+                    display:false
+                },
+                ticks: {
+                    beginAtZero: true,
+                    precision:0
+                }   
+            }]
         }, 
     }
 });
@@ -209,12 +209,12 @@ var totalsChart = new Chart(totalsChartCanvas, {
 //! -------------------------------------------------------------------
 
 
-var yearChartCanvas = document.getElementById('yearTotalsChart').getContext('2d')
+var yearGroupTotalsChartCanvas = document.getElementById('yearGroupTotalsChart').getContext('2d')
 
 // Generate chart
-var yearChart = new Chart(yearChartCanvas, {
+var yearGroupTotalsChart = new Chart(yearGroupTotalsChartCanvas, {
     // Chart type
-    type: 'line',
+    type: 'bar',
 
     // Chart data
     data: {
@@ -222,8 +222,8 @@ var yearChart = new Chart(yearChartCanvas, {
         datasets: [{
             label: '',
             backgroundColor: 'rgba(123, 180, 223, 0.4)',
-            borderColor: 'rgb(130, 0, 36)',
-            pointBackgroundColor:  'rgb(238, 179, 20)',
+            borderColor: 'rgb(123, 180, 223)',
+            pointBackgroundColor: 'rgb(238, 179, 20)',
             borderWidth: '2',
             data: [],
         }]
@@ -244,25 +244,20 @@ var yearChart = new Chart(yearChartCanvas, {
         },
         scales: {
             xAxes: [{
-            gridLines: {
-                display: false,
-            }
-            }],
-            yAxes: [{
-            gridLines: {
-                display:false
-            },
-            ticks: {
-                beginAtZero: true,
-                precision:0
-            }     
-        }]
+                gridLines: {
+                    display: false,
+                }
+                }],
+                yAxes: [{
+                gridLines: {
+                    display:false
+                },
+                ticks: {
+                    beginAtZero: true,
+                    precision:0
+                }     
+            }]
         },
-        plugins:{
-            datalabels: {
-                display: false
-            }
-        }
     }
 })
 

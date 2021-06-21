@@ -9,15 +9,6 @@
 //!  ------------------------------------------------------------------------------------------
 
 
-let studentList = null;
-
-
-// Gets a list of students when the page loads
-window.addEventListener('load', async () => {
-    if (!studentList) return studentList = await getStudents();
-});
-
-
 /**
  * Determine if the search term is a student name or number and
  * make a search against all students. Shows up to 5 students who
@@ -41,7 +32,7 @@ function searchForStudents() {
     if (!isNaN(input.value)) {
         let index = 1;
 
-        studentList.forEach(student => {
+        STUDENT_LIST.forEach(student => {
             if (!student.StudentNumber.startsWith(input.value.toString())) return;
             if (index === 6) return; // 5 students already shown
 
@@ -61,7 +52,7 @@ function searchForStudents() {
     } else {
         let index = 1;
 
-        studentList.forEach(student => {
+        STUDENT_LIST.forEach(student => {
             const lowerInput = input.value.toLowerCase();
 
             const half1 = lowerInput.substring(0, lowerInput.indexOf(' '));

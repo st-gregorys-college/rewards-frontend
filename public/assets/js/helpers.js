@@ -529,8 +529,6 @@ function downloadFile(data, filename) {
 
 
 (() => {
-    'use strict'
-
     const dropdowns = document.querySelectorAll('.dropdown-select');
 
     Array.prototype.slice.call(dropdowns).forEach(dropdown => {
@@ -540,11 +538,23 @@ function downloadFile(data, filename) {
         Array.prototype.slice.call(items).forEach(item => {
             item.addEventListener('click', () => {
                 button.innerText = item.innerText;
-                dropdown.setAttribute('value', item.getAttribute('value'));
             });
         });
     });
 })();
+
+
+window.addEventListener('click', e => {
+    const item = e.target;
+
+    if (item.classList.value !== 'dropdown-item') return;
+
+    const itemsContainer = item.parentElement;
+    const dropdownContainer = itemsContainer.parentElement;
+    const dropdownButton = dropdownContainer.querySelector('button');
+
+    dropdownButton.innerText = item.innerText;
+}, false);
 
 
 /**
@@ -566,4 +576,44 @@ function getMonth(month) {
  */
 function displayAccount() {
     document.querySelector('#account').innerText = firebase.auth().currentUser.email;
+}
+
+
+/**
+ * 
+ */
+async function generateAllStudents() {
+    if (!STUDENT_LIST) return STUDENT_LIST = await getStudents();
+}
+
+
+/**
+ * 
+ */
+function generateYearGroupTotals() {
+    STUDENT_LIST.forEach(student => {
+        if (!student[getYear()]) return;
+
+        YEARGROUP_TOTALS[`year${student.YearGroup}`] += Math.floor(
+            parseInt(student[getYear()])
+        );
+    });
+}
+
+
+/**
+ * 
+ */
+function generateHouseTotals() {
+    STUDENT_LIST.forEach(student => {
+        if (!student[getYear()]) return;
+        if (!student.House) return;
+
+        // Standardise house name format
+        student.House = student.House.toLowerCase();
+
+        HOUSE_TOTALS[student.House] += Math.floor(
+            parseInt(student[getYear()])
+        );
+    });
 }

@@ -150,7 +150,7 @@
                         <div class="card card-bleed shadow-light-lg mb-5">
                             <div class="card-header">
 
-                                <div class="row align-items-center">
+                                <div class="row align-items-center" style="height: 35px;">
                                     <div class="col">
 
                                         <!-- Heading -->
@@ -158,18 +158,18 @@
                                     </div>
 
                                     <div class="col-auto">
-                                        <div class="dropdown dropdown-select me-1 mb-1" id="toptenDropdown" value="all">
-                                            <button class="btn btn-primary btn-xs dropdown-toggle" data-bs-toggle="dropdown">All</button>
+                                        <div class="dropdown dropdown-select me-1 mb-1">
+                                            <button class="btn btn-primary btn-xs dropdown-toggle" data-bs-toggle="dropdown" id="toptenDropdown">All Years</button>
 
                                             <!-- Dropdown -->
                                             <div class="dropdown-menu dropdown-std" data-popper-placement="bottom-start">
-                                                <a class="dropdown-item" value="all" onclick="displayTopTen()">All</a>
-                                                <a class="dropdown-item" value="7" onclick="displayTopTen()">Year 7</a>
-                                                <a class="dropdown-item" value="8" onclick="displayTopTen()">Year 8</a>
-                                                <a class="dropdown-item" value="9" onclick="displayTopTen()">Year 9</a>
-                                                <a class="dropdown-item" value="10" onclick="displayTopTen()">Year 10</a>
-                                                <a class="dropdown-item" value="11" onclick="displayTopTen()">Year 11</a>
-                                                <a class="dropdown-item" value="12" onclick="displayTopTen()">Year 12</a>
+                                                <a class="dropdown-item" onclick="">All Years</a>
+                                                <a class="dropdown-item" onclick="">Year 7</a>
+                                                <a class="dropdown-item" onclick="">Year 8</a>
+                                                <a class="dropdown-item" onclick="">Year 9</a>
+                                                <a class="dropdown-item" onclick="">Year 10</a>
+                                                <a class="dropdown-item" onclick="">Year 11</a>
+                                                <a class="dropdown-item" onclick="">Year 12</a>
                                             </div>
                                         </div>
                                     </div>
@@ -177,143 +177,103 @@
                             </div>
                             <div class="card-body">
 
-                                <!--  -->
-                                <p class="card-description hidden left-padding" id="schoolTopTen-subHeading">No one has received any points yet...</p>
+                            </div>
+                        </div>
 
-                                <div class="recent-points-subheadings hidden" id="last10PointsHeadings">
-                                    <div class="row last-ten-points-headings">
-                                        <div class="col-6 sub-title truncate" id="top-ten-name">Name</div>
-                                        <div class="col-3 sub-title truncate" id="top-ten-points">Points</div>
-                                        <div class="col-3 sub-title truncate" id="top-ten-year">Year</div>
+                        <!-- Card -->
+                        <div class="card card-bleed shadow-light-lg mb-5 hidden" id="pointsBreakdown">
+                            <div class="card-header">
+                                <div class="row align-items-center">
+                                    <div class="col">
+                    
+                                        <!-- Heading -->
+                                        <h4 class="mb-0">Points Breakdown</h4>
+                                    </div>
+                                    <div class="col-auto">
+                    
+                                        <!-- Link -->
+                                        <a class="small text-gray-700" href="/profile/general">View Profile</a>
                                     </div>
                                 </div>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="pointsBreakdownChart"></canvas>
+                            </div>
+                        </div>
 
-                                <div class="top-ten-list">
-                                    <div id="loadTopTen-1" class="list-padding student-first"></div>
-                                    <div id="loadTopTen-2" class="list-padding student-second"></div>
-                                    <div id="loadTopTen-3" class="list-padding student-third"></div>
-                                    <div id="loadTopTen-4" class="list-padding"></div>
-                                    <div id="loadTopTen-5" class="list-padding"></div>
-                                    <div id="loadTopTen-6" class="list-padding"></div>
-                                    <div id="loadTopTen-7" class="list-padding"></div>
-                                    <div id="loadTopTen-8" class="list-padding"></div>
-                                    <div id="loadTopTen-9" class="list-padding"></div>
-                                    <div id="loadTopTen-10" class="list-padding"></div>
+                        <!-- Card -->
+                        <div class="card card-bleed shadow-light-lg mb-5">
+                            <div class="card-header">
+
+                                <div class="row align-items-center" style="height: 35px;">
+                                    <div class="col">
+
+                                        <!-- Heading -->
+                                        <h4 class="mb-0">Stage Challenge</h4>
+                                    </div>
+
+                                    <div class="col-auto">
+                                        <div class="dropdown dropdown-select me-1 mb-1">
+                                            <button class="btn btn-primary btn-xs dropdown-toggle" data-bs-toggle="dropdown" id="stagesDropdown">Stage 4</button>
+
+                                            <!-- Dropdown -->
+                                            <div class="dropdown-menu dropdown-std" data-popper-placement="bottom-start">
+                                                <a class="dropdown-item" onclick="populateStageChallengeGraph(4)">Stage 4</a>
+                                                <a class="dropdown-item" onclick="populateStageChallengeGraph(5)">Stage 5</a>
+                                                <a class="dropdown-item" onclick="populateStageChallengeGraph(6)">Stage 6</a>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="stageChallengeChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Card -->
+                        <div class="card card-bleed shadow-light-lg mb-5 ">
+                            <div class="card-header">
+                                
+                                <!-- Heading -->
+                                <h4 class="mb-0">Year Group Totals</h4>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="yearGroupTotalsChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Card -->
+                        <div class="card card-bleed shadow-light-lg mb-5">
+                            <div class="card-header">
+                                
+                                <!-- Heading -->
+                                <h4 class="mb-0">House Totals</h4>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="houseTotalsChart"></canvas>
                             </div>
                         </div>
                     </div>
                 </div>
             </main>
 
-
-            <!-- Content container -->
-            <div class="container-fluid dashboard grid-layout">
-
-                <!-- Row -->
-                <div class="row">
-                    <div class="col-sm-6">
-
-                        <!-- Recent points panel -->
-                        <div class="card card-full" id="recent-points-panel">
-                            <div class="card-header card-header-text">
-                                <span class="card-header-text" id="recent-points-header">Recent Points</span>
-                                <button class="recent-points-toggle input-shadow hidden" onclick="switchTableAndChart('totalPoints')" id="recent-points-button">View Totals</button>
-                            </div>
-                            <div class="card-body no-padding" id="show-recent-points">
-                                <p class="card-description left-padding" id="last10Points-subHeading"></p>
-                                <div style="padding-left: 16px; padding-right: 16px;">
-                                    <canvas class="hidden" id="totalsChart"></canvas>
-                                </div>
-
-                                <div class="recent-points-subheadings hidden" id="recentPoints-Headings">
-                                    <div class="row last-ten-points-headings">
-                                        <div class="col-3 sub-title truncate">Name</div>
-                                        <div class="col-5 sub-title truncate">Reason</div>
-                                        <div class="col-4 sub-title truncate">Time</div>
-                                    </div>
-                                </div>
-
-                                <div class="recent-points-list" id="recent-points-list">
-                                    <div id="loadRecentPoints-1" class="list-padding"></div>
-                                    <div id="loadRecentPoints-2" class="list-padding"></div>
-                                    <div id="loadRecentPoints-3" class="list-padding"></div>
-                                    <div id="loadRecentPoints-4" class="list-padding"></div>
-                                    <div id="loadRecentPoints-5" class="list-padding"></div>
-                                    <div id="loadRecentPoints-6" class="list-padding"></div>
-                                    <div id="loadRecentPoints-7" class="list-padding"></div>
-                                    <div id="loadRecentPoints-8" class="list-padding"></div>
-                                    <div id="loadRecentPoints-9" class="list-padding"></div>
-                                    <div id="loadRecentPoints-10" class="list-padding"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Recent points panel -->
-
-                    </div>
+            <!-- CURVE -->
+            <div class="position-relative">
+                <div class="shape shape-bottom shape-fluid-x text-dark">
+                    <svg viewBox="0 0 2880 48" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0 48h2880V0h-720C1442.5 52 720 0 720 0H0v48z" fill="currentColor"/>
+                    </svg>
                 </div>
-                <!-- Row -->
-
-                <!-- Row -->
-                <div class="row">
-                    <div class="col-sm-6">
-
-                        <!-- Year totals panel -->
-                        <div class="card card-full">
-                            <div class="card-header card-header-text">
-                                <ul class="nav nav-pills" id="pills-tab" role="tablist">
-                                <li class="nav-item" role="presentation">
-                                    <a class="nav-link active" id="pills-year-total-tab" data-bs-toggle="pill" href="#pills-yearTotal" role="tab">Year Totals</a>
-                                </li>
-                                <li class="nav-item" role="presentation">
-                                    <a class="nav-link" id="pills-house-total-tab" data-bs-toggle="pill" href="#pills-houseTotal" role="tab">House Totals</a>
-                                </li>
-                            </ul></div>
-                            <div class="card-body">
-                                <div class="tab-content" id="pills-content">
-                                    <div class="tab-pane fade show active" id="pills-yearTotal" role="tabpanel">
-                                        <canvas id="yearTotalsChart"></canvas>
-                                    </div>
-                                    <div class="tab-pane fade" id="pills-houseTotal" role="tabpanel">
-                                        <canvas id="houseTotalsChart"></canvas>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Year totals panel -->
-
-                    </div>
-                    <div class="col-sm-6">
-
-                        <!-- Year challenge panel -->
-                        <div class="card card-full">
-                            <div class="card-header card-header-text">
-                                Stage Challenge
-                                <div id="yearChallengeDropdown" class="year-challenge-dropdown">
-                                    <select id="stageSelection" class="input-shadow" onchange="populateDashboardGraphs()">
-                                        <option value="4">Stage 4</option>
-                                        <option value="5">Stage 5</option>
-                                        <option value="6">Stage 6</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="card-body">
-                                <canvas id="stageChallengeChart" class="hidden"></canvas>
-                            </div>
-                        </div>
-                        <!-- Year challenge panel -->
-
-                    </div>
-                </div>
-                <!-- Row -->
             </div>
 
-            <!-- Footer -->
-            <div id="footer" class="hidden"></div>
-            <!-- Footer -->
-
+            <!-- FOOTER -->
+            <footer class="py-5 pt-6 bg-dark">
+                
+                <!-- Text -->
+                <p class="text-center text-white mb-0">Copyright &copy; 2021. All Rights Reserved. Developed by Cooper Beltrami & Robert Bisset.</p>
+            </footer>
         </div>
-        <!-- Content container -->
 
         <!-- Standard Modal trigger button -->
         <button id="homeroomModalButton" type="button" class="hidden" data-bs-toggle="modal" data-bs-target="#homeroomModal">Launch Modal</button>
@@ -399,6 +359,7 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js"></script>
         
         <!-- Local Scripts -->
+        <script src="/assets/js/app/globals.js"></script>
         <script src="/assets/js/configuration.js"></script>
         <script src="/assets/js/authentication.js"></script>
         <script src="/assets/js/search.js"></script>
