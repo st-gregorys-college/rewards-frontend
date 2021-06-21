@@ -122,10 +122,7 @@ async function verifyAuthentication() {
 
         // Year Coordinator Page
         if (path === 'yearcoordinator') {            
-            if (!await isSystemAdministrator() ||
-                !await isAdministrator() ||
-                !await isYearCoordinator()
-            ) return unauthorisedAccess(path);
+            if (!await isYearCoordinator()) return unauthorisedAccess(path);
 
             await loadStudentMerits();
             
