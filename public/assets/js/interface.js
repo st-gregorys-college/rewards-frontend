@@ -70,6 +70,36 @@ function generateTopTenTotals() {
 
 
 /**
+ * 
+ * @param {*} yearGroup 
+ */
+function displayTopTen(yearGroup) {
+    const students = TOP_TEN[TOP_TEN_MODE][yearGroup || TOP_TEN_YEAR];
+    const list = document.querySelector('.toptenlist');
+    const items = list.querySelectorAll('.list-group-item');
+
+    let index = 0;
+
+    Array.prototype.slice.call(items).forEach(item => {
+        const name = item.querySelector('.name');
+        const subtext = item.querySelector('.subtext');
+        const points = item.querySelector('.points');
+
+        const { Name, YearGroup, TotalPoints, House } = students[index];
+
+        name.innerText = Name;
+        subtext.innerText = `Year ${YearGroup} · ${House[0].toUpperCase()}${House.substring(1)}`;
+        points.innerText = `Points ${TOP_TEN_MODE === 'current' ? students[index][getYear()] : TotalPoints}`;
+
+        index++;
+    });
+
+    // Set the new topten yeargroup
+    TOP_TEN_YEAR = yearGroup ? yearGroup : TOP_TEN_YEAR;
+}
+
+
+/**
  * Show the redeem reward buttons. Should be used when
  * students view the page. Staff are unable to redeem rewards.
  */

@@ -157,26 +157,231 @@
                                         <h4 class="mb-0">Top Ten</h4>
                                     </div>
 
-                                    <div class="col-auto">
+                                    <div class="col-auto" style="padding-right: 0;">
                                         <div class="dropdown dropdown-select me-1 mb-1">
-                                            <button class="btn btn-primary btn-xs dropdown-toggle" data-bs-toggle="dropdown" id="toptenDropdown">All Years</button>
+                                            <button class="btn btn-primary btn-xs dropdown-toggle" data-bs-toggle="dropdown" id="toptenModeDropdown">Current</button>
 
                                             <!-- Dropdown -->
                                             <div class="dropdown-menu dropdown-std" data-popper-placement="bottom-start">
-                                                <a class="dropdown-item" onclick="">All Years</a>
-                                                <a class="dropdown-item" onclick="">Year 7</a>
-                                                <a class="dropdown-item" onclick="">Year 8</a>
-                                                <a class="dropdown-item" onclick="">Year 9</a>
-                                                <a class="dropdown-item" onclick="">Year 10</a>
-                                                <a class="dropdown-item" onclick="">Year 11</a>
-                                                <a class="dropdown-item" onclick="">Year 12</a>
+                                                <a class="dropdown-item" onclick="TOP_TEN_MODE = 'current'; displayTopTen()">Current</a>
+                                                <a class="dropdown-item" onclick="TOP_TEN_MODE = 'total'; displayTopTen()">Total</a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-auto">
+                                        <div class="dropdown dropdown-select me-1 mb-1">
+                                            <button class="btn btn-primary btn-xs dropdown-toggle" data-bs-toggle="dropdown" id="toptenYearDropdown">All Years</button>
+
+                                            <!-- Dropdown -->
+                                            <div class="dropdown-menu dropdown-std" data-popper-placement="bottom-start">
+                                                <a class="dropdown-item" onclick="displayTopTen('all')">All Years</a>
+                                                <a class="dropdown-item" onclick="displayTopTen('year7')">Year 7</a>
+                                                <a class="dropdown-item" onclick="displayTopTen('year8')">Year 8</a>
+                                                <a class="dropdown-item" onclick="displayTopTen('year9')">Year 9</a>
+                                                <a class="dropdown-item" onclick="displayTopTen('year10')">Year 10</a>
+                                                <a class="dropdown-item" onclick="displayTopTen('year11')">Year 11</a>
+                                                <a class="dropdown-item" onclick="displayTopTen('year12')">Year 12</a>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="card-body">
+                            <div class="card-body" style="padding: 1.3rem;">
 
+                                <!-- List -->
+                                <div class="list-group toptenlist">
+                                    <div class="row">
+
+                                        <!-- Column -->
+                                        <div class="col-12 col-md-6">
+                                            <div class="list-group-item d-flex align-items-center">
+                                            
+                                                <!-- Place -->
+                                                <div class="col-auto place">1<sup>st</sup></div>
+
+                                                <!-- Text -->
+                                                <div class="me-auto">
+                                                    
+                                                    <!-- Heading -->
+                                                    <p class="fw-bold mb-1 name"></p>
+                                            
+                                                    <!-- Text -->
+                                                    <p class="fs-sm text-muted mb-0 subtext"></p>
+                                                </div>
+                                                    
+                                                <!-- Check -->
+                                                <div class="badge badge-lg badge-rounded-circle bg-success-soft ms-4 points"></div>
+                                            </div>
+                                            <div class="list-group-item d-flex align-items-center">
+                                            
+                                                <!-- Place -->
+                                                <div class="col-auto place">2<sup>nd</sup></div>
+
+                                                <!-- Text -->
+                                                <div class="me-auto">
+                                                    
+                                                    <!-- Heading -->
+                                                    <p class="fw-bold mb-1 name"></p>
+                                            
+                                                    <!-- Text -->
+                                                    <p class="fs-sm text-muted mb-0 subtext"></p>
+                                                </div>
+                                                    
+                                                <!-- Check -->
+                                                <div class="badge badge-lg badge-rounded-circle bg-success-soft ms-4 points"></div>
+                                            </div>
+                                            <div class="list-group-item d-flex align-items-center">
+                                            
+                                                <!-- Place -->
+                                                <div class="col-auto place">3<sup>rd</sup></div>
+
+                                                <!-- Text -->
+                                                <div class="me-auto">
+                                                    
+                                                    <!-- Heading -->
+                                                    <p class="fw-bold mb-1 name"></p>
+                                            
+                                                    <!-- Text -->
+                                                    <p class="fs-sm text-muted mb-0 subtext"></p>
+                                                </div>
+                                                    
+                                                <!-- Check -->
+                                                <div class="badge badge-lg badge-rounded-circle bg-success-soft ms-4 points"></div>
+                                            </div>
+                                            <div class="list-group-item d-flex align-items-center">
+                                            
+                                                <!-- Place -->
+                                                <div class="col-auto place">4<sup>th</sup></div>
+
+                                                <!-- Text -->
+                                                <div class="me-auto">
+                                                    
+                                                    <!-- Heading -->
+                                                    <p class="fw-bold mb-1 name"></p>
+                                            
+                                                    <!-- Text -->
+                                                    <p class="fs-sm text-muted mb-0 subtext"></p>
+                                                </div>
+                                                    
+                                                <!-- Check -->
+                                                <div class="badge badge-lg badge-rounded-circle bg-success-soft ms-4 points"></div>
+                                            </div>
+                                            <div class="list-group-item d-flex align-items-center">
+                                            
+                                                <!-- Place -->
+                                                <div class="col-auto place">5<sup>th</sup></div>
+
+                                                <!-- Text -->
+                                                <div class="me-auto">
+                                                    
+                                                    <!-- Heading -->
+                                                    <p class="fw-bold mb-1 name"></p>
+                                            
+                                                    <!-- Text -->
+                                                    <p class="fs-sm text-muted mb-0 subtext"></p>
+                                                </div>
+                                                    
+                                                <!-- Check -->
+                                                <div class="badge badge-lg badge-rounded-circle bg-success-soft ms-4 points"></div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Column -->
+                                        <div class="col-12 col-md-6">
+                                            <div class="list-group-item d-flex align-items-center">
+                                            
+                                                <!-- Place -->
+                                                <div class="col-auto place">6<sup>th</sup></div>
+
+                                                <!-- Text -->
+                                                <div class="me-auto">
+                                                    
+                                                    <!-- Heading -->
+                                                    <p class="fw-bold mb-1 name"></p>
+                                            
+                                                    <!-- Text -->
+                                                    <p class="fs-sm text-muted mb-0 subtext"></p>
+                                                </div>
+                                                    
+                                                <!-- Check -->
+                                                <div class="badge badge-lg badge-rounded-circle bg-success-soft ms-4 points"></div>
+                                            </div>
+                                            <div class="list-group-item d-flex align-items-center">
+                                            
+                                                <!-- Place -->
+                                                <div class="col-auto place">7<sup>th</sup></div>
+
+                                                <!-- Text -->
+                                                <div class="me-auto">
+                                                    
+                                                    <!-- Heading -->
+                                                    <p class="fw-bold mb-1 name"></p>
+                                            
+                                                    <!-- Text -->
+                                                    <p class="fs-sm text-muted mb-0 subtext"></p>
+                                                </div>
+                                                    
+                                                <!-- Check -->
+                                                <div class="badge badge-lg badge-rounded-circle bg-success-soft ms-4 points"></div>
+                                            </div>
+                                            <div class="list-group-item d-flex align-items-center">
+                                            
+                                                <!-- Place -->
+                                                <div class="col-auto place">8<sup>th</sup></div>
+
+                                                <!-- Text -->
+                                                <div class="me-auto">
+                                                    
+                                                    <!-- Heading -->
+                                                    <p class="fw-bold mb-1 name"></p>
+                                            
+                                                    <!-- Text -->
+                                                    <p class="fs-sm text-muted mb-0 subtext"></p>
+                                                </div>
+                                                    
+                                                <!-- Check -->
+                                                <div class="badge badge-lg badge-rounded-circle bg-success-soft ms-4 points"></div>
+                                            </div>
+                                            <div class="list-group-item d-flex align-items-center">
+                                            
+                                                <!-- Place -->
+                                                <div class="col-auto place">9<sup>th</sup></div>
+
+                                                <!-- Text -->
+                                                <div class="me-auto">
+                                                    
+                                                    <!-- Heading -->
+                                                    <p class="fw-bold mb-1 name"></p>
+                                            
+                                                    <!-- Text -->
+                                                    <p class="fs-sm text-muted mb-0 subtext"></p>
+                                                </div>
+                                                    
+                                                <!-- Check -->
+                                                <div class="badge badge-lg badge-rounded-circle bg-success-soft ms-4 points"></div>
+                                            </div>
+                                            <div class="list-group-item d-flex align-items-center">
+                                            
+                                                <!-- Place -->
+                                                <div class="col-auto place" style="margin-right: 10px;">10<sup>th</sup></div>
+
+                                                <!-- Text -->
+                                                <div class="me-auto">
+                                                    
+                                                    <!-- Heading -->
+                                                    <p class="fw-bold mb-1 name"></p>
+                                            
+                                                    <!-- Text -->
+                                                    <p class="fs-sm text-muted mb-0 subtext"></p>
+                                                </div>
+                                                    
+                                                <!-- Check -->
+                                                <div class="badge badge-lg badge-rounded-circle bg-success-soft ms-4 points"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -271,7 +476,7 @@
             <footer class="py-5 pt-6 bg-dark">
                 
                 <!-- Text -->
-                <p class="text-center text-white mb-0">Copyright &copy; 2021. All Rights Reserved. Developed by Cooper Beltrami & Robert Bisset.</p>
+                <p class="text-center text-white mb-0">Copyright &copy; 2021. All Rights Reserved. Developed by  & Robert Bisset.</p>
             </footer>
         </div>
 

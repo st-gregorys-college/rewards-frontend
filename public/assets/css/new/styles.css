@@ -38,3 +38,33 @@
 canvas {
     height: 336px !important;
 }
+
+.toptenlist
+.list-group-item {
+    border: none;
+    cursor: pointer;
+    border-radius: 10px !important;
+    padding: .8rem 1rem !important;
+}
+
+.toptenlist
+.badge {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.toptenlist
+.place {
+    font-size: 24px;
+    margin-right: 20px;
+}
+
+.toptenlist
+.col-12:first-child {
+    border-right: 1px solid #f1f4f8;
+}
+
+.toptenlist
+.list-group-item:hover {
+    background-color: #fafafa;
+}

@@ -12,6 +12,9 @@
 let STUDENT_LIST = null;
 let USER_PROFILE = null;
 
+let TOP_TEN_MODE = 'current';
+let TOP_TEN_YEAR = 'all';
+
 let TOP_TEN = { 
     current: {
         all: [],

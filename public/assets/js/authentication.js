@@ -86,8 +86,8 @@ async function verifyAuthentication() {
             populateYearTotalsGraph();
             populateHouseTotalsGraph();
 
-            // Other
-            // displayTopTen();
+            // Display
+            displayTopTen();
 
             if (await isStudent()) {
                 checkQR();
