@@ -10,104 +10,62 @@
 
 
 /**
- * Loads the top ten students for the entire school and for individual year groups
- * as specified using the dropdown present on the card
+ * 
  */
-async function displayTopTen() {
-    hideElement('schoolTopTen-subHeading');
+function generateTopTenCurrent() {
+    const allStudents = STUDENT_LIST.filter(
+        student => student[getYear()]
+    )
+        
+    allStudents.sort((a, b) => {
+        return a[getYear()] - b[getYear()];
+    });
 
-    const yearGroup = document.querySelector('#toptenDropdown').getAttribute('value');
+    allStudents.reverse();
 
-    for (i = 1; i < 11; i ++) {
-        writeToElement(`top10InCohort-${i}-Name`, '');
-        writeToElement(`top10InCohort-${i}-Points`, '');
-        writeToElement(`top10InCohort-${i}-Year`, '');
+    TOP_TEN.current.all = allStudents.splice(0, 10);
+    
+    for (i = 7; i <= 12; i++) {
+        const students = allStudents.filter(
+            student => student.YearGroup == i
+        );
+
+        students.sort((a, b) => {
+            return a[getYear()] - b[getYear()];
+        });
+
+        students.reverse();
+
+        TOP_TEN.current[`year${i}`] = students.splice(0, 10);
     }
-
-    if (yearGroup === 'all') return getSchoolTopTen();
-
-    getYearTopTen(yearGroup); 
 }
 
 
 /**
- * Gets 10 students across all year groups with the most points of the current year.
+ * 
  */
-async function getSchoolTopTen() {
-    const students = await firebase.database().ref('/Users/').orderByChild(getYear()).limitToLast(10).once('value');
+function generateTopTenTotals() {
+    const allStudents = STUDENT_LIST.slice(0);
 
-    showElement('last10PointsHeadings');
-    showElement('schoolTopTen-subHeading'); // Initially shown and cancelled out when students are loaded
-    showElement(`top-ten-year`); // This gets hidden for when specific year groups are specified
-
-    let index = 10;
-
-    students.forEach(student => {
-        if (!student.val()[getYear()]) {
-            hideElement('last10PointsHeadings');
-            showElement('schoolTopTen-subHeading'); // Displays a message mentioning no students have received points yet
-            hideElement(`top10InCohortUI-${index}`); // This hides the the other students and keeps the top 10 students on top
-        } else {
-            showElement('toptenDropdown') // Since there are no students with points this year, there is no reason to show the selection
-            hideElement('schoolTopTen-subHeading');
-            showElement('last10PointsHeadings');
-        }
-
-        writeToElement(`top10InCohort-${index}-Name`, `<strong style="padding-right: 5px;">${index}.</strong> ${student.val().Name}`);
-        writeToElement(`top10InCohort-${index}-Year`, student.val().YearGroup);
-        writeToElement(`top10InCohort-${index}-Points`, student.val()[getYear()]);
-
-        setElementAttribute(`top10InCohort-${index}-Name`, 'studentNumber', student.key);
-
-        index--;
-    });
-}
-
-
-/**
- * Gets 10 students in a specified year group with the most points of the current year
- */
-async function getYearTopTen(yearGroup) {
-    const students = await firebase.database().ref('/Users/').orderByChild('YearGroup').equalTo(yearGroup).once('value');
-
-    hideElement(`top-ten-year`) // Year group header is not required
-
-    // Get a list of all students in order from most points to least
-    const tempTopTen = [];
-
-    students.forEach(student => {
-        if (!student.val()[getYear()]) return;
-
-        tempTopTen.push(student.val());
+    allStudents.sort((a, b) => {
+        return a.TotalPoints - b.TotalPoints;
     });
 
-    tempTopTen.sort(sortArrayByKey(getYear(), 'desc'));
+    TOP_TEN.total.all = allStudents.splice(0, 10);
 
-    // No students in the selected year group have points for this year
-    if (!tempTopTen.length) {
-        hideElement('last10PointsHeadings');
-        showElement('schoolTopTen-subHeading'); // Displays a message mentioning no students have received points yet
-        
-        return;
+    for (i = 7; i <= 12; i++) {
+        const students = allStudents.filter(
+            student => student.YearGroup == i
+        );
+
+        students.sort((a, b) => {
+            return a.TotalPoints - b.TotalPoints;
+        });
+
+        students.reverse();
+
+        TOP_TEN.total[`year${i}`] = students.splice(0, 10);
     }
-
-    // Cut the array down to 10.
-    tempTopTen.length = 10;
-    let index = 1;
-
-    showElement('last10PointsHeadings');
-
-    // Display the top ten students
-    tempTopTen.forEach(student => {
-        writeToElement(`top10InCohort-${index}-Name`, `<strong>${index}.</strong>  ${student.Name}`);
-        writeToElement(`top10InCohort-${index}-Points`, student[getYear()]);
-        
-        setElementAttribute(`top10InCohort-${index}-Name`, 'studentNumber', student.StudentNumber);
-
-        showElement(`top10InCohortUI-${index}`);
-
-        index++;
-    });
 }
 
 
@@ -121,84 +79,6 @@ function loadRedeemRewardButtons() {
     Array.prototype.slice.call(buttons).forEach(button => {
         button.classList.toggle('hidden');
     });
-}
-
-
-/**
- * Loads the elements responsible for displaying recent points and top ten students
- */
-async function loadItemLists() {
-    if (await isStudent()) {
-        for (i = 1; i <= 10; i++) {
-            document.getElementById(`loadRecentPoints-${i}`).innerHTML = `
-            <div id="last10PointsUI-${i}">
-                <div id="last10Points-${i}" class="topTen row">
-                    <div id="last10Points-${i}-RecordedBy" class="col-3 truncate"></div>
-                    <div id="last10Points-${i}-Reason" class="col-5 truncate"></div>
-                    <div id="last10Points-${i}-Time" class="col-4 truncate"></div>
-                </div>
-            </div>`;
-    
-            document.getElementById(`loadTopTen-${i}`).innerHTML = `
-            <div id="top10InCohortUI-${i}">
-                <div id="top10InCohort-${i}" class="topTen row"> 
-                    <div id="top10InCohort-${i}-Name" class="col-6 truncate"></div>
-                    <div id="top10InCohort-${i}-Points" class="col-3 truncate"></div>
-                    <div id="top10InCohort-${i}-Year" class="col-3 truncate"></div>
-                </div>
-            </div>`;
-        }
-    } else {
-        for (i = 1; i <= 10; i++) {
-            document.getElementById(`loadRecentPoints-${i}`).innerHTML = `
-            <div id="last10PointsUI-${i}">
-                <div id="last10Points-${i}" class="topTen row">
-                    <div id="last10Points-${i}-RecordedBy" class="col-3 truncate studentNameHover" onClick="loadStudentProfile('last10Points-${i}-RecordedBy')"></div>
-                    <div id="last10Points-${i}-Reason" class="col-5 truncate"></div>
-                    <div id="last10Points-${i}-Time" class="col-4 truncate"></div>
-                </div>
-            </div>`;
-        
-
-            document.getElementById(`loadTopTen-${i}`).innerHTML = `
-            <div id="top10InCohortUI-${i}">
-                <div id="top10InCohort-${i}" class="topTen row"> 
-                    <div id="top10InCohort-${i}-Name" class="col-6 truncate studentNameHover" onClick="loadStudentProfile('top10InCohort-${i}-Name')"></div>
-                    <div id="top10InCohort-${i}-Points" class="col-3 truncate"></div>
-                    <div id="top10InCohort-${i}-Year" class="col-3 truncate"></div>
-                </div>
-            </div>`;
-        }
-    }
-}
-
-
-/**
- * Show the recent points button if the student has points
- */
-async function displayRecentPointsTotalButton() {
-    const totalPoints = await (
-        await firebase.database().ref(`/Users/${getUser()}/TotalPoints/`).once('value')
-    ).val();
-
-    if (totalPoints) document.getElementById('recent-points-button').style = "display: block !important;";
-}
-
-
-/**
- * Automatically change the dropdown responsible for the stage challenge
- * graph to reflect the stage (year group groups) of the student
- */
-async function updateStageChallengeDropdown() {
-    const yearGroup = await (
-        await firebase.database().ref(`/Users/${getUser()}/YearGroup`).once('value')
-    ).val();
-
-    const stageDropdown = document.getElementById('stageSelection');
-
-    if (yearGroup == 11 || yearGroup == 12) return stageDropdown.value = "6";
-    if (yearGroup == 9 || yearGroup == 10) return stageDropdown.value = "5";
-    if (yearGroup == 7 || yearGroup == 8) return stageDropdown.value = "4";
 }
 
 
@@ -338,7 +218,7 @@ function loadDropdownItems() {
  * Generates the 5 student list items for the search feature.
  * When a search is made, these are populated with student info
  */
-async function loadStudentList() {
+async function loadStudentSearchAccordion() {
     const studentList = document.getElementById('studentList');
 
     studentList.innerHTML = '';
@@ -529,8 +409,10 @@ function showToast(head, body) {
  * @param {Object} yearGroupTotals Calculated totals of each year groups points
  */
 function populateStageChallengeGraph(stage) {
-    const year1 = STAGE_GROUPS[stage][0];
-    const year2 = STAGE_GROUPS[stage][1];
+    stage = stage || YEAR_TO_STAGE_GROUPS[USER_PROFILE ? USER_PROFILE.YearGroup || 7 : 7];
+
+    const year1 = STAGE_TO_YEAR_GROUPS[stage][0];
+    const year2 = STAGE_TO_YEAR_GROUPS[stage][1];
 
     stageChart.data.labels = [`Year ${year1}`, `Year ${year2}`];
 
@@ -551,6 +433,9 @@ function populateStageChallengeGraph(stage) {
         stageChart.data.datasets[0].backgroundColor = ['rgba(136, 0, 36, 0.4)','rgba(136, 0, 36, 0.4)'];
         stageChart.data.datasets[0].borderColor = 'rgba(136, 0, 36)';
     }
+
+    // Update dropdown text
+    stagesDropdown.innerText = `Stage ${stage}`;
 
     stageChart.update();
 }

@@ -209,11 +209,7 @@ async function displayNavInfo() {
     if (await isSystemAdministrator()) navInfo = 'System Administrator';
 
     if (await isStudent()) {
-        const { Points } = await (
-            await firebase.database().ref(`/Users/${getUser()}/`).once('value')
-        ).val();
-
-        navInfo = 'Points: ' + Math.floor(Points);
+        navInfo = 'Points: ' + Math.floor(USER_PROFILE.Points);
     }
 
     document.getElementById('nav-info').innerText = navInfo;
@@ -229,17 +225,29 @@ async function displayNavInfo() {
 
 
 /**
+ * 
+ */
+async function getUserProfile() {
+    USER_PROFILE = await (
+        await firebase.database().ref(`/Users/${getUser()}/`).once('value')
+    ).val();
+}
+
+
+/**
  * Gets the users profile picture url
  */
 async function getProfilePicture(user) {
-    let profileURL = null;
-    let profileUser = user || getUser();
-
-    profileURL = await (
-        await firebase.database().ref(`/Users/${profileUser}/ProfileURL/`).once('value')
-    ).val();
-
     const { displayName } = firebase.auth().currentUser;
+    let profileURL = null;
+
+    if (user) {
+        profileURL = await (
+            await firebase.database().ref(`/Users/${user}/ProfileURL/`).once('value')
+        ).val()
+    } else {
+        profileURL = USER_PROFILE ? USER_PROFILE.ProfileURL : null;
+    }
 
     return profileURL || `https://ui-avatars.com/api/?name=${displayName}&rounded=true&background=random&bold=true`;
 }
@@ -617,3 +625,5 @@ function generateHouseTotals() {
         );
     });
 }
+
+

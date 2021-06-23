@@ -65,6 +65,7 @@ async function verifyAuthentication() {
         if (await isSystemAdministrator()) showElement('nav-sysadmin');
 
         // Run for all users
+        await getUserProfile();
         displayNavInfo();
         toastHandler();
         displayAccount();
@@ -74,36 +75,33 @@ async function verifyAuthentication() {
             await createAuditLog('Loaded Dashboard Page', 'success');
             await generateAllStudents();
 
-            // Generate Totals
+            // Generate
             generateYearGroupTotals();
             generateHouseTotals();
+            generateTopTenCurrent();
+            generateTopTenTotals();
 
             // Graphs
-            populateStageChallengeGraph(4);
+            populateStageChallengeGraph();
             populateYearTotalsGraph();
             populateHouseTotalsGraph();
 
-            // await loadItemLists();
-            // await getRecentStudentLogs();
-            // await populateDashboardGraphs();
-            // await displayTopTen();
+            // Other
+            // displayTopTen();
 
             if (await isStudent()) {
                 checkQR();
-                // await displayRecentPointsTotalButton();
-                // await updateStageChallengeDropdown();
-                // populateDashboardGraphs();
 
-                
                 populatePointsBreakdownChart();
                 enablePushNotifications();
-
+                
                 showElement('pointsBreakdown');
             }
 
             if (await isStaff()) {
                 checkQR();
-                loadStudentList();
+
+                loadStudentSearchAccordion();
                 
                 showElement('searchInterface');
             }

@@ -77,9 +77,12 @@ async function getStudents(key, order, year) {
     tempStudents.forEach(student => {
         const name = student.val().Name.toLowerCase();
 
+        const firstName = name.split(' ')[0];
+        const lastName = name.substring(name.indexOf(' ')).replace(/\s/g, '');
+
         students.push({
-            FirstName: name.split(' ')[0],
-            LastName: name.substring(name.indexOf(' ')).replace(/\s/g, ''),
+            FirstName: firstName[0].toUpperCase() + firstName.substring(1),
+            LastName: lastName.toUpperCase(),
             ...student.val(),
         });
     });

@@ -26,9 +26,9 @@ function searchForStudents() {
         document.getElementById(`collapse${i}`).classList.remove('show');
     }
 
-    // Input is clear
-    if (input.value.length === 0) return;
+    if (!input.value) return;
 
+    // TODO: Refactor student number searching
     if (!isNaN(input.value)) {
         let index = 1;
 
@@ -50,32 +50,36 @@ function searchForStudents() {
             index++;
         });
     } else {
-        let index = 1;
+        const lowerInput = input.value.toLowerCase();
 
-        STUDENT_LIST.forEach(student => {
-            const lowerInput = input.value.toLowerCase();
+        const half1 = lowerInput.substring(0, lowerInput.indexOf(' '));
+        const half2 = lowerInput.substring(lowerInput.indexOf(' ') + 1);
 
-            const half1 = lowerInput.substring(0, lowerInput.indexOf(' '));
-            const half2 = lowerInput.substring(lowerInput.indexOf(' ') + 1);
-            
-            if (index === 6) return; // 5 students already shown
+        let students = STUDENT_LIST.filter(student => {
+            const first = student.FirstName.toLowerCase();
+            const last = student.LastName.toLowerCase();
 
-            if (student.FirstName.startsWith(half1) && student.LastName.startsWith(half2) ||
-                student.FirstName.startsWith(half2) && student.LastName.startsWith(half1)) {
+            const query1 = first.startsWith(half1) && last.startsWith(half2);
+            const query2 = first.startsWith(half2) && last.startsWith(half1);
 
-                    document.querySelector(`#studentName${index}`).innerHTML = `
-                        <p class="mb-0">${student.Name} <span class="badge bg-success-soft" style="margin-left: 8px; margin-top: -1px">Points: ${student.Points}</span></p>
-                        <small class="text-gray-700">Year ${student.YearGroup} · ${student.StudentNumber}</small>
-                    `;
-
-                    setElementAttribute(`studentName${index}`, 'name', student.Name);
-                    setElementAttribute(`studentName${index}`, 'yeargroup', student.YearGroup);
-                    setElementAttribute(`studentName${index}`, 'studentid', student.StudentNumber);
-                    setElementAttribute(`studentProfile${index}`, 'studentNumber', student.StudentNumber);
-                    showElement(`studentItem${index}`);
-
-                    index++;
-                }
+            return query1 || query2;
         });
+
+        students = students.splice(0, 5);
+
+        for (i = 1; i <= students.length; i++) {
+            const { Name, Points, StudentNumber, YearGroup } = students[i - 1];
+
+            document.querySelector(`#studentName${i}`).innerHTML = `
+                <p class="mb-0">${Name} <span class="badge bg-success-soft" style="margin-left: 8px; margin-top: -1px">Points: ${Points}</span></p>
+                <small class="text-gray-700">Year ${YearGroup} · ${StudentNumber}</small>
+            `;
+
+            setElementAttribute(`studentName${i}`, 'name', Name);
+            setElementAttribute(`studentName${i}`, 'yeargroup', YearGroup);
+            setElementAttribute(`studentName${i}`, 'studentid', StudentNumber);
+            setElementAttribute(`studentProfile${i}`, 'studentNumber', StudentNumber);
+            showElement(`studentItem${i}`);
+        }
     }
 }
