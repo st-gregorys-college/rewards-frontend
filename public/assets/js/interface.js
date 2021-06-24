@@ -87,11 +87,16 @@ function displayTopTen(yearGroup) {
         const subtext = item.querySelector('.subtext');
         const points = item.querySelector('.points');
 
-        const { Name, YearGroup, TotalPoints, House } = students[index];
+        const { Name, YearGroup, TotalPoints, House, StudentNumber } = students[index];
 
+        // Item information
         name.innerText = Name;
         subtext.innerText = `Year ${YearGroup} · ${House[0].toUpperCase()}${House.substring(1)}`;
         points.innerText = `Points ${TOP_TEN_MODE === 'current' ? students[index][getYear()] : TotalPoints}`;
+
+        // User profile
+        item.setAttribute('studentid', StudentNumber);
+        item.onclick = () =>  loadStudentProfile(item);
 
         index++;
     });
@@ -121,64 +126,15 @@ function loadRedeemRewardButtons() {
  * 
  * @param {String} id Id of the element to attach the student number attribute
  */
-async function loadStudentProfile(id) {
-    const studentNumber = document.getElementById(id).getAttribute('studentnumber');
+async function loadStudentProfile(element) {
+    const studentId = element.getAttribute('studentid');
+    const studentProfile = STUDENT_LIST.filter(s => s.StudentNumber == studentId);
+    const { FirstName, Name, TotalPoints, Points, HomeRoom, YearGroup } = studentProfile;
+    const logs = await firebase.database().ref(`/Logs/Students/${studentId}`).limitToLast(10).once('value');
 
-    // Determine if the log item is a green stamp class or student
-    if (studentNumber === 'N/A') return await displayGreenStampStudents(id);
+    console.log(logs.val());
 
-    const student = await (
-        await firebase.database().ref(`/Users/${studentNumber}/`).once('value')
-    ).val();
-
-    writeToElement('profile-points-list', ''); // Clear existing values
-
-    const totals = await getStudentTotaledPoints(studentNumber);
-
-    totals.Logs.forEach(log => {
-        log.Reason = log.Reason.replace(' x1', ''); // Some points are entered as x1. Removes this.
-        if (log.Reason === 'Green Stamp') log.Reason = `${log.Reason} x${log.Points}`;
-        
-        document.getElementById('profile-points-list').innerHTML = `
-            <div class="col-3 truncate no-padding">${formatStaffName(log.Staff)}</div>
-            <div class="col-4 truncate no-padding">${log.Reason}</div>
-            <div class="col-5 truncate no-padding">${new Date(log.Time).toString().substring(0, 24)}</div>
-        ` + document.getElementById('profile-points-list').innerHTML;
-    });
-
-    document.getElementById('profileModalLongTitle').innerText = `${student.Name.split(' ')[0]}'s Profile`;
-
-    if (await isSystemAdministrator() || await isAdministrator()) {
-        document.getElementById('profile-data').innerHTML = `
-        <p class="profile-item profile-name"><strong style="font-size: 14px;">${student.Name} (${student.StudentNumber})</strong></p>
-        <p class="profile-item"><strong>${getYear()} Points:</strong> ${student[getYear()] || 0}</p>
-        <p class="profile-item"><strong>Total/Points: </strong>${student.TotalPoints || 0} / ${student.Points || 0}</p>
-        <p class="profile-item"><strong>Home Room: </strong>${student.HomeRoom}</p>
-        <p class="profile-item"><strong>Year Group: </strong>${student.YearGroup}</p>
-        <p class="profile-item"><strong>Rewards Redeemed: </strong>${student.RedeemedRewards || 0}</p>
-        <p class="profile-item"><strong>Awards Earned: </strong>${student.TotalAwards || 0}</p>
-    `;
-    } else {
-        document.getElementById('profile-data').innerHTML = `
-        <p class="profile-item profile-name"><strong style="font-size: 14px;">${student.Name} (${student.StudentNumber})</strong></p>
-        <p class="profile-item"><strong>${getYear()} Points:</strong> ${student[getYear()] || 0}</p>
-        <p class="profile-item"><strong>Total Points: </strong>${student.TotalPoints || 0}</p>
-        <p class="profile-item"><strong>Year Group: </strong>${student.YearGroup}</p>
-    `;
-    }
-
-    document.getElementById('profile-picture').setAttribute('src', student.ProfileURL || '/assets/img/user.png');
-
-    // Reset data so that data from the last student doesn't come through.
-    profileChart.config.data.datasets[0].data = [];
-
-    profileChart.data.datasets[0].data[0] = totals.GreenStamps;
-    profileChart.data.datasets[0].data[1] = totals.PositiveMerits;
-    profileChart.data.datasets[0].data[2] = totals.RewardPoints;
-    
-    profileChart.update();
-
-    clickElement('profileModalButton');
+    clickElement('studentProfileModalButton');
 }
 
 
@@ -269,7 +225,7 @@ async function loadStudentSearchAccordion() {
                     <div class="text-gray-800 col" id="studentName${i}" data-bs-toggle="collapse" data-bs-target="#collapse${i}"></div>
 
                     <!-- Profile Button -->
-                    <button class="btn btn-primary-soft btn-xs col-auto" onclick="loadStudentProfile(this.id)" id="studentProfile${i}">Profile</button>
+                    <button class="btn btn-primary-soft btn-xs col-auto" onclick="loadStudentProfile(this)" id="studentProfile${i}">Profile</button>
                 </div>
             </h2>
 

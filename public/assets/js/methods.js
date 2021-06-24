@@ -126,12 +126,12 @@ function getLocalStorageItem(key) {
 }
 
 
-function setElementAttribute(elementID, key, value) {
+function setAttribute(elementID, key, value) {
     document.getElementById(elementID).setAttribute(key, value);
 }
 
 
-function getElementAttribute(elementID, key) {
+function getAttribute(elementID, key) {
     return document.getElementById(elementID).getAttribute(key);
 }
 

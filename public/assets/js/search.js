@@ -41,45 +41,47 @@ function searchForStudents() {
                 <small class="text-gray-700">Year ${student.YearGroup} · ${student.StudentNumber}</small>
             `;
             
-            setElementAttribute(`studentName${index}`, 'name', student.Name);
-            setElementAttribute(`studentName${index}`, 'yeargroup', student.YearGroup);
-            setElementAttribute(`studentName${index}`, 'studentid', student.StudentNumber);
-            setElementAttribute(`studentProfile${index}`, 'studentNumber', student.StudentNumber);
+            setAttribute(`studentName${index}`, 'studentid', student.StudentNumber);
             showElement(`studentItem${index}`);
 
             index++;
         });
     } else {
-        const lowerInput = input.value.toLowerCase();
+        const query = input.value.toLowerCase();
 
-        const half1 = lowerInput.substring(0, lowerInput.indexOf(' '));
-        const half2 = lowerInput.substring(lowerInput.indexOf(' ') + 1);
+        searchByName(query);
+    }
+}
 
-        let students = STUDENT_LIST.filter(student => {
-            const first = student.FirstName.toLowerCase();
-            const last = student.LastName.toLowerCase();
 
-            const query1 = first.startsWith(half1) && last.startsWith(half2);
-            const query2 = first.startsWith(half2) && last.startsWith(half1);
+function searchByName(query) {
+    const half1 = query.substring(0, query.indexOf(' '));
+    const half2 = query.substring(query.indexOf(' ') + 1);
 
-            return query1 || query2;
-        });
+    // Query the array of students
+    let students = STUDENT_LIST.filter(student => {
+        const first = student.FirstName.toLowerCase();
+        const last = student.LastName.toLowerCase();
 
-        students = students.splice(0, 5);
+        const query1 = first.startsWith(half1) && last.startsWith(half2);
+        const query2 = first.startsWith(half2) && last.startsWith(half1);
 
-        for (i = 1; i <= students.length; i++) {
-            const { Name, Points, StudentNumber, YearGroup } = students[i - 1];
+        return query1 || query2;
+    });
 
-            document.querySelector(`#studentName${i}`).innerHTML = `
-                <p class="mb-0">${Name} <span class="badge bg-success-soft" style="margin-left: 8px; margin-top: -1px">Points: ${Points}</span></p>
-                <small class="text-gray-700">Year ${YearGroup} · ${StudentNumber}</small>
-            `;
+    // Return 5 students
+    students = students.splice(0, 5);
 
-            setElementAttribute(`studentName${i}`, 'name', Name);
-            setElementAttribute(`studentName${i}`, 'yeargroup', YearGroup);
-            setElementAttribute(`studentName${i}`, 'studentid', StudentNumber);
-            setElementAttribute(`studentProfile${i}`, 'studentNumber', StudentNumber);
-            showElement(`studentItem${i}`);
-        }
+    // Display the results in the accordion
+    for (i = 1; i <= students.length; i++) {
+        const { Name, Points, StudentNumber, YearGroup } = students[i - 1];
+
+        document.querySelector(`#studentName${i}`).innerHTML = `
+            <p class="mb-0">${Name} <span class="badge bg-success-soft" style="margin-left: 8px; margin-top: -1px">Points: ${Points}</span></p>
+            <small class="text-gray-700">Year ${YearGroup} · ${StudentNumber}</small>
+        `;
+
+        setAttribute(`studentProfile${i}`, 'studentid', StudentNumber);
+        showElement(`studentItem${i}`);
     }
 }

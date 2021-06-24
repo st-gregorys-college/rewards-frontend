@@ -28,7 +28,6 @@ const FIREBASE_CONFIG = {
 
 firebase.initializeApp(FIREBASE_CONFIG);
 firebase.analytics();
-firebase.performance();
 
 
 /**
@@ -74,28 +73,6 @@ async function enablePushNotifications() {
 firebase.messaging().onMessage(payload => {
     showToast('You Received Points!', payload.notification.body);
 });
-
-
-/**
- * Update the footer text from the remote config
- */
-function setFooter() {
-    const remoteConfig = firebase.remoteConfig();
-
-    remoteConfig.settings = {
-        minimumFetchIntervalMillis: 60000
-    };
-
-    remoteConfig.defaultConfig = ({
-        'version': 'Developed By Cooper Beltrami & Robert Bisset © 2021. All Rights Reserved'
-    });
-
-    remoteConfig.fetchAndActivate().then(() => {
-        const footer = document.getElementById('footer');
-
-        footer.innerHTML = `<div class="footer truncate" style="color: white">${remoteConfig.getString('version')}</div>`;
-    });
-}
 
 
 if (isDev()) {
