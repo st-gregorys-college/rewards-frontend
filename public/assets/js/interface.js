@@ -51,6 +51,8 @@ function generateTopTenTotals() {
         return a.TotalPoints - b.TotalPoints;
     });
 
+    allStudents.reverse();
+
     TOP_TEN.total.all = allStudents.splice(0, 10);
 
     for (i = 7; i <= 12; i++) {
