@@ -483,17 +483,53 @@
         <!-- Student Profile Modal -->
         <button id="studentProfileModalButton" class="hidden" data-bs-toggle="modal" data-bs-target="#studentProfileModal"></button>
         <div class="modal fade hidden" id="studentProfileModal">
-            <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-dialog modal-xl modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title"></h4>
+                        <h4 class="modal-title">Cooper's Profile</h4>
                         <button class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
+                        <div class="row">
 
+                            <!-- User Info -->
+                            <div class="col-12 col-md-4 mb-4">
+                                <img src="" alt=" " class="profile-avatar">
+                            </div>
+
+                            <!-- Logs -->
+                            <div class="col-12 col-md-8">
+                                <h4 class="mb-4 fw-bold">Recent Logs</h3>
+
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">#</th>
+                                                <th scope="col">User</th>
+                                                <th scope="col">Reason</th>
+                                                <th scope="col">Time</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr></tr>
+                                            <tr></tr>
+                                            <tr></tr>
+                                            <tr></tr>
+                                            <tr></tr>
+                                            <tr></tr>
+                                            <tr></tr>
+                                            <tr></tr>
+                                            <tr></tr>
+                                            <tr></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="modal-footer">
-                        <button class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                        <button class="btn btn-sm btn-primary" data-bs-dismiss="modal">Close</button>
                     </div>
                 </div>
             </div>
@@ -518,6 +554,9 @@
 
         <!-- Axios -->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js"></script>
+
+        <!-- MomentJS -->
+        <script src="/assets/dist/js/moment.min.js"></script>
         
         <!-- Local Scripts -->
         <script src="/assets/js/app/globals.js"></script>

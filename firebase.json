@@ -18,28 +18,51 @@
 				"destination": "/assets/pages/dashboard.html"
 			},
 			{
-				"source": "/login/",
+				"source": "/dashboard",
+				"destination": "/assets/pages/dashboard.html"
+			},
+			{
+				"source": "/login",
 				"destination": "/assets/pages/login.html"
 			},
 			{
-				"source": "/greenstamps/",
+				"source": "/greenstamps",
 				"destination": "/assets/pages/greenstamps.html"
 			},
 			{
-				"source": "/greenstamps/**/homeroom/",
+				"source": "/greenstamps/**/homeroom",
 				"destination": "/assets/pages/homeroom.html"
 			},
 			{
-				"source": "/rewards/",
+				"source": "/rewards",
 				"destination": "/assets/pages/rewards.html"
 			},
 			{
-				"source": "/yearcoordinator/",
+				"source": "/yearcoordinator",
 				"destination": "/assets/pages/yearcoordinator.html"
 			},
 			{
-				"source": "/administration/",
+				"source": "/administration",
 				"destination": "/assets/pages/administration.html"
+			},
+			{
+				"source": "/account/general",
+				"destination": "/assets/pages/account/general.html"
+			},
+			{
+				"source": "/account/security",
+				"destination": "/assets/pages/account/security.html"
+			},
+			{
+				"source": "/account/notifications",
+				"destination": "/assets/pages/account/notifications.html"
+			}
+		],
+		"redirects": [
+			{
+				"source": "/account",
+				"destination": "/account/general",
+				"type": "301"
 			}
 		]
 	}

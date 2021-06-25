@@ -124,15 +124,44 @@ function loadRedeemRewardButtons() {
  * Loads a profile of the student with their total points, this years points, profile
  * picture and a full history of all their logs
  * 
- * @param {String} id Id of the element to attach the student number attribute
+ * @param {HTMLElement} element Id of the element to attach the student number attribute
  */
 async function loadStudentProfile(element) {
     const studentId = element.getAttribute('studentid');
-    const studentProfile = STUDENT_LIST.filter(s => s.StudentNumber == studentId);
-    const { FirstName, Name, TotalPoints, Points, HomeRoom, YearGroup } = studentProfile;
-    const logs = await firebase.database().ref(`/Logs/Students/${studentId}`).limitToLast(10).once('value');
+    const modal = document.querySelector('#studentProfileModal');
 
-    console.log(logs.val());
+    // User Info
+    const studentProfile = STUDENT_LIST.filter(s => s.StudentNumber == studentId);
+    const { FirstName, Name, TotalPoints, Points, HomeRoom, YearGroup, ProfileURL } = studentProfile[0];
+
+    modal.querySelector('.profile-avatar').src = ProfileURL;
+
+    // Modal
+    modal.querySelector('.modal-title').innerText = `${FirstName}'s Profile`;
+
+    // Logs
+    const logs = await (
+        await firebase.database().ref(`/Logs/Students/${studentId}`).limitToLast(10).once('value')
+    ).val();
+
+    const list = modal.querySelector('tbody');
+    const rows = list.querySelectorAll('tr');
+
+    let index = 0;
+
+    for (logId in logs) {
+        const { Staff, Reason, Time } = logs[logId];
+        const formattedTime = moment(Time).format('ddd MMM - hh:mm A');
+
+        rows[index].innerHTML = `
+            <th scope="row">${index + 1}</th>
+            <td>${formatStaffName(Staff)}</td>
+            <td>${Reason}</td>
+            <td>${formattedTime}</td>
+        `.trim();
+
+        index++;
+    }
 
     clickElement('studentProfileModalButton');
 }
