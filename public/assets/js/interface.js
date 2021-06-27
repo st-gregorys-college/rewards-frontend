@@ -132,9 +132,26 @@ async function loadStudentProfile(element) {
 
     // User Info
     const studentProfile = STUDENT_LIST.filter(s => s.StudentNumber == studentId);
-    const { FirstName, Name, TotalPoints, Points, HomeRoom, YearGroup, ProfileURL } = studentProfile[0];
+    const { FirstName, Name, TotalPoints, Points, House, HomeRoom, YearGroup, ProfileURL } = studentProfile[0];
 
-    modal.querySelector('.profile-avatar').src = ProfileURL;
+    modal.querySelector('.profile-avatar').style = `background-image: url(${ProfileURL})`;
+    modal.querySelector('.profile-name').innerText = Name;
+
+    const houseColour = (House === 'donovan') ? 'warning' :
+                        (House === 'kilian') ? 'success' :
+                        (House === 'laurentian') ? 'danger' :
+                        (House === 'molloy') ? 'primary' : ''; 
+
+    modal.querySelector('.profile-badges').innerHTML = `
+        <span class="badge bg-dark-soft">Year ${YearGroup} / ${HomeRoom}</span>
+        <span class="badge bg-${houseColour}-soft">${House[0].toUpperCase() + House.substring(1)}</span>
+    `;
+
+    modal.querySelector('.profile-points').innerHTML = `
+        <span class="badge bg-success-soft">${Points}</span>
+        <span class="badge bg-dark-soft">Current: ${studentProfile[0][getYear()]}</span>
+        <span class="badge bg-dark-soft">Total: ${TotalPoints}</span>
+    `;
 
     // Modal
     modal.querySelector('.modal-title').innerText = `${FirstName}'s Profile`;
@@ -147,20 +164,20 @@ async function loadStudentProfile(element) {
     const list = modal.querySelector('tbody');
     const rows = list.querySelectorAll('tr');
 
-    let index = 0;
+    let index = 9;
 
     for (logId in logs) {
-        const { Staff, Reason, Time } = logs[logId];
+        const { Staff, Reason, Time, Points } = logs[logId];
         const formattedTime = moment(Time).format('ddd MMM - hh:mm A');
 
         rows[index].innerHTML = `
             <th scope="row">${index + 1}</th>
             <td>${formatStaffName(Staff)}</td>
-            <td>${Reason}</td>
+            <td>${Reason} <span class="badge bg-success-soft">x${Points}</span></td>
             <td>${formattedTime}</td>
         `.trim();
 
-        index++;
+        index--;
     }
 
     clickElement('studentProfileModalButton');

@@ -70,7 +70,11 @@ canvas {
 }
 
 .profile-avatar {
-    border-radius: 10px;
-    height: 180px;
-    width: 120px;
+    border-radius: 50%;
+    width: 90px;
+    height: 90px;
+    background-position: center;
+    background-position-y: -16px;
+    background-size: cover;
+    border: 2px solid grey;
 }
