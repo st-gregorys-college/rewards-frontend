@@ -93,11 +93,11 @@ async function isStudentServices() {
 
 
 /**
- * Determine if the user is a year coordinator or not
+ * Determine if the user is a year leader or not
  * 
- * @returns {Boolean} User is a year coordinator
+ * @returns {Boolean} User is a year leader
  */
-async function isYearCoordinator() {
+async function isYearLeader() {
     const auth = await getUserAuth();
     
     return auth.includes('yearco');
@@ -217,7 +217,7 @@ async function displayUserType() {
     if (await isSystemAdministrator()) return label.innerText = 'System Administrator';
     if (await isAdministrator()) return label.innerText = 'Administrator';
     if (await isStudentServices()) return label.innerText = 'Student Services';
-    if (await isYearCoordinator()) return label.innerText = 'Year Coordinator';
+    if (await isYearLeader()) return label.innerText = 'Year Leader';
     if (await isStaff()) return label.innerText = 'Staff';
 
     if (await isStudent()) {

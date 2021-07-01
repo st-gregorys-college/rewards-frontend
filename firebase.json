@@ -34,8 +34,8 @@
 				"destination": "/assets/pages/rewards.html"
 			},
 			{
-				"source": "/yearcoordinator/",
-				"destination": "/assets/pages/yearcoordinator.html"
+				"source": "/yearleader/",
+				"destination": "/assets/pages/yearleader.html"
 			},
 			{
 				"source": "/administration/",

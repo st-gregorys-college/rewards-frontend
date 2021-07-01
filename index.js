@@ -24,8 +24,8 @@ website.get('/rewards', (req, res) => {
     res.status(200).sendFile(sitePath + '/assets/pages/rewards.html');
 });
 
-website.get('/yearcoordinator', (req, res) => {
-    res.status(200).sendFile(sitePath + '/assets/pages/yearcoordinator.html');
+website.get('/yearleader', (req, res) => {
+    res.status(200).sendFile(sitePath + '/assets/pages/yearleader.html');
 });
 
 website.get('/administration', (req, res) => {

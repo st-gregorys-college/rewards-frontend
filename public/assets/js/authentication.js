@@ -57,7 +57,7 @@ async function verifyAuthentication() {
         if (await isStaff()) showElement('staff-link');
         if (await isSystemAdministrator()) showElement('admin-link');
         if (await isStudent()) displayUserPoints();
-        if (await isYearCoordinator()) showElement('yearcoordinator-link');
+        if (await isYearLeader()) showElement('yearleader-link');
 
         // Run for all users
         await displayUserType();
@@ -120,9 +120,9 @@ async function verifyAuthentication() {
             return loadPage();
         }
 
-        // Year Coordinator Page
-        if (path === 'yearcoordinator') {            
-            if (!await isYearCoordinator()) return unauthorisedAccess(path);
+        // Year Leader Page
+        if (path === 'yearleader') {            
+            if (!await isYearLeader()) return unauthorisedAccess(path);
 
             await loadStudentMerits();
             

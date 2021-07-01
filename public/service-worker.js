@@ -6,7 +6,7 @@ const CACHE_FILES = [
     '/pages/greenstamps.html',
     '/pages/login.html',
     '/pages/rewards.html',
-    '/pages/yearcoordinator.html',
+    '/pages/yearleader.html',
 
     '/assets/css/administration.css',
     '/assets/css/dashboard.css',
@@ -14,7 +14,7 @@ const CACHE_FILES = [
     '/assets/css/greenstamps.css',
     '/assets/css/login.css',
     '/assets/css/rewards.css',
-    '/assets/css/yearcoordinator.css',
+    '/assets/css/yearleader.css',
 
     '/assets/img/appletouch.png',
     '/assets/img/background.png',
