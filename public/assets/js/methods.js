@@ -51,46 +51,6 @@ function sortArrayByKey(key, order = 'asc') {
 }
 
 
- /**
- * Gets and returns a list of all students and sorts them based
- * on the parameters passed.
- * 
- * @param {String} key The key used to order the object of students
- * @param {String} order Either ascending or descending order
- * @param {Number} year Year group of students to return
- * @returns {Array} Sorted array of all students
- */
-async function getStudents(key, order, year) {
-    let tempStudents = null;
-
-    // If a year group is specified, specify the students to return
-    if (year) {
-        tempStudents = await firebase.database().ref('/Users/').orderByChild('YearGroup').equalTo(year.toString()).once('value');
-    } else {
-        tempStudents = await firebase.database().ref('/Users/').once('value');
-    }
-
-    if (!tempStudents) return; // Ensure there are students
-
-    let students = [];
-
-    tempStudents.forEach(student => {
-        const name = student.val().Name.toLowerCase();
-
-        const firstName = name.split(' ')[0];
-        const lastName = name.substring(name.indexOf(' ')).replace(/\s/g, '');
-
-        students.push({
-            FirstName: firstName[0].toUpperCase() + firstName.substring(1),
-            LastName: lastName.toUpperCase(),
-            ...student.val(),
-        });
-    });
-
-    return students.sort(sortArrayByKey(key || 'LastName', order || 'asc'));
-}
-
-
 function writeToElement(elementID, text) {
     document.getElementById(elementID).innerHTML = text;
 }

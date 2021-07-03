@@ -1,156 +1,147 @@
 <html>
     <head>
-        <!-- Required meta -->
+
+        <!-- Meta -->
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="The St Greg's Rewards Dashboard records student achievements within the school environment, such as community service, green stamps or positive merits etc.">
+        <link rel="apple-touch-startup-image" href="/assets/img/appletouch.png">
+        <link rel="manifest" href="/manifest.json">
         <link rel="appletouch" href="/assets/img/appletouch.png">
         <link type="image/png" rel="icon" href="/assets/img/favicon.png">
 
         <!-- Title -->
-        <title>St Greg's Rewards - Green Stamps</title>
-
-        <!-- Fonts -->
-        <link href="https://fonts.googleapis.com/css?family=Roboto:300&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
-
-        <!-- Bootstrap -->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css">
+        <title>Homeroom</title>
 
         <!-- Styles -->
-        <link rel="stylesheet" href="/assets/css/global.css">
-        <link rel="stylesheet" href="/assets/css/greenstamps.css">
+        <link rel="stylesheet" href="/assets/css/new/styles.css">
+        <link rel="stylesheet" href="/assets/dist/css/libs.bundle.css">
+        <link rel="stylesheet" href="/assets/dist/css/theme.bundle.css">
     </head>
      
     <body>
 
         <!-- Page loader -->
         <div class="page-loader">
-            <div class="spinner-border"></div>
-            <div class="loading-message-indicator">0% loaded</div>
+            <div class="spinner-border text-primary"></div>
         </div>
         <!-- Page loader -->
-        
+
         <!-- Page content -->
-        <div id="page-content" class="hidden">
+        <div class="hidden" id="page-content">
 
             <!-- Navbar -->
-            <nav class="navbar navbar-expand-lg navbar-dark">
-
-                <!-- Brand -->
-                <img class="navbar-logo" src="/assets/img/logo.png">
-                <a class="navbar-brand">Green Stamps</a>
-                <!-- Brand -->
-
-                <!-- Mobile toggle -->
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
-                    <i class="fas fa-bars navbar-toggle-icon"></i>
-                </button>
-                <!-- Mobile toggle -->
-
-                <!-- Nav links -->
-                <div class="collapse navbar-collapse" id="navbar">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li class="nav-item">
-                            <a class="nav-link" href="/">Dashboard</a>
-                        </li>
-                        <li class="nav-item hidden active" id="staff-link">
-                            <a class="nav-link" href="/greenstamps/">Green Stamps</a>
-                        </li>
-                        <li class="nav-item hidden" id="yearcoordinator-link">
-                            <a class="nav-link" href="/yearcoordinator/">Year Coordinators</a>
-                        </li>
-                        <li class="nav-item hidden" id="admin-link">
-                            <a class="nav-link" href="/administration/">Administration</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/rewards/">Rewards</a>
-                        </li>
-                    </ul>
-                    <!-- Nav links -->
-
-                    <!-- User profile -->
-                    <div class="d-flex">
-                        <div class="nav-points hidden"></div>
-
-                        <div class="nav-profile" onclick="signOut()">
-                            <div class="nav-avatar">
-                                <div class="nav-initials"></div>
-                            </div>
-                            <div class="nav-userinfo">
-                                <div class="nav-username"></div>
-                                <div class="nav-usertype"></div>
-                            </div>
-                        </div>
+            <nav class="navbar navbar-expand-lg navbar-light bg-white">
+                <div class="container-md">
+            
+                    <!-- Brand -->
+                    <a class="navbar-brand" href="/">
+                        <img src="/assets/img/logo.png" class="navbar-brand-img" alt=" ">
+                    </a>
+                
+                    <!-- Toggler -->
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                
+                    <!-- Collapse -->
+                    <div class="collapse navbar-collapse" id="navbarCollapse">
+                
+                        <!-- Toggler -->
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                            <i class="fe fe-x"></i>
+                        </button>
+                    
+                        <!-- Navigation -->
+                        <ul class="navbar-nav" style="flex: 1;">
+                            <li class="nav-item">
+                                <a class="nav-link" href="/dashboard/">Dashboard</a>
+                            </li>
+                            <li class="nav-item hidden" id="nav-staff">
+                                <a class="nav-link" href="/homerooms/">Green Stamps</a>
+                            </li>
+                            <li class="nav-item hidden" id="nav-yearco">
+                                <a class="nav-link" href="/yearleader/">Year Leader</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/rewards/">Rewards</a>
+                            </li>
+                        </ul>
+                        <ul class="navbar-nav">
+                            <li class="nav-item dropdown" id="avatarDropdown">
+                                <div class="dropdown-toggle avatar avatar-lg" data-bs-toggle="dropdown">
+                                    <img alt=" " id="nav-avatar" class="avatar-img rounded-circle">
+                                </div>
+                                
+                                <!-- Dropdown -->
+                                <ul class="dropdown-menu shadow">
+                                    <li class="nav-item">
+                                        <h5 class="nav-text fw-bold" id="nav-name"></h5>
+                                        <p class="nav-text" id="nav-info"></p>
+                                    </li>
+                                    <li class="nav-div"></li>
+                                    <li class="nav-item hidden">
+                                        <a class="nav-link" href="/profile/general/">Profile</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="/account/general/">Account</a>
+                                    </li>
+                                    <li class="nav-item hidden" id="nav-sysadmin">
+                                        <a class="nav-link" href="/administration/">Administration</a>
+                                    </li>
+                                    <li class="nav-div"></li>
+                                    <li class="nav-item">
+                                        <a class="nav-link text-danger-hover" onclick="signOut()">Sign out</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
                     </div>
-                    <!-- User profile -->
-
                 </div>
             </nav>
             <!-- Navbar -->
 
+            <!-- Toasts -->
             <div id="toast-container"></div>
+            <!-- Toasts -->
 
-            <!-- Content container -->
-            <div class="container grid-layout">
+            <!-- Header -->
+            <header class="pt-9 pb-11 d-none d-md-block" style="position: relative;">
+                <div class="bg-image banner-image"></div>
+                <div class="container-md">
+                    <div class="row align-items-center">
+                        <div class="col-12 col-md-12">
 
-                <!-- Row -->
-                <div class="row" style="margin-top: 6px; margin-bottom: 6px;">
-                    <div class="col-sm-12">
+                            <!-- Heading -->
+                            <h1 class="fw-bold text-white mb-2">Green Stamps</h1>
 
-                        <!-- Homeroom students -->
-                        <div class="card" style="max-width: max-content; margin: 6px auto">
+                            <!-- Text -->
+                            <p class="fs-lg text-white mb-0" id="account"></p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- Header -->
+
+            <!-- Main -->
+            <main class="pb-8 pb-md-11 mt-md-n6">
+                <div class="container-xl">
+                    <div class="col-12 col-md-12">
+
+                        <!-- Card -->
+                        <div class="card card-bleed shadow-light-lg mb-5">
                             <div class="card-header">
-                                <div class="card-header-text" id="homeroom-title"></div>
-                                <div class="card-description mt-1">Award points green stamps. This page can be bookmarked to easily load this homeroom in one click.</div>
+                                <h4 class="mb-0" id="homeroomId"></h4>
                             </div>
-                            <div class="card-body" id="students-list"></div>
-                        </div>
-                        <!-- Homeroom students -->
+                            <div class="card-body">
+                                <div id="studentList"></div>
 
+                                <button class="btn btn-sm btn-primary mt-3" onclick="saveGreenStamps()">Save Changes</button>
+                                <a class="btn btn-sm btn-secondary mt-3" href="/homerooms">Cancel</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <!-- Row -->
-
-            </div>
-            <!-- Content container -->
-
-        </div>
-
-        <!-- Student Profile Modal -->
-        <button style="display: none !important" id="profileModalButton" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#profileModal">Launch Modal</button>
-
-        <!-- Profile Modal -->
-        <div class="modal fade" id="profileModal" tabindex="-1" role="dialog" aria-labelledby="profileModalCenterTitle" aria-hidden="true" style="color: black; display: none !important;">
-            <div class="modal-dialog modal-dialog-centered" role="document" style="max-width:1000px">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="profileModalLongTitle"></h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div id="profileModal" class="modal-body">
-                        <div id="profile-picture-container">
-                            <img id="profile-picture" src="/assets/img/user.png"></img>
-                        </div>
-
-                        <div id="profile-data"></div>
-
-                        <div id="profileChartContainer">                   
-                            <canvas id="profileChart"></canvas>
-                        </div>
-
-                        <div id="history">
-                            <div class="row">
-                                <div class="col-3 sub-title truncate no-padding">Staff Member</div>
-                                <div class="col-4 sub-title truncate no-padding">Reason</div>
-                                <div class="col-5 sub-title truncate no-padding">Time</div>
-                            </div>
-                            <div id="profile-points-list" class="row">efwee</div>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Okay</button>
-                    </div>
-                </div>
-            </div>
+            </main>
         </div>
         <!-- Page content -->
 
@@ -171,16 +162,18 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js"></script>
 
         <!-- Bootstrap JS -->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/assets/js/dist/vendor.bundle.js"></script>
+
+        <!-- MomentJS -->
+        <script src="/assets/dist/js/moment.min.js"></script>
 
         <!-- Local Scripts -->
         <script src="/assets/js/configuration.js"></script>
         <script src="/assets/js/authentication.js"></script>
-        <script src="/assets/js/greenstamps.js"></script>
         <script src="/assets/js/interface.js"></script>
         <script src="/assets/js/helpers.js"></script>
         <script src="/assets/js/methods.js"></script>
         <script src="/assets/js/points.js"></script>
-        <script src="/assets/js/charts.js"></script>
+        <script src="/assets/js/homerooms.js"></script>
     </body>
 </html>

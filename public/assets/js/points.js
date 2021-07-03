@@ -19,39 +19,32 @@ async function savePoints(id) {
     const form = document.getElementById(`form${index}`);
     const select = form.querySelectorAll('SELECT')[0];
     const input = form.querySelectorAll('INPUT')[1];
-    const pointsField = form.querySelectorAll(`#pointsField${index}`)[0];
+    const pointsField = form.querySelector(`#pointsField${index}`);
 
-    const name = getElementAttribute(`studentName${index}`, 'name');
-    const yearGroup = getElementAttribute(`studentName${index}`, 'yeargroup');
-    const studentID = getElementAttribute(`studentName${index}`, 'studentid');
+    const studentId = document.querySelector(`#studentProfile${index}`).getAttribute('studentid');
+    const { Name, YearGroup } = STUDENT_LIST.filter(s => s.StudentNumber == studentId)[0];
 
-    const points = await getPointMod(yearGroup) * pointsField.value;
+    const points = await getPointMod(YearGroup) * pointsField.value;
+    const reason = select.value === 'Other' ? input.value : select.value;
 
-    let reasonWording = select.value === 'Other' ? input.value : select.value;
-    let pointsWording = 'point has';
-
-    if (points !== 1) {
-        pointsWording = 'points have';
-        reasonWording += ' x' + points;
-    }
-
-    const logData = {
+    writeLog({
         Staff: getUser(),
-        Student: name,
+        Student: Name,
         Points: points,
         Time: getTime(),
-        Reason: reasonWording,
-        StudentNumber: studentID
-    };
+        Reason: reason,
+        StudentNumber: studentId
+    }, false);
 
-    await writeLog(logData, false);
-    await updatePoints(points, studentID);
+    updatePoints(points, studentId);
 
-    showToast('Points Successfully Added', `<b>${points}</b> ${pointsWording} been added to <b>${name} (${studentID})</b> in <b>Year ${yearGroup}</b> for <b>${reasonWording}</b>.`);
+    showToast(
+        'Points Successfully Added',
+        `<b>${points}</b> ${(points === 1) ? 'point has' : 'points have'} been added to <b>${Name} (${studentId})</b> in <b>Year ${YearGroup}</b> for <b>${reason}</b>.`
+    );
 
-    document.getElementById('searchInput').value = ""; // Clear search field
-    loadStudentList(); // Clears the inputs
-    loadReasons(); // Loads the reasons back
+    document.getElementById('searchInput').value = "";
+    clearSearchAccordion();
 }
 
 
@@ -61,11 +54,18 @@ async function savePoints(id) {
  * @param {Number} points Number of point to award the student
  * @param {String} studentID Student number of the student being awarded points
  */
-async function updatePoints(points, studentID) {
-    await firebase.database().ref(`/Users/${studentID}/`).update({
+async function updatePoints(points, studentId) {
+    await firebase.database().ref(`/Users/${studentId}/`).update({
+        YearPoints: {
+            [getYear()]: firebase.database.ServerValue.increment(points)
+        },
+        Breakdown: {
+            [getYear()]: {
+                RewardPoints: firebase.database.ServerValue.increment(points)
+            }
+        },
         Points: firebase.database.ServerValue.increment(points),
         TotalPoints: firebase.database.ServerValue.increment(points),
-        [getYear()]: firebase.database.ServerValue.increment(points)
     });
 }
 

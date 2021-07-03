@@ -28,7 +28,7 @@ async function loadAccountInformation() {
     if (await isStudent()) userType = 'Student';
     if (await isStaff()) userType = 'Staff';
     if (await isStudentServices()) userType = 'Student Services';
-    if (await isYearCoordinator()) userType = 'Year Coordinator';
+    if (await isYearLeader()) userType = 'Year Coordinator';
     if (await isAdministrator()) userType = 'Administrator';
     if (await isSystemAdministrator()) userType = 'System Administrator';
 

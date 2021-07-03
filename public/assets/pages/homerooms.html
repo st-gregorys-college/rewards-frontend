@@ -1,0 +1,363 @@
+ <html>
+    <head>
+        
+        <!-- Meta -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="The St Greg's Rewards Dashboard records student achievements within the school environment, such as community service, green stamps or positive merits etc.">
+        <link rel="apple-touch-startup-image" href="/assets/img/appletouch.png">
+        <link rel="manifest" href="/manifest.json">
+        <link rel="appletouch" href="/assets/img/appletouch.png">
+        <link type="image/png" rel="icon" href="/assets/img/favicon.png">
+
+        <!-- Title -->
+        <title>Homerooms</title>
+
+        <!-- Styles -->
+        <link rel="stylesheet" href="/assets/css/new/styles.css">
+        <link rel="stylesheet" href="/assets/dist/css/libs.bundle.css">
+        <link rel="stylesheet" href="/assets/dist/css/theme.bundle.css">
+    </head>
+     
+    <body>
+
+        <!-- Page loader -->
+        <div class="page-loader">
+            <div class="spinner-border text-primary"></div>
+        </div>
+        <!-- Page loader -->
+        
+        <!-- Page content -->
+        <div class="hidden" id="page-content">
+
+            <!-- Navbar -->
+            <nav class="navbar navbar-expand-lg navbar-light bg-white">
+                <div class="container-md">
+            
+                    <!-- Brand -->
+                    <a class="navbar-brand" href="/">
+                        <img src="/assets/img/logo.png" class="navbar-brand-img" alt=" ">
+                    </a>
+                
+                    <!-- Toggler -->
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                
+                    <!-- Collapse -->
+                    <div class="collapse navbar-collapse" id="navbarCollapse">
+                
+                        <!-- Toggler -->
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                            <i class="fe fe-x"></i>
+                        </button>
+                    
+                        <!-- Navigation -->
+                        <ul class="navbar-nav" style="flex: 1;">
+                            <li class="nav-item">
+                                <a class="nav-link" href="/dashboard/">Dashboard</a>
+                            </li>
+                            <li class="nav-item hidden" id="nav-staff">
+                                <a class="nav-link" href="/homerooms/">Green Stamps</a>
+                            </li>
+                            <li class="nav-item hidden" id="nav-yearco">
+                                <a class="nav-link" href="/yearleader/">Year Leader</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/rewards/">Rewards</a>
+                            </li>
+                        </ul>
+                        <ul class="navbar-nav">
+                            <li class="nav-item dropdown" id="avatarDropdown">
+                                <div class="dropdown-toggle avatar avatar-lg" data-bs-toggle="dropdown">
+                                    <img alt=" " id="nav-avatar" class="avatar-img rounded-circle">
+                                </div>
+                                
+                                <!-- Dropdown -->
+                                <ul class="dropdown-menu shadow">
+                                    <li class="nav-item">
+                                        <h5 class="nav-text fw-bold" id="nav-name"></h5>
+                                        <p class="nav-text" id="nav-info"></p>
+                                    </li>
+                                    <li class="nav-div"></li>
+                                    <li class="nav-item hidden">
+                                        <a class="nav-link" href="/profile/general/">Profile</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="/account/general/">Account</a>
+                                    </li>
+                                    <li class="nav-item hidden" id="nav-sysadmin">
+                                        <a class="nav-link" href="/administration/">Administration</a>
+                                    </li>
+                                    <li class="nav-div"></li>
+                                    <li class="nav-item">
+                                        <a class="nav-link text-danger-hover" onclick="signOut()">Sign out</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+            <!-- Navbar -->
+
+            <!-- Toasts -->
+            <div id="toast-container"></div>
+            <!-- Toasts -->
+
+            <!-- Header -->
+            <header class="pt-9 pb-11 d-none d-md-block" style="position: relative;">
+                <div class="bg-image banner-image"></div>
+                <div class="container-md">
+                    <div class="row align-items-center">
+                        <div class="col-12 col-md-12">
+
+                            <!-- Heading -->
+                            <h1 class="fw-bold text-white mb-2">Homerooms</h1>
+
+                            <!-- Text -->
+                            <p class="fs-lg text-white mb-0" id="account"></p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- Header -->
+
+            <!-- Main -->
+            <main class="pb-8 pb-md-11 mt-md-n6">
+                <div class="container-xl">
+                    <div class="col-12 col-md-12">
+
+                        <!-- Card -->
+                        <div class="card card-bleed shadow-light-lg mb-5">
+                            <div class="card-header">
+                                <h4 class="mb-0">Homeroom Selection</h4>
+                            </div>
+                            <div class="card-body p-0">
+
+                                <!-- Accordion -->
+                                <div class="accordion accordion-flush" id="homerooms">
+
+                                    <!-- Year 7 -->
+                                    <div class="accordion-item p-1">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapse1">Year 7</button>
+                                        </h2>
+                                        <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#homerooms">
+                                            <div class="accordion-body">
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/7HRA" class="text-white">A</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/7HRB" class="text-white">B</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/7HRC" class="text-white">C</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/7HRD" class="text-white">D</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/7HRE" class="text-white">E</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/7HRF" class="text-white">F</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/7HRG" class="text-white">G</a>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Year 8 -->
+                                    <div class="accordion-item p-1">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapse2">Year 8</button>
+                                        </h2>
+                                        <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#homerooms">
+                                            <div class="accordion-body">
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/8HRA" class="text-white">A</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/8HRB" class="text-white">B</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/8HRC" class="text-white">C</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/8HRD" class="text-white">D</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/8HRE" class="text-white">E</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/8HRF" class="text-white">F</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/8HRG" class="text-white">G</a>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Year 9 -->
+                                    <div class="accordion-item p-1">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapse3">Year 9</button>
+                                        </h2>
+                                        <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#homerooms">
+                                            <div class="accordion-body">
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/9HRA" class="text-white">A</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/9HRB" class="text-white">B</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/9HRC" class="text-white">C</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/9HRD" class="text-white">D</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/9HRE" class="text-white">E</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/9HRF" class="text-white">F</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/9HRG" class="text-white">G</a>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Year 10 -->
+                                    <div class="accordion-item p-1">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapse4">Year 10</button>
+                                        </h2>
+                                        <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#homerooms">
+                                            <div class="accordion-body">
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/10HRA" class="text-white">A</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/10HRB" class="text-white">B</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/10HRC" class="text-white">C</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/10HRD" class="text-white">D</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/10HRE" class="text-white">E</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/10HRF" class="text-white">F</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/10HRG" class="text-white">G</a>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Year 11 -->
+                                    <div class="accordion-item p-1">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapse5">Year 11</button>
+                                        </h2>
+                                        <div id="collapse5" class="accordion-collapse collapse" data-bs-parent="#homerooms">
+                                            <div class="accordion-body">
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/11HRA" class="text-white">A</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/11HRB" class="text-white">B</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/11HRC" class="text-white">C</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/11HRD" class="text-white">D</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/11HRE" class="text-white">E</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/11HRF" class="text-white">F</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/11HRG" class="text-white">G</a>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Year 12 -->
+                                    <div class="accordion-item p-1">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapse6">Year 12</button>
+                                        </h2>
+                                        <div id="collapse6" class="accordion-collapse collapse" data-bs-parent="#homerooms">
+                                            <div class="accordion-body">
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/12HRA" class="text-white">A</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/12HRB" class="text-white">B</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/12HRC" class="text-white">C</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/12HRD" class="text-white">D</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/12HRE" class="text-white">E</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/12HRF" class="text-white">F</a>
+                                                </button>
+                                                <button class="btn btn-sm btn-primary">
+                                                    <a href="/homeroom/12HRG" class="text-white">G</a>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card -->
+
+                    </div>
+                </div>
+            </main>
+            <!-- Main -->
+
+        </div>
+        <!-- Page content -->
+
+        <!-- Firebase Core SDK -->
+        <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-app.js"></script>
+
+        <!-- Firebase Components SDK -->
+        <script src="https://www.gstatic.com/firebasejs/7.15/firebase-auth.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/7.15/firebase-database.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/7.15/firebase-analytics.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/7.15/firebase-messaging.js"></script>
+
+        <!-- Bootstrap JS -->
+        <script src="/assets/dist/js/vendor.bundle.js"></script>
+
+        <!-- Local Scripts -->
+        <script src="/assets/js/configuration.js"></script>
+        <script src="/assets/js/authentication.js"></script>
+        <script src="/assets/js/interface.js"></script>
+        <script src="/assets/js/helpers.js"></script>
+        <script src="/assets/js/methods.js"></script>
+    </body>
+</html>

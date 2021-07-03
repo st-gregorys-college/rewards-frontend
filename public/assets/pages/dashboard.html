@@ -11,10 +11,6 @@
         <!-- Title -->
         <title>Dashboard</title>
 
-        <!-- Fonts -->
-        <link href="https://fonts.googleapis.com/css?family=Roboto:300&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
-
         <link rel="stylesheet" href="/assets/css/new/styles.css">
         <link rel="stylesheet" href="/assets/dist/css/libs.bundle.css">
         <link rel="stylesheet" href="/assets/dist/css/theme.bundle.css">
@@ -59,17 +55,17 @@
                                 <a class="nav-link" href="/dashboard/">Dashboard</a>
                             </li>
                             <li class="nav-item hidden" id="nav-staff">
-                                <a class="nav-link" href="/greenstamps/">Green Stamps</a>
+                                <a class="nav-link" href="/homerooms/">Green Stamps</a>
                             </li>
                             <li class="nav-item hidden" id="nav-yearco">
-                                <a class="nav-link" href="/yearcoordinators/">Year Coordinators</a>
+                                <a class="nav-link" href="/yearleader/">Year Leader</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="/rewards/">Rewards</a>
                             </li>
                         </ul>
                         <ul class="navbar-nav">
-                            <li class="nav-item dropdown">
+                            <li class="nav-item dropdown" id="avatarDropdown">
                                 <div class="dropdown-toggle avatar avatar-lg" data-bs-toggle="dropdown">
                                     <img alt=" " id="nav-avatar" class="avatar-img rounded-circle">
                                 </div>
@@ -100,6 +96,7 @@
                     </div>
                 </div>
             </nav>
+            <!-- Navbar -->
 
             <!-- Toasts -->
             <div id="toast-container"></div>
@@ -120,6 +117,7 @@
                     </div>
                 </div>
             </header>
+            <!-- Header -->
 
             <!-- Main -->
             <main class="pb-8 pb-md-11 mt-md-n6">
@@ -145,6 +143,7 @@
                                 <div class="accordion" id="studentList"></div>
                             </div>
                         </div>
+                        <!-- Card -->
 
                         <!-- Card -->
                         <div class="card card-bleed shadow-light-lg mb-5">
@@ -384,6 +383,7 @@
                                 </div>
                             </div>
                         </div>
+                        <!-- Card -->
 
                         <!-- Card -->
                         <div class="card card-bleed shadow-light-lg mb-5 hidden" id="pointsBreakdown">
@@ -405,6 +405,7 @@
                                 <canvas id="pointsBreakdownChart"></canvas>
                             </div>
                         </div>
+                        <!-- Card -->
 
                         <!-- Card -->
                         <div class="card card-bleed shadow-light-lg mb-5">
@@ -435,6 +436,7 @@
                                 <canvas id="stageChallengeChart"></canvas>
                             </div>
                         </div>
+                        <!-- Card -->
 
                         <!-- Card -->
                         <div class="card card-bleed shadow-light-lg mb-5 ">
@@ -447,6 +449,7 @@
                                 <canvas id="yearGroupTotalsChart"></canvas>
                             </div>
                         </div>
+                        <!-- Card -->
 
                         <!-- Card -->
                         <div class="card card-bleed shadow-light-lg mb-5">
@@ -459,11 +462,13 @@
                                 <canvas id="houseTotalsChart"></canvas>
                             </div>
                         </div>
+                        <!-- Card -->
+
                     </div>
                 </div>
             </main>
 
-            <!-- CURVE -->
+            <!-- Curve -->
             <div class="position-relative">
                 <div class="shape shape-bottom shape-fluid-x text-dark">
                     <svg viewBox="0 0 2880 48" xmlns="http://www.w3.org/2000/svg">
@@ -471,14 +476,20 @@
                     </svg>
                 </div>
             </div>
+            <!-- Curve -->
 
-            <!-- FOOTER -->
+            <!-- Footer -->
             <footer class="py-5 pt-6 bg-dark">
                 
                 <!-- Text -->
-                <p class="text-center text-white mb-0">Copyright &copy; 2021. All Rights Reserved. Developed by  & Robert Bisset.</p>
+                <p class="text-center text-white mb-0">
+                    Copyright &copy; 2021. All Rights Reserved. Developed by <a href="https://github.com/glowbase">Cooper Beltrami</a> & <a href="https://github.com/rbisset">Robert Bisset</a>.
+                </p>
             </footer>
+            <!-- Footer -->
+
         </div>
+        <!-- Page content -->
 
         <!-- Student Profile Modal -->
         <button id="studentProfileModalButton" class="hidden" data-bs-toggle="modal" data-bs-target="#studentProfileModal"></button>
@@ -486,7 +497,7 @@
             <div class="modal-dialog modal-xl modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title">Cooper's Profile</h4>
+                        <h4 class="modal-title"></h4>
                         <button class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
@@ -557,9 +568,9 @@
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-analytics.js"></script>
         <script src="https://www.gstatic.com/firebasejs/7.15/firebase-messaging.js"></script>
 
-        <!-- Vendor JS -->
-		<script src="/assets/dist/js/vendor.bundle.js"></script>
-		<script src="/assets/dist/js/theme.bundle.js"></script>
+        <!-- Bootstrap JS -->
+        <script src="/assets/dist/js/vendor.bundle.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 
         <!-- Chart JS -->
         <script src="https://cdn.jsdelivr.net/npm/chart.js@2.8.0"></script>

@@ -9,8 +9,10 @@
 //!  ----------------------------------------------------------------------------------------------
 
 
-let STUDENT_LIST = null;
+let STUDENT_LIST = [];
 let USER_PROFILE = null;
+
+const GREENSTAMPS_POINT_THRESHOLD = 20;
 
 let TOP_TEN_MODE = 'current';
 let TOP_TEN_YEAR = 'all';

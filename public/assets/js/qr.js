@@ -13,6 +13,8 @@
  * Awards a point to specified student when user visits the QR code url
  */
 async function checkQR() {
+    // TODO: Use window.history.replaceState({}, document.title, "/" + "my-new-url.html");
+
     let studentID = window.location.href.split('?=')[1] || pageQuery().value;
 
     if (!studentID) return;

@@ -9,6 +9,40 @@
 //!  ----------------------------------------------------------------------------------------------
 
 
+ /**
+ * Gets and returns a list of all students
+ */
+async function getStudents() {
+    const promise = new Promise((resolve, reject) => {
+        firebase.database().ref('/Users/').on('value', students => {
+            const s = [];
+        
+            // Format/extract student information
+            students.forEach(student => {
+                const name = student.val().Name.toLowerCase();
+        
+                const firstName = name.split(' ')[0];
+                const lastName = name.substring(name.indexOf(' ')).replace(/\s/g, '');
+        
+                s.push({
+                    FirstName: firstName[0].toUpperCase() + firstName.substring(1),
+                    LastName: lastName.toUpperCase(),
+                    ...student.val(),
+                });
+            });
+        
+            // Sort students by last name
+            s.sort(sortArrayByKey('LastName', 'asc'));
+
+            STUDENT_LIST = s;
+            resolve();
+        });
+    });
+
+    await promise;
+}
+
+
 /**
  * Get a list of the users authentication claims
  * 
@@ -97,7 +131,7 @@ async function isStudentServices() {
  * 
  * @returns {Boolean} User is a year coordinator
  */
-async function isYearCoordinator() {
+async function isYearLeader() {
     const auth = await getUserAuth();
     
     return auth.includes('yearco');
@@ -203,7 +237,7 @@ async function displayNavInfo() {
 
     // Role / Points
     if (await isStaff()) navInfo = 'Staff';
-    if (await isYearCoordinator()) navInfo = 'Year Coordinator';
+    if (await isYearLeader()) navInfo = 'Year Coordinator';
     if (await isStudentServices()) navInfo = 'Student Services';
     if (await isAdministrator()) navInfo = 'Administrator';
     if (await isSystemAdministrator()) navInfo = 'System Administrator';
@@ -590,20 +624,13 @@ function displayAccount() {
 /**
  * 
  */
-async function generateAllStudents() {
-    if (!STUDENT_LIST) return STUDENT_LIST = await getStudents();
-}
-
-
-/**
- * 
- */
 function generateYearGroupTotals() {
     STUDENT_LIST.forEach(student => {
-        if (!student[getYear()]) return;
+        if (!student.YearPoints) return;
+        if (!student.YearPoints[getYear()]) return;
 
         YEARGROUP_TOTALS[`year${student.YearGroup}`] += Math.floor(
-            parseInt(student[getYear()])
+            parseInt(student.YearPoints[getYear()])
         );
     });
 }
@@ -614,16 +641,15 @@ function generateYearGroupTotals() {
  */
 function generateHouseTotals() {
     STUDENT_LIST.forEach(student => {
-        if (!student[getYear()]) return;
+        if (!student.YearPoints) return;
+        if (!student.YearPoints[getYear()]) return;
         if (!student.House) return;
 
         // Standardise house name format
         student.House = student.House.toLowerCase();
 
         HOUSE_TOTALS[student.House] += Math.floor(
-            parseInt(student[getYear()])
+            parseInt(student.YearPoints[getYear()])
         );
     });
 }
-
-

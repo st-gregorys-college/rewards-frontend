@@ -20,23 +20,23 @@ website.get('/login', (req, res) => {
     res.status(200).sendFile(sitePath + '/assets/pages/login.html');
 });
 
-website.get('/greenstamps', (req, res) => {
-    res.status(200).sendFile(sitePath + '/assets/pages/greenstamps.html');
+website.get('/homerooms', (req, res) => {
+    res.status(200).sendFile(sitePath + '/assets/pages/homerooms.html');
 });
 
 website.get('/rewards', (req, res) => {
     res.status(200).sendFile(sitePath + '/assets/pages/rewards.html');
 });
 
-website.get('/yearcoordinator', (req, res) => {
-    res.status(200).sendFile(sitePath + '/assets/pages/yearcoordinator.html');
+website.get('/yearleader', (req, res) => {
+    res.status(200).sendFile(sitePath + '/assets/pages/yearleader.html');
 });
 
 website.get('/administration', (req, res) => {
     res.status(200).sendFile(sitePath + '/assets/pages/administration.html');
 });
 
-website.get('/greenstamps/:code/homeroom', (req, res) => {
+website.get('/homeroom/:code', (req, res) => {
     res.status(200).sendFile(sitePath + '/assets/pages/homeroom.html');
 });
 

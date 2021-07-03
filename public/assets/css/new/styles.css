@@ -78,3 +78,12 @@ canvas {
     background-size: cover;
     border: 2px solid grey;
 }
+
+.dropdown {
+    cursor: pointer;
+}
+
+footer a,
+footer a:hover {
+    color: white;
+}

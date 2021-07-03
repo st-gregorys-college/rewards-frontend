@@ -18,6 +18,7 @@ const FIREBASE_CONFIG = {
     apiKey: "AIzaSyAWw_in9JRmkqYfIbyfuGoRZT6eAMx0r4k",
     authDomain: "st-gregs-rewards-production.firebaseapp.com",
     databaseURL: isDev() ? DEV_DATABASE : PROD_DATABASE,
+    // databaseURL: 'https://st-gregs-rewards-production-fa9ea.asia-southeast1.firebasedatabase.app/',
     projectId: "st-gregs-rewards-production",
     storageBucket: "st-gregs-rewards-production.appspot.com",
     messagingSenderId: "444363101866",
@@ -31,7 +32,7 @@ firebase.analytics();
 
 
 /**
- * Determins whether the development environment is local or production
+ * Determines whether the development environment is local or production
  * 
  * @returns Is development environment
  */
@@ -50,7 +51,7 @@ function isDev() {
 
 
 /**
- * Attemps to enable push notification by generating an FCM token
+ * Attempts to enable push notification by generating an FCM token
  * and uploading it to the users profile
  */
 async function enablePushNotifications() {

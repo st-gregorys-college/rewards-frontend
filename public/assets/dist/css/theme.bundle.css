@@ -5449,7 +5449,8 @@ fieldset:disabled .btn {
 	height: .85rem;
 	margin-left: auto;
 	transition: transform .2s ease-in-out;
-	width: .85rem
+	width: .85rem;
+	display: block !important;
 }
 
 @media (prefers-reduced-motion:reduce) {
@@ -19941,14 +19942,6 @@ a.card:hover {
 
 .accordion-button:not(.collapsed) {
 	box-shadow: none
-}
-
-.accordion-button:not([data-bs-toggle=collapse]):after {
-	display: none
-}
-
-.accordion-button:after {
-	margin-left: 1rem
 }
 
 .accordion-body {

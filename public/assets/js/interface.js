@@ -13,12 +13,14 @@
  * 
  */
 function generateTopTenCurrent() {
-    const allStudents = STUDENT_LIST.filter(
-        student => student[getYear()]
-    )
+    const allStudents = STUDENT_LIST.filter(student => {
+        if (!student.YearPoints) return false;
+
+        return student.YearPoints[getYear()];
+    });
         
     allStudents.sort((a, b) => {
-        return a[getYear()] - b[getYear()];
+        return a.YearPoints[getYear()] - b.YearPoints[getYear()];
     });
 
     allStudents.reverse();
@@ -31,7 +33,7 @@ function generateTopTenCurrent() {
         );
 
         students.sort((a, b) => {
-            return a[getYear()] - b[getYear()];
+            return a.YearPoints[getYear()] - b.YearPoints[getYear()];
         });
 
         students.reverse();
@@ -92,7 +94,7 @@ function displayTopTen(yearGroup) {
         // Item information
         name.innerText = Name;
         subtext.innerText = `Year ${YearGroup} · ${House[0].toUpperCase()}${House.substring(1)}`;
-        points.innerText = `Points ${TOP_TEN_MODE === 'current' ? students[index][getYear()] : TotalPoints}`;
+        points.innerText = `Points ${TOP_TEN_MODE === 'current' ? students[index].YearPoints[getYear()] : TotalPoints}`;
 
         // User profile
         item.setAttribute('studentid', StudentNumber);
@@ -135,7 +137,7 @@ async function loadStudentProfile(element) {
     const { FirstName, Name, TotalPoints, Points, House, HomeRoom, YearGroup, ProfileURL } = studentProfile[0];
 
     modal.querySelector('.profile-avatar').style = `background-image: url(${ProfileURL})`;
-    modal.querySelector('.profile-name').innerText = Name;
+    modal.querySelector('.profile-name').innerText = `${Name} (${studentId})`;
 
     const houseColour = (House === 'donovan') ? 'warning' :
                         (House === 'kilian') ? 'success' :
@@ -149,7 +151,7 @@ async function loadStudentProfile(element) {
 
     modal.querySelector('.profile-points').innerHTML = `
         <span class="badge bg-success-soft">${Points}</span>
-        <span class="badge bg-dark-soft">Current: ${studentProfile[0][getYear()]}</span>
+        <span class="badge bg-dark-soft">Current: ${studentProfile[0].YearPoints[getYear()]}</span>
         <span class="badge bg-dark-soft">Total: ${TotalPoints}</span>
     `;
 

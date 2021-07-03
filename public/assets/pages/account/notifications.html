@@ -1,5 +1,7 @@
 <html lang="en">
     <head>
+
+        <!-- Meta -->
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="description" content="The St Greg's Rewards Dashboard records student achievements within the school environment, such as community service, green stamps or positive merits etc.">
         <link rel="apple-touch-startup-image" href="/assets/img/appletouch.png">
@@ -7,11 +9,13 @@
         <link rel="manifest" href="/manifest.json">
         <link type="image/png" rel="icon" href="/assets/img/favicon.png">
 
+        <!-- Title -->
+        <title>My Account - Notifications</title>
+
+        <!-- Styles -->
         <link rel="stylesheet" href="/assets/css/new/styles.css">    
         <link rel="stylesheet" href="/assets/dist/css/libs.bundle.css">
 		<link rel="stylesheet" href="/assets/dist/css/theme.bundle.css">
-
-		<title>My Account - Notifications</title>
     </head>
     <body class="bg-light">
 
@@ -51,10 +55,10 @@
                                 <a class="nav-link" href="/dashboard/">Dashboard</a>
                             </li>
                             <li class="nav-item hidden" id="nav-staff">
-                                <a class="nav-link" href="/greenstamps/">Green Stamps</a>
+                                <a class="nav-link" href="/homerooms/">Green Stamps</a>
                             </li>
                             <li class="nav-item hidden" id="nav-yearco">
-                                <a class="nav-link" href="/yearcoordinators/">Year Coordinators</a>
+                                <a class="nav-link" href="/yearleader/">Year Leader</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="/rewards/">Rewards</a>
@@ -328,7 +332,9 @@
             <footer class="py-5 pt-6 bg-dark">
                 
                 <!-- Text -->
-                <p class="text-center text-white mb-0">Copyright &copy; 2021. All Rights Reserved. Developed by Cooper Beltrami & Robert Bisset.</p>
+                <p class="text-center text-white mb-0">
+                    Copyright &copy; 2021. All Rights Reserved. Developed by <a href="https://github.com/glowbase">Cooper Beltrami</a> & <a href="https://github.com/rbisset">Robert Bisset</a>.
+                </p>
             </footer>
         </div>
 
@@ -341,9 +347,9 @@
 		<script src="https://www.gstatic.com/firebasejs/7.15/firebase-analytics.js"></script>
 		<script src="https://www.gstatic.com/firebasejs/7.15/firebase-messaging.js"></script>
 
-		<!-- Vendor JS -->
-		<script src="/assets/dist/js/vendor.bundle.js"></script>
-		<script src="/assets/dist/js/theme.bundle.js"></script>
+		<!-- Bootstrap JS -->
+        <script src="/assets/dist/js/vendor.bundle.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 
 		<!-- Axios -->
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js"></script>

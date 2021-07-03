@@ -61,7 +61,7 @@ async function verifyAuthentication() {
 
         // Show nav links
         if (await isStaff()) showElement('nav-staff');
-        if (await isYearCoordinator()) showElement('nav-yearco');
+        if (await isYearLeader()) showElement('nav-yearco');
         if (await isSystemAdministrator()) showElement('nav-sysadmin');
 
         // Run for all users
@@ -73,36 +73,63 @@ async function verifyAuthentication() {
         // Dashboard Page
         if (path === '' || path === 'dashboard') {
             await createAuditLog('Loaded Dashboard Page', 'success');
-            await generateAllStudents();
+            
+            const createStudentListener = new Promise((resolve, reject) => {
+                firebase.database().ref('/Users/').on('value', async students => {
+                    console.log('RETRIEVED STUDENTS...');
 
-            // Generate
-            generateYearGroupTotals();
-            generateHouseTotals();
-            generateTopTenCurrent();
-            generateTopTenTotals();
+                    const s = [];
+                
+                    // Format/extract student information
+                    students.forEach(student => {
+                        const name = student.val().Name.toLowerCase();
+                
+                        const firstName = name.split(' ')[0];
+                        const lastName = name.substring(name.indexOf(' ')).replace(/\s/g, '');
+                
+                        s.push({
+                            FirstName: firstName[0].toUpperCase() + firstName.substring(1),
+                            LastName: lastName.toUpperCase(),
+                            ...student.val(),
+                        });
+                    });
+                
+                    // Sort students by last name
+                    s.sort(sortArrayByKey('LastName', 'asc'));
+        
+                    STUDENT_LIST = s;
+    
+                    // Generate
+                    generateYearGroupTotals();
+                    generateHouseTotals();
+                    generateTopTenCurrent();
+                    generateTopTenTotals();
+    
+                    // Graphs
+                    populateStageChallengeGraph();
+                    populateYearTotalsGraph();
+                    populateHouseTotalsGraph();
+    
+                    // Display
+                    displayTopTen();
+    
+                    if (await isStudent()) populatePointsBreakdownChart();
 
-            // Graphs
-            populateStageChallengeGraph();
-            populateYearTotalsGraph();
-            populateHouseTotalsGraph();
+                    resolve();
+                });
+            });
 
-            // Display
-            displayTopTen();
-
+            await createStudentListener;
+            
             if (await isStudent()) {
                 checkQR();
-
-                populatePointsBreakdownChart();
                 enablePushNotifications();
-                
                 showElement('pointsBreakdown');
             }
 
             if (await isStaff()) {
                 checkQR();
-
                 loadStudentSearchAccordion();
-                
                 showElement('searchInterface');
             }
 
@@ -121,26 +148,25 @@ async function verifyAuthentication() {
         }
 
         // Green Stamps Page
-        if (path === 'greenstamps') {
+        if (path === 'homerooms') {
             if (await isStudent()) return unauthorisedAccess(path);
-
-            loadHomeroomList();
 
             return loadPage();
         }
 
         // Homeroom Page
-        if (path.includes('greenstamps') && path.includes('homeroom')) {
+        if (path.includes('homeroom')) {
             if (await isStudent()) return unauthorisedAccess(path);
 
-            await loadStudentsList();
+            loadHomeroomData();
+            await displayHomeroomStudents();
 
             return loadPage();
         }
 
         // Year Coordinator Page
-        if (path === 'yearcoordinator') {            
-            if (!await isYearCoordinator()) return unauthorisedAccess(path);
+        if (path === 'yearleader') {            
+            if (!await isYearLeader()) return unauthorisedAccess(path);
 
             await loadStudentMerits();
             
