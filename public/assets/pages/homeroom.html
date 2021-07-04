@@ -13,7 +13,7 @@
         <title>Homeroom</title>
 
         <!-- Styles -->
-        <link rel="stylesheet" href="/assets/css/new/styles.css">
+        <link rel="stylesheet" href="/assets/css/styles.css">
         <link rel="stylesheet" href="/assets/dist/css/libs.bundle.css">
         <link rel="stylesheet" href="/assets/dist/css/theme.bundle.css">
     </head>
@@ -54,7 +54,7 @@
                         <!-- Navigation -->
                         <ul class="navbar-nav" style="flex: 1;">
                             <li class="nav-item">
-                                <a class="nav-link" href="/dashboard/">Dashboard</a>
+                                <a class="nav-link" href="//">Dashboard</a>
                             </li>
                             <li class="nav-item hidden" id="nav-staff">
                                 <a class="nav-link" href="/homerooms/">Green Stamps</a>
@@ -101,7 +101,7 @@
             <!-- Navbar -->
 
             <!-- Toasts -->
-            <div id="toast-container"></div>
+            <div id="toastContainer"></div>
             <!-- Toasts -->
 
             <!-- Header -->
@@ -129,19 +129,55 @@
 
                         <!-- Card -->
                         <div class="card card-bleed shadow-light-lg mb-5">
-                            <div class="card-header">
-                                <h4 class="mb-0" id="homeroomId"></h4>
+                            <div class="card-header align-items-center d-flex">
+                                <div class="me-auto">
+                                    <h4 class="mb-0" id="homeroomId"></h4>
+                                </div>
+                                <div class="col-auto">
+                                    <small class="mb-0 text-muted" id="homeroomLastUpdated"></small>
+                                </div>
                             </div>
-                            <div class="card-body">
-                                <div id="studentList"></div>
+                            <div class="card-body p-0">
 
-                                <button class="btn btn-sm btn-primary mt-3" onclick="saveGreenStamps()">Save Changes</button>
-                                <a class="btn btn-sm btn-secondary mt-3" href="/homerooms">Cancel</a>
+                                <!-- List Group -->
+                                <div class="list-group mb-4">
+                                    <div class="row">
+                                        <div class="col-12 col-md-12" id="homeroomStudentsList"></div>
+                                    </div>
+                                </div>
+                                <!-- List Group -->
+
+                                <div class="m-4">
+                                    <button class="btn btn-sm btn-primary" onclick="saveGreenStamps()">Save Changes</button>
+                                    <a class="btn btn-sm btn-secondary" href="/homerooms">Cancel</a>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </main>
+            <!-- Main -->
+
+            <!-- Curve -->
+            <div class="position-relative">
+                <div class="shape shape-bottom shape-fluid-x text-dark">
+                    <svg viewBox="0 0 2880 48" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0 48h2880V0h-720C1442.5 52 720 0 720 0H0v48z" fill="currentColor"/>
+                    </svg>
+                </div>
+            </div>
+            <!-- Curve -->
+
+            <!-- Footer -->
+            <footer class="py-5 pt-6 bg-dark">
+                
+                <!-- Text -->
+                <p class="text-center text-white mb-0">
+                    Copyright &copy; 2021. All Rights Reserved. Developed by <a href="https://github.com/glowbase">Cooper Beltrami</a> & <a href="https://github.com/rbisset">Robert Bisset</a>.
+                </p>
+            </footer>
+            <!-- Footer -->
+
         </div>
         <!-- Page content -->
 
@@ -162,7 +198,8 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js"></script>
 
         <!-- Bootstrap JS -->
-        <script src="/assets/js/dist/vendor.bundle.js"></script>
+        <script src="/assets/dist/js/vendor.bundle.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 
         <!-- MomentJS -->
         <script src="/assets/dist/js/moment.min.js"></script>
@@ -175,5 +212,6 @@
         <script src="/assets/js/methods.js"></script>
         <script src="/assets/js/points.js"></script>
         <script src="/assets/js/homerooms.js"></script>
+        <script src="/assets/js/app/globals.js"></script>
     </body>
 </html>

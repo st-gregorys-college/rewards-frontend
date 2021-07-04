@@ -1,6 +1,6 @@
 /* 
 
-    /css/new/styles.css
+    /css/styles.css
     St Gregory's College Rewards System
 
     Developed by Cooper Beltrami and Robert Bisset
@@ -20,9 +20,8 @@
 }
 
 #studentList
-.accordion-button:after,
-.accordion-button:not(.collapsed):after {
-    display: none;
+.accordion-button:after {
+    display: none !important;
 }
 
 #studentList
@@ -86,4 +85,15 @@ canvas {
 footer a,
 footer a:hover {
     color: white;
+}
+
+#homeroomStudentsList
+.badge {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#homeroomStudentsList
+.form-control {
+    max-width: 70px;
 }

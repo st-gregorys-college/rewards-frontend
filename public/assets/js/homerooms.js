@@ -1,6 +1,6 @@
 //!  ------------------------------------------------------------------------------------------
 //!
-//!  greenstamps.js
+//!  homerooms.js
 //!  St Gregory's College Rewards System
 //!
 //!  Developed by Cooper Beltrami and Robert Bisset
@@ -10,6 +10,41 @@
 
 
 const HOMEROOM_ID = pagePath().replace('greenstamps', '').replace('homeroom', '').toUpperCase();
+const HOMEROOM_STUDENTS = [];
+
+
+/**
+ * 
+ */
+function loadHomeroomList() {
+    const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+    const years = [7, 8, 9, 10, 11, 12];
+
+    years.forEach(year => {
+        const item = document.createElement('div');
+        item.classList = 'accordion-item p-1';
+        item.innerHTML = `
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapse${year}">Year ${year}</button>
+            </h2>
+            <div id="collapse${year}" class="accordion-collapse collapse" data-bs-parent="#homeroomsList">
+                <div class="accordion-body"></div>
+            </div>
+        `;
+
+        letters.forEach(letter => {
+            const body = item.querySelector('.accordion-body');
+
+            body.innerHTML += `
+                <a href="/homeroom/${year}HR${letter}" class="text-white btn btn-sm btn-primary m-1">${letter}</a>
+            `.trim();
+        });
+
+        const list = document.querySelector('#homeroomsList');
+
+        list.appendChild(item);
+    });
+}
 
 
 /**
@@ -19,6 +54,7 @@ function loadHomeroomData() {
     const title = document.querySelector('#homeroomId');
 
     title.innerText = `Homeroom ${HOMEROOM_ID}`;
+    document.title = `Homeroom - ${HOMEROOM_ID}`;
 }
 
 
@@ -26,41 +62,48 @@ function loadHomeroomData() {
  * 
  */
 async function getHomeroomStudents() {
-    const students = await (await firebase.database().ref('/Users/')
-        .orderByChild('HomeRoom')
-        .equalTo(HOMEROOM_ID)
-        .once('value')
+    const students = await (
+        await firebase.database().ref('/Users/')
+            .orderByChild('HomeRoom')
+            .equalTo(HOMEROOM_ID)
+            .once('value')
     ).val();
 
-    const homeroomStudents = [];
-
-    for (student in students) {
-        const { StudentNumber, Name } = students[student];
+    for (studentId in students) {
+        const student = students[studentId];
+        const { Name } = student;
 
         // Get last green stamp
         const _lastGreenStamp = await (
-            await firebase.database().ref(`/Logs/Students/${StudentNumber}`)
+            await firebase.database().ref(`/Logs/Students/${studentId}`)
                 .orderByChild('Reason')
                 .equalTo('Green Stamp')
                 .limitToLast(1)
                 .once('value')
         ).val();
 
+        const epochTime = _lastGreenStamp
+            ? _lastGreenStamp[Object.keys(_lastGreenStamp)[0]].Time
+            : null;
+
         const lastGreenStamp = _lastGreenStamp
-            ? moment(Object.keys(_lastGreenStamp)[0].Time).format('ddd MMM - hh:mm A')
+            ? moment(epochTime).format('ddd MMM - hh:mm A')
             : 'N/A';
 
-        homeroomStudents.push({
-            FirstName: Name.split(' ')[0],
+        const { GreenStamps } = getStudentPointBreakdown(student);
+
+        HOMEROOM_STUDENTS.push({
             LastName: Name.substring(Name.indexOf(' ') + 1),
             LastGreenStamp: lastGreenStamp,
-            ...students[student]
+            LastGreenStampEpoch: epochTime,
+            GreenStamps: GreenStamps,
+            ...student
         });
     }
 
-    homeroomStudents.sort(sortArrayByKey('LastName'));
+    HOMEROOM_STUDENTS.sort(sortArrayByKey('LastName'));
 
-    return homeroomStudents;
+    return HOMEROOM_STUDENTS;
 }
 
 
@@ -69,196 +112,120 @@ async function getHomeroomStudents() {
  * display a list of them
  */
 async function displayHomeroomStudents() {
+    const homeroomList = document.querySelector('#homeroomStudentsList');
     const students = await getHomeroomStudents();
+    
+    let homeroomLastUpdated = 0;
 
-    for (student in students) {
-        const profile = students[student];
+    students.forEach(student => {
+        const { Name, StudentNumber, LastGreenStamp, LastGreenStampEpoch, GreenStamps } = student;
 
-        console.log(profile);
-    }
-}
-
-
- async function loadStudentsList() {
-    const code = pagePath().replace('greenstamps', '').replace('homeroom', '').toUpperCase();
-
-    // Set title
-    document.getElementById('homeroom-title').innerText = `Homeroom ${code}`;
-
-    // Get students list and display
-    const students = await getHomeroomStudents(code);
-    const list = document.getElementById('students-list');
-
-    HOMEROOM_STUDENTS = students;
-
-    for (i = 0; i < students.length; i++) {
-        const { StudentNumber, FirstName, LastName, LastGreenStamp, NumberOfGreenStamps } = students[i];
-
-        list.innerHTML += `
-            <div class="student-item">
-                <div class="student-info">
-                    <div class="student-name" id="student${i}" studentnumber="${StudentNumber}" onclick="loadStudentProfile(this.id)"><strong>${FirstName} ${LastName}</strong> (${StudentNumber}) - ${NumberOfGreenStamps} green stamp(s)</div>
-                    <div class="student-lastreceived"><strong>Last Received: </strong>${LastGreenStamp}</div>
-                </div>
-                <div class="student-points">
-                    <button class="btn btn-secondary btn-sm btn-decrease" id="decrease${i}" disabled onclick="decrease(this.id)">-</button>
-                    <input type="number" class="points-input" id="input${i}" disabled value="0">
-                    <button class="btn btn-primary btn-sm btn-increase" id="increase${i}" onclick="increase(this.id)">+</button>
+        const item = document.createElement('div');
+        item.classList = 'list-group-item d-flex align-items-center';
+        item.innerHTML = `
+            <div class="col-auto">
+                <p class="fw-bold mb-1 name">${Name}</p>
+                <p class="fs-sm text-muted mb-0">${StudentNumber} · ${LastGreenStamp}</p>
+            </div>
+            <div class="badge badge-lg badge-rounded-circle bg-success-soft ms-6 me-auto">Green Stamps: ${GreenStamps || 0}</div>
+            <div class="col-auto">
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-sm btn-primary col-auto btn-decrease" disabled>-</button>
+                    <input class="form-control form-control-sm me-auto text-center" disabled value="0"/>
+                    <button class="btn btn-sm btn-primary col-auto btn-increase">+</button>
                 </div>
             </div>
-        `.trim();
-    }
+        `;
 
-    list.innerHTML += `
-        <button class="btn btn-primary mt-3" onclick="saveGreenStamps()">Save Changes</button>
-        <button class="btn btn-secondary mt-3" onclick="redirect('/homerooms/')">Cancel</button>
-    `.trim();
-}
+        const pointsInput = item.querySelector('input');
+        const decreaseBtn = item.querySelector('.btn-decrease');
+        const increaseBtn = item.querySelector('.btn-increase');
 
+        decreaseBtn.onclick = () => {
+            if (pointsInput.value == 1) {
+                decreaseBtn.setAttribute('disabled', '');
+            } else {
+                increaseBtn.removeAttribute('disabled');
+            }
 
-/**
- * 
- * @param {String} HomeroomID Homeroom ID
- * @returns Students from specified homeroom
- */
-async function getHomeroomStudentsTest(HomeroomID) {
-    const students = await (
-        await firebase.database().ref('/Users/').orderByChild('HomeRoom').equalTo(HomeroomID).once('value')
-    ).val();
+            pointsInput.value--;
+        }
 
-    const numberOfStudents = Object.keys(students).length;
-    const homeroomStudents = [];
+        increaseBtn.onclick = () => {
+            if (pointsInput.value == GREENSTAMPS_POINT_THRESHOLD - 1) {
+                increaseBtn.setAttribute('disabled', '');
+            } else {
+                decreaseBtn.removeAttribute('disabled');
+            }
 
-    let index = 0;
+            pointsInput.value++;
+        }
 
-    for (student in students) {
-        const { StudentNumber, TotalPoints, Name } = students[student];
+        homeroomList.appendChild(item);
 
-        // Get last greenstamps award date
-        const _lastGreenStamp = await (
-            await firebase.database().ref(`/Logs/Students/${StudentNumber}`).orderByChild('Reason').equalTo('Green Stamp').limitToLast(1).once('value')
-        ).val();
-
-        const numberOfGreenstamps = await getStudentGreenStamps(StudentNumber);
-        const lastGreenStamp = _lastGreenStamp ? new Date(_lastGreenStamp[Object.keys(_lastGreenStamp)[0]].Time).toString().substring(0, 10) : 'N/A';
-        const currentYear = new Date().getFullYear().toString();
-
-        homeroomStudents.push({
-            FirstName: Name.split(' ')[0],
-            LastName: Name.substring(Name.indexOf(' ') + 1),
-            StudentNumber: StudentNumber,
-            TotalPoints: TotalPoints || 0,
-            YearPoints: students[student][currentYear] || 0,
-            LastGreenStamp: lastGreenStamp,
-            NumberOfGreenStamps: numberOfGreenstamps
-        });
-
-        // Show percent complete on loading page
-        const percentComplete = calculatePercentage(numberOfStudents, index);
-
-        document.querySelector('.loading-message-indicator').innerText = `${percentComplete}% loaded`;
-
-        index++;
-    }
-
-    // Sort by last name
-    homeroomStudents.sort(sortArrayByKey('LastName'));
-
-    return homeroomStudents;
-}
-
-
-/**
- * Decrease points for a given input
- * 
- * @param {String} id Id of the element to decrease points
- */
-function decrease(id) {
-    const index = id.replace('decrease', '');
-    const input = document.getElementById('input' + index);
-    const decreaseButton = document.getElementById(id);
-
-    if (input.value >= 1) {
-        decreaseButton.removeAttribute('disabled');
-        return input.value--;
-    } else {
-        decreaseButton.setAttribute('disabled', '');
-    }
-}
-
-
-/**
- * Increase points for a given input
- * 
- * @param {String} id Id of the element to increase points
- */
-function increase(id) {
-    const index = id.replace('increase', '');
-    const input = document.getElementById('input' + index);
-    const decreaseButton = document.getElementById('decrease' + index);
-    const increaseButton = document.getElementById(id);
-
-    if (input.value < POINTS_THRESHOLD) {
-        decreaseButton.removeAttribute('disabled');
-        return input.value++;
-    } else {
-        increaseButton.setAttribute('disabled', '');
-    }
-}
-
-
-/**
- * Save greenstamps for all students
- */
-async function saveGreenStamps() {
-    const code = pagePath()
-        .replace('greenstamps', '')
-        .replace('homeroom', '');
-    const yeargroup = code.split('HR')[0];
-    const pointMod = await getPointMod(yeargroup);
-    const time = getTime();
-
-    let index = 0;
-    let overallPoints = 0;
-
-    // Update points and write student logs
-    HOMEROOM_STUDENTS.forEach(async student => {
-        const input = document.getElementById('input' + index);
-
-        if (input.value == 0) return index++;
-
-        const points = input.value * pointMod;
-        overallPoints += points;
-
-        updatePoints(points, student.StudentNumber);
-
-        const logData = {
-            Staff: getUser(),
-            Student: student.FirstName + student.LastName,
-            Points: points,
-            Time: time,
-            Reason: 'Green Stamp',
-            StudentNumber: student.StudentNumber
-        };
-
-        index++;
-
-        await writeLog(logData, true);
+        // Last updated
+        if (LastGreenStampEpoch > homeroomLastUpdated) homeroomLastUpdated = LastGreenStampEpoch;
     });
 
-    if (overallPoints === 0) return showToast('No Points', 'You have not awarded any points to students.');
+    // Homeroom last updated timestamp
+    const lastUpdated = document.querySelector('#homeroomLastUpdated');
+
+    lastUpdated.innerText = `Last Updated: ${moment(homeroomLastUpdated).format('ddd MMM - hh:mm A')}`;
+}
+
+
+/**
+ * 
+ */
+async function saveGreenStamps() {
+    const { YearGroup } = HOMEROOM_STUDENTS[0];
+    const pointMod = await getPointMod(YearGroup);
+    const time = getTime();
+
+    let overallPoints = 0;
+
+    const pointInputs = document.querySelectorAll('input');
+
+    for (index in HOMEROOM_STUDENTS) {
+        const { StudentNumber, Name } = HOMEROOM_STUDENTS[index];
+        const pointInput = pointInputs[index];
+    
+        if (pointInput.value == 0) continue;
+
+        const points = pointInput.value * pointMod;
+        overallPoints += points;
+        
+        console.log(Name, StudentNumber, points);
+
+        await updatePoints({
+            Points: points,
+            StudentNumber: StudentNumber,
+            Type: 'GreenStamp'
+        });
+        
+        await createGreenStampsLog({
+            Staff: getUser(),
+            Student: Name,
+            Points: points,
+            Time: time,
+            StudentNumber: StudentNumber
+        });
+    }
+
+    if (overallPoints === 0) {
+        showToast('No Points', 'You have not awarded any points to students');
+
+        return;
+    }
 
     // Write log for staff member
     await firebase.database().ref(`/Logs/Staff/${getUser()}/`).push({
         Reason: 'Green Stamps',
         Time: time,
-        Points: 'N/A',
-        Student: `Homeroom - ${code}`,
-        StudentNumber: 'N/A',
+        Student: `Homeroom - ${HOMEROOM_ID}`,
     });
 
-    await createAuditLog(`Awarded Green Stamps for homeroom ${code}`, 'success');
+    await createAuditLog(`Awarded Green Stamps for ${HOMEROOM_ID}`, 'success');
 
-    // Changes have been saved, show toast
     redirect('/');
 }

@@ -80,7 +80,9 @@ function clearLoginError() {
         );
     
         firebase.auth().signInWithPopup(provider).then(async auth => {
-            const { additionalUserInfo: { profile: { givenName, surname } } } = auth;
+            const { additionalUserInfo: {
+                profile: { givenName, surname }
+            } } = auth;
 
             // TODO: Save microsoft graph api auth token
             // TODO: Update authentication claims

@@ -21,26 +21,30 @@ async function savePoints(id) {
     const input = form.querySelectorAll('INPUT')[1];
     const pointsField = form.querySelector(`#pointsField${index}`);
 
-    const studentId = document.querySelector(`#studentProfile${index}`).getAttribute('studentid');
-    const { Name, YearGroup } = STUDENT_LIST.filter(s => s.StudentNumber == studentId)[0];
+    const StudentNumber = document.querySelector(`#studentProfile${index}`).getAttribute('studentid');
+    const { Name, YearGroup } = STUDENT_LIST.filter(s => s.StudentNumber == StudentNumber)[0];
 
     const points = await getPointMod(YearGroup) * pointsField.value;
     const reason = select.value === 'Other' ? input.value : select.value;
 
-    writeLog({
+    createRewardPointsLog({
         Staff: getUser(),
         Student: Name,
         Points: points,
         Time: getTime(),
         Reason: reason,
-        StudentNumber: studentId
-    }, false);
+        StudentNumber: StudentNumber
+    });
 
-    updatePoints(points, studentId);
+    updatePoints({
+        Points: points,
+        StudentNumber: StudentNumber,
+        Type: 'RewardPoints'
+    });
 
     showToast(
         'Points Successfully Added',
-        `<b>${points}</b> ${(points === 1) ? 'point has' : 'points have'} been added to <b>${Name} (${studentId})</b> in <b>Year ${YearGroup}</b> for <b>${reason}</b>.`
+        `<b>${points}</b> ${(points === 1) ? 'point has' : 'points have'} been added to <b>${Name} (${StudentNumber})</b> in <b>Year ${YearGroup}</b> for <b>${reason}</b>.`
     );
 
     document.getElementById('searchInput').value = "";
@@ -54,18 +58,20 @@ async function savePoints(id) {
  * @param {Number} points Number of point to award the student
  * @param {String} studentID Student number of the student being awarded points
  */
-async function updatePoints(points, studentId) {
-    await firebase.database().ref(`/Users/${studentId}/`).update({
+async function updatePoints(data) {
+    const { Points, StudentNumber, Type } = data;
+
+    await firebase.database().ref(`/Users/${StudentNumber}/`).update({
         YearPoints: {
-            [getYear()]: firebase.database.ServerValue.increment(points)
+            [getYear()]: firebase.database.ServerValue.increment(Points)
         },
         Breakdown: {
             [getYear()]: {
-                RewardPoints: firebase.database.ServerValue.increment(points)
+                [Type]: firebase.database.ServerValue.increment(Points)
             }
         },
-        Points: firebase.database.ServerValue.increment(points),
-        TotalPoints: firebase.database.ServerValue.increment(points),
+        Points: firebase.database.ServerValue.increment(Points),
+        TotalPoints: firebase.database.ServerValue.increment(Points),
     });
 }
 
@@ -73,39 +79,46 @@ async function updatePoints(points, studentId) {
 /**
  * Create logs in all necessary locations when a student receives a point
  * 
- * @param {String} logData The data required for each log object
- * @param {Boolean} greenStamps Were the points from greenstamps
+ * @param {Object} data The data required for each log object
  */
-async function writeLog(logData, greenStamps) {
-    if (greenStamps == false) {
-        await firebase.database().ref(`Logs/Students/${logData.StudentNumber}`).push({
-            Reason: logData.Reason,
-            Time: logData.Time,
-            Points: logData.Points,
-            Staff: logData.Staff
-        });
-    
-        await firebase.database().ref(`Logs/Staff/${getUser()}`).push({
-            Reason: logData.Reason,
-            Time: logData.Time,
-            Points: logData.Points,
-            Student: logData.Student,
-            StudentNumber: logData.StudentNumber,
-        });
-    } else {
-        await firebase.database().ref(`Logs/Students/${logData.StudentNumber}`).push({
-            Reason: logData.Reason,
-            Time: logData.Time,
-            Points: logData.Points,
-            Staff: logData.Staff
-        });
+async function createRewardPointsLog(data) {
+    const { Reason, Time, Points, Staff, Student, StudentNumber } = data;
 
-        await firebase.database().ref(`Logs/GreenStamps/${getUser()}`).push({
-            Reason: logData.Reason,
-            Time: logData.Time,
-            Points: logData.Points,
-            Student: logData.Student,
-            StudentNumber: logData.StudentNumber,
-        });
-    }
+    await firebase.database().ref(`/Logs/Students/${StudentNumber}/`).push({
+        Reason: Reason,
+        Time: Time,
+        Points: Points,
+        Staff: Staff
+    });
+
+    await firebase.database().ref(`/Logs/Staff/${getUser()}/`).push({
+        Reason: Reason,
+        Time: Time,
+        Points: Points,
+        Student: Student,
+        StudentNumber: StudentNumber,
+    });
+}
+
+/**
+ * 
+ * @param {Object} data 
+ */
+async function createGreenStampsLog(data) {
+    const { Time, Points, Staff, Student, StudentNumber } = data;
+
+    await firebase.database().ref(`/Logs/Students/${StudentNumber}/`).push({
+        Reason: 'Green Stamp',
+        Time: Time,
+        Points: Points,
+        Staff: Staff
+    });
+
+    await firebase.database().ref(`/Logs/GreenStamps/${getUser()}/`).push({
+        Reason: 'Green Stamp',
+        Time: Time,
+        Points: Points,
+        Student: Student,
+        StudentNumber: StudentNumber,
+    });
 }

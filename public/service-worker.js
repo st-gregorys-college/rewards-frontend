@@ -1,7 +1,7 @@
 const CACHE_NAME = 'stgregsrewards';
 const CACHE_FILES = [
     '/404.html',
-    '/pages/dashboard.html',
+    '/pages/.html',
     '/pages/administrator.html',
     '/pages/homerooms.html',
     '/pages/login.html',
@@ -9,7 +9,7 @@ const CACHE_FILES = [
     '/pages/yearleader.html',
 
     '/assets/css/administration.css',
-    '/assets/css/dashboard.css',
+    '/assets/css/.css',
     '/assets/css/global.css',
     '/assets/css/homerooms.css',
     '/assets/css/login.css',

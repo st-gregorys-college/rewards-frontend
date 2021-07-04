@@ -84,7 +84,7 @@ function displayTopTen(yearGroup) {
 
     let index = 0;
 
-    Array.prototype.slice.call(items).forEach(item => {
+    Array.prototype.slice.call(items).forEach(async item => {
         const name = item.querySelector('.name');
         const subtext = item.querySelector('.subtext');
         const points = item.querySelector('.points');
@@ -94,13 +94,18 @@ function displayTopTen(yearGroup) {
         // Item information
         name.innerText = Name;
         subtext.innerText = `Year ${YearGroup} · ${House[0].toUpperCase()}${House.substring(1)}`;
-        points.innerText = `Points ${TOP_TEN_MODE === 'current' ? students[index].YearPoints[getYear()] : TotalPoints}`;
-
-        // User profile
-        item.setAttribute('studentid', StudentNumber);
-        item.onclick = () =>  loadStudentProfile(item);
+        
+        points.innerText = `Points ${TOP_TEN_MODE === 'current'
+            ? getStudentYearPoints(students[index])
+            : TotalPoints}`;
 
         index++;
+
+        // User profile
+        if (await isStaff()) {
+            item.setAttribute('studentid', StudentNumber);
+            item.onclick = () => loadStudentProfile(item);
+        }
     });
 
     // Set the new topten yeargroup
@@ -133,8 +138,20 @@ async function loadStudentProfile(element) {
     const modal = document.querySelector('#studentProfileModal');
 
     // User Info
-    const studentProfile = STUDENT_LIST.filter(s => s.StudentNumber == studentId);
-    const { FirstName, Name, TotalPoints, Points, House, HomeRoom, YearGroup, ProfileURL } = studentProfile[0];
+    const student = STUDENT_LIST.filter(
+        student => student.StudentNumber == studentId
+    )[0];
+
+    const {
+        FirstName,
+        Name,
+        TotalPoints,
+        Points,
+        House,
+        HomeRoom,
+        YearGroup,
+        ProfileURL
+    } = student;
 
     modal.querySelector('.profile-avatar').style = `background-image: url(${ProfileURL})`;
     modal.querySelector('.profile-name').innerText = `${Name} (${studentId})`;
@@ -151,7 +168,7 @@ async function loadStudentProfile(element) {
 
     modal.querySelector('.profile-points').innerHTML = `
         <span class="badge bg-success-soft">${Points}</span>
-        <span class="badge bg-dark-soft">Current: ${studentProfile[0].YearPoints[getYear()]}</span>
+        <span class="badge bg-dark-soft">Current: ${getStudentYearPoints(student)}</span>
         <span class="badge bg-dark-soft">Total: ${TotalPoints}</span>
     `;
 
@@ -194,6 +211,7 @@ async function loadStudentProfile(element) {
  * @param {String} id Id of the element to get the homeroom code from
  */
 async function displayGreenStampStudents(id) {
+    // TODO: FIX THIS
     const homeroomCode = document.getElementById(id).innerText.split('Homeroom - ')[1];
     const awardedTime = parseInt(document.getElementById(id.substring(0, 15) + 'Time').getAttribute('fulltime'));
 
@@ -225,28 +243,6 @@ async function displayGreenStampStudents(id) {
     });
 
     clickElement('homeroomModalButton');
-}
-
-
-/**
- * Loads a list of reason items which are used to submit a reward point
- */
-function loadDropdownItems() {
-    firebase.database().ref('Items/Reasons/').on('value', reasons => {
-        for (i = 0; i < 5; i ++) {
-            writeToElement(`reasonDropdownMenu${i}`, '');
-        }
-
-        let index = 0;
-
-        reasons.forEach(reason => {
-            populateReasons(reason.val(), index);
-
-            index++;
-        });
-
-        populateReasonOther();
-    })
 }
 
 
@@ -343,8 +339,6 @@ async function loadStudentSearchAccordion() {
             form.classList.add('was-validated');
         }, false);
     });
-
-    await loadReasons();
 }
 
 
@@ -391,22 +385,16 @@ async function loadReasons() {
 
 
 /**
- * Checks local storage to determine the need for displaying a toast
- * The local storage is populated before the previous page reload
+ * Sets up the initial toast boilerplate required to load toasts
  */
 function toastHandler() {
-    const toastQR = getLocalStorageItem('toast-qr');
-    const page = document.getElementById('toast-container');
+    const toastContainer = document.querySelector('#toastContainer');
 
-    page.innerHTML = `
+    toastContainer.innerHTML = `
         <div class="position-relative">
-            <div class="toast-container position-absolute top-0 end-0 p-3"></div>
-        </div>`;
-
-    if (toastQR) {
-        showToast('Points Successfully Added', toastQR);
-        return removeLocalStorageItem('toast-qr');
-    }
+            <div class="toastContainer position-absolute top-0 end-0 p-3"></div>
+        </div>
+    `.trim();
 }
 
 
@@ -432,9 +420,9 @@ function showToast(head, body) {
     `;
 
     // Add toast to container
-    document.querySelector('.toast-container').appendChild(toast);
+    document.querySelector('.toastContainer').appendChild(toast);
     
-    // Show toast with autohide
+    // Show toast with auto-hide
     new bootstrap.Toast(toast, { autohide: true }).show();
 }
 
@@ -497,10 +485,12 @@ function populateYearTotalsGraph() {
  * Populates the data for the house totals graph
  */
 function populateHouseTotalsGraph() {
-    houseChart.data.datasets[0].data[0] = HOUSE_TOTALS.molloy;
-    houseChart.data.datasets[0].data[1] = HOUSE_TOTALS.laurentian;
-    houseChart.data.datasets[0].data[2] = HOUSE_TOTALS.donovan;
-    houseChart.data.datasets[0].data[3] = HOUSE_TOTALS.kilian;
+    const { molloy, laurentian, donovan, kilian } = HOUSE_TOTALS;
+
+    houseChart.data.datasets[0].data[0] = molloy;
+    houseChart.data.datasets[0].data[1] = laurentian;
+    houseChart.data.datasets[0].data[2] = donovan;
+    houseChart.data.datasets[0].data[3] = kilian;
 
     houseChart.update();
 }
@@ -510,12 +500,20 @@ function populateHouseTotalsGraph() {
  * 
  */
 async function populatePointsBreakdownChart() {
-    const totals = await getStudentTotaledPoints(getUser());
+    const student = STUDENT_LIST.filter(
+        student => student.StudentNumber == getUser()
+    )[0];
+
+    const {
+        GreenStamps,
+        PositiveMerits,
+        RewardPoints
+    } = getStudentPointBreakdown(student);
 
     // Update chart values
-    pointsBreakdownChart.data.datasets[0].data[0] = totals.GreenStamps;
-    pointsBreakdownChart.data.datasets[0].data[1] = totals.PositiveMerits;
-    pointsBreakdownChart.data.datasets[0].data[2] = totals.RewardPoints;
+    pointsBreakdownChart.data.datasets[0].data[0] = GreenStamps;
+    pointsBreakdownChart.data.datasets[0].data[1] = PositiveMerits;
+    pointsBreakdownChart.data.datasets[0].data[2] = RewardPoints;
 
     pointsBreakdownChart.update();
 }

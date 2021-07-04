@@ -15,11 +15,7 @@
 			},
 			{
 				"source": "/",
-				"destination": "/assets/pages/dashboard.html"
-			},
-			{
-				"source": "/dashboard",
-				"destination": "/assets/pages/dashboard.html"
+				"destination": "/assets/pages/.html"
 			},
 			{
 				"source": "/login",
@@ -62,6 +58,11 @@
 			{
 				"source": "/account",
 				"destination": "/account/general",
+				"type": "301"
+			},
+			{
+				"source": "/dashboard",
+				"destination": "/",
 				"type": "301"
 			}
 		]

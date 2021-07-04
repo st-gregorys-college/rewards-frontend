@@ -13,7 +13,7 @@ website.get('/', (req, res) => {
 });
 
 website.get('/dashboard', (req, res) => {
-    res.status(200).sendFile(sitePath + '/assets/pages/dashboard.html');
+    res.status(301).redirect('/');
 });
 
 website.get('/login', (req, res) => {

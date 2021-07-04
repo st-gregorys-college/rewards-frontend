@@ -13,37 +13,53 @@
  * Awards a point to specified student when user visits the QR code url
  */
 async function checkQR() {
-    // TODO: Use window.history.replaceState({}, document.title, "/" + "my-new-url.html");
+    const StudentNumber = pageQuery('qr');
 
-    let studentID = window.location.href.split('?=')[1] || pageQuery().value;
+    if (!StudentNumber) return removeParameters(); // qr parameter
 
-    if (!studentID) return;
+    const student = STUDENT_LIST.filter(
+        student => student.StudentNumber == StudentNumber
+    );
+
+    if (!student.length) return removeParameters(); // Student doesn't exist
+
+    const { YearGroup, Name } = student[0];
+
+    const pointMod = await getPointMod(YearGroup);
+    const points = 1 * pointMod;
     
-    // Rick roll student
-    if (await isStudent()) return redirect('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+    const reason = await isStudentServices() && YearGroup == 8
+        ? 'Office Boy'
+        : 'QR';
 
-    const user = await (
-        await firebase.database().ref(`/Users/${studentID}/`).once('value')
-    ).val();
+    showToast(
+        'Point Awarded',
+        `<b>${points}</b> ${points == 1 ? 'point' : 'points'} been added to <b>${Name} (${StudentNumber})</b> in <b>Year ${YearGroup}</b>.`
+    );
 
-    if (!user) return; // User does not exist
+    await updatePoints({
+        Points: points,
+        StudentNumber: StudentNumber,
+        Type: 'RewardPoints'
+    });
 
-    const points = 1 * await getPointMod(user.YearGroup);
-    const wording = (points == '1') ? 'point' : 'points'
-    const reason = await isStudentServices() && user.YearGroup == 8 ? 'Office Boy' : 'QR'
-
-    const log = {
+    await createRewardPointsLog({
         Staff: getUser(),
-        Student: user.Name,
+        Student: Name,
         Points: points,
         Time: getTime(),
         Reason: reason,
-        StudentNumber: studentID
-    };
+        StudentNumber: StudentNumber
+    });
 
-    setLocalStorageItem('toast-qr', `<b>${points}</b> ${wording} been added to <b>${user.Name} (${studentID})</b> in <b>Year ${user.YearGroup}</b>.`);
+    removeParameters();
+}
 
-    await updatePoints(points, studentID);
-    await writeLog(log, false);
-    redirect('/');
+
+/**
+ * This removes the qr paramter from the url without saving a history item
+ * this means even if the user goes back, the qr parameter will not be present
+ */
+function removeParameters() {
+    window.history.replaceState({}, document.title, '/');
 }

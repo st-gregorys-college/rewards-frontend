@@ -185,13 +185,11 @@ function pagePath() {
 /**
  * Gets the key and value pair for the page search query
  */
-function pageQuery() {
-    const query = window.location.search.split('=');
+function pageQuery(key) {
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
 
-    return {
-        key: query[0].replace('?', ''),
-        value: query[1]
-    };
+    return urlParams.get(key);
 }
 
 
@@ -394,59 +392,6 @@ function formatStaffName(user) {
 
 
 /**
- * Gets all student logs and calculates the total for each category of point type
- * 
- * @param {String} student Students student number
- * @returns {Object} Grouped total of each category of point type
- */
-async function getStudentTotaledPoints(student) {
-    const logs = await firebase.database().ref(`/Logs/Students/${student}/`).once('value');
-    const totals = {GreenStamps: 0, PositiveMerits: 0, RewardPoints: 0, Logs: []};
-
-    logs.forEach(log => {
-        let reason = log.val().Reason;
-        let points = Math.floor(parseInt(log.val().Points));
-
-        // Sort and total each type of log item
-        if (reason === 'Positive Merit') {
-            totals.PositiveMerits += points;
-        } else if (reason === 'Green Stamp') {
-            totals.GreenStamps += points;
-        } else {
-            totals.RewardPoints += points;
-        }
-
-        totals.Logs.push(log.val());
-    });
-
-    return totals;
-}
-
-
-/**
- * Get a tally of a students Green Stamps for the current year.
- */
-async function getStudentGreenStamps(student) {
-    const logs = await firebase.database().ref(`/Logs/Students/${student}/`).once('value');
-    const currentYear = (new Date()).getFullYear()
-    let greenStamps = 0
-
-    logs.forEach(log => {
-        const reason = log.val().Reason;
-        const year = (new Date(log.val().Time)).toString().substring(11,15);
-        let points = Math.floor(parseInt(log.val().Points));
-
-        // Sort and total each type of log item
-        if (reason === 'Green Stamp' && year == currentYear) {
-            greenStamps += points;
-        }
-    });
-
-    return greenStamps;
-}
-
-
-/**
  * Calculate the percentage of two numbers
  *  
  * @param {Number} total Total
@@ -626,12 +571,10 @@ function displayAccount() {
  */
 function generateYearGroupTotals() {
     STUDENT_LIST.forEach(student => {
-        if (!student.YearPoints) return;
-        if (!student.YearPoints[getYear()]) return;
+        const { YearGroup } = student;
+        const points = getStudentYearPoints(student);
 
-        YEARGROUP_TOTALS[`year${student.YearGroup}`] += Math.floor(
-            parseInt(student.YearPoints[getYear()])
-        );
+        YEARGROUP_TOTALS[`year${YearGroup}`] += points;
     });
 }
 
@@ -641,15 +584,50 @@ function generateYearGroupTotals() {
  */
 function generateHouseTotals() {
     STUDENT_LIST.forEach(student => {
-        if (!student.YearPoints) return;
-        if (!student.YearPoints[getYear()]) return;
         if (!student.House) return;
 
         // Standardise house name format
         student.House = student.House.toLowerCase();
 
-        HOUSE_TOTALS[student.House] += Math.floor(
-            parseInt(student.YearPoints[getYear()])
-        );
+        HOUSE_TOTALS[student.House] += getStudentYearPoints(student);
     });
+}
+
+
+/**
+ * 
+ * @param {Object} data 
+ * @param {Number} year 
+ * @returns 
+ */
+function getStudentPointBreakdown(data, year) {
+    const template = {
+        GreenStamps: 0,
+        RewardPoints: 0,
+        PositiveMerits: 0,
+    }
+
+    if (!data.Breakdown) return template;
+    if (!data.Breakdown[year || getYear()]) return template;
+
+    const breakdown = data.Breakdown[year || getYear()];
+
+    return {
+        ...template,
+        ...breakdown
+    };
+}
+
+
+/**
+ * 
+ * @param {Object} data 
+ * @param {Number} year 
+ * @returns 
+ */
+function getStudentYearPoints(data, year) {
+    if (!data.YearPoints) return 0;
+    if (!data.YearPoints[year || getYear()]) return 0;
+
+    return data.YearPoints[year || getYear()];
 }

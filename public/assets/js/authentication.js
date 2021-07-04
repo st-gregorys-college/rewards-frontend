@@ -24,7 +24,9 @@ firebase.auth().onAuthStateChanged(async user => {
     if (user && pagePath() === 'login') {
         createAuditLog('Authenticated', 'success');
 
-        if (await (await getUserAuth()).length) return redirect('/'); // User already has claims set
+        if (await (await getUserAuth()).length) {
+            return redirect('/'); // User already has claims set
+        }
 
         // TODO: Possibly move this to a cloud function triggered by new auth object
         // Determine what the user type is and set it using the API
@@ -49,11 +51,15 @@ async function verifyAuthentication() {
         if (path === 'login') return;
 
         // If username has a hashtag, this indicates a very old login session.
-        // It should be fixed if a reauth is completed.
-        if (user.displayName.includes('#')) return await signOut();
+        // It should be fixed if a re-authenticate is completed.
+        if (user.displayName.includes('#')) {
+            return await signOut();
+        }
 
         // Refresh user auth claims, more for when a never before authenticated user logs in
-        if (!await (await getUserAuth()).length) await firebase.auth().currentUser.getIdToken(true);
+        if (!await (await getUserAuth()).length) {
+            await firebase.auth().currentUser.getIdToken(true);
+        }
 
         // User is not authenticated
         if (!user) return;
@@ -78,7 +84,7 @@ async function verifyAuthentication() {
                 firebase.database().ref('/Users/').on('value', async students => {
                     console.log('RETRIEVED STUDENTS...');
 
-                    const s = [];
+                    const _students = [];
                 
                     // Format/extract student information
                     students.forEach(student => {
@@ -87,7 +93,7 @@ async function verifyAuthentication() {
                         const firstName = name.split(' ')[0];
                         const lastName = name.substring(name.indexOf(' ')).replace(/\s/g, '');
                 
-                        s.push({
+                        _students.push({
                             FirstName: firstName[0].toUpperCase() + firstName.substring(1),
                             LastName: lastName.toUpperCase(),
                             ...student.val(),
@@ -95,9 +101,9 @@ async function verifyAuthentication() {
                     });
                 
                     // Sort students by last name
-                    s.sort(sortArrayByKey('LastName', 'asc'));
+                    _students.sort(sortArrayByKey('LastName', 'asc'));
         
-                    STUDENT_LIST = s;
+                    STUDENT_LIST = _students;
     
                     // Generate
                     generateYearGroupTotals();
@@ -113,7 +119,9 @@ async function verifyAuthentication() {
                     // Display
                     displayTopTen();
     
-                    if (await isStudent()) populatePointsBreakdownChart();
+                    if (await isStudent()) {
+                        populatePointsBreakdownChart();
+                    }
 
                     resolve();
                 });
@@ -122,7 +130,6 @@ async function verifyAuthentication() {
             await createStudentListener;
             
             if (await isStudent()) {
-                checkQR();
                 enablePushNotifications();
                 showElement('pointsBreakdown');
             }
@@ -130,6 +137,7 @@ async function verifyAuthentication() {
             if (await isStaff()) {
                 checkQR();
                 loadStudentSearchAccordion();
+                await loadReasons();
                 showElement('searchInterface');
             }
 
@@ -138,25 +146,35 @@ async function verifyAuthentication() {
 
         // Rewards Page
         if (path === 'rewards') {
-            if (await isStudent()) await changeRewardsListPerYearGroup();
+            if (await isStudent()) {
+                await changeRewardsListPerYearGroup();
+            }
 
             loadRewardList();
 
-            if (await isStudent()) loadRedeemRewardButtons();
+            if (await isStudent()) {
+                loadRedeemRewardButtons();
+            }
 
             return loadPage();
         }
 
         // Green Stamps Page
         if (path === 'homerooms') {
-            if (await isStudent()) return unauthorisedAccess(path);
+            if (await isStudent()) {
+                return unauthorisedAccess(path);
+            }
+
+            loadHomeroomList();
 
             return loadPage();
         }
 
         // Homeroom Page
         if (path.includes('homeroom')) {
-            if (await isStudent()) return unauthorisedAccess(path);
+            if (await isStudent()) {
+                return unauthorisedAccess(path);
+            }
 
             loadHomeroomData();
             await displayHomeroomStudents();
@@ -166,7 +184,9 @@ async function verifyAuthentication() {
 
         // Year Coordinator Page
         if (path === 'yearleader') {            
-            if (!await isYearLeader()) return unauthorisedAccess(path);
+            if (!await isYearLeader()) {
+                return unauthorisedAccess(path);
+            }
 
             await loadStudentMerits();
             
@@ -175,9 +195,12 @@ async function verifyAuthentication() {
 
         // Administration Page
         if (path === 'administration') {
-            if (!await isSystemAdministrator()) return unauthorisedAccess(path);
+            if (!await isSystemAdministrator()) {
+                return unauthorisedAccess(path);
+            }
 
             createAuditLog('Accessed administration page', 'success');
+
             await displayAuditLogs();
             await displayLastImport();
 
