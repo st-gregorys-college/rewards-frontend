@@ -97,3 +97,21 @@ footer a:hover {
 .form-control {
     max-width: 70px;
 }
+
+#homeroomStudentsList
+.list-group-item {
+    border: none;
+    border-radius: 10px;
+    border-bottom: 1px solid #f1f4f8;
+}
+
+#homeroomStudentsList
+.list-group-item:hover {
+    background-color: #fafafa;
+}
+
+.spinner-border-button {
+    margin: 2px;
+	height: 1.4rem !important;
+	width: 1.4rem !important;
+}

@@ -106,6 +106,115 @@ function enableInput(id) {
 }
 
 
+function toggleButtonLoading(id) {
+    const btn = document.getElementById(id);
+
+    disableInput(id);
+
+    // Button is not already loading,
+    // toggle it to be loading
+    if (btn.children.length === 0) {
+
+        // Set a fixed width as the loader is smaller
+        // than the text that was populated prior
+        btn.style.width = btn.offsetWidth + 'px';
+
+        btn.innerHTML = `
+            <div class="spinner-border spinner-border-button"></div>
+            <span class="hidden">${btn.innerText}</span>
+        `;
+    } else {
+
+        // Button is loading and needs to be toggled
+        const text = btn.querySelector('span').innerText;
+
+        btn.style = '';
+        btn.innerHTML = '';
+        btn.innerText = text;
+
+        enableInput(id);
+    }
+}
+
+
+function studentProfileModalHandler() {
+    const pageContent = document.querySelector('#page-content');
+    const modal = document.createElement('div');
+
+    modal.innerHTML = `
+        <button id="studentProfileModalButton" class="hidden" data-bs-toggle="modal" data-bs-target="#studentProfileModal"></button>
+        <div class="modal fade hidden" id="studentProfileModal">
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title"></h4>
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+
+                            <!-- User Info -->
+                            <div class="col-12 col-md-4 mb-4">
+                                <div class="row">
+                                    <div class="col-12 col-md-3">
+                                        <div class="profile-avatar"></div>
+                                    </div>
+                                    <div class="col-12 col-md-9">
+                                        <div style="margin-left: 8px">
+                                            <div class="profile-name fw-bold"></div>
+                                            <div class="profile-badges"></div>
+
+                                            <h5 class="mb-0 mt-3" style="font-size: 16px;">Points</h5>
+                                            <div class="profile-points"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Logs -->
+                            <div class="col-12 col-md-8">
+                                <h4 class="mb-4 fw-bold">Recent Logs</h3>
+
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">#</th>
+                                                <th scope="col">User</th>
+                                                <th scope="col">Reason</th>
+                                                <th scope="col">Time</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr></tr>
+                                            <tr></tr>
+                                            <tr></tr>
+                                            <tr></tr>
+                                            <tr></tr>
+                                            <tr></tr>
+                                            <tr></tr>
+                                            <tr></tr>
+                                            <tr></tr>
+                                            <tr></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-sm btn-primary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+
+    pageContent.insertAdjacentElement('afterend', modal);
+}
+
+
+
 /**
  * Convert 24 hour time to 12 hour time
  * 

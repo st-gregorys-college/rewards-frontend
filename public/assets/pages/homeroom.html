@@ -137,7 +137,7 @@
                                     <small class="mb-0 text-muted" id="homeroomLastUpdated"></small>
                                 </div>
                             </div>
-                            <div class="card-body p-0">
+                            <div class="card-body p-4">
 
                                 <!-- List Group -->
                                 <div class="list-group mb-4">
@@ -147,9 +147,9 @@
                                 </div>
                                 <!-- List Group -->
 
-                                <div class="m-4">
-                                    <button class="btn btn-sm btn-primary" onclick="saveGreenStamps()">Save Changes</button>
-                                    <a class="btn btn-sm btn-secondary" href="/homerooms">Cancel</a>
+                                <div class="m-6 mb-4">
+                                    <button class="btn btn-sm btn-primary" id="saveButton" onclick="saveGreenStamps()">Save Changes</button>
+                                    <button class="btn btn-sm btn-secondary" id="cancelButton" onclick="redirect('/homerooms')">Cancel</button>
                                 </div>
                             </div>
                         </div>

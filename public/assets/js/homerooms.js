@@ -10,7 +10,6 @@
 
 
 const HOMEROOM_ID = pagePath().replace('greenstamps', '').replace('homeroom', '').toUpperCase();
-const HOMEROOM_STUDENTS = [];
 
 
 /**
@@ -92,7 +91,7 @@ async function getHomeroomStudents() {
 
         const { GreenStamps } = getStudentPointBreakdown(student);
 
-        HOMEROOM_STUDENTS.push({
+        STUDENT_LIST.push({
             LastName: Name.substring(Name.indexOf(' ') + 1),
             LastGreenStamp: lastGreenStamp,
             LastGreenStampEpoch: epochTime,
@@ -101,9 +100,9 @@ async function getHomeroomStudents() {
         });
     }
 
-    HOMEROOM_STUDENTS.sort(sortArrayByKey('LastName'));
+    STUDENT_LIST.sort(sortArrayByKey('LastName'));
 
-    return HOMEROOM_STUDENTS;
+    return STUDENT_LIST;
 }
 
 
@@ -123,7 +122,7 @@ async function displayHomeroomStudents() {
         const item = document.createElement('div');
         item.classList = 'list-group-item d-flex align-items-center';
         item.innerHTML = `
-            <div class="col-auto">
+            <div class="col-auto" style="cursor: pointer;" studentid=${StudentNumber} onclick="loadStudentProfile(this)">
                 <p class="fw-bold mb-1 name">${Name}</p>
                 <p class="fs-sm text-muted mb-0">${StudentNumber} · ${LastGreenStamp}</p>
             </div>
@@ -178,7 +177,7 @@ async function displayHomeroomStudents() {
  * 
  */
 async function saveGreenStamps() {
-    const { YearGroup } = HOMEROOM_STUDENTS[0];
+    const { YearGroup } = STUDENT_LIST[0];
     const pointMod = await getPointMod(YearGroup);
     const time = getTime();
 
@@ -186,16 +185,17 @@ async function saveGreenStamps() {
 
     const pointInputs = document.querySelectorAll('input');
 
-    for (index in HOMEROOM_STUDENTS) {
-        const { StudentNumber, Name } = HOMEROOM_STUDENTS[index];
+    toggleButtonLoading('saveButton');
+    disableInput('cancelButton');
+
+    for (index in STUDENT_LIST) {
+        const { StudentNumber, Name } = STUDENT_LIST[index];
         const pointInput = pointInputs[index];
     
         if (pointInput.value == 0) continue;
 
         const points = pointInput.value * pointMod;
         overallPoints += points;
-        
-        console.log(Name, StudentNumber, points);
 
         await updatePoints({
             Points: points,
@@ -214,6 +214,9 @@ async function saveGreenStamps() {
 
     if (overallPoints === 0) {
         showToast('No Points', 'You have not awarded any points to students');
+
+        toggleButtonLoading('saveButton');
+        enableInput('cancelButton');
 
         return;
     }

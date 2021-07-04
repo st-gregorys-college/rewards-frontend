@@ -137,6 +137,7 @@ async function verifyAuthentication() {
             if (await isStaff()) {
                 checkQR();
                 loadStudentSearchAccordion();
+                studentProfileModalHandler();
                 await loadReasons();
                 showElement('searchInterface');
             }
@@ -177,6 +178,7 @@ async function verifyAuthentication() {
             }
 
             loadHomeroomData();
+            studentProfileModalHandler();
             await displayHomeroomStudents();
 
             return loadPage();
