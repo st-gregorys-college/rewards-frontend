@@ -10,14 +10,22 @@
 
 
 // Standard modals
-const defaultStudentImportModal = new bootstrap.Modal(document.getElementById('default-student-import'));
-const fullStudentImportModal = new bootstrap.Modal(document.getElementById('full-student-import'));
-const positiveMeritsImportModal = new bootstrap.Modal(document.getElementById('positive-merits-import'));
+const defaultStudentImportModal = new bootstrap.Modal(
+	document.querySelector('#default-student-import')
+);
+
+const fullStudentImportModal = new bootstrap.Modal(
+	document.querySelector('#full-student-import')
+);
+
+const positiveMeritsImportModal = new bootstrap.Modal(
+	document.querySelector('#positive-merits-import')
+);
 
 
 // Loading modal
-const showLoadingModal = document.getElementById('show-loading-modal');
-const hideLoadingModal = document.getElementById('hide-loading-modal');
+const showLoadingModal = document.querySelector('#show-loading-modal');
+const hideLoadingModal = document.querySelector('#hide-loading-modal');
 
 
 // Leave year
@@ -76,6 +84,7 @@ document.getElementById('leave-year-dropdown').innerHTML = `
 /**
  * Displays information about the last time Positive Merits were imported in to the system. Shows in the Import Positive Merits section.
  */
+// TODO: This will be changed with new interface
 async function displayLastImport() {
 	const log = await (
 		await firebase.database().ref('/Logs/Imports/').limitToLast(1).once('value')
@@ -83,7 +92,9 @@ async function displayLastImport() {
 
 	const { Staff, Time, LastMeritDate } = log[Object.keys(log)[0]];
 	
-	document.getElementById('last-import-date').innerText = `Last imported by ${formatStaffName(Staff)} - ${new Date(Time).toString().split(' GMT')[0]}. Most recent merit date: ${LastMeritDate}`;
+	document.getElementById('last-import-date').innerText = `
+		Last imported by ${formatStaffName(Staff)} - ${new Date(Time).toString().split(' GMT')[0]}. Most recent merit date: ${LastMeritDate}
+	`;
 }
 
 
@@ -94,10 +105,14 @@ async function displayLastImport() {
  * @returns {Object} Unparsed file contents and form which the input resides
  */
 async function getFileData(form) {
-    const file = form.querySelectorAll('INPUT')[0].files[0];
-    const { data: contents } = Papa.parse(await file.text());
+    const input = form.querySelector('input');
+	const file = input.files[0];
 
-	return contents;
+    const { data } = Papa.parse(
+		await file.text()
+	);
+
+	return data;
 }
 
 
@@ -109,25 +124,38 @@ async function getFileData(form) {
  * @param {Array} testHeaders Test headers which wil test headers
  * @param {HTMLElement} form Form from which the file input resides
  */
-function validateHeaders(headers, testHeaders, form) {
+function validateHeaders(data) {
+	const { headers, template, form } = data;
 
 	// Show error and clear input
 	function showInputError(error) {
-		form.querySelectorAll('.invalid-feedback')[0].innerText = error;
-		form.querySelectorAll('INPUT')[0].value = null; 
+		const label = form.querySelector('.invalid-feedback');
+		const input = form.querySelector('input');
+
+		label.innerText = error;
+		input.value = null; 
 	}
 
 	// Not the normal number of headings
-	if (headers.length !== testHeaders.length) {
-		showInputError('Invalid file headings format present. Not the correct number of headers.');
+	const numberOfHeaders = headers.length;
+	const numberOfTemplateHeader = template.length;
+
+	if (numberOfHeaders !== numberOfTemplateHeader) {
+		showInputError(
+			'Invalid file headings format present. Not the correct number of headers.'
+		);
+		
 		return false;
 	}
 
 	// Headings are in the wrong order or are incorrectly named
 	// suggesting that the file contents is not correct
-	for (i = 0; i < testHeaders.length; i++) {
-		if (headers[i] !== testHeaders[i]) {
-			showInputError('Invalid file headings format present. Possible header mismatch or incorrect file contents.');
+	for (i = 0; i < template.length; i++) {
+		if (headers[i] !== template[i]) {
+			showInputError(
+				'Invalid file headings format present. Possible header mismatch or incorrect file contents.'
+			);
+			
 			return false;
 		};
 	}
@@ -145,12 +173,20 @@ function validateHeaders(headers, testHeaders, form) {
  * @returns {Object} New student template
  */
 function createNewStudentTemplate(student) {
+	const {
+		YearGroup,
+		HomeRoom,
+		House,
+		Name,
+		StudentNumber
+	} = student;
+
 	return {
-		YearGroup: student.YearGroup,
-		HomeRoom: student.HomeRoom,
-		Name: student.Name,
-		StudentNumber: student.StudentNumber,
-		House: student.House.toUpperCase(),
+		YearGroup: YearGroup,
+		HomeRoom: HomeRoom,
+		Name: Name,
+		StudentNumber: StudentNumber,
+		House: House.toUpperCase(),
 		Points: 0,
 		TotalPoints: 0,
 		MeritPoints: 0,
@@ -166,17 +202,34 @@ function createNewStudentTemplate(student) {
  * - All other students will have their data updated with that in the file
  */
 async function fullStudentImport() {
-	const form = document.getElementById('student-import-form');
-	const leaveYear = document.getElementById('leave-year-dropdown');
-	const testHeaders = ['Year', 'Home Room', 'First Name', 'Surname', 'Student ID', 'House'];
+	const form = document.querySelector('#student-import-form');
+	const leaveYear = document.querySelector('#leave-year-dropdown');
+	
+	const templateHeaders = [
+		'Year',
+		'Home Room',
+		'First Name',
+		'Surname',
+		'Student ID',
+		'House'
+	];
 
 	if (leaveYear.value === "") return;
 
 	const data = await getFileData(form);
+	const headers = data[0];
 
-	if (!validateHeaders(data[0], testHeaders, form)) {
+	const valid = validateHeaders({
+		headers: headers,
+		template: templateHeaders,
+		form: form
+	});
+
+	if (!valid) {
 		leaveYear.value = null;
-		return fullStudentImportModal.hide();
+		fullStudentImportModal.hide();
+
+		return 
 	}
 
 	// Hide modal and show loading modal
@@ -199,27 +252,39 @@ async function fullStudentImport() {
 			StudentNumber: data[i][4],
 			House: data[i][5].toUpperCase()
 		}
+		
+		const {
+			StudentNumber,
+			YearGroup,
+			Name,
+			HomeRoom,
+			House
+		} = student;
 
-		if (!currentStudents.val()[student.StudentNumber]) {
+		if (!currentStudents.val()[StudentNumber]) {
 
 			// New student, create new db entry
-			tempNewStudents[student.StudentNumber] = createNewStudentTemplate(student);
+			const studentTemplate = createNewStudentTemplate(student);
+
+			tempNewStudents[StudentNumber] = studentTemplate;
 		} else {
 
 			// Student already exists, only needs updating
-			tempStudents[student.StudentNumber] = currentStudents.val()[student.StudentNumber];
-			tempStudents[student.StudentNumber].YearGroup = student.YearGroup;
-			tempStudents[student.StudentNumber].Name = student.Name;
-			tempStudents[student.StudentNumber].HomeRoom = student.HomeRoom;
-			tempStudents[student.StudentNumber].House = student.House;
+			tempStudents[StudentNumber] = currentStudents.val()[StudentNumber];
+			tempStudents[StudentNumber].YearGroup = YearGroup;
+			tempStudents[StudentNumber].Name = Name;
+			tempStudents[StudentNumber].HomeRoom = HomeRoom;
+			tempStudents[StudentNumber].House = House;
 		}
 	}
 
 	// Get list of student to be archived
 	currentStudents.forEach(student => {
-		if (!tempStudents[student.key]) {
-			tempArchiveStudents[student.key] = student.val()
-			tempArchiveStudents[student.key].Left = leaveYear.value;
+		const studentId = student.key;
+
+		if (!tempStudents[studentId]) {
+			tempArchiveStudents[studentId] = student.val();
+			tempArchiveStudents[studentId].Left = leaveYear.value;
 		}
 	});
 
@@ -242,11 +307,14 @@ async function fullStudentImport() {
 	await createAuditLog('Full student import', 'success');
 
 	// Clear everything ready for a new import 
-	form.querySelectorAll('.file-input')[0].value = null;
-	form.classList.remove('was-validated');
+	const fileInput = form.querySelector('.file-input')
+	
+	fileInput.value = null;
 	leaveYear.value = null;
+	form.classList.remove('was-validated');
 
 	hideLoadingModal.click();
+
 	showToast('Import Completed Successfully', 'Full student import completed successfully!');
 }
 
@@ -257,13 +325,30 @@ async function fullStudentImport() {
  * also added in this process.
  */
 async function defaultStudentImport() {
-	const form = document.getElementById('student-import-form');
-	const testHeaders = ['Year', 'Home Room', 'First Name', 'Surname', 'Student ID', 'House'];
+	const form = document.querySelector('#student-import-form');
+	
+	const templateHeaders = [
+		'Year',
+		'Home Room',
+		'First Name',
+		'Surname',
+		'Student ID',
+		'House'
+	];
 
 	const data = await getFileData(form);
+	const headers = data[0];
 
-	if (!validateHeaders(data[0], testHeaders, form)) {
-		return defaultStudentImportModal.hide();
+	const valid = validateHeaders({
+		headers: headers,
+		template: templateHeaders,
+		form: form
+	})
+
+	if (!valid) {
+		defaultStudentImportModal.hide();
+
+		return;
 	}
 
 	// Hide modal and show loading modal
@@ -286,18 +371,28 @@ async function defaultStudentImport() {
 			House: data[i][5].toUpperCase()
 		}
 
-		if (!currentStudents.val()[student.StudentNumber]) {
+		const {
+			StudentNumber,
+			YearGroup,
+			Name,
+			HomeRoom,
+			House
+		} = student;
+
+		if (!currentStudents.val()[StudentNumber]) {
 
 			// New student, create new db entry
-			tempNewStudents[student.StudentNumber] = createNewStudentTemplate(student);
+			const studentTemplate = createNewStudentTemplate(student);
+
+			tempNewStudents[StudentNumber] = studentTemplate;
 		} else {
 
 			// Student already exists, only needs updating
-			tempStudents[student.StudentNumber] = currentStudents.val()[student.StudentNumber];
-			tempStudents[student.StudentNumber].YearGroup = student.YearGroup;
-			tempStudents[student.StudentNumber].Name = student.Name;
-			tempStudents[student.StudentNumber].HomeRoom = student.HomeRoom;
-			tempStudents[student.StudentNumber].House = student.House;
+			tempStudents[StudentNumber] = currentStudents.val()[StudentNumber];
+			tempStudents[StudentNumber].YearGroup = YearGroup;
+			tempStudents[StudentNumber].Name = Name;
+			tempStudents[StudentNumber].HomeRoom = HomeRoom;
+			tempStudents[StudentNumber].House = House;
 		}
 	}
 
@@ -310,11 +405,17 @@ async function defaultStudentImport() {
 	await createAuditLog('Default student import', 'success');
 
 	// Clear everything ready for a new import 
-	form.querySelectorAll('.file-input')[0].value = null;
+	const fileInput = form.querySelector('.file-input');
+	
+	fileInput.value = null;
 	form.classList.remove('was-validated');
 
 	hideLoadingModal.click();
-	showToast('Import Completed Successfully', 'Default student import completed successfully.');
+	
+	showToast(
+		'Import Completed Successfully',
+		'Default student import completed successfully.'
+	);
 }
 
 
@@ -322,18 +423,59 @@ async function defaultStudentImport() {
  * Import positive merits from a CSV file
  */
 async function positiveMeritsImport() {
-	const form = document.getElementById('positive-merits-import-form');
-	const testHeader = ['Student Id', 'Confidential', 'Date Created', 'Date of Incident', 'Day', 'Incident', 'Student Was', 'Incident Time', 'Period', 'Subject', 'Category', 'Type', 'Sub Type', 'Incident Records Description', 'Incident Record Details', 'Incident Record Detail Options', 'Follow Up Action Comment', 'Follow Up Actions', 'Teacher', 'Student Surname', 'Student First Name', 'DOB', 'Years', 'Months', 'School Year', 'House', 'Roll Class', 'Location', 'Agile Domain'];
+	const form = document.querySelector('#positive-merits-import-form');
+	
+	const templateHeaders = [
+		'Student Id',
+		'Confidential',
+		'Date Created',
+		'Date of Incident',
+		'Day',
+		'Incident',
+		'Student Was',
+		'Incident Time',
+		'Period',
+		'Subject',
+		'Category',
+		'Type',
+		'Sub Type',
+		'Incident Records Description',
+		'Incident Record Details',
+		'Incident Record Detail Options',
+		'Follow Up Action Comment',
+		'Follow Up Actions',
+		'Teacher',
+		'Student Surname',
+		'Student First Name',
+		'DOB',
+		'Years',
+		'Months',
+		'School Year',
+		'House',
+		'Roll Class',
+		'Location',
+		'Agile Domain'
+	];
 
 	const data = await getFileData(form);
+	const headers = data[0];
 
-	let successfulPositiveMerits = 0
+	let successfulPositiveMerits = 0;
 
-	if (!validateHeaders(data[0], testHeader, form)) {
-		return positiveMeritsImportModal.hide();
+	const valid = validateHeaders({
+		headers: headers,
+		template: templateHeaders,
+		form: form
+	})
+
+	if (!valid) {
+		positiveMeritsImportModal.hide();
+
+		return;
 	}
 
-	const emailStudent = document.getElementById('email-student-dropdown').value;
+	const emailDropdown = document.querySelector('#email-student-dropdown');
+	const emailStudent = emailDropdown.value;
 
 	if (!emailStudent) return;
 
@@ -345,7 +487,7 @@ async function positiveMeritsImport() {
 	const pointMods = await getPointMod();
 
 	for (i = 1; i < data.length - 1; i++) {
-		const staffID = (
+		const staffId = (
 			data[i][18].split(', ')[1][0] + data[i][18].split(' ')[0]
 		)
 		.replace(',', '')
@@ -361,35 +503,53 @@ async function positiveMeritsImport() {
 			Subject: data[i][9],
 			Time: getTime(),
 			Points: posVal * pointMod,
-			Staff: staffID,
+			Staff: staffId,
 			Student: data[i][20] + ' ' + data[i][19].toUpperCase(),
 			StudentNumber: data[i][0],
 			Email: emailStudent === 'No' ? false : true,
-			Agility: data[i][15] || ""
+			Agility: data[i][15] || ''
 		}
 
 		try {
 			await updatePoints(posVal * pointMod, data[i][0]);
 			await firebase.database().ref(`/Logs/Students/${data[i][0]}`).push(log);
-			await firebase.database().ref(`/Logs/PositiveMerits/${staffID}`).push(log);
+			await firebase.database().ref(`/Logs/PositiveMerits/${staffId}`).push(log);
 		} catch (error) {
-			console.log(error.message, log);
+			const { StudentNumber, Student } = log;
 
-			createAuditLog(`${log.Student} (${log.StudentNumber}) did not import successfully`, 'success');
-			showToast('Import Error', `${log.Student} (${log.StudentNumber}) did not import successfully. A log was left in the console`);
+			console.log('-------------------------------------------------');
+			console.log('Log :>> ', log);
+			console.log('Error :>> ', error.message);
+			console.log('-------------------------------------------------');
+
+			createAuditLog(
+				`${Student} (${StudentNumber}) did not import successfully`,
+				'success'
+			);
+			
+			showToast(
+				'Import Error', 
+				`${Student} (${StudentNumber}) did not import successfully. A log was left in the console.`
+			);
 			
 			return;
 		}
-		// Calculate percentage
-		const percentage = calculatePercentage(data.length - 2, i).toString() + '%';
-		document.getElementsByClassName('loading-text')[0].innerText = percentage;
 
-		successfulPositiveMerits++
+		// - 2 because there is a blank line and the headers
+		const numberOfMerits = data.length - 2;
+
+		// Calculate percentage
+		const percentNum = calculatePercentage(numberOfMerits, i);
+		const percentFormatted = percentNum.toString() + '%';
+
+		document.getElementsByClassName('loading-text')[0].innerText = percentFormatted;
+
+		successfulPositiveMerits++;
 	}
 
 
 	await firebase.database().ref(`/Logs/Imports/`).push({
-		NumberOfMerits: data.length - 2,
+		NumberOfMerits: numberOfMerits,
 		PositiveMeritWorth: posVal,
 		Staff: getUser(),
 		Time: getTime(),
@@ -397,28 +557,35 @@ async function positiveMeritsImport() {
 		LastMeritDate: data[1][2],
 	});
 
-	document.getElementById("last-import-date").innerText = `Last imported by ${formatStaffName(getUser())} - ${new Date(getTime()).toString().split(' GMT')[0]}. Most recent merit date - ${data[1][2]}`;
-
+	await displayLastImport();
 	await createAuditLog('Positive merits imported', 'success');
 
-	// Clear everything ready for a new import 
-	form.querySelectorAll('.file-input')[0].value = null;
+	// Clear everything ready for a new import
+	const fileInput = form.querySelector('.file-input')
+	
+	fileInput.value = null;
 	form.classList.remove('was-validated');
 
 	hideLoadingModal.click();
-	showToast('Import Completed Successfully', `${successfulPositiveMerits} / ${data.length - 2} positive merits imported successfully.`);
+
+	showToast(
+		'Import Completed Successfully',
+		`${successfulPositiveMerits} / ${numberOfMerits} positive merits imported successfully.`
+	);
 }
 
 
 /**
  * Get the positive merit multiplier
  * 
- * @returns Positive merit multiplyer
+ * @returns Positive merit multiplier
  */
 async function getPositiveMeritValue() {
-	return await (
+	const positiveMeritValue = await (
 		await firebase.database().ref('/Items/PositiveMerit/Value').once('value')
 	).val();
+
+	return positiveMeritValue;
 }
 
 
@@ -429,14 +596,16 @@ async function getPositiveMeritValue() {
  * @returns {Object} Audit logs
  */
 async function getAuditLogs(num) {
-	return await (
+	const auditLogs = await (
 		await firebase.database().ref('/Logs/Audit/').limitToLast(num || 250).once('value')
 	).val();
+
+	return auditLogs;
 }
 
 
 /**
- * Retreives and displays audit logs
+ * Retrieves and displays audit logs
  */
 async function displayAuditLogs() {
 	const logs = await getAuditLogs();
@@ -461,30 +630,31 @@ async function displayAuditLogs() {
  * Export selected data from dropdown
  */
 function exportCSV() {
-    const dropdown = document.getElementById('exportDropdown');
+    const dropdown = document.querySelector('#exportDropdown');
+	const importType = dropdown.value;
 
-    if (dropdown.value === 'merits') { 
+    if (importType === 'merits') { 
         exportAllMerits();
 
-    } else if (dropdown.value === 'currentmerits') {
+    } else if (importType === 'currentmerits') {
 		exportCurrentYearMerits();
 
-	} else if (dropdown.value === 'positivemerits') {
+	} else if (importType === 'positivemerits') {
 		exportPositiveMerits();
 
-	} else if (dropdown.value === 'studentlogs') {
+	} else if (importType === 'studentlogs') {
         exportStudentLogs();
 
-    } else if (dropdown.value === 'stafflogs') {
+    } else if (importType === 'stafflogs') {
         exportStaffLogs();
         
-    } else if (dropdown.value === 'students') {
+    } else if (importType === 'students') {
         exportStudents();
         
-    } else if (dropdown.value === 'auditlogs') {
+    } else if (importType === 'auditlogs') {
         exportAuditLogs();
         
-    } else if (dropdown.value === 'archivestudents') {
+    } else if (importType === 'archivestudents') {
 		exportArchivedStudents();
 
 	} 
@@ -499,7 +669,10 @@ async function exportArchivedStudents() {
         await firebase.database().ref('/Archive/').once('value')
     ).val();
 
-    exportToCSV(users, 'archived_students_export.csv');
+    exportToCSV({
+		content: users,
+		filename: 'archived_students_export.csv'
+	});
 }
 
 
@@ -511,7 +684,10 @@ async function exportAuditLogs() {
         await firebase.database().ref('/Logs/Audit/').once('value')
     ).val();
 
-    exportToCSV(logs, 'audit_logs_export.csv');
+    exportToCSV({
+		content: logs,
+		filename: 'audit_logs_export.csv'
+	});
 }
 
 
@@ -523,7 +699,10 @@ async function exportStudents() {
         await firebase.database().ref('/Users/').once('value')
     ).val();
 
-    exportToCSV(users, 'student_export.csv');
+    exportToCSV({
+		content: users,
+		filename: 'student_export.csv'
+	});
 }
 
 
@@ -535,17 +714,21 @@ async function exportStaffLogs() {
         await firebase.database().ref('/Logs/Staff/').once('value')
     ).val();
 
-    const array = {};
+    const logs = {};
 
-    for (user in users) {
-        const keys = Object.keys(users[user]);
+    for (userId in users) {
+		const user = users[userId];
+        const keys = Object.keys(user);
     
         keys.forEach(key => {
-            array[key] = users[user][key];
+            logs[key] = user[key];
         });
     }
 
-    exportToCSV(array, 'staff_logs_export.csv');
+    exportToCSV({
+		content: logs,
+		filename: 'staff_logs_export.csv'
+	});
 }
 
 
@@ -557,17 +740,21 @@ async function exportStudentLogs() {
         await firebase.database().ref('/Logs/Students/').once('value')
     ).val();
 
-	const array = {};
+	const students = {};
 
-    for (user in users) {
-        const keys = Object.keys(users[user]);
+    for (studentId in users) {
+		const student = users[studentId];
+        const keys = Object.keys(student);
     
         keys.forEach(key => {
-            array[key] = users[user][key];
+            students[key] = student[key];
         });
     }
 
-    exportToCSV(array, 'student_log_export.csv');
+    exportToCSV({
+		content: students,
+		filename: 'student_log_export.csv'
+	});
 }
 
 
@@ -579,17 +766,21 @@ async function exportAllMerits() {
         await firebase.database().ref('/Logs/Merits/').once('value')
     ).val();
 
-    const array = {};
+    const merits = {};
         
-    for (user in users) {
-        const keys = Object.keys(users[user]);
+    for (userId in users) {
+		const user = users[userId];
+        const keys = Object.keys(user);
     
         keys.forEach(key => {
-            array[key] = users[user][key];
+            merits[key] = user[key];
         });
     }
 
-    exportToCSV(array, 'merits_export.csv');
+    exportToCSV({
+		content: merits,
+		filename: 'merits_export.csv'
+	});
 }
 
 
@@ -601,17 +792,21 @@ async function exportPositiveMerits() {
         await firebase.database().ref('/Logs/PositiveMerits/').once('value')
     ).val();
 
-    const array = {};
+    const merits = {};
         
-    for (user in users) {
-        const keys = Object.keys(users[user]);
+    for (userId in users) {
+		const user = users[userId];
+        const keys = Object.keys(user);
     
         keys.forEach(key => {
-            array[key] = users[user][key];
+            merits[key] = user[key];
         });
     }
 
-	exportToCSV(array, 'positive_merits_export.csv');
+	exportToCSV({
+		content: merits,
+		filename: 'positive_merits_export.csv'
+	});
 }
 
 
@@ -623,33 +818,19 @@ async function exportCurrentYearMerits() {
         await firebase.database().ref(`/Logs/Merits/${getYear()}/`).once('value')
     ).val();
 
-    const array = {};
+    const merits = {};
         
-    for (user in users) {
-        const keys = Object.keys(users[user]);
+    for (userId in users) {
+		const user = users[userId];
+        const keys = Object.keys(user);
     
         keys.forEach(key => {
-            array[key] = users[user][key];
+            merits[key] = user[key];
         });
     }
 	
-    exportToCSV(array, 'merits_export.csv');
-}
-
-
-// TODO: Remove this and add to automatically triggered cloud function
-async function syncProfilePictures() {
-	const currentStudents = await firebase.database().ref('/Users/').once('value');
-
-    currentStudents.forEach(student => {
-        const { StudentNumber } = student.val();
-
-        firebase.storage().ref(`/student-profile-pictures/${StudentNumber}.jpg`).getDownloadURL().then(url => {
-			firebase.database().ref(`/Users/${StudentNumber}`).update({
-				ProfileURL: url,
-			});
-		}).catch(err => {
-			console.log('Profile Picture for ', StudentNumber,'does not exist');
-		});
-    });
+    exportToCSV({
+		content: merits,
+		filename: 'merits_export.csv'
+	});
 }

@@ -412,15 +412,17 @@ function calculatePercentage(total, current) {
  * 
  * @param {String} data JSON data from the database
  */
-function exportToCSV(data, filename) {
-    const ids = Object.keys(data);
+function exportToCSV(data) {
+    const { content, filename }  = data;
+
+    const ids = Object.keys(content);
     const array = ['\n'];
 
     // Find the longest header group to use a default
     let tempHeaders = [];
 
     ids.forEach(id => {
-        const keys = Object.keys(data[id]);
+        const keys = Object.keys(content[id]);
 
         if (keys.length > tempHeaders.length) {
             tempHeaders = keys;
@@ -438,7 +440,7 @@ function exportToCSV(data, filename) {
         let tempValues = [];
 
         tempHeaders.forEach(header => {
-            let index = data[id][header];
+            let index = content[id][header];
 
             if (index) {
 
