@@ -211,7 +211,9 @@ async function verifyAuthentication() {
 
         // Admin - All
         if (path === 'adminall') {
-            
+            if (!await isSystemAdministrator()) {
+                return unauthorisedAccess(path);
+            }
             
             return loadPage();
         }

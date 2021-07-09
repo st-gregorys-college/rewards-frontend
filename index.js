@@ -11,7 +11,7 @@ website.get('/dashboard', (req, res) => {
 });
 
 website.get('/', (req, res) => {
-    res.status(200).sendFile(sitePath + '/views/dashboard/desktop.html');
+    res.status(200).sendFile(sitePath + '/views/dashboard/index.html');
 });
 
 //! Login
@@ -30,16 +30,11 @@ website.get('/homeroom/:code', (req, res) => {
 
 //! Rewards
 website.get('/rewards', (req, res) => {
-    res.status(200).sendFile(sitePath + '/views/rewards/all.html');
+    res.status(200).sendFile(sitePath + '/views/rewards/index.html');
 });
 
-//! Year Leader
-website.get('/yearleader', (req, res) => {
-    res.status(301).redirect('/yearleader/all');
-});
-
-website.get('/yearleader/all', (req, res) => {
-    res.status(200).sendFile(sitePath + '/views/yearleader/all.html');
+website.get('/yearleader/', (req, res) => {
+    res.status(200).sendFile(sitePath + '/views/yearleader/index.html');
 });
 
 website.get('/yearleader/merits', (req, res) => {
