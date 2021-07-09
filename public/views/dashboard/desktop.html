@@ -2,10 +2,6 @@
     <head>
         <!-- Required meta -->
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="The St Greg's Rewards Dashboard records student achievements within the school environment, such as community service, green stamps or positive merits etc.">
-        <link rel="apple-touch-startup-image" href="/assets/img/appletouch.png">
-        <link rel="manifest" href="/manifest.json">
-        <link rel="appletouch" href="/assets/img/appletouch.png">
         <link type="image/png" rel="icon" href="/assets/img/favicon.png">
 
         <!-- Title -->
@@ -84,7 +80,7 @@
                                         <a class="nav-link" href="/account/general/">Account</a>
                                     </li>
                                     <li class="nav-item hidden" id="nav-sysadmin">
-                                        <a class="nav-link" href="/administration/">Administration</a>
+                                        <a class="nav-link" href="/admin/all/">Administration</a>
                                     </li>
                                     <li class="nav-div"></li>
                                     <li class="nav-item">
@@ -515,15 +511,16 @@
         <script src="/assets/dist/js/moment.min.js"></script>
         
         <!-- Local Scripts -->
-        <script src="/assets/js/app/globals.js"></script>
-        <script src="/assets/js/configuration.js"></script>
-        <script src="/assets/js/authentication.js"></script>
-        <script src="/assets/js/search.js"></script>
+        <script src="/app/globals.js"></script>
+        
+        <script src="/app/config.js"></script>
+        <script src="/app/auth/state.js"></script>
+        <script src="/app/dashboard/search.js"></script>
         <script src="/assets/js/interface.js"></script>
         <script src="/assets/js/methods.js"></script>
-        <script src="/assets/js/qr.js"></script>
+        <script src="/app/dashboard/qr.js"></script>
         <script src="/assets/js/helpers.js"></script>
         <script src="/assets/js/charts.js"></script>
-        <script src="/assets/js/points.js"></script>
+        <script src="/app/global/points.js"></script>
     </body>
 </html>

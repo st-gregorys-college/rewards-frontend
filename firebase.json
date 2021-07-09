@@ -38,8 +38,8 @@
 				"destination": "/assets/pages/yearleader.html"
 			},
 			{
-				"source": "/administration",
-				"destination": "/assets/pages/administration.html"
+				"source": "/admin/all",
+				"destination": "/assets/pages/admin/all.html"
 			},
 			{
 				"source": "/account/general",

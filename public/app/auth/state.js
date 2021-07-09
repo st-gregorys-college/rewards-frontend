@@ -1,6 +1,6 @@
 //!  ----------------------------------------------------------------------------------------------
 //!
-//!  authentication.js
+//!  /app/auth/state.js
 //!  St Gregory's College Rewards System
 //!
 //!  Developed by Cooper Beltrami and Robert Bisset
@@ -206,6 +206,13 @@ async function verifyAuthentication() {
             await displayAuditLogs();
             await displayLastImport();
 
+            return loadPage();
+        }
+
+        // Admin - All
+        if (path === 'adminall') {
+            
+            
             return loadPage();
         }
 

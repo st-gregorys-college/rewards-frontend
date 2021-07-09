@@ -1,6 +1,6 @@
 //!  ------------------------------------------------------------------------------------------
 //!
-//!  homerooms.js
+//!  /app/greenstamps/homerooms.js
 //!  St Gregory's College Rewards System
 //!
 //!  Developed by Cooper Beltrami and Robert Bisset
@@ -68,6 +68,8 @@ async function getHomeroomStudents() {
             .once('value')
     ).val();
 
+    if (!students) redirect('/homerooms');
+
     for (studentId in students) {
         const student = students[studentId];
         const { Name } = student;
@@ -92,6 +94,7 @@ async function getHomeroomStudents() {
         const { GreenStamps } = getStudentPointBreakdown(student);
 
         STUDENT_LIST.push({
+            FirstName: Name.split(' ')[0],
             LastName: Name.substring(Name.indexOf(' ') + 1),
             LastGreenStamp: lastGreenStamp,
             LastGreenStampEpoch: epochTime,
@@ -113,7 +116,7 @@ async function getHomeroomStudents() {
 async function displayHomeroomStudents() {
     const homeroomList = document.querySelector('#homeroomStudentsList');
     const students = await getHomeroomStudents();
-    
+
     let homeroomLastUpdated = 0;
 
     students.forEach(student => {

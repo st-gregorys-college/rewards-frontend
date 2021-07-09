@@ -16,7 +16,8 @@
  */
 async function savePoints(id) {
     const index = id.substring(id.length - 1);
-    const form = document.getElementById(`form${index}`);
+
+    const form = document.querySelector(`#form${index}`);
     const select = form.querySelectorAll('SELECT')[0];
     const input = form.querySelectorAll('INPUT')[1];
     const pointsField = form.querySelector(`#pointsField${index}`);

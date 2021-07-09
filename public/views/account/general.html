@@ -3,14 +3,10 @@
 
         <!-- Meta -->
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="The St Greg's Rewards Dashboard records student achievements within the school environment, such as community service, green stamps or positive merits etc.">
-        <link rel="apple-touch-startup-image" href="/assets/img/appletouch.png">
-        <link rel="appletouch" href="/assets/img/appletouch.png">
-        <link rel="manifest" href="/manifest.json">
         <link type="image/png" rel="icon" href="/assets/img/favicon.png">
 
         <!-- Title -->
-        <title>My Account - Security</title>
+        <title>My Account - General</title>
 
         <!-- Styles -->
         <link rel="stylesheet" href="/assets/css/styles.css">    
@@ -84,7 +80,7 @@
                                         <a class="nav-link" href="/account/general/">Account</a>
                                     </li>
                                     <li class="nav-item hidden" id="nav-sysadmin">
-                                        <a class="nav-link" href="/administration/">Administration</a>
+                                        <a class="nav-link" href="/admin/all/">Administration</a>
                                     </li>
                                     <li class="nav-div"></li>
                                     <li class="nav-item">
@@ -109,7 +105,7 @@
                                     <span class="text-white">Account</span>
                                 </li>
                                 <li class="breadcrumb-item active">
-                                    <span class="text-white">Security</span>
+                                    <span class="text-white">General</span>
                                 </li>
                             </ol>
                         </div>
@@ -165,10 +161,10 @@
 
                                         <!-- List -->
                                         <ul class="card-list list text-gray-700 mb-6">
-                                            <li class="list-item">
+                                            <li class="list-item active">
                                                 <a class="list-link text-reset" href="/account/general">General</a>
                                             </li>
-                                            <li class="list-item active">
+                                            <li class="list-item">
                                                 <a class="list-link text-reset" href="/account/security">Security</a>
                                             </li>
                                             <li class="list-item">
@@ -182,35 +178,78 @@
                         <div class="col-12 col-md-9">
 
                             <!-- Card -->
-                            <div class="card card-bleed shadow-light-lg mb-6">
+                            <div class="card card-bleed shadow-light-lg mb-5">
                                 <div class="card-header">
-                                    <div class="row align-items-center">
-                                        <div class="col">
-                    
-                                            <!-- Heading -->
-                                            <h4 class="mb-0">Multi Factor</h4>
+
+                                    <!-- Heading -->
+                                    <h4 class="mb-0">My Information</h4>
+                                </div>
+                                <div class="card-body">
+
+                                    <!-- Form -->
+                                    <div>
+                                        <div class="row">
+                                            <div class="col-12 col-md-7">
+
+                                                <!-- Name -->
+                                                <div class="form-group">
+                                                    <label class="form-label" for="name">Name</label>
+                                                    <input class="form-control" id="name" type="text" disabled>
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-md-5">
+
+                                                <!-- Role -->
+                                                <div class="form-group">
+                                                    <label class="form-label" for="role">Role</label>
+                                                    <input class="form-control" id="role" type="text" disabled>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row mt-5">
+                                            <div class="col-12 col-md-3">
+
+                                                <!-- Save changes -->
+                                                <div data-bs-toggle="tooltip" data-bs-placement="right" data-bs-original-title="Your administrator has disabled this option">
+                                                    <button class="btn btn-sm btn-primary" id="info-save-btn" disabled>Save changes</button>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
+                            </div>
+
+                            <!-- Card -->
+                            <div class="card card-bleed shadow-light-lg mb-6">
+                                <div class="card-header">
+
+                                    <!-- Heading -->
+                                    <h4 class="mb-0">Your media</h4>
+
+                                </div>
                                 <div class="card-body">
-                    
+
                                     <!-- List group -->
                                     <div class="list-group list-group-flush">
                                         <div class="list-group-item">
                                             <div class="row align-items-center">
-                                                <div class="col">
-                        
-                                                    <!-- Heading -->
-                                                    <p class="mb-0">Phone Authentication</p>
-                            
-                                                    <!-- Text -->
-                                                    <small class="text-gray-700">Standard messaging rates apply</small>
-                                                </div>
                                                 <div class="col-auto">
-                        
+
+                                                    <!-- Avatar -->
+                                                    <div class="avatar avatar-xl">
+                                                        <img class="avatar-img rounded-circle" alt="..." id="avatar_upload">
+                                                    </div>
+                                                </div>
+                                                <div class="col ms-n5">
+
+                                                    <!-- Heading -->
+                                                    <p class="mb-0">Your avatar</p>
+                                                </div>
+                                                <div class="col-12 col-md-auto">
+
                                                     <!-- Button -->
-                                                    <div data-bs-toggle="tooltip" data-bs-placement="left" data-bs-original-title="Coming Soon!">
-                                                        <button class="btn btn-xs btn-primary" disabled>Enable</button> 
+                                                    <div data-bs-toggle="tooltip" data-bs-placement="left" data-bs-original-title="Your administrator has disabled this option">
+                                                        <button class="btn btn-xs w-100 btn-primary mt-5 mt-md-0" id="avatar-upload-btn" disabled>Upload</button>
                                                     </div>
                                                 </div>
                                             </div>
@@ -220,65 +259,36 @@
                             </div>
 
                             <!-- Card -->
-                            <div class="card card-bleed shadow-light-lg mb-6">
+                            <div class="card card-bleed shadow-light-lg mb-8">
                                 <div class="card-header">
-                                    <div class="row align-items-center">
-                                        <div class="col">
-                    
-                                            <!-- Heading -->
-                                            <h4 class="mb-0">Password</h4>
-                                        </div>
-                                    </div>
+
+                                    <!-- Title -->
+                                    <h4 class="mb-0">Beta Testing</h4>
                                 </div>
-                                
                                 <div class="card-body">
 
-                                    <!-- Current password -->
-                                    <div class="form-group">
-                                        <label class="form-label" for="currentPassword">Current Password</label>
-                                        <input class="form-control" id="currentPassword" type="password" disabled>
-                                    </div>
-                    
-                                    <!-- New password -->
-                                    <div class="form-group">
-                                        <label class="form-label" for="newPassword">New Password</label>
-                                        <input class="form-control" id="newPassword" type="password" disabled>
-                                    </div>
-                    
-                                    <!-- Confirm password -->
-                                    <div class="form-group">
-                                        <label class="form-label" for="confirmPassword">Confirm Password</label>
-                                        <input class="form-control" id="confirmPassword" type="password" disabled>
-                                    </div>
-                    
-                    
-                                    <div class="row">
-                                        <div class="col-12 col-md-auto">
-                    
-                                            <!-- Button -->
-                                            <div data-bs-toggle="tooltip" data-bs-placement="right" data-bs-original-title="Your login method doesn't allow this option">
-                                                <button class="btn w-100 btn-primary" disabled>Update Password</button>
+                                    <!-- List group -->
+                                    <div class="list-group list-group-flush">
+                                        <div class="list-group-item">
+                                            <div class="row align-items-center">
+                                                <div class="col">
+
+                                                    <!-- Heading -->
+                                                    <p class="mb-0">Opt into beta tests</p>
+
+                                                    <!-- Text -->
+                                                    <small class="text-gray-700">See the newest features before everyone else and leave feedback.</small>
+                                                </div>
+                                                <div class="col-auto">
+
+                                                    <!-- Switch -->
+                                                    <div class="form-check form-switch">
+                                                        <input class="form-check-input" type="checkbox" id="betaSwitch">
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                            </div>
-
-                            <!-- Card -->
-                            <div class="card card-bleed shadow-light-lg">
-                                <div class="card-header">
-                                    <div class="row align-items-center">
-                                      <div class="col">
-                    
-                                        <!-- Heading -->
-                                        <h4 class="mb-0">Login History</h4>
-                                      </div>
-                                    </div>
-                                  </div>
-                                <div class="card-body">
-                  
-                                    <!-- List group -->
-                                    <div class="list-group list-group-flush" id="loginHistoryList"></div>
                                 </div>
                             </div>
                         </div>
@@ -321,17 +331,13 @@
 		<!-- Axios -->
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js"></script>
 
-        <!-- Moment JS -->
-        <script src="/assets/dist/js/moment.min.js"></script>
-
 		<!-- Local Scripts -->
-		<script src="/assets/js/configuration.js"></script>
-		<script src="/assets/js/authentication.js"></script>
+		<script src="/app/config.js"></script>
+		<script src="/app/auth/state.js"></script>
 		<script src="/assets/js/interface.js"></script>
 		<script src="/assets/js/helpers.js"></script>
 		<script src="/assets/js/methods.js"></script>
         
-        <script src="/assets/js/app/account/security.js"></script>
-        <script src="/assets/js/app/security/login_history.js"></script>
+        <script src="/app/account/general.js"></script>
     </body>
 </html>
