@@ -82,12 +82,12 @@ async function verifyAuthentication() {
             
             const createStudentListener = new Promise((resolve, reject) => {
                 firebase.database().ref('/Users/').on('value', async students => {
-                    console.log('RETRIEVED STUDENTS...');
-
                     const _students = [];
                 
                     // Format/extract student information
                     students.forEach(student => {
+                        if (!student.val().Name) return;
+
                         const name = student.val().Name.toLowerCase();
                 
                         const firstName = name.split(' ')[0];
@@ -184,8 +184,8 @@ async function verifyAuthentication() {
             return loadPage();
         }
 
-        // Year Coordinator Page
-        if (path === 'yearleader') {            
+        // Year Leader - All
+        if (path === 'yearleaderall') {            
             if (!await isYearLeader()) {
                 return unauthorisedAccess(path);
             }

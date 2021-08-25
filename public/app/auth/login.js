@@ -62,6 +62,8 @@ function clearLoginError() {
     disableInput('email');
     disableInput('login-button');
 
+    // TODO: Prevent other email addresses from being used during login
+
     try {
         const provider = new firebase.auth.OAuthProvider('microsoft.com');
 

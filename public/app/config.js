@@ -17,8 +17,8 @@ const PROD_DATABASE = "https://st-gregs-rewards-production.firebaseio.com";
 const FIREBASE_CONFIG = {
     apiKey: "AIzaSyAWw_in9JRmkqYfIbyfuGoRZT6eAMx0r4k",
     authDomain: "st-gregs-rewards-production.firebaseapp.com",
-    databaseURL: isDev() ? DEV_DATABASE : PROD_DATABASE,
-    // databaseURL: 'https://st-gregs-rewards-production-fa9ea.asia-southeast1.firebasedatabase.app/',
+    // databaseURL: isDev() ? DEV_DATABASE : PROD_DATABASE,
+    databaseURL: 'https://st-gregs-rewards-production-fa9ea.asia-southeast1.firebasedatabase.app/',
     projectId: "st-gregs-rewards-production",
     storageBucket: "st-gregs-rewards-production.appspot.com",
     messagingSenderId: "444363101866",

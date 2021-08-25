@@ -33,8 +33,17 @@ website.get('/rewards', (req, res) => {
     res.status(200).sendFile(sitePath + '/views/rewards/index.html');
 });
 
-website.get('/yearleader/', (req, res) => {
-    res.status(200).sendFile(sitePath + '/views/yearleader/index.html');
+//! Year Leader
+website.get('/yearleader', (req, res) => {
+    res.status(301).redirect('/yearleader/all');
+});
+
+website.get('/yearleader/all', (req, res) => {
+    res.status(200).sendFile(sitePath + '/views/yearleader/all.html');
+});
+
+website.get('/yearleader/statistics', (req, res) => {
+    res.status(200).sendFile(sitePath + '/views/yearleader/statistics.html');
 });
 
 website.get('/yearleader/merits', (req, res) => {
