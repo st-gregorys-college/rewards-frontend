@@ -35,12 +35,10 @@ const yearDropdown = document.getElementById('year-dropdown');
     const meritStudents = await firebase.database().ref(`/Logs/Merits/${getYear()}/`).once('value');
 
     meritStudents.forEach(student => {
-        const { Year } = student.val();
-
-        if (!(yearGroup == 'all' || yearGroup == 'true' || yearGroup == Year)) return;
 
         student.forEach(merit => {
             const { Name, Year } = merit.val();
+            if (!(yearGroup == 'all' || yearGroup == 'true' || yearGroup == Year)) return;
 
             years['Year' + Year].push({
                 ...merit.val(),
