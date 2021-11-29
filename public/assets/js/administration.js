@@ -356,6 +356,7 @@ async function positiveMeritsImport() {
 		const Month = data[i][3].substring(3,5)
 		const Year = data[i][3].substring(6,10)
 		const dateReceived = new Date(Year + "-" + Month + "-" + Day).getTime()
+		const IncidentNumber = data[i][5]
 
 		const pointMod = pointMods[data[i][26].split('HR')[0]];
 
@@ -369,7 +370,8 @@ async function positiveMeritsImport() {
 			Student: data[i][20] + ' ' + data[i][19].toUpperCase(),
 			StudentNumber: data[i][0],
 			Email: emailStudent === 'No' ? false : true,
-			Agility: data[i][15] || ""
+			Agility: data[i][15] || "",
+			IncidentNumber: IncidentNumber,
 		}
 
 		try {
