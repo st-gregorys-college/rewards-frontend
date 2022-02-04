@@ -81,9 +81,9 @@ async function displayLastImport() {
 		await firebase.database().ref('/Logs/Imports/').limitToLast(1).once('value')
 	).val();
 
-	const { Staff, Time, LastMeritDate } = log[Object.keys(log)[0]];
+	const { Staff, Time, LastMeritDate, LastIncidentNumber } = log[Object.keys(log)[0]];
 	
-	document.getElementById('last-import-date').innerText = `Last imported by ${formatStaffName(Staff)} - ${new Date(Time).toString().split(' GMT')[0]}. Most recent merit date: ${LastMeritDate}`;
+	document.getElementById('last-import-date').innerText = `Last imported by ${formatStaffName(Staff)} - ${new Date(Time).toString().split(' GMT')[0]}. Most recent merit date: ${LastMeritDate}. Last incident number: ${LastIncidentNumber}.`;
 }
 
 
@@ -333,6 +333,12 @@ async function positiveMeritsImport() {
 		return positiveMeritsImportModal.hide();
 	}
 
+	// Get the last incident number
+	// const log = await (
+	// 	await firebase.database().ref('/Logs/Imports/').limitToLast(1).once('value')
+	// ).val();
+	// const { LastIncidentNumber } = log[Object.keys(log)[0]];
+
 	const emailStudent = document.getElementById('email-student-dropdown').value;
 
 	// Hide modal and show loading modal
@@ -343,6 +349,16 @@ async function positiveMeritsImport() {
 	const pointMods = await getPointMod();
 
 	for (i = 1; i < data.length - 1; i++) {
+		// We had to store and check the last incident number to avoid duplicates.
+		const IncidentNumber = data[i][5]
+
+		//! This won't work as there can be incidents with multiple students and this would only put the first one in.
+		// if ( IncidentNumber > LastIncidentNumber ) { 
+		// 	LastIncidentNumber = IncidentNumber 
+		// } else { 
+		// 	continue 
+		// }
+
 		const staffID = (
 			data[i][18].split(', ')[1][0] + data[i][18].split(' ')[0]
 		)
@@ -356,8 +372,7 @@ async function positiveMeritsImport() {
 		const Month = data[i][3].substring(3,5)
 		const Year = data[i][3].substring(6,10)
 		const dateReceived = new Date(Year + "-" + Month + "-" + Day).getTime()
-		const IncidentNumber = data[i][5]
-
+	
 		const pointMod = pointMods[data[i][26].split('HR')[0]];
 
 		const log = {
@@ -401,9 +416,10 @@ async function positiveMeritsImport() {
 		Time: getTime(),
 		Type: "POSITIVEMERITS",
 		LastMeritDate: data[1][2],
+		//LastIncidentNumber: LastIncidentNumber,
 	});
 
-	document.getElementById("last-import-date").innerText = `Last imported by ${formatStaffName(getUser())} - ${new Date(getTime()).toString().split(' GMT')[0]}. Most recent merit date - ${data[1][2]}`;
+	document.getElementById("last-import-date").innerText = `Last imported by ${formatStaffName(getUser())} - ${new Date(getTime()).toString().split(' GMT')[0]}. Most recent merit date - ${data[1][2]}.`; // Last incident number: ${LastIncidentNumber}`;
 
 	await createAuditLog('Positive merits imported', 'success');
 
