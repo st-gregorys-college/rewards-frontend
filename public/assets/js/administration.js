@@ -352,6 +352,11 @@ async function positiveMeritsImport() {
 		// We had to store and check the last incident number to avoid duplicates.
 		const IncidentNumber = data[i][5]
 
+		// Skip the record if someone logs one for a junior student.
+		if (data[i][24] < 7 || data[i][24] === 'K' ) {
+			continue
+		}
+
 		//! This won't work as there can be incidents with multiple students and this would only put the first one in.
 		// if ( IncidentNumber > LastIncidentNumber ) { 
 		// 	LastIncidentNumber = IncidentNumber 
