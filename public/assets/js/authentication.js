@@ -19,16 +19,11 @@ firebase.auth().onAuthStateChanged(async user => {
 
     if (user && pagePath() === 'login') {
         createAuditLog('Authenticated', 'success');
-
-        if (await (await getUserAuth()).length) return redirect('/'); // User already has claims set
-
-        // TODO: Possibly move this to a cloud function triggered by new auth object
-        // Determine what the user type is and set it using the API
-        if (isNaN(getUser())) {
-            await postRequest('/user/set/staff');
-        } else {
-            await postRequest('/user/set/student');
-        }
+        
+        // User already has claims set
+        if (await (await getUserAuth()).length) {
+            return redirect('/'); 
+        } 
         
         redirect('/');
     }
