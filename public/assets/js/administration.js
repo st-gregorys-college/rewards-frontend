@@ -254,7 +254,7 @@ async function fullStudentImport() {
 /**
  * Imports student data from a CSV file. All student data
  * is updated with the data within the file. New students are
- * also added in this process.
+ * also added in this process. No students are archived in this mode.
  */
 async function defaultStudentImport() {
 	const form = document.getElementById('student-import-form');
