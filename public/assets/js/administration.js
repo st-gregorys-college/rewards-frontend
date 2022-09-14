@@ -207,7 +207,7 @@ async function fullStudentImport() {
 		} else {
 
 			// Student already exists, only needs updating
-			tempStudents[student.StudentNumber].StudentNumber = student.StudentNumber
+			tempStudents[student.StudentNumber] = currentStudents.val()[student.StudentNumber];
 			tempStudents[student.StudentNumber].YearGroup = student.YearGroup;
 			tempStudents[student.StudentNumber].Name = student.Name;
 			tempStudents[student.StudentNumber].HomeRoom = student.HomeRoom;
