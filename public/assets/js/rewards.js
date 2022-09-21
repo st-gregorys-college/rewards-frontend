@@ -46,9 +46,9 @@ async function changeRewardsListPerYearGroup() {
         const capsAvailable = await firebase.database().ref(`/Items/AvailableCaps/${yearGroup}`).once('value');
 
         if (capsAvailable.val() == 0) {
-            document.getElementById('St Greg\'s Cap').innerText = 'SOLD OUT'
-            document.getElementById('St Greg\'s Cap').disabled = true
-            //document.getElementById('St Greg\'s Cap').classList.toggle('hidden')
+            document.getElementById("St Greg's Cap").innerText = 'SOLD OUT'
+            document.getElementById("St Greg's Cap").disabled = true
+            //document.getElementById("St Greg's Cap").classList.toggle('hidden')
         }
         
 }
