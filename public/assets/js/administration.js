@@ -161,9 +161,9 @@ function createNewStudentTemplate(student) {
 
 /**
  * Imports student data from a CSV file as follows:
- * - Students who are not in the file will be archived
- * - Students who are not in the database will be added as a new student
- * - All other students will have their data updated with that in the file
+ * - Students who are not in the CSV file will be archived.
+ * - Students who are not in the database will be added as a new student.
+ * - All other students will have their data updated with that in the file.
  */
 async function fullStudentImport() {
 	const form = document.getElementById('student-import-form');
