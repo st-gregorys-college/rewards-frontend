@@ -141,7 +141,7 @@ function validateHeaders(headers, testHeaders, form) {
  * values to generate a new student
  * 
  * @param {Object} student Contains the student full name, student number,
- * yeargroup and homeroom
+ * yeargroup and homeroom.
  * @returns {Object} New student template
  */
 function createNewStudentTemplate(student) {
