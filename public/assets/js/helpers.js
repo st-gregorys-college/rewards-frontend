@@ -402,6 +402,7 @@ async function getStudentTotaledPoints(student) {
 
 /**
  * Get a tally of a students Green Stamps for the current year.
+ * DEPRECIATED
  */
 async function getStudentGreenStamps(student) {
     const logs = await firebase.database().ref(`/Logs/Students/${student}/`).once('value');

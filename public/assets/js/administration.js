@@ -155,6 +155,7 @@ function createNewStudentTemplate(student) {
 		TotalPoints: 0,
 		MeritPoints: 0,
 		TotalAwards: 0,
+		LastGreenStamp: 'N/A'
 	};
 }
 
@@ -395,7 +396,7 @@ async function positiveMeritsImport() {
 		}
 
 		try {
-			await updatePoints(posVal * pointMod, data[i][0]);
+			await updatePoints(posVal * pointMod, data[i][0], 'positiveMerit');
 			await firebase.database().ref(`/Logs/Students/${data[i][0]}`).push(log);
 			await firebase.database().ref(`/Logs/PositiveMerits/${staffID}`).push(log);
 		} catch (error) {

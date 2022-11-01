@@ -54,23 +54,23 @@ async function getHomeroomStudents(HomeroomID) {
 
     const numberOfStudents = Object.keys(students).length;
     const homeroomStudents = [];
+    const currentYear = new Date().getFullYear().toString();
+    const currentYearGreenstamps = currentYear + 'GreenStamps'
 
     let index = 0;
 
     for (student in students) {
         const { StudentNumber, TotalPoints, Name } = students[student];
 
-        // Get last greenstamp award date
-        const _lastGreenStamp = await (
-            await firebase.database().ref(`/Logs/Students/${StudentNumber}`).orderByChild('Reason').equalTo('Green Stamp').limitToLast(1).once('value')
+         // Get last greenstamp awarded date
+         const lastGreenStamp = await (
+            await firebase.database().ref(`/Users/${StudentNumber}/LastGreenstamp`).once('value')
+        ).val() || 'N/A';
+
+        // Get greenstamps for the current year
+        const numberOfGreenstamps = await (
+            await firebase.database().ref(`/Users/${StudentNumber}/${currentYearGreenstamps}`).once('value')
         ).val();
-
-        const numberOfGreenstamps = await getStudentGreenStamps(StudentNumber);
-        const lastGreenStampAsDate = _lastGreenStamp ? new Date(_lastGreenStamp[Object.keys(_lastGreenStamp)[0]].Time) : new Date(0);
-        const lastGreenStamp = _lastGreenStamp ? new Date(_lastGreenStamp[Object.keys(_lastGreenStamp)[0]].Time).toString().substring(0, 10) : 'N/A';
-        const currentYear = new Date().getFullYear().toString();
-
-        if (lastGreenStampAsDate > LAST_UPDATED) LAST_UPDATED = lastGreenStampAsDate;
 
         homeroomStudents.push({
             FirstName: Name.split(' ')[0],
@@ -199,7 +199,7 @@ async function saveGreenStamps() {
         const points = input.value * pointMod;
         overallPoints += points;
 
-        updatePoints(points, student.StudentNumber);
+        updatePoints(points, student.StudentNumber, 'greenStamp');
 
         const logData = {
             Staff: getUser(),
