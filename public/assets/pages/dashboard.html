@@ -15,15 +15,15 @@
         <link href="https://fonts.googleapis.com/css?family=Roboto:300&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
 
-        <!-- Bootstrap -->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css">
-        
         <!-- GridStack -->
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gridstack@1.1.1/dist/gridstack.min.css" />
 
-        <!-- Local styles -->
-        <link rel="stylesheet" href="/assets/css/global.css">
-        <link rel="stylesheet" href="/assets/css/dashboard.css">
+        <!-- Vendor Styles styles -->
+        <link rel="stylesheet" href="/assets/dist/css/theme.bundle.css">
+        <link rel="stylesheet" href="/assets/dist/css/libs.bundle.css">
+        
+        <!-- Custom Styles -->
+        <link rel="stylesheet" href="/assets/css/style.css">
     </head>
     
     <body onload="verifyAuthentication()">
@@ -34,101 +34,239 @@
         </div>
         <!-- Page loader -->
 
-        <!-- Page content -->
+        <!-- PAGE -->
         <div id="page-content" class="hidden">
 
-            <!-- Navbar -->
-            <nav class="navbar navbar-expand-lg navbar-dark">
-
-                <!-- Brand -->
-                <img class="navbar-logo" src="/assets/img/logo.png">
-                <a class="navbar-brand">Dashboard</a>
-                <!-- Brand -->
-
-                <!-- Mobile toggle -->
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
-                    <i class="fas fa-bars navbar-toggle-icon"></i>
-                </button>
-                <!-- Mobile toggle -->
-
-                <!-- Nav links -->
-                <div class="collapse navbar-collapse" id="navbar">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li class="nav-item active">
-                            <a class="nav-link" href="/">Dashboard</a>
-                        </li>
-                        <li class="nav-item hidden" id="staff-link">
-                            <a class="nav-link" href="/greenstamps/">Green Stamps</a>
-                        </li>
-                        <li class="nav-item hidden" id="yearleader-link">
-                            <a class="nav-link" href="/yearleader/">Year Leaders</a>
-                        </li>
-                        <li class="nav-item hidden" id="admin-link">
-                            <a class="nav-link" href="/administration/">Administration</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/rewards/">Rewards</a>
-                        </li>
-                    </ul>
-                    <!-- Nav links -->
-
-                    <!-- User profile -->
-                    <div class="d-flex">
-                        <div class="nav-points hidden"></div>
-
-                        <div class="nav-profile" onclick="signOut()">
-                            <div class="nav-avatar">
-                                <div class="nav-initials"></div>
-                            </div>
-                            <div class="nav-userinfo">
-                                <div class="nav-username"></div>
-                                <div class="nav-usertype"></div>
-                            </div>
-                        </div>
+            <!-- NAVBAR -->
+            <nav class="navbar navbar-expand-lg navbar-light bg-white">
+                <div class="container-md">
+                    <a href="/">
+                        <img src="/assets/img/logo.png" alt="Logo" class="navbar-brand-img">
+                    </a>
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarCollapse">
+                        <button class="navbar-toggler">
+                            <i class="fe fe-x"></i>
+                        </button>
+                        <ul class="navbar-nav" style="flex:1;">
+                            <li class="nav-item active">
+                                <a href="/dashboard" class="nav-link">Dashboard</a>
+                            </li>
+                            <li class="nav-item hidden" id="staff-link">
+                                <a href="/greenstamps" class="nav-link">Green Stamps</a>
+                            </li>
+                            <li class="nav-item hidden" id="yearleader-link">
+                                <a href="/yearleader" class="nav-link">Year Leader</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/rewards" class="nav-link">Rewards</a>
+                            </li>
+                        </ul>
+                        <ul class="navbar-nav">
+                            <li class="nav-item dropdown">
+                                <div class="dropdown-toggle avatar avatar-lg">
+                                    <img src="" alt="Avatar" class="avatar-img nav-avatar">
+                                </div>
+                                <ul class="dropdown-menu shadow-lg">
+                                    <li class="nav-item">
+                                        <h5 class="nav-text fw-bold nav-username"></h5>
+                                        <p class="nav-text nav-usertype">System Administrator</p>
+                                    </li>
+                                    <li class="nav-div"></li>
+                                    <li class="nav-item">
+                                        <a href="/profile/general" class="nav-link">Profile</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="/account/general" class="nav-link">Account</a>
+                                    </li>
+                                    <li class="nav-item hidden" id="admin-link">
+                                        <a href="/administration/all" class="nav-link">Administration</a>
+                                    </li>
+                                    <li class="nav-div"></li>
+                                    <li class="nav-item">
+                                        <a class="nav-link text-danger-hover" onclick="signOut()">Sign Out</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
                     </div>
-                    <!-- User profile -->
-
                 </div>
             </nav>
-            <!-- Navbar -->
+            <!-- NAVBAR -->
 
-            <!-- Content container -->
-            <div class="container-fluid dashboard grid-layout">
+            <!-- TOASTS -->
+            <div id="toast-container"></div>
+            <!-- TOASTS -->
 
-                <div id="toast-container"></div>
+            <!-- HEADER -->
+            <header class="pt-9 pb-11 d-none d-md-block" style="position:relative;">
+                <div class="bg-image banner-image"></div>
+                <div class="container-md">
+                    <div class="row align-items-center">
+                        <div class="col-12 col-md-12">
+                            <h1 class="fw-bold text-white mb-2">Dashboard</h1>
+                            <p class="fs-lg text-white mb-0 nav-email">sub heading</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- HEADER -->
 
-                <!-- Row -->
-                <div class="row">
-                    <div class="col-sm-12">
+            <!-- CONTENT -->
+            <main class="pb-8 pb-md-11 mt-md-n6">
+                <div class="container-xl">
+                    <div class="col-12 col-md-12">
 
-                        <!-- Student search panel -->
-                        <div class="card hidden" id="search-interface">
+                        <!-- STUDENT SEARCH -->
+                        <div class="card card-bleed shadow-lg mb-5 hidden" id="search-interface">
                             <div class="card-header">
-                                <div class="card-header-text">Student Search</div>
-                                <div class="card-description mt-1">Enter a students first name, last name or student number. E.g "jo sm" or "sm jo" will result in "John Smith"</div>
+                                <h4 class="mb-2">Search</h4>
+                                <small class="text-gray-700">Enter a student's First name, Last name or Student ID. You can also use terms such as "jo sm" or "sm jo" which result in "John Smith".</small>
                             </div>
                             <div class="card-body">
-                                <div class="input-group">
+                                <div class="form-group mb-0">
                                     <input type="text" class="form-control student-search-input" id="inputField" maxlength="30" oninput="searchForStudents()" onfocus="loadStudentList()" placeholder="Search">
                                 </div>
-
-                                <!-- Students list -->
                                 <div class="accordion" id="student-list"></div>
-                                <!-- Student list -->
+                            </div>
+                        </div>
+                        <!-- STUDENT SEARCH -->
+
+                        <!-- TOP TEN -->
+                        <div class="card card-bleed shadow-lg mb-5">
+                            <div class="card-header">
+                                <div class="row align-items-center" style="height:35;">
+                                    <div class="col">
+                                        <h4 class="mb-0">Top Ten</h4>
+                                    </div>
+                                    <div class="col-auto" style="padding:0;">
+                                        <select id="modeSelection" class="form-select form-select-xs btn-primary" onchange="displayTopTen()">
+                                            <option value="current">Current</option>
+                                            <option value="total">Total</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select id="cohortSelection" class="form-select form-select-xs btn-primary" onchange="displayTopTen()">
+                                            <option value="All">All</option>
+                                            <option value="7">Year 7</option>
+                                            <option value="8">Year 8</option>
+                                            <option value="9">Year 9</option>
+                                            <option value="10">Year 10</option>
+                                            <option value="11">Year 11</option>
+                                            <option value="12">Year 12</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="list-group toptenlist" style="padding:1.3rem;">
+                                    <div class="row">
+                                        <div class="col-12 col-md-6">
+                                            <div id="topTenListItem1"></div>
+                                            <div id="topTenListItem2"></div>
+                                            <div id="topTenListItem3"></div>
+                                            <div id="topTenListItem4"></div>
+                                            <div id="topTenListItem5"></div>
+                                        </div>
+                                        <div class="col-12 col-md-6">
+                                            <div id="topTenListItem6"></div>
+                                            <div id="topTenListItem7"></div>
+                                            <div id="topTenListItem8"></div>
+                                            <div id="topTenListItem9"></div>
+                                            <div id="topTenListItem10"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- TOP TEN -->
+
+                        <!-- POINTS BREAKDOWN -->
+                        <div class="card card-bleed shadow-lg mb-5 hidden">
+                            <div class="card-header">
+                                <div class="row align-items-center">
+                                    <div class="col">
+                                        <h4 class="mb-0">Points Breakdown</h4>
+                                    </div>
+                                    <div class="col-auto">
+                                        <a href="/profile" class="btn btn-xs btn-secondary-soft">View Profile</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
 
                             </div>
                         </div>
-                        <!-- Student search panel -->
+                        <!-- POINTS BREAKDOWN -->
 
+                        <!-- STAGE CHALLENGE -->
+                        <div class="card card-bleed shadow-lg mb-5">
+                            <div class="card-header">
+                                <div class="row align-items-center">
+                                    <div class="col">
+                                        <h4 class="mb-0">Stage Challenge</h4>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select class="form-select form-select-xs btn-primary" id="stageSelection" onchange="populateStageChallengeGraph()">
+                                            <option value="4">Stage 4</option>
+                                            <option value="5">Stage 5</option>
+                                            <option value="6">Stage 6</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="stageChallengeChart"></canvas>
+                            </div>
+                        </div>
+                        <!-- STAGE CHALLENGE -->
+
+                        <!-- YEAR TOTALS -->
+                        <div class="card card-bleed shadow-lg mb-5">
+                            <div class="card-header">
+                                <h4 class="mb-0">Year Totals</h4>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="yearTotalsChart"></canvas>
+                            </div>
+                        </div>
+                        <!-- YEAR TOTALS -->
+
+                        <!-- HOUSE TOTALS -->
+                        <div class="card card-bleed shadow-lg mb-5">
+                            <div class="card-header">
+                                <h4 class="mb-0">House Totals</h4>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="houseTotalsChart"></canvas>
+                            </div>
+                        </div>
+                        <!-- HOUSE TOTALS -->
                     </div>
                 </div>
-                <!-- Row -->
+            </main>
+            <!-- CONTENT -->
 
-                <!-- Row -->
+            <!-- FOOTER -->
+            <div class="position-relative">
+                <div class="shape shape-bottom shape-fluid-x text-dark">
+                    <svg viewBox="0 0 2880 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0 48h2880V0h-720C1442.5 52 720 0 720 0H0v48z" fill="currentColor"></path>
+                    </svg>
+                </div>
+              </div>
+              <footer class="bg-dark">
+                <p className="text-center text-white" style="margin-bottom:0;">
+                    Copyright &copy; 2022. All Rights Reserved. Developed by <a target="_blank" href="https://github.com/glowbase">Cooper Beltrami</a> & <a target="_blank" href="https://github.com/rbisset">Robert Bisset</a>
+                </p>
+              </footer>
+            <!-- FOOTER -->
+
+            <div class="container-fluid dashboard grid-layout hidden">
                 <div class="row">
                     <div class="col-sm-6">
-
-                        <!-- Recent points panel -->
                         <div class="card card-full" id="recent-points-panel">
                             <div class="card-header card-header-text">
                                 <span class="card-header-text" id="recent-points-header">Recent Points</span>
@@ -147,7 +285,6 @@
                                         <div class="col-4 sub-title truncate">Time</div>
                                     </div>
                                 </div>
-
                                 <div class="recent-points-list" id="recent-points-list">
                                     <div id="loadRecentPoints-1" class="list-padding"></div>
                                     <div id="loadRecentPoints-2" class="list-padding"></div>
@@ -162,121 +299,9 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- Recent points panel -->
-
-                    </div>
-                    <div class="col-sm-6">
-
-                        <!-- School top ten panel -->
-                        <div class="card card-full">
-
-                            <div class="card-header">
-                                <div class="card-header-text">
-                                    Top Ten
-
-                                    <div class="keep-right" id="cohortSelectionDropdown">
-                                        <select id="cohortSelection" class="hidden input-shadow" onchange="displayTopTen()">
-                                            <option value="All">All Students</option>
-                                            <option value="7">Year 7</option>
-                                            <option value="8">Year 8</option>
-                                            <option value="9">Year 9</option>
-                                            <option value="10">Year 10</option>
-                                            <option value="11">Year 11</option>
-                                            <option value="12">Year 12</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="card-body no-padding">
-                                <p class="card-description hidden left-padding" id="schoolTopTen-subHeading">No one has received any points yet...</p>
-
-                                <div class="recent-points-subheadings hidden" id="last10PointsHeadings">
-                                    <div class="row last-ten-points-headings">
-                                        <div class="col-6 sub-title truncate" id="top-ten-name">Name</div>
-                                        <div class="col-3 sub-title truncate" id="top-ten-points">Points</div>
-                                        <div class="col-3 sub-title truncate" id="top-ten-year">Year</div>
-                                    </div>
-                                </div>
-
-                                <div class="top-ten-list">
-                                    <div id="loadTopTen-1" class="list-padding student-first"></div>
-                                    <div id="loadTopTen-2" class="list-padding student-second"></div>
-                                    <div id="loadTopTen-3" class="list-padding student-third"></div>
-                                    <div id="loadTopTen-4" class="list-padding"></div>
-                                    <div id="loadTopTen-5" class="list-padding"></div>
-                                    <div id="loadTopTen-6" class="list-padding"></div>
-                                    <div id="loadTopTen-7" class="list-padding"></div>
-                                    <div id="loadTopTen-8" class="list-padding"></div>
-                                    <div id="loadTopTen-9" class="list-padding"></div>
-                                    <div id="loadTopTen-10" class="list-padding"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- School top ten panel -->
-
                     </div>
                 </div>
-                <!-- Row -->
-
-                <!-- Row -->
-                <div class="row">
-                    <div class="col-sm-6">
-
-                        <!-- Year totals panel -->
-                        <div class="card card-full">
-                            <div class="card-header card-header-text">
-                                <ul class="nav nav-pills" id="pills-tab" role="tablist">
-                                <li class="nav-item" role="presentation">
-                                    <a class="nav-link active" id="pills-year-total-tab" data-bs-toggle="pill" href="#pills-yearTotal" role="tab">Year Totals</a>
-                                </li>
-                                <li class="nav-item" role="presentation">
-                                    <a class="nav-link" id="pills-house-total-tab" data-bs-toggle="pill" href="#pills-houseTotal" role="tab">House Totals</a>
-                                </li>
-                            </ul></div>
-                            <div class="card-body">
-                                <div class="tab-content" id="pills-content">
-                                    <div class="tab-pane fade show active" id="pills-yearTotal" role="tabpanel">
-                                        <canvas id="yearTotalsChart"></canvas>
-                                    </div>
-                                    <div class="tab-pane fade" id="pills-houseTotal" role="tabpanel">
-                                        <canvas id="houseTotalsChart"></canvas>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Year totals panel -->
-
-                    </div>
-                    <div class="col-sm-6">
-
-                        <!-- Year challenge panel -->
-                        <div class="card card-full">
-                            <div class="card-header card-header-text">
-                                Stage Challenge
-                                <div id="yearChallengeDropdown" class="year-challenge-dropdown">
-                                    <select id="stageSelection" class="input-shadow" onchange="populateDashboardGraphs()">
-                                        <option value="4">Stage 4</option>
-                                        <option value="5">Stage 5</option>
-                                        <option value="6">Stage 6</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="card-body">
-                                <canvas id="stageChallengeChart" class="hidden"></canvas>
-                            </div>
-                        </div>
-                        <!-- Year challenge panel -->
-
-                    </div>
-                </div>
-                <!-- Row -->
             </div>
-
-            <!-- Footer -->
-            <div id="footer"></div>
-            <!-- Footer -->
-
         </div>
         <!-- Content container -->
 
@@ -360,7 +385,11 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js"></script>
 
         <!-- Bootstrap JS -->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- Vendor JS -->
+        <script src="/assets/dist/js/vendor.bundle.js"></script>
+        <script src="/assets/dist/js/theme.bundle.js"></script>
 
         <!-- Local Scripts -->
         <script src="/assets/js/configuration.js"></script>

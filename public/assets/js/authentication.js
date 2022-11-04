@@ -68,7 +68,6 @@ async function verifyAuthentication() {
             await populateDashboardGraphs();
             await createAuditLog('Accessed dashboard page', 'success');
             await displayTopTen();
-            setFooter();
 
             if (await isStudent()) {
                 await checkQR();

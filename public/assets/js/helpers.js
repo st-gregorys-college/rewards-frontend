@@ -232,21 +232,16 @@ async function displayUserType() {
  * Displays the users avatar in the navbar
  */
 async function displayUserAvatar() {
-    const initials = document.getElementsByClassName('nav-initials')[0];
     const avatar = document.getElementsByClassName('nav-avatar')[0];
+    const email = document.getElementsByClassName('nav-email')[0];
     const username = document.getElementsByClassName('nav-username')[0];
 
     const displayName = firebase.auth().currentUser.displayName;
 
     username.innerText = displayName[0].toUpperCase() + displayName.substring(1);
-    
-    if (await isStaff()) {
-        return initials.innerText = getUser().substring(0, 2).toUpperCase();
-    }
+    email.innerText = firebase.auth().currentUser.email;
 
-    if (await isStudent()) {
-        avatar.style = `background-image: url(${await getProfilePicture()});`;
-    }
+    avatar.src = `https://ui-avatars.com/api/?name=${displayName}&rounded=true&background=random&bold=true`;
 }
 
 

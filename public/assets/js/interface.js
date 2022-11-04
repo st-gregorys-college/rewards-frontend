@@ -14,103 +14,45 @@
  * as specified using the dropdown present on the card
  */
 async function displayTopTen() {
-    hideElement('schoolTopTen-subHeading');
+    const selectedCohort = document.getElementById('cohortSelection').value;
+    const selectedMode = document.getElementById('modeSelection').value;
 
-    const yearGroup = document.getElementById('cohortSelection').value;
+    const formattedList = [];
+    const pointsMode = (selectedMode === 'current' ? getYear() : 'Points');
 
-    for (i = 1; i < 11; i ++) {
-        writeToElement(`top10InCohort-${i}-Name`, '');
-        writeToElement(`top10InCohort-${i}-Points`, '');
-        writeToElement(`top10InCohort-${i}-Year`, '');
-    }
+    if (selectedCohort === 'All') {
+        const students = await firebase.database().ref('/Users/').orderByChild(pointsMode).limitToLast(10).once('value');
 
-    if (yearGroup === 'All') {
-        await getSchoolTopTen();
+        students.forEach(student => {
+            formattedList.unshift(student.val());
+        });
     } else {
-        await getYearTopTen();
-    } 
-}
+        const students = await firebase.database().ref('/Users/').orderByChild('YearGroup').equalTo(selectedCohort).once('value');
 
+        students.forEach(student => {
+            formattedList.push(student.val());
+        });
 
-/**
- * Gets 10 students across all year groups with the most points of the current year.
- */
-async function getSchoolTopTen() {
-    const students = await firebase.database().ref('/Users/').orderByChild(getYear()).limitToLast(10).once('value');
-
-    showElement('last10PointsHeadings');
-    showElement('schoolTopTen-subHeading'); // Initially shown and cancelled out when students are loaded
-    showElement(`top-ten-year`); // This gets hidden for when specific year groups are specified
-
-    let index = 10;
-
-    students.forEach(student => {
-        if (!student.val()[getYear()]) {
-            hideElement('last10PointsHeadings');
-            showElement('schoolTopTen-subHeading'); // Displays a message mentioning no students have received points yet
-            hideElement(`top10InCohortUI-${index}`); // This hides the the other students and keeps the top 10 students on top
-        } else {
-            showElement('cohortSelection') // Since there are no students with points this year, there is no reason to show the selection
-            hideElement('schoolTopTen-subHeading');
-            showElement('last10PointsHeadings');
-        }
-
-        writeToElement(`top10InCohort-${index}-Name`, `<strong style="padding-right: 5px;">${index}.</strong> ${student.val().Name}`);
-        writeToElement(`top10InCohort-${index}-Year`, student.val().YearGroup);
-        writeToElement(`top10InCohort-${index}-Points`, student.val()[getYear()]);
-
-        setElementAttribute(`top10InCohort-${index}-Name`, 'studentNumber', student.key);
-
-        index--;
-    });
-}
-
-
-/**
- * Gets 10 students in a specified year group with the most points of the current year
- */
-async function getYearTopTen() {
-    const yearGroup = document.getElementById('cohortSelection').value; // Get selected year group
-
-    const students = await firebase.database().ref('/Users/').orderByChild('YearGroup').equalTo(yearGroup).once('value');
-
-    hideElement(`top-ten-year`) // Year group header is not required
-
-    // Get a list of all students in order from most points to least
-    const tempTopTen = [];
-
-    students.forEach(student => {
-        if (!student.val()[getYear()]) return;
-
-        tempTopTen.push(student.val());
-    });
-
-    tempTopTen.sort(sortArrayByKey(getYear(), 'desc'));
-
-    // No students in the selected year group have points for this year
-    if (!tempTopTen.length) {
-        hideElement('last10PointsHeadings');
-        showElement('schoolTopTen-subHeading'); // Displays a message mentioning no students have received points yet
-        
-        return;
+        formattedList.length = 10;
+        formattedList.sort(sortArrayByKey(pointsMode, 'desc'));
     }
 
-    // Cut the array down to 10.
-    tempTopTen.length = 10;
-    let index = 1;
+    const placings = ['st', 'nd', 'th', 'th', 'th', 'th', 'th', 'th', 'th', 'th'];
 
-    showElement('last10PointsHeadings');
+    formattedList.forEach((student, index) => {
+        const { Name, YearGroup, House, StudentNumber } = student;
 
-    // Display the top ten students
-    tempTopTen.forEach(student => {
-        writeToElement(`top10InCohort-${index}-Name`, `<strong>${index}.</strong>  ${student.Name}`);
-        writeToElement(`top10InCohort-${index}-Points`, student[getYear()]);
-        
-        setElementAttribute(`top10InCohort-${index}-Name`, 'studentNumber', student.StudentNumber);
-
-        showElement(`top10InCohortUI-${index}`);
-
-        index++;
+        document.getElementById(`topTenListItem${index + 1}`).setAttribute('studentnumber', StudentNumber);
+        document.getElementById(`topTenListItem${index + 1}`).innerHTML = `
+            <div class="list-group-item d-flex align-items-center" onclick="loadStudentProfile('topTenListItem${index + 1}')">
+                <div class="col-auto place">${index + 1}<sup>${placings[index]}</sup></div>
+                <div class="me-auto">
+                    <p class="fw-bold mb-1 name">${Name}</p>
+                    <p class="fs-sm text-muted mb-0 subtext">Year ${YearGroup} · ${House}</p>
+                </div>
+                <div class="badge badge-lg badge-rounded-circle bg-success-soft ms-4 points">Points ${student[pointsMode]}</div>
+            </div>
+        `.trim();
     });
 }
 
@@ -142,15 +84,6 @@ async function loadItemLists() {
                     <div id="last10Points-${i}-Time" class="col-4 truncate"></div>
                 </div>
             </div>`;
-    
-            document.getElementById(`loadTopTen-${i}`).innerHTML = `
-            <div id="top10InCohortUI-${i}">
-                <div id="top10InCohort-${i}" class="topTen row"> 
-                    <div id="top10InCohort-${i}-Name" class="col-6 truncate"></div>
-                    <div id="top10InCohort-${i}-Points" class="col-3 truncate"></div>
-                    <div id="top10InCohort-${i}-Year" class="col-3 truncate"></div>
-                </div>
-            </div>`;
         }
     } else {
         for (i = 1; i <= 10; i++) {
@@ -160,16 +93,6 @@ async function loadItemLists() {
                     <div id="last10Points-${i}-RecordedBy" class="col-3 truncate studentNameHover" onClick="loadStudentProfile('last10Points-${i}-RecordedBy')"></div>
                     <div id="last10Points-${i}-Reason" class="col-5 truncate"></div>
                     <div id="last10Points-${i}-Time" class="col-4 truncate"></div>
-                </div>
-            </div>`;
-        
-
-            document.getElementById(`loadTopTen-${i}`).innerHTML = `
-            <div id="top10InCohortUI-${i}">
-                <div id="top10InCohort-${i}" class="topTen row"> 
-                    <div id="top10InCohort-${i}-Name" class="col-6 truncate studentNameHover" onClick="loadStudentProfile('top10InCohort-${i}-Name')"></div>
-                    <div id="top10InCohort-${i}-Points" class="col-3 truncate"></div>
-                    <div id="top10InCohort-${i}-Year" class="col-3 truncate"></div>
                 </div>
             </div>`;
         }
@@ -353,7 +276,7 @@ async function loadStudentList() {
             <h2 class="accordion-header" id="heading${i}">
                 <div class="accordion-button collapsed" style="cursor: pointer">
                     <div class="accordion-text" data-bs-toggle="collapse" data-bs-target="#collapse${i}" id="studentName${i}"></div>
-                    <button class="btn btn-primary btn-sm" onclick="loadStudentProfile(this.id)" id="studentProfile${i}">Profile</button>
+                    <button class="btn btn-primary-soft btn-xs" onclick="loadStudentProfile(this.id)" id="studentProfile${i}">Profile</button>
                 </div>
             </h2>
             <div id="collapse${i}" class="accordion-collapse collapse" data-bs-parent="#student-list">
@@ -374,7 +297,7 @@ async function loadStudentList() {
                             </div>
                             <div class="col-sm-4"></div>
                         </div>
-                        <button class="btn btn-primary mt-3" id="save${i}">Save</button>
+                        <button class="btn btn-sm btn-secondary-soft mt-3" id="save${i}">Save</button>
                     </form>
                 </div>
             </div>
@@ -495,21 +418,22 @@ function showToast(head, body) {
 /**
  * Populates the data for all graphs on the dashboard page
  */
+const YEARGROUP_TOTALS = {Year7: 0, Year8: 0, Year9: 0, Year10: 0, Year11: 0, Year12: 0};
+const HOUSE_TOTALS = {MOLLOY: 0, LAURENTIAN: 0, DONOVAN: 0, KILIAN: 0};
+
 async function populateDashboardGraphs() {
     await firebase.database().ref('/Users/').on('value', students => {
-        const totals = {Year7: 0, Year8: 0, Year9: 0, Year10: 0, Year11: 0, Year12: 0};
-        const housePoints = {MOLLOY: 0, LAURENTIAN: 0, DONOVAN: 0, KILIAN: 0}
 
         students.forEach(student => {
-            
             if (!student.val()[getYear()]) return;
-            totals[`Year${student.val().YearGroup}`] += Math.floor(parseInt(student.val()[getYear()]));
-            housePoints[student.val().House] += Math.floor(parseInt(student.val()[getYear()]));
+
+            YEARGROUP_TOTALS[`Year${student.val().YearGroup}`] += Math.floor(parseInt(student.val()[getYear()]));
+            HOUSE_TOTALS[student.val().House] += Math.floor(parseInt(student.val()[getYear()]));
         });
 
-        populateStageChallengeGraph(totals);
-        populateYearTotalsGraph(totals);
-        populateHouseTotalsGraph(housePoints);
+        populateStageChallengeGraph();
+        populateYearTotalsGraph();
+        populateHouseTotalsGraph();
     });
 }
 
@@ -519,15 +443,15 @@ async function populateDashboardGraphs() {
  * 
  * @param {Object} yearGroupTotals Calculated totals of each year groups points
  */
-function populateStageChallengeGraph(yearGroupTotals) {
+function populateStageChallengeGraph() {
     const stageGroups = {4: [7 ,8], 5: [9, 10], 6: [11, 12]};
     const stageDropdown = document.getElementById('stageSelection').value;
     const selectedStage = stageGroups[stageDropdown];
     
     stageChart.data.labels = [`Year ${selectedStage[0]}`, `Year ${selectedStage[1]}`];
 
-    stageChart.data.datasets[0].data[0] = yearGroupTotals[`Year${selectedStage[0]}`];
-    stageChart.data.datasets[0].data[1] = yearGroupTotals[`Year${selectedStage[1]}`];
+    stageChart.data.datasets[0].data[0] = YEARGROUP_TOTALS[`Year${selectedStage[0]}`];
+    stageChart.data.datasets[0].data[1] = YEARGROUP_TOTALS[`Year${selectedStage[1]}`];
 
     // Change the colours of the bar depending on which year group has the most points
     // The year group with the most points will have a maroon bar
@@ -553,9 +477,9 @@ function populateStageChallengeGraph(yearGroupTotals) {
  * 
  * @param {Object} yearGroupTotals Calculated totals of each year groups points      
  */
-function populateYearTotalsGraph(yearGroupTotals) {
+function populateYearTotalsGraph() {
     for (i = 0; i <= 5; i++) {
-        yearChart.data.datasets[0].data[i] = yearGroupTotals[`Year${i + 7}`];
+        yearChart.data.datasets[0].data[i] = YEARGROUP_TOTALS[`Year${i + 7}`];
     }
 
     yearChart.update();
@@ -568,11 +492,11 @@ function populateYearTotalsGraph(yearGroupTotals) {
  * 
  * @param {Object} houseTotals Calculated totals of each sporting houses points
  */
-function populateHouseTotalsGraph(houseTotals) {
-    houseChart.data.datasets[0].data[0] = houseTotals['MOLLOY'];
-    houseChart.data.datasets[0].data[1] = houseTotals['LAURENTIAN'];
-    houseChart.data.datasets[0].data[2] = houseTotals['DONOVAN'];
-    houseChart.data.datasets[0].data[3] = houseTotals['KILIAN'];
+function populateHouseTotalsGraph() {
+    houseChart.data.datasets[0].data[0] = HOUSE_TOTALS['MOLLOY'];
+    houseChart.data.datasets[0].data[1] = HOUSE_TOTALS['LAURENTIAN'];
+    houseChart.data.datasets[0].data[2] = HOUSE_TOTALS['DONOVAN'];
+    houseChart.data.datasets[0].data[3] = HOUSE_TOTALS['KILIAN'];
 
     houseChart.update();
 
