@@ -268,6 +268,8 @@ function loadDropdownItems() {
  * When a search is made, these are populated with student info
  */
 async function loadStudentList() {
+    // Clear input
+    document.querySelector('#inputField').value = '';
 
     // Reset existing values
     document.querySelector('#studentsAccordionList').innerHTML = `

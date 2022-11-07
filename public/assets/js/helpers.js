@@ -214,7 +214,7 @@ function displayUserPoints() {
  * Displays the users authentication type in the navbar
  */
 async function displayUserType() {
-    const label = document.getElementsByClassName('nav-usertype')[0];
+    const label = document.querySelector('.nav-usertype');
 
     if (await isSystemAdministrator()) return label.innerText = 'System Administrator';
     if (await isAdministrator()) return label.innerText = 'Administrator';

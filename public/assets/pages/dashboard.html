@@ -28,11 +28,11 @@
     
     <body onload="verifyAuthentication()">
 
-        <!-- Page loader -->
+        <!-- LOADER -->
         <div class="page-loader">
             <div class="spinner-border"></div>
         </div>
-        <!-- Page loader -->
+        <!-- LOADER -->
 
         <!-- PAGE -->
         <div id="page-content" class="hidden">
@@ -126,13 +126,25 @@
                         <div class="card card-bleed shadow-lg mb-5 hidden" id="search-interface">
                             <div class="card-header">
                                 <h4 class="mb-2">Search</h4>
-                                <small class="text-gray-700">Enter a student's First name, Last name or Student ID. You can also use terms such as "jo sm" or "sm jo" which result in "John Smith".</small>
+                                <small class="text-gray-700">Enter a student's First name, Last name or Student ID.</small>
                             </div>
                             <div class="card-body">
-                                <div class="form-group mb-0">
-                                    <input type="text" class="form-control student-search-input" id="inputField" maxlength="30" oninput="searchForStudents()" placeholder="Search">
+                                <div class="form-group mb-0 row">
+                                    <div class="col">
+                                        <input type="text" class="form-control student-search-input" id="inputField" maxlength="30" oninput="searchForStudents()" placeholder="Search">
+                                    </div>
+                                    <div class="col-auto" style="padding-left:0;">
+                                        <select id="search-filter" class="form-select btn-primary" style="width:135px;" onchange="searchFilter()">
+                                            <option value="current">Current</option>
+                                            <option value="archived">Archived</option>
+                                            <option value="all">All Users</option>
+                                        </select>
+                                    </div>
                                 </div>
-                                <div class="accordion" id="studentsAccordionList"></div>
+                                <div class="d-flex">
+                                    <div class="accordion" style="flex:1;" id="studentsAccordionList"></div>
+                                    <div style="width:155px;"></div>
+                                </div>
                             </div>
                         </div>
                         <!-- STUDENT SEARCH -->
@@ -145,7 +157,7 @@
                                         <h4 class="mb-0">Recent Activity</h4>
                                     </div>
                                     <div class="col-auto" style="padding:0;">
-                                        <!-- <a class="btn btn-xs btn-secondary-soft" href="/profile">View Profile</a> -->
+                                        <a class="btn btn-xs btn-secondary-soft" href="/profile">View Profile</a>
                                     </div>
                                 </div>
                             </div>

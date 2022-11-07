@@ -90,6 +90,31 @@ async function getStudents(key, order, year) {
 }
 
 
+/**
+ * 
+ * @returns List of archived students
+ */
+async function getArchivedStudents() {
+    const students = [];
+    const archivedStudents = await firebase.database().ref('/Archive/').once('value');
+
+    archivedStudents.forEach(student => {
+        if (!student.val().Name) return;
+
+        const name = student.val().Name.toLowerCase();
+
+        students.push({
+            FirstName: name.split(' ')[0],
+            LastName: name.substring(name.indexOf(' ')).replace(/\s/g, ''),
+            Archived: true,
+            ...student.val()
+        });
+    })
+
+    return students.sort(sortArrayByKey('LastName'));
+}
+
+
 function writeToElement(elementID, text) {
     document.getElementById(elementID).innerHTML = text;
 }

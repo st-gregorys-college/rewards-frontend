@@ -22,7 +22,7 @@ firebase.auth().onAuthStateChanged(async user => {
         
         // User already has claims set
         if (await (await getUserAuth()).length) {
-            return redirect('/'); 
+            return redirect('/');
         } 
         
         redirect('/');
@@ -37,12 +37,12 @@ async function verifyAuthentication() {
     firebase.auth().onAuthStateChanged(async user => {
         const path = pagePath();
 
-        // If username has a hashtag, this indicates a very old login session.
-        // It should be fixed if a reauth is completed.
-        if (user.displayName.includes('#')) return await signOut();
-
         // Refresh user auth claims, more for when a never before authenticated user logs in
-        if (!await (await getUserAuth()).length) await firebase.auth().currentUser.getIdToken(true);
+        if (user) { // Not sure if this fixes anything but errors show when logging out without it.
+            if (!await (await getUserAuth()).length) {
+                await firebase.auth().currentUser.getIdToken(true);
+            }
+        }
 
         // User is not authenticated
         if (!user) return;

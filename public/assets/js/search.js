@@ -9,13 +9,50 @@
 //!  ------------------------------------------------------------------------------------------
 
 
-let studentList = null;
+let studentSearchList = [];
+
+let archivedStudentsList = null;
+let currentStudentsList = null;
 
 
 // Gets a list of students when the page loads
 window.addEventListener('load', async () => {
-    if (!studentList) return studentList = await getStudents();
+    if (!currentStudentsList) currentStudentsList = await getStudents();
+
+    // Load in current students into studentSearchList because first 
+    // option in the dropdown is current.
+    studentSearchList = currentStudentsList;
 });
+
+
+/**
+ * 
+ */
+async function searchFilter() {
+    const searchFilter = document.querySelector('#search-filter').value;
+
+    if (searchFilter === 'current') {
+        studentSearchList = currentStudentsList;
+    } else if (searchFilter === 'archived') {
+        await loadStudentList(); // Reset student list query
+
+        // If archived students haven't been requested before, download them.
+        if (!archivedStudentsList) {
+            archivedStudentsList = await getArchivedStudents();
+        }
+
+        studentSearchList = archivedStudentsList;
+    } else if (searchFilter === 'all') {
+        await loadStudentList(); // Reset student list query
+
+        // If archived students haven't been requested before, download them.
+        if (!archivedStudentsList) {
+            archivedStudentsList = await getArchivedStudents();
+        }
+
+        studentSearchList = [...currentStudentsList, ...archivedStudentsList];
+    }
+}
 
 
 /**
@@ -41,7 +78,7 @@ function searchForStudents() {
     if (!isNaN(input.value)) {
         let index = 1;
 
-        studentList.forEach(student => {
+        studentSearchList.forEach(student => {
             if (!student.StudentNumber.startsWith(input.value.toString())) return;
             if (index === 6) return; // 5 students already shown
 
@@ -49,21 +86,21 @@ function searchForStudents() {
             setElementAttribute(`studentName${index}`, 'yeargroup', student.YearGroup);
             setElementAttribute(`studentName${index}`, 'studentid', student.StudentNumber);
             setElementAttribute(`studentProfile${index}`, 'studentNumber', student.StudentNumber);
+            
+            const profilePicturePath = (student.Archived ? '/assets/img/user.png' : student.ProfileURL || '/assets/img/user.png');
 
             document.querySelector(`#studentAccordionItem${index}`).querySelector('.name').innerText = `${student.Name} (${student.StudentNumber})`;
-            document.querySelector(`#studentAccordionItem${index}`).querySelector('.subtext').innerText = `Year ${student.YearGroup} · ${student.House}`;
-            document.querySelector(`#studentAccordionItem${index}`).querySelector('.search-avatar').style = `background-image:url(${student.ProfileURL || '/assets/img/user.png'});`;
+            document.querySelector(`#studentAccordionItem${index}`).querySelector('.subtext').innerText = `Year ${student.YearGroup}${student.Archived ? '' : ' · ' + student.House}`;
+            document.querySelector(`#studentAccordionItem${index}`).querySelector('.search-avatar').style = `background-image:url(${profilePicturePath});`;
 
             showElement(`studentAccordionItem${index}`);
-
-            highlightText(input.value, `studentName${index}`);
 
             index++;
         });
     } else {
         let index = 1;
 
-        studentList.forEach(student => {
+        studentSearchList.forEach(student => {
             const lowerInput = input.value.toLowerCase();
 
             const half1 = lowerInput.substring(0, lowerInput.indexOf(' '));
@@ -74,41 +111,22 @@ function searchForStudents() {
             if (student.FirstName.startsWith(half1) && student.LastName.startsWith(half2) ||
                 student.FirstName.startsWith(half2) && student.LastName.startsWith(half1))
                 {
-                    const first = firstCase(lowerInput.split(' ')[0]);
-                    const last = lowerInput.substring(lowerInput.indexOf(' ') + 1).toUpperCase();
-
                     setElementAttribute(`studentName${index}`, 'name', student.Name);
                     setElementAttribute(`studentName${index}`, 'yeargroup', student.YearGroup);
                     setElementAttribute(`studentName${index}`, 'studentid', student.StudentNumber);
                     setElementAttribute(`studentProfile${index}`, 'studentNumber', student.StudentNumber);
 
+                    // Profile pic
+                    const profilePicturePath = (student.Archived ? '/assets/img/user.png' : student.ProfileURL || '/assets/img/user.png');
+
                     document.querySelector(`#studentAccordionItem${index}`).querySelector('.name').innerText = `${student.Name} (${student.StudentNumber})`;
-                    document.querySelector(`#studentAccordionItem${index}`).querySelector('.subtext').innerText = `Year ${student.YearGroup} · ${student.House}`;
-                    document.querySelector(`#studentAccordionItem${index}`).querySelector('.search-avatar').style = `background-image:url(${student.ProfileURL || '/assets/img/user.png'});`;
+                    document.querySelector(`#studentAccordionItem${index}`).querySelector('.subtext').innerText = `Year ${student.YearGroup}${student.Archived ? '' : ' · ' + student.House}`;
+                    document.querySelector(`#studentAccordionItem${index}`).querySelector('.search-avatar').style = `background-image:url(${profilePicturePath});`;
                     
                     showElement(`studentAccordionItem${index}`);
-
-                    highlightText(last, `studentName${index}`);
-                    highlightText(first, `studentName${index}`);
 
                     index++;
                 }
         });
-    }
-}
-
-
-/**
- * Highlight text within an element
- * 
- * @param {String} text Text to highlight
- * @param {String} id Element Id
- */
-function highlightText(text, id) {
-    const name = document.getElementById(id);
-    const textIndex = name.innerHTML.indexOf(text);
-
-    if (textIndex >= 0) { 
-        name.innerHTML = `${name.innerHTML.substring(0, textIndex)}<span class='highlight'>${name.innerHTML.substring(textIndex, textIndex + text.length)}</span>${name.innerHTML.substring(textIndex + text.length)}`;
     }
 }
