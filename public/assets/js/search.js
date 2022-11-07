@@ -28,7 +28,7 @@ function searchForStudents() {
 
     // Clear all inputs and hide all dropdowns before searching again
     for (i = 1; i <= 5; i++) {
-        hideElement(`studentItem${i}`);
+        hideElement(`studentAccordionItem${i}`);
         document.getElementById(`form${i}`).querySelectorAll('.col-sm-4')[1].innerHTML = '';
         document.getElementById(`form${i}`).classList.remove('was-validated');
         document.getElementById(`reasonSelect${i}`).value = "";
@@ -45,12 +45,16 @@ function searchForStudents() {
             if (!student.StudentNumber.startsWith(input.value.toString())) return;
             if (index === 6) return; // 5 students already shown
 
-            writeToElement(`studentName${index}`, `${student.Name} (${student.StudentNumber}/${student.YearGroup})`);
             setElementAttribute(`studentName${index}`, 'name', student.Name);
             setElementAttribute(`studentName${index}`, 'yeargroup', student.YearGroup);
             setElementAttribute(`studentName${index}`, 'studentid', student.StudentNumber);
             setElementAttribute(`studentProfile${index}`, 'studentNumber', student.StudentNumber);
-            showElement(`studentItem${index}`);
+
+            document.querySelector(`#studentAccordionItem${index}`).querySelector('.name').innerText = `${student.Name} (${student.StudentNumber})`;
+            document.querySelector(`#studentAccordionItem${index}`).querySelector('.subtext').innerText = `Year ${student.YearGroup} · ${student.House}`;
+            document.querySelector(`#studentAccordionItem${index}`).querySelector('.search-avatar').style = `background-image:url(${student.ProfileURL || '/assets/img/user.png'});`;
+
+            showElement(`studentAccordionItem${index}`);
 
             highlightText(input.value, `studentName${index}`);
 
@@ -73,12 +77,16 @@ function searchForStudents() {
                     const first = firstCase(lowerInput.split(' ')[0]);
                     const last = lowerInput.substring(lowerInput.indexOf(' ') + 1).toUpperCase();
 
-                    writeToElement(`studentName${index}`, `${student.Name} (${student.StudentNumber}/${student.YearGroup})`);
                     setElementAttribute(`studentName${index}`, 'name', student.Name);
                     setElementAttribute(`studentName${index}`, 'yeargroup', student.YearGroup);
                     setElementAttribute(`studentName${index}`, 'studentid', student.StudentNumber);
                     setElementAttribute(`studentProfile${index}`, 'studentNumber', student.StudentNumber);
-                    showElement(`studentItem${index}`);
+
+                    document.querySelector(`#studentAccordionItem${index}`).querySelector('.name').innerText = `${student.Name} (${student.StudentNumber})`;
+                    document.querySelector(`#studentAccordionItem${index}`).querySelector('.subtext').innerText = `Year ${student.YearGroup} · ${student.House}`;
+                    document.querySelector(`#studentAccordionItem${index}`).querySelector('.search-avatar').style = `background-image:url(${student.ProfileURL || '/assets/img/user.png'});`;
+                    
+                    showElement(`studentAccordionItem${index}`);
 
                     highlightText(last, `studentName${index}`);
                     highlightText(first, `studentName${index}`);

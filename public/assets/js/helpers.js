@@ -202,7 +202,9 @@ function displayUserPoints() {
     const points = document.getElementsByClassName('nav-points')[0];
 
     firebase.database().ref(`/Users/${getUser()}/Points`).on('value', rawPoints => {
-        points.innerText = `Points: ${Math.floor(rawPoints.val())}`;
+        const value = Math.floor(rawPoints.val());
+        
+        points.innerText = value + ` ${value == 1 ? 'Point' : 'Points'}`;
         points.classList.remove('hidden');
     });
 }

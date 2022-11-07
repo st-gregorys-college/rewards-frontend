@@ -65,6 +65,9 @@
                             </li>
                         </ul>
                         <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <div class="badge badge-lg badge-rounded-circle bg-success-soft ms-4 hidden nav-points"></div>
+                            </li>
                             <li class="nav-item dropdown">
                                 <div class="dropdown-toggle avatar avatar-lg">
                                     <img src="" alt="Avatar" class="avatar-img nav-avatar">
@@ -78,7 +81,7 @@
                                     <li class="nav-item">
                                         <a href="/profile/general" class="nav-link">Profile</a>
                                     </li>
-                                    <li class="nav-item">
+                                    <li class="nav-item hidden">
                                         <a href="/account/general" class="nav-link">Account</a>
                                     </li>
                                     <li class="nav-item hidden" id="admin-link">
@@ -127,12 +130,43 @@
                             </div>
                             <div class="card-body">
                                 <div class="form-group mb-0">
-                                    <input type="text" class="form-control student-search-input" id="inputField" maxlength="30" oninput="searchForStudents()" onfocus="loadStudentList()" placeholder="Search">
+                                    <input type="text" class="form-control student-search-input" id="inputField" maxlength="30" oninput="searchForStudents()" placeholder="Search">
                                 </div>
-                                <div class="accordion" id="student-list"></div>
+                                <div class="accordion" id="studentsAccordionList"></div>
                             </div>
                         </div>
                         <!-- STUDENT SEARCH -->
+
+                        <!-- RECENT ACTIVITY -->
+                        <div class="card card-bleed shadow-lg mb-5">
+                            <div class="card-header">
+                                <div class="row align-items-center" style="height:35px;">
+                                    <div class="col">
+                                        <h4 class="mb-0">Recent Activity</h4>
+                                    </div>
+                                    <div class="col-auto" style="padding:0;">
+                                        <!-- <a class="btn btn-xs btn-secondary-soft" href="/profile">View Profile</a> -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="list-group">
+                                    <div class="row">
+                                        <div class="col-12 col-md-6">
+                                            <div id="recentActivityItem1"></div>
+                                            <div id="recentActivityItem2"></div>
+                                            <div id="recentActivityItem3"></div>
+                                            <div id="recentActivityItem4"></div>
+                                            <div id="recentActivityItem5"></div>
+                                        </div>
+                                        <div class="col-12 col-md-6">
+                                            <canvas id="profileChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- RECENT ACTIVITY -->
 
                         <!-- TOP TEN -->
                         <div class="card card-bleed shadow-lg mb-5">
@@ -161,7 +195,7 @@
                                 </div>
                             </div>
                             <div class="card-body">
-                                <div class="list-group toptenlist" style="padding:1.3rem;">
+                                <div class="list-group toptenlist">
                                     <div class="row">
                                         <div class="col-12 col-md-6">
                                             <div id="topTenListItem1"></div>

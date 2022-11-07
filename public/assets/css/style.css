@@ -28,7 +28,7 @@ DASHBOARD
      height: 336px !important;
  }
  
- .toptenlist
+ .list-group
  .list-group-item {
      border: none;
      cursor: pointer;
@@ -53,7 +53,7 @@ DASHBOARD
      border-right: 1px solid #e8e9eb;
  }
  
- .toptenlist
+ .list-group
  .list-group-item:hover {
      background-color: #f8f8f8;
  }
@@ -161,6 +161,11 @@ footer a:hover {
     text-decoration: underline;
 }
 
+/* DROPDOWN */
+.dropdown-menu {
+    cursor: default;
+}
+
 /* ACCORDION */
 .accordion-button {
     padding: 10px;
@@ -170,6 +175,34 @@ footer a:hover {
     display: none !important;
 }
 
+.accordion-body {
+    padding: 10px;
+}
+
 .accordion-text {
     flex: 1;
+}
+
+.search-avatar {
+    width: 50px;
+    height: 50px;
+    margin-right: 12px;
+    border-radius: 50px;
+    background-size: 90%;
+    background-position-x: center;
+    background-color: #e8e9eb;
+}
+
+/* RECENT ACTIVITY */
+.recent-activity-icon {
+    color: gold;
+    font-size: 32px;
+    margin-right: 12px;
+}
+
+/* NAVBAR */
+.nav-points {
+    margin-top: 8px;
+    margin-right: 12px;
+    font-weight: bold !important;
 }

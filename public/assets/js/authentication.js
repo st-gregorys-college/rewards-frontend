@@ -63,7 +63,6 @@ async function verifyAuthentication() {
         if (path === '') {
 
             // Run for all users
-            await loadItemLists();
             await getRecentStudentLogs();
             await populateDashboardGraphs();
             await createAuditLog('Accessed dashboard page', 'success');

@@ -75,6 +75,8 @@ async function getStudents(key, order, year) {
     let students = [];
 
     tempStudents.forEach(student => {
+        if (!student.val().Name) return;
+        
         const name = student.val().Name.toLowerCase();
 
         students.push({

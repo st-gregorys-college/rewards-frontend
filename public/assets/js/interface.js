@@ -39,7 +39,7 @@ async function displayTopTen() {
 
     const placings = ['st', 'nd', 'th', 'th', 'th', 'th', 'th', 'th', 'th', 'th'];
 
-    formattedList.forEach((student, index) => {
+    formattedList.forEach(async (student, index) => {
         const { Name, YearGroup, House, StudentNumber } = student;
 
         document.getElementById(`topTenListItem${index + 1}`).setAttribute('studentnumber', StudentNumber);
@@ -137,6 +137,8 @@ async function updateStageChallengeDropdown() {
  * @param {String} id Id of the element to attach the student number attribute
  */
 async function loadStudentProfile(id) {
+    if (await isStudent()) return; // Don't show profiles to students.
+
     const studentNumber = document.getElementById(id).getAttribute('studentnumber');
 
     // Determine if the log item is a green stamp class or student
@@ -266,24 +268,38 @@ function loadDropdownItems() {
  * When a search is made, these are populated with student info
  */
 async function loadStudentList() {
-    const studentList = document.getElementById('student-list');
 
-    studentList.innerHTML = '';
+    // Reset existing values
+    document.querySelector('#studentsAccordionList').innerHTML = `
+        <div class="accordion-item hidden" id="studentAccordionItem1"></div>
+        <div class="accordion-item hidden" id="studentAccordionItem2"></div>
+        <div class="accordion-item hidden" id="studentAccordionItem3"></div>
+        <div class="accordion-item hidden" id="studentAccordionItem4"></div>
+        <div class="accordion-item hidden" id="studentAccordionItem5"></div>
+    `.trim();
 
-    for (i = 1; i <= 5; i++) {
-        studentList.innerHTML += `
-        <div class="accordion-item hidden" id="studentItem${i}">
-            <h2 class="accordion-header" id="heading${i}">
+    // Set accordion student item HTML
+    for (let i = 1; i <= 5; i++) {
+        document.querySelector(`#studentAccordionItem${i}`).innerHTML = `
+            <div class="accordion-header" id="heading${i}">
                 <div class="accordion-button collapsed" style="cursor: pointer">
-                    <div class="accordion-text" data-bs-toggle="collapse" data-bs-target="#collapse${i}" id="studentName${i}"></div>
+                    <div class="accordion-text me-auto" data-bs-toggle="collapse" data-bs-target="#collapse${i}" id="studentName${i}">
+                        <div class="list-group-item d-flex align-items-center" style="padding:4px;border:none;">
+                            <div class="search-avatar" alt="Avatar"></div>
+                            <div>
+                                <p class="fw-bold mb-0 name"></p>
+                                <p class="fs-sm text-muted mb-0 subtext"></p>
+                            </div>
+                        </div>
+                    </div>
                     <button class="btn btn-primary-soft btn-xs" onclick="loadStudentProfile(this.id)" id="studentProfile${i}">Profile</button>
                 </div>
-            </h2>
-            <div id="collapse${i}" class="accordion-collapse collapse" data-bs-parent="#student-list">
+            </div>
+            <div id="collapse${i}" class="accordion-collapse collapse" data-bs-parent="#studentsAccordionList">
                 <div class="accordion-body">
-                    <form class="needs-validation" id="form${i}" novalidate>
+                    <form class="needs-validation mb-0" id="form${i}" novalidate>
                         <div class="row student-selection" style="margin: 0">
-                            <div class="col-sm-4">
+                            <div class="col-sm-4" style="padding:0;">
                                 <label for="reasonSelect${i}" class="form-label">Select Reason</label>
                                 <select type="button" id="reasonSelect${i}" class="form-select" onchange="showOtherReasonInput(this.id)" required>
                                     <option value="" hidden selected>Select...</option>
@@ -295,13 +311,13 @@ async function loadStudentList() {
                                 <input type="number" id="pointsField${i}" class="form-control" max="15" min="1" value="1" required>
                                 <div class="invalid-feedback">Please select a value between 1 and 15</div>
                             </div>
-                            <div class="col-sm-4"></div>
+                            <div class="col-sm-4" style="padding:0;"></div>
                         </div>
                         <button class="btn btn-sm btn-secondary-soft mt-3" id="save${i}">Save</button>
                     </form>
                 </div>
             </div>
-        </div>`;
+        `.trim();
 
         // Show points selection dropdown
         if (await isSystemAdministrator() || await isStudentServices()) {
@@ -514,6 +530,52 @@ function populateHouseTotalsGraph() {
  * other hand can just refresh the page to get these updates.
  */
 async function getRecentStudentLogs() {
+    if (!await isStudent()) {
+        firebase.database().ref(`/Logs/Staff/${getUser()}/`).limitToLast(5).on('value', async logs => {
+            if (!logs.val()) return; // No logs
+            
+            let index = 5;
+
+            for (const id in logs.val()) {
+                const { Reason, Time, Student } = logs.val()[id];
+
+                let points = logs.val()[id].Points || 0;
+
+                // Determine green stamps
+                if (Reason == 'Green Stamps') {
+                    const gs_logs = await firebase.database().ref(`/Logs/GreenStamps/${getUser()}/`).orderByChild('Time').equalTo(Time).once('value');
+
+                    for (const id in gs_logs.val()) {
+                        const gs_log = gs_logs.val()[id];
+
+                        points += gs_log.Points;
+                    }
+                }
+
+                document.querySelector(`#recentActivityItem${index}`).innerHTML = `
+                    <div class="list-group-item d-flex align-items-center" style="padding:10px;">
+                        <div className="col-auto">
+                            ${
+                                Student.includes('Homeroom')
+                                ? '<i class="fe fe-award recent-activity-icon" style="color:limegreen;"></i>'
+                                : '<i class="fe fe-star recent-activity-icon"></i>'
+                            }
+                        </div>
+                        <div class="me-auto">
+                            <p class="fw-bold mb-1 name">${Student}</p>
+                            <p class="fs-sm text-muted mb-0 subtext">${Reason.split(' x')[0]} · ${new Date(Time).toUTCString().split(' ').slice(0, 4).join(' ')}</p>
+                        </div>
+                        ${points ? `<div class="badge badge-lg badge-rounded-circle bg-success-soft ms-4 points">${points} point${points == 1 ? '' : 's'}</div>` : ''}
+                    </div>
+                `.trim();
+
+                index--;
+            }
+        });
+    }
+}
+
+async function _getRecentStudentLogs() {
     if (await isStudent()) {
         const totals = await getStudentTotaledPoints(getUser());
 
