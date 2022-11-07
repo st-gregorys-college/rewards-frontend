@@ -64,9 +64,9 @@ async function savePoints(id) {
  */
 async function updatePoints(points, studentID, typeOfPoint) {
     const currentYear = new Date().getFullYear().toString();
-    let currentYearGreenstamps = currentYear + 'GreenStamps';
-    let currentYearRewards = currentYear + 'Rewards';
-    let currentYearPositiveMerits = currentYear + 'PositiveMerits';
+    let currentYearGreenstamps = 'GreenStamps' + currentYear;
+    let currentYearRewards = 'Rewards' + currentYear;
+    let currentYearPositiveMerits = 'PositiveMerits' + currentYear;
 
     if (typeOfPoint == 'greenStamp') {
         await firebase.database().ref(`/Users/${studentID}/`).update({
