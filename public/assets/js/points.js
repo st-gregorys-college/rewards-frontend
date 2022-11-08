@@ -45,7 +45,7 @@ async function savePoints(id) {
     };
 
     await writeLog(logData, false);
-    await updatePoints(points, studentID);
+    await updatePoints(points, studentID, 'reward');
 
     showToast('Points Successfully Added', `<b>${points}</b> ${pointsWording} been added to <b>${name} (${studentID})</b> in <b>Year ${yearGroup}</b> for <b>${reasonWording}</b>.`);
 
@@ -60,13 +60,42 @@ async function savePoints(id) {
  * 
  * @param {Number} points Number of point to award the student
  * @param {String} studentID Student number of the student being awarded points
+ * @param {String} typeOfPoint Type of point. Data can be positiveMerit, greenStamp, or reward.
  */
-async function updatePoints(points, studentID) {
-    await firebase.database().ref(`/Users/${studentID}/`).update({
-        Points: firebase.database.ServerValue.increment(points),
-        TotalPoints: firebase.database.ServerValue.increment(points),
-        [getYear()]: firebase.database.ServerValue.increment(points)
-    });
+async function updatePoints(points, studentID, typeOfPoint) {
+    const currentYear = new Date().getFullYear().toString();
+    let currentYearGreenstamps = 'GreenStamps' + currentYear;
+    let currentYearRewards = 'Rewards' + currentYear;
+    let currentYearPositiveMerits = 'PositiveMerits' + currentYear;
+
+    if (typeOfPoint == 'greenStamp') {
+        await firebase.database().ref(`/Users/${studentID}/`).update({
+            [currentYearGreenstamps]: firebase.database.ServerValue.increment(points),
+            TotalGreenStamps: firebase.database.ServerValue.increment(points),
+            Points: firebase.database.ServerValue.increment(points),
+            TotalPoints: firebase.database.ServerValue.increment(points),
+            [currentYear]: firebase.database.ServerValue.increment(points),
+            lastGreenStamp: new Date().toString().substring(0,24)
+        });
+    }
+    if (typeOfPoint == 'reward') {
+        await firebase.database().ref(`/Users/${studentID}/`).update({
+            [currentYearRewards]: firebase.database.ServerValue.increment(points),
+            TotalRewards: firebase.database.ServerValue.increment(points),
+            Points: firebase.database.ServerValue.increment(points),
+            TotalPoints: firebase.database.ServerValue.increment(points),
+            [currentYear]: firebase.database.ServerValue.increment(points)
+        });
+    }
+    if (typeOfPoint == 'positiveMerit') {
+        await firebase.database().ref(`/Users/${studentID}/`).update({
+            [currentYearPositiveMerits]: firebase.database.ServerValue.increment(points),
+            TotalPositiveMerits: firebase.database.ServerValue.increment(points),
+            Points: firebase.database.ServerValue.increment(points),
+            TotalPoints: firebase.database.ServerValue.increment(points),
+            [currentYear]: firebase.database.ServerValue.increment(points)
+        });
+    }
 }
 
 

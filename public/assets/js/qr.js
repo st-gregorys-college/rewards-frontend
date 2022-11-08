@@ -41,7 +41,7 @@ async function checkQR() {
 
     setLocalStorageItem('toast-qr', `<b>${points}</b> ${wording} been added to <b>${user.Name} (${studentID})</b> in <b>Year ${user.YearGroup}</b>.`);
 
-    await updatePoints(points, studentID);
+    await updatePoints(points, studentID, 'reward');
     await writeLog(log, false);
     redirect('/');
 }
