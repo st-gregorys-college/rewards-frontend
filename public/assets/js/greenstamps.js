@@ -62,10 +62,14 @@ async function getHomeroomStudents(HomeroomID) {
     for (student in students) {
         const { StudentNumber, TotalPoints, Name, LastGreenStamp } = students[student];
 
+        const LastGreenStampAsDate = new Date(LastGreenStamp)
+
         // Get greenstamps for the current year
         const numberOfGreenstamps = await (
             await firebase.database().ref(`/Users/${StudentNumber}/${currentYearGreenstamps}`).once('value')
         ).val();
+
+        if (LastGreenStampAsDate > LAST_UPDATED) LAST_UPDATED = LastGreenStampAsDate;
 
         homeroomStudents.push({
             FirstName: Name.split(' ')[0],
@@ -73,7 +77,7 @@ async function getHomeroomStudents(HomeroomID) {
             StudentNumber: StudentNumber,
             TotalPoints: TotalPoints || 0,
             YearPoints: students[student][currentYear] || 0,
-            LastGreenStamp: LastGreenStamp,
+            LastGreenStamp: LastGreenStampAsDate.toString().substring(0,24),
             NumberOfGreenStamps: numberOfGreenstamps
         });
 
