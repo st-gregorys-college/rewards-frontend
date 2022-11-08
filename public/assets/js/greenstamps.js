@@ -65,6 +65,7 @@ async function getHomeroomStudents(HomeroomID) {
         const LastGreenStampAsDate = new Date(LastGreenStamp)
 
         // Get greenstamps for the current year
+        // It would be good if we could get this from the student profile above but the name (GreenStamps2022) has the year in it so it needs a variable.
         const numberOfGreenstamps = await (
             await firebase.database().ref(`/Users/${StudentNumber}/${currentYearGreenstamps}`).once('value')
         ).val();
