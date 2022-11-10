@@ -42,9 +42,8 @@ async function displayTopTen() {
     formattedList.forEach(async (student, index) => {
         const { Name, YearGroup, House, StudentNumber } = student;
 
-        document.getElementById(`topTenListItem${index + 1}`).setAttribute('studentnumber', StudentNumber);
         document.getElementById(`topTenListItem${index + 1}`).innerHTML = `
-            <div class="list-group-item d-flex align-items-center" onclick="loadStudentProfile('topTenListItem${index + 1}')">
+            <div class="list-group-item d-flex align-items-center" onclick="loadProfile('${StudentNumber}', this)">
                 <div class="col-auto place">${index + 1}<sup>${placings[index]}</sup></div>
                 <div class="me-auto">
                     <p class="fw-bold mb-1 name">${Name}</p>
@@ -71,134 +70,97 @@ function loadRedeemRewardButtons() {
 
 
 /**
- * Loads the elements responsible for displaying recent points and top ten students
- */
-async function loadItemLists() {
-    if (await isStudent()) {
-        for (i = 1; i <= 10; i++) {
-            document.getElementById(`loadRecentPoints-${i}`).innerHTML = `
-            <div id="last10PointsUI-${i}">
-                <div id="last10Points-${i}" class="topTen row">
-                    <div id="last10Points-${i}-RecordedBy" class="col-3 truncate"></div>
-                    <div id="last10Points-${i}-Reason" class="col-5 truncate"></div>
-                    <div id="last10Points-${i}-Time" class="col-4 truncate"></div>
-                </div>
-            </div>`;
-        }
-    } else {
-        for (i = 1; i <= 10; i++) {
-            document.getElementById(`loadRecentPoints-${i}`).innerHTML = `
-            <div id="last10PointsUI-${i}">
-                <div id="last10Points-${i}" class="topTen row">
-                    <div id="last10Points-${i}-RecordedBy" class="col-3 truncate studentNameHover" onClick="loadStudentProfile('last10Points-${i}-RecordedBy')"></div>
-                    <div id="last10Points-${i}-Reason" class="col-5 truncate"></div>
-                    <div id="last10Points-${i}-Time" class="col-4 truncate"></div>
-                </div>
-            </div>`;
-        }
-    }
-}
-
-
-/**
- * Show the recent points button if the student has points
- */
-async function displayRecentPointsTotalButton() {
-    const totalPoints = await (
-        await firebase.database().ref(`/Users/${getUser()}/TotalPoints/`).once('value')
-    ).val();
-
-    if (totalPoints) document.getElementById('recent-points-button').style = "display: block !important;";
-}
-
-
-/**
- * Automatically change the dropdown responsible for the stage challenge
- * graph to reflect the stage (year group groups) of the student
- */
-async function updateStageChallengeDropdown() {
-    const yearGroup = await (
-        await firebase.database().ref(`/Users/${getUser()}/YearGroup`).once('value')
-    ).val();
-
-    const stageDropdown = document.getElementById('stageSelection');
-
-    if (yearGroup == 11 || yearGroup == 12) return stageDropdown.value = "6";
-    if (yearGroup == 9 || yearGroup == 10) return stageDropdown.value = "5";
-    if (yearGroup == 7 || yearGroup == 8) return stageDropdown.value = "4";
-}
-
-
-/**
  * Determines what type of log item was clicked, either a green stamp or student.
  * Loads a profile of the student with their total points, this years points, profile
  * picture and a full history of all their logs
  * 
- * @param {String} id Id of the element to attach the student number attribute
+ * @param {String} user_id 
+ * @param {String} target 
  */
-async function loadStudentProfile(id) {
+async function loadProfile(user_id, target) {
     if (await isStudent()) return; // Don't show profiles to students.
 
-    const studentNumber = document.getElementById(id).getAttribute('studentnumber');
-
     // Determine if student is archived or not
-    const isArchived = document.getElementById(id).getAttribute('archived');
+    const isArchived = target.getAttribute('archived');
 
-    // Determine if the log item is a green stamp class or student
-    if (studentNumber === 'N/A') return await displayGreenStampStudents(id);
-
+    // Get student's data
     const student = await (
-        await firebase.database().ref(`/${isArchived ? 'Archive' : 'Users'}/${studentNumber}/`).once('value')
+        await firebase.database().ref(`/${isArchived ? 'Archive' : 'Users'}/${user_id}/`).once('value')
     ).val();
 
+    const {
+        Name,
+        Points,
+        HomeRoom,
+        YearGroup,
+        ProfileURL,
+        TotalPoints,
+        TotalAwards,
+        StudentNumber,
+        RedeemedRewards
+    } = student;
+
     writeToElement('profile-points-list', ''); // Clear existing values
+    writeToElement('profileModalLongTitle', `${student.Name.split(' ')[0]}'s Profile`);
+    setElementAttribute('profile-picture', 'src', ProfileURL || '/assets/img/user.png');
 
-    const totals = await getStudentTotaledPoints(studentNumber);
+    const { GreenStamp, PositiveMerit, RewardPoint, Logs } = await getTotalledPoints(user_id);
 
-    totals.Logs.forEach(log => {
-        log.Reason = log.Reason.replace(' x1', ''); // Some points are entered as x1. Removes this.
-        if (log.Reason === 'Green Stamp') log.Reason = `${log.Reason} x${log.Points}`;
-        
-        document.getElementById('profile-points-list').innerHTML = `
-            <div class="col-3 truncate no-padding">${formatStaffName(log.Staff)}</div>
-            <div class="col-4 truncate no-padding">${log.Reason}</div>
-            <div class="col-5 truncate no-padding">${new Date(log.Time).toString().substring(0, 24)}</div>
-        ` + document.getElementById('profile-points-list').innerHTML;
+    // Iterate through last 5 logs
+    Logs.splice(-5).reverse().forEach(log => {
+        const { Reason, Points, Staff, Time } = log;
+
+        const _Staff = formatStaffName(Staff);
+        const _Points = `${Points} ${Points == 1 ? 'point' : 'points'}`;
+        const _Reason = (Reason == 'Green Stamp' && Points > 1) ? 'Green Stamps' : Reason;
+        const _Time = new Date(Time).toUTCString().split(' ').slice(0, 4).join(' ');
+
+        document.getElementById('profile-points-list').innerHTML += `
+            <div class="list-group-item d-flex align-items-center" style="padding:10px;">
+                <div class="col-auto">
+                ${
+                    Reason == 'Green Stamp'
+                    ? '<i class="fe fe-award recent-activity-icon" style="color:limegreen;"></i>'
+                    : '<i class="fe fe-star recent-activity-icon"></i>'
+                }
+                </div>
+                <div class="me-auto">
+                    <p class="fw-bold mb-1 name">${_Reason}</p>
+                    <p class="fs-sm text-muted mb-0 subtext">${_Staff} · ${_Time}</p>
+                </div>
+                <div class="badge badge-lg badge-rounded-circle bg-success-soft ms-4 points">${_Points}</div>
+            </div>
+        `.trim();
     });
 
-    document.getElementById('profileModalLongTitle').innerText = `${student.Name.split(' ')[0]}'s Profile`;
-
-    if (await isSystemAdministrator() || await isAdministrator()) {
-        document.getElementById('profile-data').innerHTML = `
-        <p class="profile-item profile-name"><strong style="font-size: 14px;">${student.Name} (${student.StudentNumber})</strong></p>
-        <p class="profile-item"><strong>${getYear()} Points:</strong> ${student[getYear()] || 0}</p>
-        <p class="profile-item"><strong>Total/Points: </strong>${student.TotalPoints || 0} / ${student.Points || 0}</p>
-        <p class="profile-item"><strong>Home Room: </strong>${student.HomeRoom}</p>
-        <p class="profile-item"><strong>Year Group: </strong>${student.YearGroup}</p>
-        <p class="profile-item"><strong>Rewards Redeemed: </strong>${student.RedeemedRewards || 0}</p>
-        <p class="profile-item"><strong>Awards Earned: </strong>${student.TotalAwards || 0}</p>
-    `;
-    } else {
-        document.getElementById('profile-data').innerHTML = `
-        <p class="profile-item profile-name"><strong style="font-size: 14px;">${student.Name} (${student.StudentNumber})</strong></p>
-        <p class="profile-item"><strong>${getYear()} Points:</strong> ${student[getYear()] || 0}</p>
-        <p class="profile-item"><strong>Total Points: </strong>${student.TotalPoints || 0}</p>
-        <p class="profile-item"><strong>Year Group: </strong>${student.YearGroup}</p>
-    `;
-    }
-
-    document.getElementById('profile-picture').setAttribute('src', student.ProfileURL || '/assets/img/user.png');
-
-    // Reset data so that data from the last student doesn't come through.
-    profileChart.config.data.datasets[0].data = [];
-
-    profileChart.data.datasets[0].data[0] = totals.GreenStamps;
-    profileChart.data.datasets[0].data[1] = totals.PositiveMerits;
-    profileChart.data.datasets[0].data[2] = totals.RewardPoints;
-    
+    // Set graph
+    profileChart.config.data.datasets[0].data = []; // Reset graph
+    profileChart.data.datasets[0].data[0] = GreenStamp;
+    profileChart.data.datasets[0].data[1] = PositiveMerit;
+    profileChart.data.datasets[0].data[2] = RewardPoint;
     profileChart.update();
 
+    // Show modal
     clickElement('profileModalButton');
+
+    // if (await isSystemAdministrator() || await isAdministrator()) {
+    //     document.getElementById('profile-data').innerHTML = `
+    //     <p class="profile-item profile-name"><strong style="font-size: 14px;">${Name} (${StudentNumber})</strong></p>
+    //     <p class="profile-item"><strong>${getYear()} Points:</strong> ${student[getYear()] || 0}</p>
+    //     <p class="profile-item"><strong>Total/Points: </strong>${TotalPoints || 0} / ${Points || 0}</p>
+    //     <p class="profile-item"><strong>Home Room: </strong>${HomeRoom}</p>
+    //     <p class="profile-item"><strong>Year Group: </strong>${YearGroup}</p>
+    //     <p class="profile-item"><strong>Rewards Redeemed: </strong>${RedeemedRewards || 0}</p>
+    //     <p class="profile-item"><strong>Awards Earned: </strong>${TotalAwards || 0}</p>
+    // `;
+    // } else {
+    //     document.getElementById('profile-data').innerHTML = `
+    //     <p class="profile-item profile-name"><strong style="font-size: 14px;">${Name} (${StudentNumber})</strong></p>
+    //     <p class="profile-item"><strong>${getYear()} Points:</strong> ${student[getYear()] || 0}</p>
+    //     <p class="profile-item"><strong>Total Points: </strong>${TotalPoints || 0}</p>
+    //     <p class="profile-item"><strong>Year Group: </strong>${YearGroup}</p>
+    // `;
+    // }
 }
 
 
@@ -534,29 +496,31 @@ function populateHouseTotalsGraph() {
  * changes to reflect their actions to ensure it went through correctly. Students on the
  * other hand can just refresh the page to get these updates.
  */
-async function getRecentStudentLogs() {
-    if (!await isStudent()) {
+async function getRecentActivity() {
+    if (await isStudent()) {
+
+    } else {
         firebase.database().ref(`/Logs/Staff/${getUser()}/`).limitToLast(5).on('value', async logs => {
             if (!logs.val()) return; // No logs
             
             let index = 5;
-
+    
             for (const id in logs.val()) {
                 const { Reason, Time, Student } = logs.val()[id];
-
+    
                 let points = logs.val()[id].Points || 0;
-
+    
                 // Determine green stamps
                 if (Reason == 'Green Stamps') {
                     const gs_logs = await firebase.database().ref(`/Logs/GreenStamps/${getUser()}/`).orderByChild('Time').equalTo(Time).once('value');
-
+    
                     for (const id in gs_logs.val()) {
                         const gs_log = gs_logs.val()[id];
-
+    
                         points += gs_log.Points;
                     }
                 }
-
+    
                 document.querySelector(`#recentActivityItem${index}`).innerHTML = `
                     <div class="list-group-item d-flex align-items-center" style="padding:10px;">
                         <div className="col-auto">
@@ -573,95 +537,9 @@ async function getRecentStudentLogs() {
                         ${points ? `<div class="badge badge-lg badge-rounded-circle bg-success-soft ms-4 points">${points} point${points == 1 ? '' : 's'}</div>` : ''}
                     </div>
                 `.trim();
-
+    
                 index--;
             }
-        });
-    }
-}
-
-async function _getRecentStudentLogs() {
-    if (await isStudent()) {
-        const totals = await getStudentTotaledPoints(getUser());
-
-        // Student has no logs, and therefore no points either
-        if (!totals.Logs.length) {
-            writeToElement(`last10Points-subHeading`, `You currently have no points awarded to you...`);
-            showElement('last10Points-subHeading');
-            return hideElement('recentPoints-Headings');
-        }
-
-        // Update chart values
-        totalsChart.data.datasets[0].data[0] = totals.GreenStamps;
-        totalsChart.data.datasets[0].data[1] = totals.PositiveMerits;
-        totalsChart.data.datasets[0].data[2] = totals.RewardPoints;
-
-        totalsChart.update();
-
-        hideElement('last10Points-subHeading');
-        showElement('recentPoints-Headings');
-
-        // Display a list of the 10 most recent logs
-        let index = 1;
-
-        totals.Logs.reverse();
-
-        totals.Logs.forEach(log => {
-            if (index === 10) return; // Only show 10 logs
-
-            log.Reason = log.Reason.replace(' x1', ''); // Some points are entered as x1. Removes this.
-            if (log.Reason === 'Green Stamp') log.Reason = `${log.Reason} x${log.Points}`;
-
-            writeToElement(`last10Points-${index}-RecordedBy`, formatStaffName(log.Staff));
-            writeToElement(`last10Points-${index}-Reason`, log.Reason);
-            writeToElement(`last10Points-${index}-Time`, new Date(log.Time).toString().substring(0, 10));
-
-            // Show last ten points item
-            showElement(`loadRecentPoints-${index}`);
-            showElement(`last10PointsUI-${index}`);
-
-            index++;
-        });
-    } else {
-        firebase.database().ref(`/Logs/Staff/${getUser()}/`).limitToLast(10).on('value', logs => {
-            for (i = 1; i <= 10; i++) {
-                writeToElement(`last10Points-${i}-RecordedBy`, '');
-                writeToElement(`last10Points-${i}-Reason`, '');
-                writeToElement(`last10Points-${i}-Time`, '');
-            }
-
-            if (!logs.val()) {
-                writeToElement(`last10Points-subHeading`, `You haven't awarded any points to students yet...`);
-                showElement('last10Points-subHeading');
-                return hideElement('recentPoints-Headings');
-            }
-
-            hideElement('last10Points-subHeading');
-            showElement('recentPoints-Headings');
-
-            // Display a list of 10 most recent logs
-            let index = Object.keys(logs.val()).length || 10;
-
-            logs.forEach(log => {
-                log = log.val();
-
-                if (index === 0) return; // Only show 10 logs
-
-                log.Reason = log.Reason.replace(' x1', ''); // Some points are entered as x1. Removes this.
-                if (log.Reason === 'Green Stamp') log.Reason = `${log.Reason} x${log.Points}`;
-
-                writeToElement(`last10Points-${index}-RecordedBy`, log.Student);
-                writeToElement(`last10Points-${index}-Reason`, log.Reason);
-                writeToElement(`last10Points-${index}-Time`, new Date(log.Time).toString().substring(0, 10));
-
-                setElementAttribute(`last10Points-${index}-Time`, 'fulltime', log.Time);
-                setElementAttribute(`last10Points-${index}-RecordedBy`, 'studentNumber', log.StudentNumber);
-
-                // Show last ten points item
-                showElement(`last10PointsUI-${index}`);
-
-                index--;
-            });
         });
     }
 }

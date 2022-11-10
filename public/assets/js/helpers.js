@@ -368,30 +368,51 @@ function formatStaffName(user) {
 
 
 /**
- * Gets all student logs and calculates the total for each category of point type
+ * Gets all logs and calculates the total for each category of point type
  * 
- * @param {String} student Students student number
+ * @param {String} student User ID
  * @returns {Object} Grouped total of each category of point type
  */
-async function getStudentTotaledPoints(student) {
-    const logs = await firebase.database().ref(`/Logs/Students/${student}/`).once('value');
-    const totals = {GreenStamps: 0, PositiveMerits: 0, RewardPoints: 0, Logs: []};
+async function getTotalledPoints(user) {
+    const isStudentUser = (!isNaN(user));
+    const totals = {
+        Logs: [],
+        GreenStamp: 0,
+        RewardPoint: 0,
+        PositiveMerit: 0
+    };
 
-    logs.forEach(log => {
-        let reason = log.val().Reason;
-        let points = Math.floor(parseInt(log.val().Points));
+    const logs = await (
+        await firebase.database().ref(`/Logs/${isStudentUser ? 'Students' : 'Staff'}/${user}/`).once('value')
+    ).val();
 
-        // Sort and total each type of log item
-        if (reason === 'Positive Merit') {
-            totals.PositiveMerits += points;
-        } else if (reason === 'Green Stamp') {
-            totals.GreenStamps += points;
-        } else {
-            totals.RewardPoints += points;
+    for (const id in logs) {
+        const { Reason, Points } = logs[id];
+
+        // Staff will have logs containing "Green Stamps" which needs to be
+        // grabbed from the /GreenStamps/ path and will be added separately
+        if (Reason == 'Green Stamps') continue;
+
+        // Calculate points via reason
+        const key = (Reason == 'Green Stamp' || Reason == 'Positive Merit')
+            ? Reason.replace(' ', '')
+            : 'RewardPoint';
+
+        totals[key] += Math.floor(parseInt(Points))
+    }
+
+    // Get Green Stamps from /GreenStamps/ path for staff only
+    if (!isStudentUser) {
+        const gsLogs = await (
+            await firebase.database().ref(`/Logs/GreenStamps/${user}/`).once('value')
+        ).val();
+
+        for (const id in gsLogs) {
+            totals.GreenStamp += gsLogs[id].Points;
         }
+    }
 
-        totals.Logs.push(log.val());
-    });
+    totals.Logs = Object.values(logs);
 
     return totals;
 }

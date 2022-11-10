@@ -63,15 +63,13 @@ async function verifyAuthentication() {
         if (path === '') {
 
             // Run for all users
-            await getRecentStudentLogs();
+            await getRecentActivity()
             await populateDashboardGraphs();
             await createAuditLog('Accessed dashboard page', 'success');
             await displayTopTen();
 
             if (await isStudent()) {
                 await checkQR();
-                await displayRecentPointsTotalButton();
-                await updateStageChallengeDropdown();
                 enablePushNotifications();
             }
 

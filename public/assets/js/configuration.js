@@ -39,7 +39,7 @@ firebase.analytics();
 function isDev() {
     const { protocol } = window.location;
 
-    return !protocol === 'http:';
+    return protocol === 'http:';
 }
 
 /**
