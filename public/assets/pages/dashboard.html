@@ -133,7 +133,7 @@
                                     <div class="col">
                                         <input type="text" class="form-control student-search-input" id="inputField" maxlength="30" oninput="searchForStudents()" placeholder="Search">
                                     </div>
-                                    <div class="col-auto" style="padding-left:0;">
+                                    <div class="col-auto hidden" style="padding-left:0;" id="search-filter-container">
                                         <select id="search-filter" class="form-select btn-primary" style="width:135px;" onchange="searchFilter()">
                                             <option value="current">Current</option>
                                             <option value="archived">Archived</option>
@@ -143,7 +143,7 @@
                                 </div>
                                 <div class="d-flex">
                                     <div class="accordion" style="flex:1;" id="studentsAccordionList"></div>
-                                    <div style="width:155px;"></div>
+                                    <div class="hidden" style="width:155px;" id="accordion-filter-padding"></div>
                                 </div>
                             </div>
                         </div>

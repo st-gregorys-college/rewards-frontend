@@ -141,11 +141,14 @@ async function loadStudentProfile(id) {
 
     const studentNumber = document.getElementById(id).getAttribute('studentnumber');
 
+    // Determine if student is archived or not
+    const isArchived = document.getElementById(id).getAttribute('archived');
+
     // Determine if the log item is a green stamp class or student
     if (studentNumber === 'N/A') return await displayGreenStampStudents(id);
 
     const student = await (
-        await firebase.database().ref(`/Users/${studentNumber}/`).once('value')
+        await firebase.database().ref(`/${isArchived ? 'Archive' : 'Users'}/${studentNumber}/`).once('value')
     ).val();
 
     writeToElement('profile-points-list', ''); // Clear existing values
@@ -660,50 +663,5 @@ async function _getRecentStudentLogs() {
                 index--;
             });
         });
-    }
-}
-
-
-// TODO: REFACTOR
-//! I THINK WE COULD JUST REMOVE THIS.
-function switchTableAndChart(heading) {
-
-    // Change Stage Challenge chart view
-    if (heading == "stageChallenge") {
-
-        // Show chart
-        if (document.getElementById('stageChallengeChart').style.display === 'none') {
-            populateDashboardGraphs();
-
-            document.getElementById('stageChallengeChart').style = 'display: flex !important';
-            document.getElementById('stageChallengeToggle').innerText = 'View Table';
-
-            hideElement('stageChallengeTotals');
-        } else  {
-            hideElement('stageChallengeChart');
-
-            document.getElementById('stageChallengeTotals').style = 'display: flex !important';
-            document.getElementById('stageChallengeToggle').innerText = 'View Graph';
-        }
-    }
-
-    // Change Total Points chart view
-    if (heading == "totalPoints") {
-
-        // Show chart
-        if (document.getElementById('totalsChart').style.display === 'none') {
-            document.getElementById('totalsChart').style = 'display: flex !important';
-            document.getElementById('recent-points-button').innerText = 'View Recents';
-            document.getElementById('recentPoints-Headings').style = 'display: none !important';
-
-            hideElement('recent-points-list');
-            totalsChart.update();
-        } else  {
-            hideElement('totalsChart');
-
-            document.getElementById('recent-points-list').style = 'display: block !important';
-            document.getElementById('recent-points-button').innerText = 'View Totals';
-            document.getElementById('recentPoints-Headings').style = 'display: block !important';
-        }
     }
 }

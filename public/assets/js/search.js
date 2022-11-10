@@ -22,6 +22,12 @@ window.addEventListener('load', async () => {
     // Load in current students into studentSearchList because first 
     // option in the dropdown is current.
     studentSearchList = currentStudentsList;
+
+    // Show search filter if the user is an administrator
+    if (await isAdministrator()) {
+        document.querySelector('#search-filter-container').classList.remove('hidden');
+        document.querySelector('#accordion-filter-padding').classList.remove('hidden');
+    }
 });
 
 
@@ -79,19 +85,28 @@ function searchForStudents() {
         let index = 1;
 
         studentSearchList.forEach(student => {
+            console.log(student.Name, student.StudentNumber);
+            if (!student || !student.StudentNumber) return;
             if (!student.StudentNumber.startsWith(input.value.toString())) return;
             if (index === 6) return; // 5 students already shown
 
             setElementAttribute(`studentName${index}`, 'name', student.Name);
             setElementAttribute(`studentName${index}`, 'yeargroup', student.YearGroup);
             setElementAttribute(`studentName${index}`, 'studentid', student.StudentNumber);
+            setElementAttribute(`studentProfile${index}`, 'archived', student.Archived);
             setElementAttribute(`studentProfile${index}`, 'studentNumber', student.StudentNumber);
             
             const profilePicturePath = (student.Archived ? '/assets/img/user.png' : student.ProfileURL || '/assets/img/user.png');
 
-            document.querySelector(`#studentAccordionItem${index}`).querySelector('.name').innerText = `${student.Name} (${student.StudentNumber})`;
-            document.querySelector(`#studentAccordionItem${index}`).querySelector('.subtext').innerText = `Year ${student.YearGroup}${student.Archived ? '' : ' · ' + student.House}`;
             document.querySelector(`#studentAccordionItem${index}`).querySelector('.search-avatar').style = `background-image:url(${profilePicturePath});`;
+            document.querySelector(`#studentAccordionItem${index}`).querySelector('.subtext').innerText = `Year ${student.YearGroup} · ${student.Archived ? 'Left in ' + student.Left : student.House}`;
+            document.querySelector(`#studentAccordionItem${index}`).querySelector('.name').innerHTML = `${student.Name} (${student.StudentNumber}) ${student.Archived ? '<div class="badge badge-lg badge-rounded-circle bg-warning-soft ms-2">Archived</div>' : ''}`;
+
+            // If the student is archived don't allow the dropdown to open and allocate points
+            if (student.Archived) {
+                document.querySelector(`#studentName${index}`).removeAttribute('data-bs-toggle');
+                document.querySelector(`#studentName${index}`).style = "cursor:default;";
+            }
 
             showElement(`studentAccordionItem${index}`);
 
@@ -114,15 +129,22 @@ function searchForStudents() {
                     setElementAttribute(`studentName${index}`, 'name', student.Name);
                     setElementAttribute(`studentName${index}`, 'yeargroup', student.YearGroup);
                     setElementAttribute(`studentName${index}`, 'studentid', student.StudentNumber);
+                    setElementAttribute(`studentProfile${index}`, 'archived', student.Archived);
                     setElementAttribute(`studentProfile${index}`, 'studentNumber', student.StudentNumber);
 
                     // Profile pic
                     const profilePicturePath = (student.Archived ? '/assets/img/user.png' : student.ProfileURL || '/assets/img/user.png');
 
-                    document.querySelector(`#studentAccordionItem${index}`).querySelector('.name').innerText = `${student.Name} (${student.StudentNumber})`;
-                    document.querySelector(`#studentAccordionItem${index}`).querySelector('.subtext').innerText = `Year ${student.YearGroup}${student.Archived ? '' : ' · ' + student.House}`;
                     document.querySelector(`#studentAccordionItem${index}`).querySelector('.search-avatar').style = `background-image:url(${profilePicturePath});`;
+                    document.querySelector(`#studentAccordionItem${index}`).querySelector('.subtext').innerText = `Year ${student.YearGroup} · ${student.Archived ? 'Left in ' + student.Left : student.House}`;
+                    document.querySelector(`#studentAccordionItem${index}`).querySelector('.name').innerHTML = `${student.Name} (${student.StudentNumber}) ${student.Archived ? '<div class="badge badge-lg badge-rounded-circle bg-warning-soft ms-2">Archived</div>' : ''}`;
                     
+                    // If the student is archived don't allow the dropdown to open and allocate points
+                    if (student.Archived) {
+                        document.querySelector(`#studentName${index}`).removeAttribute('data-bs-toggle');
+                        document.querySelector(`#studentName${index}`).style = "cursor:default;";
+                    }
+
                     showElement(`studentAccordionItem${index}`);
 
                     index++;
