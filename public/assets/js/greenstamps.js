@@ -119,7 +119,7 @@ async function loadStudentsList() {
         list.innerHTML += `
             <div class="student-item">
                 <div class="student-info">
-                    <div class="student-name" id="student${i}" studentnumber="${StudentNumber}" onclick="loadStudentProfile(this.id)"><strong>${FirstName} ${LastName}</strong> (${StudentNumber}) - ${NumberOfGreenStamps} green stamp(s)</div>
+                    <div class="student-name" id="student${i}" studentnumber="${StudentNumber}" onclick="loadProfile('${StudentNumber}', 'student${i}')"><strong>${FirstName} ${LastName}</strong> (${StudentNumber}) - ${NumberOfGreenStamps} green stamp(s)</div>
                     <div class="student-lastreceived"><strong>Last Received: </strong>${LastGreenStamp}</div>
                 </div>
                 <div class="student-points">

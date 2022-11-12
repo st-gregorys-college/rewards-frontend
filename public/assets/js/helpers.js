@@ -355,6 +355,10 @@ async function getRequest(path) {
 function formatStaffName(user) {
     const special = ['mobrien', 'boflynn'];
 
+    if (user == 'adminstudent') {
+        return 'Admin';
+    }
+
     if (user.substring(1,3) == 'mc') {
         return `${user[0].toUpperCase()} ${user[1].toUpperCase() + user[2] + user[3].toUpperCase() + user.substring(4)}`;
     }

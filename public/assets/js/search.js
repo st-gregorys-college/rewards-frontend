@@ -85,7 +85,6 @@ function searchForStudents() {
         let index = 1;
 
         studentSearchList.forEach(student => {
-            console.log(student.Name, student.StudentNumber);
             if (!student || !student.StudentNumber) return;
             if (!student.StudentNumber.startsWith(input.value.toString())) return;
             if (index === 6) return; // 5 students already shown
@@ -93,8 +92,10 @@ function searchForStudents() {
             setElementAttribute(`studentName${index}`, 'name', student.Name);
             setElementAttribute(`studentName${index}`, 'yeargroup', student.YearGroup);
             setElementAttribute(`studentName${index}`, 'studentid', student.StudentNumber);
-            setElementAttribute(`studentProfile${index}`, 'archived', student.Archived);
-            setElementAttribute(`studentProfile${index}`, 'studentNumber', student.StudentNumber);
+
+            document.getElementById(`studentProfile${index}`).onclick = () => {
+                loadProfile(student.StudentNumber, student.Archived || false);
+            }
             
             const profilePicturePath = (student.Archived ? '/assets/img/user.png' : student.ProfileURL || '/assets/img/user.png');
 
@@ -129,8 +130,10 @@ function searchForStudents() {
                     setElementAttribute(`studentName${index}`, 'name', student.Name);
                     setElementAttribute(`studentName${index}`, 'yeargroup', student.YearGroup);
                     setElementAttribute(`studentName${index}`, 'studentid', student.StudentNumber);
-                    setElementAttribute(`studentProfile${index}`, 'archived', student.Archived);
-                    setElementAttribute(`studentProfile${index}`, 'studentNumber', student.StudentNumber);
+
+                    document.getElementById(`studentProfile${index}`).onclick = () => {
+                        loadProfile(student.StudentNumber, student.Archived || false);
+                    }
 
                     // Profile pic
                     const profilePicturePath = (student.Archived ? '/assets/img/user.png' : student.ProfileURL || '/assets/img/user.png');

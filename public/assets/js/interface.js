@@ -43,7 +43,7 @@ async function displayTopTen() {
         const { Name, YearGroup, House, StudentNumber } = student;
 
         document.getElementById(`topTenListItem${index + 1}`).innerHTML = `
-            <div class="list-group-item d-flex align-items-center" onclick="loadProfile('${StudentNumber}', this)">
+            <div class="list-group-item d-flex align-items-center" onclick="loadProfile('${StudentNumber}')">
                 <div class="col-auto place">${index + 1}<sup>${placings[index]}</sup></div>
                 <div class="me-auto">
                     <p class="fw-bold mb-1 name">${Name}</p>
@@ -75,39 +75,24 @@ function loadRedeemRewardButtons() {
  * picture and a full history of all their logs
  * 
  * @param {String} user_id 
- * @param {String} target 
+ * @param {String} is_archived
  */
-async function loadProfile(user_id, target) {
+async function loadProfile(user_id, is_archived) {
     if (await isStudent()) return; // Don't show profiles to students.
-
-    // Determine if student is archived or not
-    const isArchived = target.getAttribute('archived');
 
     // Get student's data
     const student = await (
-        await firebase.database().ref(`/${isArchived ? 'Archive' : 'Users'}/${user_id}/`).once('value')
+        await firebase.database().ref(`/${is_archived ? 'Archive' : 'Users'}/${user_id}/`).once('value')
     ).val();
-
-    const {
-        Name,
-        Points,
-        HomeRoom,
-        YearGroup,
-        ProfileURL,
-        TotalPoints,
-        TotalAwards,
-        StudentNumber,
-        RedeemedRewards
-    } = student;
-
-    writeToElement('profile-points-list', ''); // Clear existing values
-    writeToElement('profileModalLongTitle', `${student.Name.split(' ')[0]}'s Profile`);
-    setElementAttribute('profile-picture', 'src', ProfileURL || '/assets/img/user.png');
 
     const { GreenStamp, PositiveMerit, RewardPoint, Logs } = await getTotalledPoints(user_id);
 
+    writeToElement('profile-modal-logs', ''); // Clear existing values
+
+    const orderedLogs = Logs.sort(sortArrayByKey('Time', 'desc')).splice(0, 5);
+
     // Iterate through last 5 logs
-    Logs.splice(-5).reverse().forEach(log => {
+    orderedLogs.forEach(log => {
         const { Reason, Points, Staff, Time } = log;
 
         const _Staff = formatStaffName(Staff);
@@ -115,15 +100,17 @@ async function loadProfile(user_id, target) {
         const _Reason = (Reason == 'Green Stamp' && Points > 1) ? 'Green Stamps' : Reason;
         const _Time = new Date(Time).toUTCString().split(' ').slice(0, 4).join(' ');
 
-        document.getElementById('profile-points-list').innerHTML += `
+        let _Icon = '<i class="fe fe-star recent-activity-icon" style="color:#880024;"></i>';
+
+        if (Reason == 'Green Stamp') {
+            _Icon = '<i class="fe fe-award recent-activity-icon" style="color:#68e169;"></i>';
+        } else if (Reason == 'Positive Merit') {
+            _Icon = '<i class="fe fe-plus-circle recent-activity-icon" style="color:#7ab5df;"></i>'
+        }
+
+        document.getElementById('profile-modal-logs').innerHTML += `
             <div class="list-group-item d-flex align-items-center" style="padding:10px;">
-                <div class="col-auto">
-                ${
-                    Reason == 'Green Stamp'
-                    ? '<i class="fe fe-award recent-activity-icon" style="color:limegreen;"></i>'
-                    : '<i class="fe fe-star recent-activity-icon"></i>'
-                }
-                </div>
+                <div class="col-auto">${_Icon}</div>
                 <div class="me-auto">
                     <p class="fw-bold mb-1 name">${_Reason}</p>
                     <p class="fs-sm text-muted mb-0 subtext">${_Staff} · ${_Time}</p>
@@ -133,15 +120,14 @@ async function loadProfile(user_id, target) {
         `.trim();
     });
 
-    // Set graph
-    profileChart.config.data.datasets[0].data = []; // Reset graph
-    profileChart.data.datasets[0].data[0] = GreenStamp;
-    profileChart.data.datasets[0].data[1] = PositiveMerit;
-    profileChart.data.datasets[0].data[2] = RewardPoint;
-    profileChart.update();
+    const { Name, ProfileURL } = student;
+
+    writeToElement('profile-modal-title', `${Name.split(' ')[0]}'s Profile`);
+
+    document.getElementById('profile-modal-avatar').style = `background-image:url(${(is_archived ? '/assets/img/user.png' : ProfileURL || '/assets/img/user.png')});`;
 
     // Show modal
-    clickElement('profileModalButton');
+    clickElement('show-profile-modal');
 
     // if (await isSystemAdministrator() || await isAdministrator()) {
     //     document.getElementById('profile-data').innerHTML = `
@@ -259,7 +245,7 @@ async function loadStudentList() {
                             </div>
                         </div>
                     </div>
-                    <button class="btn btn-primary-soft btn-xs" onclick="loadStudentProfile(this.id)" id="studentProfile${i}">Profile</button>
+                    <button class="btn btn-primary-soft btn-xs" id="studentProfile${i}">Profile</button>
                 </div>
             </div>
             <div id="collapse${i}" class="accordion-collapse collapse" data-bs-parent="#studentsAccordionList">
@@ -488,6 +474,18 @@ function populateHouseTotalsGraph() {
 
 
 /**
+ * 
+ */
+async function populateRecentActivityGraph() {
+    const { GreenStamp, PositiveMerit, RewardPoint } = await getTotalledPoints(getUser());
+
+    totalsChart.data.datasets[0].data[0] = GreenStamp;
+    totalsChart.data.datasets[0].data[1] = PositiveMerit;
+    totalsChart.data.datasets[0].data[2] = RewardPoint;
+}
+
+
+/**
  * Gets the last 10 logs for students and staff. Updates the student graph to show their
  * points allocation.
  * Students logs and graph are not automatically updating, staff logs are
@@ -506,7 +504,7 @@ async function getRecentActivity() {
             let index = 5;
     
             for (const id in logs.val()) {
-                const { Reason, Time, Student } = logs.val()[id];
+                const { Reason, Time, Student, StudentNumber } = logs.val()[id];
     
                 let points = logs.val()[id].Points || 0;
     
@@ -520,16 +518,22 @@ async function getRecentActivity() {
                         points += gs_log.Points;
                     }
                 }
+
+                document.querySelector(`#recentActivityItem${index}`).onclick = () => {
+                    loadProfile(StudentNumber); 
+                };
+
+                let icon = '<i class="fe fe-star recent-activity-icon" style="color:#880024;"></i>';
+
+                if (Reason == 'Green Stamps') {
+                    icon = '<i class="fe fe-award recent-activity-icon" style="color:#68e169;"></i>';
+                } else if (Reason == 'Positive Merit') {
+                    icon = '<i class="fe fe-plus-circle recent-activity-icon" style="color:#7ab5df;"></i>'
+                }
     
                 document.querySelector(`#recentActivityItem${index}`).innerHTML = `
                     <div class="list-group-item d-flex align-items-center" style="padding:10px;">
-                        <div className="col-auto">
-                            ${
-                                Student.includes('Homeroom')
-                                ? '<i class="fe fe-award recent-activity-icon" style="color:limegreen;"></i>'
-                                : '<i class="fe fe-star recent-activity-icon"></i>'
-                            }
-                        </div>
+                        <div className="col-auto">${icon}</div>
                         <div class="me-auto">
                             <p class="fw-bold mb-1 name">${Student}</p>
                             <p class="fs-sm text-muted mb-0 subtext">${Reason.split(' x')[0]} · ${new Date(Time).toUTCString().split(' ').slice(0, 4).join(' ')}</p>

@@ -195,7 +195,6 @@ footer a:hover {
 
 /* RECENT ACTIVITY */
 .recent-activity-icon {
-    color: gold;
     font-size: 32px;
     margin-right: 12px;
 }
@@ -205,4 +204,12 @@ footer a:hover {
     margin-top: 8px;
     margin-right: 12px;
     font-weight: bold !important;
+}
+
+/* PROFILE MODAL */
+#profile-modal-avatar {
+    width: 125px;
+    height: 180px;
+    border-radius: 8px;
+    background-position-x: center;
 }

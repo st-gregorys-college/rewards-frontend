@@ -63,8 +63,9 @@ async function verifyAuthentication() {
         if (path === '') {
 
             // Run for all users
-            await getRecentActivity()
+            await getRecentActivity();
             await populateDashboardGraphs();
+            await populateRecentActivityGraph();
             await createAuditLog('Accessed dashboard page', 'success');
             await displayTopTen();
 

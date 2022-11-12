@@ -118,7 +118,7 @@
             <!-- HEADER -->
 
             <!-- CONTENT -->
-            <main class="pb-8 pb-md-11 mt-md-n6">
+            <main class="pb-8 pb-md-8 mt-md-n6">
                 <div class="container-xl">
                     <div class="col-12 col-md-12">
 
@@ -156,8 +156,8 @@
                                     <div class="col">
                                         <h4 class="mb-0">Recent Activity</h4>
                                     </div>
-                                    <div class="col-auto" style="padding:0;">
-                                        <a class="btn btn-xs btn-secondary-soft" href="/profile">View Profile</a>
+                                    <div class="col-auto">
+                                        <a class="btn btn-xs btn-secondary-soft hidden" href="/profile">View Profile</a>
                                     </div>
                                 </div>
                             </div>
@@ -172,7 +172,7 @@
                                             <div id="recentActivityItem5"></div>
                                         </div>
                                         <div class="col-12 col-md-6">
-                                            <canvas id="profileChart"></canvas>
+                                            <canvas class="hidden" id="totalsChart"></canvas>
                                         </div>
                                     </div>
                                 </div>
@@ -310,107 +310,32 @@
               </footer>
             <!-- FOOTER -->
 
-            <div class="container-fluid dashboard grid-layout hidden">
-                <div class="row">
-                    <div class="col-sm-6">
-                        <div class="card card-full" id="recent-points-panel">
-                            <div class="card-header card-header-text">
-                                <span class="card-header-text" id="recent-points-header">Recent Points</span>
-                                <button class="recent-points-toggle input-shadow hidden" onclick="switchTableAndChart('totalPoints')" id="recent-points-button">View Totals</button>
+            <!-- PROFILE MODAL -->
+            <button id="show-profile-modal" class="hidden" data-bs-toggle="modal" data-bs-target="#profile-modal"></button>
+            
+            <div class="modal fade" id="profile-modal" style="display:none;">
+                <div class="modal-dialog modal-dialog-centered" style="max-width:1000px">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3 class="modal-title fw-bold" id="profile-modal-title"></h3>
+                            <button class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body row">
+                            <div class="col-12 col-md-6" style="border-right:1px solid #f1f4f8;">
+                                <img id="profile-modal-avatar"></img>
                             </div>
-                            <div class="card-body no-padding" id="show-recent-points">
-                                <p class="card-description left-padding" id="last10Points-subHeading"></p>
-                                <div style="padding-left: 16px; padding-right: 16px;">
-                                    <canvas class="hidden" id="totalsChart"></canvas>
-                                </div>
-
-                                <div class="recent-points-subheadings hidden" id="recentPoints-Headings">
-                                    <div class="row last-ten-points-headings">
-                                        <div class="col-3 sub-title truncate">Name</div>
-                                        <div class="col-5 sub-title truncate">Reason</div>
-                                        <div class="col-4 sub-title truncate">Time</div>
-                                    </div>
-                                </div>
-                                <div class="recent-points-list" id="recent-points-list">
-                                    <div id="loadRecentPoints-1" class="list-padding"></div>
-                                    <div id="loadRecentPoints-2" class="list-padding"></div>
-                                    <div id="loadRecentPoints-3" class="list-padding"></div>
-                                    <div id="loadRecentPoints-4" class="list-padding"></div>
-                                    <div id="loadRecentPoints-5" class="list-padding"></div>
-                                    <div id="loadRecentPoints-6" class="list-padding"></div>
-                                    <div id="loadRecentPoints-7" class="list-padding"></div>
-                                    <div id="loadRecentPoints-8" class="list-padding"></div>
-                                    <div id="loadRecentPoints-9" class="list-padding"></div>
-                                    <div id="loadRecentPoints-10" class="list-padding"></div>
-                                </div>
+                            <div class="col-12 col-md-6">
+                                <h4>Recent Activity</h4>
+                                <div class="list-group" id="profile-modal-logs"></div>
                             </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-primary" data-bs-dismiss="modal">Okay</button>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <!-- Content container -->
-
-        <!-- Standard Modal trigger button -->
-        <button id="homeroomModalButton" type="button" class="hidden" data-bs-toggle="modal" data-bs-target="#homeroomModal">Launch Modal</button>
-
-        <!-- Standard Modal -->
-        <div class="modal fade" id="homeroomModal" role="dialog">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="homeroomModalTitle"></h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div id="homeroomModalText"></div>
-                        <div class="mt-3" id="homeroom-points-list"></div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Okay</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Student Profile Modal -->
-        <button style="display: none !important" id="profileModalButton" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#profileModal">Launch Modal</button>
-
-        <!-- Profile Modal -->
-        <div class="modal fade" id="profileModal" tabindex="-1" role="dialog" aria-labelledby="profileModalCenterTitle" aria-hidden="true" style="color: black; display: none !important;">
-            <div class="modal-dialog modal-dialog-centered" role="document" style="max-width:1000px">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="profileModalLongTitle"></h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div id="profileModal" class="modal-body">
-                        <div id="profile-picture-container">
-                            <img id="profile-picture" src="/assets/img/user.png"></img>
-                        </div>
-
-                        <div id="profile-data"></div>
-
-                        <div id="profileChartContainer">                   
-                            <canvas id="profileChart"></canvas>
-                        </div>
-
-                        <div id="history">
-                            <div class="row">
-                                <div class="col-3 sub-title truncate no-padding">Staff Member</div>
-                                <div class="col-4 sub-title truncate no-padding">Reason</div>
-                                <div class="col-5 sub-title truncate no-padding">Time</div>
-                            </div>
-                            <div id="profile-points-list" class="row"></div>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Okay</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Page content -->
+            <!-- PROFILE MODAL -->
 
         <!-- Firebase Core SDK -->
         <script src="https://www.gstatic.com/firebasejs/7.14.4/firebase-app.js"></script>
