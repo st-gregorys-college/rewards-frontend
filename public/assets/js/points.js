@@ -75,7 +75,7 @@ async function updatePoints(points, studentID, typeOfPoint) {
             Points: firebase.database.ServerValue.increment(points),
             TotalPoints: firebase.database.ServerValue.increment(points),
             [currentYear]: firebase.database.ServerValue.increment(points),
-            lastGreenStamp: new Date().toString().substring(0,24)
+            LastGreenStamp: getTime()
         });
     }
     if (typeOfPoint == 'reward') {
