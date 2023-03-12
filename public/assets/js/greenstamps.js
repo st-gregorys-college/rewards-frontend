@@ -203,7 +203,7 @@ async function saveGreenStamps() {
 
         const logData = {
             Staff: getUser(),
-            Student: student.FirstName + student.LastName,
+            Student: student.FirstName + " " + student.LastName,
             Points: points,
             Time: time,
             Reason: 'Green Stamp',
