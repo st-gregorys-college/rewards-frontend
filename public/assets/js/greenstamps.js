@@ -116,6 +116,11 @@ async function loadStudentsList() {
     for (i = 0; i < students.length; i++) {
         const { StudentNumber, FirstName, LastName, LastGreenStamp, NumberOfGreenStamps } = students[i];
 
+        // TODO: Handle the case where the student has no greenstamps yet.
+        // At the moment it shows invalid date
+
+        if (NumberOfGreenStamps == null) NumberOfGreenstamps = 0;
+
         list.innerHTML += `
             <div class="student-item">
                 <div class="student-info">
