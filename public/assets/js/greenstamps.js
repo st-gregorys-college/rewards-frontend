@@ -119,7 +119,7 @@ async function loadStudentsList() {
         // TODO: Handle the case where the student has no greenstamps yet.
         // At the moment it shows invalid date
 
-        if (!NumberOfGreenstamps) NumberOfGreenstamps = 0;
+        if (NumberOfGreenstamps == null) NumberOfGreenstamps = 0;
 
         list.innerHTML += `
             <div class="student-item">
