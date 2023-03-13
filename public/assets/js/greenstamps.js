@@ -119,12 +119,14 @@ async function loadStudentsList() {
         // TODO: Handle the case where the student has no greenstamps yet.
         // At the moment it shows invalid date
 
-        if (NumberOfGreenStamps == null) NumberOfGreenStamps = 0;
+        var NumberOfGreenStampsWording = NumberOfGreenStamps
+
+        if (NumberOfGreenStamps == null) NumberOfGreenStampsWording = 0
 
         list.innerHTML += `
             <div class="student-item">
                 <div class="student-info">
-                    <div class="student-name" id="student${i}" studentnumber="${StudentNumber}" onclick="loadStudentProfile(this.id)"><strong>${FirstName} ${LastName}</strong> (${StudentNumber}) - ${NumberOfGreenStamps} green stamp(s)</div>
+                    <div class="student-name" id="student${i}" studentnumber="${StudentNumber}" onclick="loadStudentProfile(this.id)"><strong>${FirstName} ${LastName}</strong> (${StudentNumber}) - ${NumberOfGreenStampsWording} green stamp(s)</div>
                     <div class="student-lastreceived"><strong>Last Received: </strong>${LastGreenStamp}</div>
                 </div>
                 <div class="student-points">
