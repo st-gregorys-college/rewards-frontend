@@ -43,7 +43,7 @@ async function changeRewardsListPerYearGroup() {
 
         // St Greg's Cap
         rewardList['st-gregs-cap'][2] = await (await firebase.database().ref(`/Items/RewardsPriceLists/Caps/${yearGroup}`).once('value')).val();
-        const capsAvailable = await firebase.database().ref(`/Items/AvailableCaps/${yearGroup}`).once('value').val();
+        const capsAvailable = await (await firebase.database().ref(`/Items/AvailableCaps/${yearGroup}`).once('value')).val();
 
         if (capsAvailable == 0) {
             document.getElementById("St Greg's Cap").innerText = 'SOLD OUT'
