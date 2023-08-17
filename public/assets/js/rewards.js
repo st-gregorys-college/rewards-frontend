@@ -101,8 +101,8 @@ function loadRewardDescription(key) {
 //     const capsAvailable = await (await firebase.database().ref(`/Items/AvailableCaps/${yearGroup}`).once('value')).val();
 
 //     if (capsAvailable == 0) {
-//         //document.getElementById("St Greg's Cap").innerHTML = 'SOLD OUT'
-//         //document.getElementById("St Greg's Cap").disabled = true
+//         document.getElementById("St Greg's Cap").innerHTML = 'SOLD OUT'
+//         document.getElementById("St Greg's Cap").disabled = true
 //         //document.getElementById("St Greg's Cap").classList.toggle('hidden')
 //     }
     
