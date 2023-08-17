@@ -103,7 +103,7 @@ function loadRewardDescription(key) {
 //     if (capsAvailable == 0) {
 //         document.getElementById("St Greg's Cap").innerHTML = 'SOLD OUT'
 //         document.getElementById("St Greg's Cap").disabled = true
-//         //document.getElementById("St Greg's Cap").classList.toggle('hidden')
+//         document.getElementById("St Greg's Cap").classList.toggle('hidden')
 //     }
     
 // }
