@@ -61,18 +61,20 @@ async function loadRewardList() {
         </div>`;
     });
 
-    // Adjust rewards based on availability.
+    // Adjust rewards based on availability, for students only.
     const student = await firebase.database().ref(`/Users/${getUser()}/`).once('value');
-    const yearGroup = "Year" + student.val().YearGroup;
+    if (Number.isInteger(student)){
+        const yearGroup = "Year" + student.val().YearGroup;
 
-    // St Greg's Cap
-    rewardList['st-gregs-cap'][2] = await (await firebase.database().ref(`/Items/RewardsPriceLists/Caps/${yearGroup}`).once('value')).val();
-    const capsAvailable = await (await firebase.database().ref(`/Items/AvailableCaps/${yearGroup}`).once('value')).val();
-
-    if (capsAvailable == 0) {
-        document.getElementById("St Greg's Cap").innerHTML = 'SOLD OUT'
-        document.getElementById("St Greg's Cap").disabled = true
-    }
+        // St Greg's Cap
+        rewardList['st-gregs-cap'][2] = await (await firebase.database().ref(`/Items/RewardsPriceLists/Caps/${yearGroup}`).once('value')).val();
+        const capsAvailable = await (await firebase.database().ref(`/Items/AvailableCaps/${yearGroup}`).once('value')).val();
+    
+        if (capsAvailable == 0) {
+            document.getElementById("St Greg's Cap").innerHTML = 'SOLD OUT'
+            document.getElementById("St Greg's Cap").disabled = true
+        }
+    }   
 
 }
 
