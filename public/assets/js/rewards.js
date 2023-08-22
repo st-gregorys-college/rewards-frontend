@@ -94,21 +94,21 @@ function loadRewardDescription(key) {
 }
 
 
-// async function changeRewardsListPerYearGroup() {
-//     const student = await firebase.database().ref(`/Users/${getUser()}/`).once('value');
-//     const yearGroup = "Year" + student.val().YearGroup;
+async function changeRewardsListPerYearGroup() {
+    const student = await firebase.database().ref(`/Users/${getUser()}/`).once('value');
+    const yearGroup = "Year" + student.val().YearGroup;
 
-//     // St Greg's Cap
-//     rewardList['st-gregs-cap'][2] = await (await firebase.database().ref(`/Items/RewardsPriceLists/Caps/${yearGroup}`).once('value')).val();
-//     const capsAvailable = await (await firebase.database().ref(`/Items/AvailableCaps/${yearGroup}`).once('value')).val();
+    // St Greg's Cap
+    rewardList['st-gregs-cap'][2] = await (await firebase.database().ref(`/Items/RewardsPriceLists/Caps/${yearGroup}`).once('value')).val();
+    const capsAvailable = await (await firebase.database().ref(`/Items/AvailableCaps/${yearGroup}`).once('value')).val();
 
-//     if (capsAvailable == 0) {
-//         document.getElementById("St Greg's Cap").innerHTML = 'SOLD OUT'
-//         document.getElementById("St Greg's Cap").disabled = true
-//         document.getElementById("St Greg's Cap").classList.toggle('hidden')
-//     }
+    if (capsAvailable == 0) {
+        document.getElementById("St Greg's Cap").innerHTML = 'SOLD OUT'
+        document.getElementById("St Greg's Cap").disabled = true
+        //document.getElementById("St Greg's Cap").classList.toggle('hidden')
+    }
     
-// }
+}
 
 /**
  * Determines if the user has enough points to redeem the reward, if so, 

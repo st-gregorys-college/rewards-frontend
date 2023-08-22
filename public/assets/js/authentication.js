@@ -88,9 +88,10 @@ async function verifyAuthentication() {
 
         // Rewards Page
         if (path === 'rewards') {
-            //if (await isStudent()) await changeRewardsListPerYearGroup();
-
+        
             loadRewardList();
+            
+            if (await isStudent()) await changeRewardsListPerYearGroup();
 
             if (await isStudent()) loadRedeemRewardButtons();
 
