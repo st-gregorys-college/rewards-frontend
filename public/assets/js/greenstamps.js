@@ -9,7 +9,7 @@
 //!  ------------------------------------------------------------------------------------------
 
 
-const POINTS_THRESHOLD = 20;
+const POINTS_THRESHOLD = 30;
 let HOMEROOM_STUDENTS = null;
 let LAST_UPDATED = new Date(0);
 
