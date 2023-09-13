@@ -151,9 +151,10 @@ function decrease(id) {
     const index = id.replace('decrease', '');
     const input = document.getElementById('input' + index);
     const decreaseButton = document.getElementById(id);
+    const increaseButton = document.getElementById('increase' + index);
 
     if (input.value >= 1) {
-        decreaseButton.removeAttribute('disabled');
+        increaseButton.removeAttribute('disabled');
         return input.value--;
     } else {
         decreaseButton.setAttribute('disabled', '');
