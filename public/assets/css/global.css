@@ -545,3 +545,7 @@ canvas {
   padding-top: 0;
   font-size: 15px;
 }
+
+.container-fluid.dashboard.grid-layout {
+  max-width: 1600px;
+}
