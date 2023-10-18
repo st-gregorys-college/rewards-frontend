@@ -131,6 +131,13 @@
 
 select {
     font-size: medium;
+    border: none;
+    background-color: transparent;
+    color: white;
+}
+
+option {
+    color: black;
 }
 
 .input-reason {

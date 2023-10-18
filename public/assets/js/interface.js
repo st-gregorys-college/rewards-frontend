@@ -103,7 +103,8 @@ async function getYearTopTen() {
 
     // Display the top ten students
     tempTopTen.forEach(student => {
-        writeToElement(`top10InCohort-${index}-Name`, `<strong>${index}.</strong>  ${student.Name}`);
+        writeToElement(`top10InCohort-${index}-Number`, `<strong>${index}.</strong>`);
+        writeToElement(`top10InCohort-${index}-Name`, `${student.Name}`);
         writeToElement(`top10InCohort-${index}-Points`, student[getYear()]);
         
         setElementAttribute(`top10InCohort-${index}-Name`, 'studentNumber', student.StudentNumber);
@@ -137,15 +138,16 @@ async function loadItemLists() {
             document.getElementById(`loadRecentPoints-${i}`).innerHTML = `
             <div id="last10PointsUI-${i}">
                 <div id="last10Points-${i}" class="topTen row">
-                    <div id="last10Points-${i}-RecordedBy" class="col-3 truncate"></div>
+                    <div id="last10Points-${i}-RecordedBy" class="col-4 truncate"></div>
                     <div id="last10Points-${i}-Reason" class="col-5 truncate"></div>
-                    <div id="last10Points-${i}-Time" class="col-4 truncate"></div>
+                    <div id="last10Points-${i}-Time" class="col-3 truncate"></div>
                 </div>
             </div>`;
     
             document.getElementById(`loadTopTen-${i}`).innerHTML = `
             <div id="top10InCohortUI-${i}">
                 <div id="top10InCohort-${i}" class="topTen row"> 
+                    <div id="top10InCohort-${i}-Number" class="col-0 truncate"></div>
                     <div id="top10InCohort-${i}-Name" class="col-6 truncate"></div>
                     <div id="top10InCohort-${i}-Points" class="col-3 truncate"></div>
                     <div id="top10InCohort-${i}-Year" class="col-3 truncate"></div>
@@ -157,9 +159,9 @@ async function loadItemLists() {
             document.getElementById(`loadRecentPoints-${i}`).innerHTML = `
             <div id="last10PointsUI-${i}">
                 <div id="last10Points-${i}" class="topTen row">
-                    <div id="last10Points-${i}-RecordedBy" class="col-3 truncate studentNameHover" onClick="loadStudentProfile('last10Points-${i}-RecordedBy')"></div>
+                    <div id="last10Points-${i}-RecordedBy" class="col-4 truncate studentNameHover" onClick="loadStudentProfile('last10Points-${i}-RecordedBy')"></div>
                     <div id="last10Points-${i}-Reason" class="col-5 truncate"></div>
-                    <div id="last10Points-${i}-Time" class="col-4 truncate"></div>
+                    <div id="last10Points-${i}-Time" class="col-3 truncate"></div>
                 </div>
             </div>`;
         
@@ -167,6 +169,7 @@ async function loadItemLists() {
             document.getElementById(`loadTopTen-${i}`).innerHTML = `
             <div id="top10InCohortUI-${i}">
                 <div id="top10InCohort-${i}" class="topTen row"> 
+                    <div id="top10InCohort-${i}-Number" class="col-0 truncate"></div>
                     <div id="top10InCohort-${i}-Name" class="col-6 truncate studentNameHover" onClick="loadStudentProfile('top10InCohort-${i}-Name')"></div>
                     <div id="top10InCohort-${i}-Points" class="col-3 truncate"></div>
                     <div id="top10InCohort-${i}-Year" class="col-3 truncate"></div>
@@ -232,9 +235,9 @@ async function loadStudentProfile(id) {
         if (log.Reason === 'Green Stamp') log.Reason = `${log.Reason} x${log.Points}`;
         
         document.getElementById('profile-points-list').innerHTML = `
-            <div class="col-3 truncate no-padding">${formatStaffName(log.Staff)}</div>
-            <div class="col-4 truncate no-padding">${log.Reason}</div>
-            <div class="col-5 truncate no-padding">${new Date(log.Time).toString().substring(0, 24)}</div>
+            <div class="col-4 truncate no-padding">${formatStaffName(log.Staff)}</div>
+            <div class="col-5 truncate no-padding">${log.Reason}</div>
+            <div class="col-3 truncate no-padding">${new Date(log.Time).toString().substring(0, 24)}</div>
         ` + document.getElementById('profile-points-list').innerHTML;
     });
 
