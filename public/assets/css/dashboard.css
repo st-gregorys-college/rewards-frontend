@@ -7,7 +7,9 @@
     Copyright (c) 2020-2021 Cooper Beltrami and Robert Bisset. All Rights Reserved.
 
 */
-
+.dashboard {
+    background-color: white
+}
 .wrapper {
     margin: 10px;
 }
@@ -40,7 +42,7 @@
 }
 
 .list-padding {
-    padding-top: 1px;
+    padding: 1px 0 1px 0;
     font-size: 14px;
 }
 
@@ -239,4 +241,14 @@ select {
 .nav-item {
     font-size: 16px;
     line-height: 1;
+}
+
+.top-ten-list .list-coloring:nth-child(odd) {
+    background-color: #E8F1FE;
+    border-radius: 10px;
+}
+
+#recent-points-list .list-coloring:nth-child(odd) {
+    background-color: #E8F1FE;
+    border-radius: 10px;
 }

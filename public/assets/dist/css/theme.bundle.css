@@ -202,7 +202,7 @@ a {
 }
 
 a:hover {
-	color: #294bbb;
+	color: #94acfb;
 	text-decoration: underline
 }
 
@@ -316,7 +316,9 @@ textarea {
 	font-family: inherit;
 	font-size: inherit;
 	line-height: inherit;
-	margin: 0
+	margin: 0;
+	background-color: #E8F1FE;
+	color: black;
 }
 
 button,
@@ -4857,8 +4859,8 @@ fieldset:disabled .btn {
 
 .nav-pills .nav-link.active,
 .nav-pills .show>.nav-link {
-	background-color: #335eea;
-	color: #fff
+	background-color: #E8F1FE;
+	color: #000
 }
 
 .nav-fill .nav-item,
