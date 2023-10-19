@@ -8,7 +8,6 @@
 
 */
 .dashboard {
-    background-color: white
 }
 .wrapper {
     margin: 10px;
@@ -104,17 +103,6 @@
     font-weight: 400;
 }
 
-#yearTotalsToggle {
-    height: 27px;
-    font-size: medium;
-    float: right; 
-    background-color: rgb(243, 243, 243);
-    border: 1px solid grey;
-    border-radius: 3px;
-    outline: none;
-    box-shadow: 2px 1px 4px 1px rgb(200, 200, 200);
-}
-
 .recent-points-toggle {
     height: 27px;
     font-size: medium;
@@ -138,14 +126,7 @@ select {
 
 option {
     color: black;
-}
-
-.input-reason {
-    margin-top: 8px;
-}
-
-.input-coin {
-    margin-top: 8px;
+    background-color:#E8F1FE;
 }
 
 .truncate {
@@ -258,4 +239,22 @@ option {
 #recent-points-list .list-coloring:nth-child(odd) {
     background-color: #E8F1FE;
     border-radius: 10px;
+}
+
+.studentPlacingNumber {
+    padding-right: 0;
+    width: 32px
+}
+
+a {
+    color: white;
+}
+
+a:hover {
+    color: #7CB6E1;
+}
+
+.nav-pills .nav-link.active {
+    background-color: #e8f1fe;
+    color: black !important;
 }

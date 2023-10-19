@@ -19,6 +19,7 @@ async function displayTopTen() {
     const yearGroup = document.getElementById('cohortSelection').value;
 
     for (i = 1; i < 11; i ++) {
+        writeToElement(`top10InCohort-${i}-Number`, '');
         writeToElement(`top10InCohort-${i}-Name`, '');
         writeToElement(`top10InCohort-${i}-Points`, '');
         writeToElement(`top10InCohort-${i}-Year`, '');
@@ -55,7 +56,8 @@ async function getSchoolTopTen() {
             showElement('last10PointsHeadings');
         }
 
-        writeToElement(`top10InCohort-${index}-Name`, `<strong style="padding-right: 5px;">${index}.</strong> ${student.val().Name}`);
+        writeToElement(`top10InCohort-${index}-Number`, `<strong>${index}.</strong>`);
+        writeToElement(`top10InCohort-${index}-Name`, `${student.val().Name}`);
         writeToElement(`top10InCohort-${index}-Year`, student.val().YearGroup);
         writeToElement(`top10InCohort-${index}-Points`, student.val()[getYear()]);
 
@@ -147,10 +149,10 @@ async function loadItemLists() {
             document.getElementById(`loadTopTen-${i}`).innerHTML = `
             <div id="top10InCohortUI-${i}">
                 <div id="top10InCohort-${i}" class="topTen row"> 
-                    <div id="top10InCohort-${i}-Number" class="col-0 truncate"></div>
+                    <div id="top10InCohort-${i}-Number" class="col-1 truncate studentPlacingNumber"></div>
                     <div id="top10InCohort-${i}-Name" class="col-6 truncate"></div>
-                    <div id="top10InCohort-${i}-Points" class="col-3 truncate"></div>
-                    <div id="top10InCohort-${i}-Year" class="col-3 truncate"></div>
+                    <div id="top10InCohort-${i}-Points" class="col-2 truncate"></div>
+                    <div id="top10InCohort-${i}-Year" class="col-2 truncate"></div>
                 </div>
             </div>`;
         }
@@ -169,10 +171,10 @@ async function loadItemLists() {
             document.getElementById(`loadTopTen-${i}`).innerHTML = `
             <div id="top10InCohortUI-${i}">
                 <div id="top10InCohort-${i}" class="topTen row"> 
-                    <div id="top10InCohort-${i}-Number" class="col-0 truncate"></div>
+                    <div id="top10InCohort-${i}-Number" class="col-1 truncate studentPlacingNumber"></div>
                     <div id="top10InCohort-${i}-Name" class="col-6 truncate studentNameHover" onClick="loadStudentProfile('top10InCohort-${i}-Name')"></div>
-                    <div id="top10InCohort-${i}-Points" class="col-3 truncate"></div>
-                    <div id="top10InCohort-${i}-Year" class="col-3 truncate"></div>
+                    <div id="top10InCohort-${i}-Points" class="col-2 truncate"></div>
+                    <div id="top10InCohort-${i}-Year" class="col-2 truncate"></div>
                 </div>
             </div>`;
         }
