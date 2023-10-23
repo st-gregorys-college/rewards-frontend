@@ -96,61 +96,67 @@
                                     <div class="border">
                                         <div class="card-header">
                                             <div class="mt-0 card-header-text">Import Students</div>
-            
-                                            <p class="card-description">Import student data from a <strong>CSV</strong> file. The file columns must be in the following order: <strong>Year Level | Home Room | First Name | Surname | Student ID | House</strong></p>
+                                            <div class="card-description">Import student data from a <strong>CSV</strong> file. The file columns must be in the following order: <strong>Year Level | Home Room | First Name | Surname | Student ID | House</strong></div>
                                         </div> 
-                                        <form class="needs-validation" id="student-import-form" novalidate>
-                                            <div class="mb-3">
-                                                <input type="file" class="form-control file-input" id="import-students" accept=".csv" required>
-                                                <div class="invalid-feedback">Select a Microsoft Excel CSV file</div>
-                                            </div>
-            
-                                            <button class="btn btn-primary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-default')">Default Import</button>
-                                            <button class="btn btn-primary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-full')">Full Import</button>
-                                        </form>
+                                        <div class="card-body">
+                                            <form class="needs-validation" id="student-import-form" novalidate>
+                                                <div class="mb-3">
+                                                    <input type="file" class="form-control file-input" id="import-students" accept=".csv" required>
+                                                    <div class="invalid-feedback">Select a Microsoft Excel CSV file</div>
+                                                </div>
+                
+                                                <button class="btn btn-primary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-default')">Default Import</button>
+                                                <button class="btn btn-primary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-full')">Full Import</button>
+                                            </form>
+                                        </div>
                                     </div>
                                     <!-- Students import -->
         
                                     <!-- Positive merits import -->
                                     <div class="border">
-                                        <h6 class="mt-0">Import Positive Merits</h6>
-        
-                                        <p class="card-description">Import Positive Merit data from a Sentral Wellbeing module export. File must be converted to <strong>CSV</strong> first.</p>
+                                        <div class="card-header">
+                                            <div class="mt-0 card-header-text">Import Positive Merits</div>
+                                            <div class="card-description">Import Positive Merit data from a Sentral Wellbeing module export. File must be converted to <strong>CSV</strong> first.</div>
+                                        </div> 
+                                        <div class="card-body">
+                                            <form class="needs-validation" id="positive-merits-import-form" novalidate>
+                                                <div class="mb-1">
+                                                    <input type="file" class="form-control file-input" id="import-positive-merits" accept=".csv" required>
+                                                    <div class="invalid-feedback">Select a Microsoft Excel CSV file</div>
+                                                </div>
+                                                <div id="last-import-date" class="mb-3">Last imported: </div>
 
-                                        <form class="needs-validation" id="positive-merits-import-form" novalidate>
-                                            <div class="mb-1">
-                                                <input type="file" class="form-control file-input" id="import-positive-merits" accept=".csv" required>
-                                                <div class="invalid-feedback">Select a Microsoft Excel CSV file</div>
-                                            </div>
-                                            <div id="last-import-date" class="mb-3">Last imported: </div>
-
-                                            <button class="btn btn-primary" type="submit" onclick="document.getElementById('positive-merits-import-form').setAttribute('import-type', 'import-positive-merits')">Import</button>
-                                            
-                                        </form>
+                                                <button class="btn btn-primary" type="submit" onclick="document.getElementById('positive-merits-import-form').setAttribute('import-type', 'import-positive-merits')">Import</button>
+                                                
+                                            </form>
+                                        </div>
                                     </div>
                                     <!-- Positive merits import -->
 
                                     <!-- Database export -->
                                     <div class="border">
-                                        <h6 class="mt-0">Export from Database</h6>
-                                        <p class="card-description">Select data to export from the database. All exports are downloaded as a CSV file.</p>
+                                        <div class="card-header">
+                                            <div class="mt-0 card-header-text">Export from Database</div>
+                                            <div class="card-description">Select data to export from the database. All exports are downloaded as a CSV file.</div>
+                                        </div>
+                                        <div class="card-body">
+                                            <form class="needs-validation mb-0" action="submit" onsubmit="exportCSV()" novalidate>
+                                                <select class="form-select" id="exportDropdown" required>
+                                                    <option value="" hidden selected>Select Export Type</option>
+                                                    <option value="merits">Past Merits</option>
+                                                    <option value="currentmerits">Current Merits</option>
+                                                    <option value="positivemerits">Positive Merits</option>
+                                                    <option value="studentlogs">Student Logs</option>
+                                                    <option value="stafflogs">Staff Logs</option>
+                                                    <option value="students">Students</option>
+                                                    <option value="auditlogs">Audit Logs</option>
+                                                    <option value="archivestudents">Archived Students</option>
+                                                </select>
+                                                <div class="invalid-feedback">Please select an export type</div>
 
-                                        <form class="needs-validation mb-0" action="submit" onsubmit="exportCSV()" novalidate>
-                                            <select class="form-select" id="exportDropdown" required>
-                                                <option value="" hidden selected>Select Export Type</option>
-                                                <option value="merits">Past Merits</option>
-                                                <option value="currentmerits">Current Merits</option>
-                                                <option value="positivemerits">Positive Merits</option>
-                                                <option value="studentlogs">Student Logs</option>
-                                                <option value="stafflogs">Staff Logs</option>
-                                                <option value="students">Students</option>
-                                                <option value="auditlogs">Audit Logs</option>
-                                                <option value="archivestudents">Archived Students</option>
-                                            </select>
-                                            <div class="invalid-feedback">Please select an export type</div>
-
-                                            <button class="btn btn-primary mt-3" type="submit">Export</button>
-                                        </form>
+                                                <button class="btn btn-primary mt-3" type="submit">Export</button>
+                                            </form>
+                                        </div>
                                     </div>
                                     <!-- Database export -->
 

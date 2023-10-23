@@ -396,6 +396,8 @@ async function getStudentTotaledPoints(student) {
         totals.Logs.push(log.val());
     });
 
+    // This doesn't work. We want to sort the logs based on the time.
+    //totals.sort((a, b) => a.Logs.Time - b.Logs.Time);
     return totals;
 }
 

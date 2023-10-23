@@ -560,3 +560,7 @@ canvas {
 .container-fluid.dashboard.grid-layout {
   max-width: 1600px;
 }
+
+#profileChartContainer {
+  padding-top: 16px;
+}

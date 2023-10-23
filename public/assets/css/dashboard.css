@@ -178,7 +178,6 @@ option {
     align-items: center;
     grid-gap: 4px;
     grid-template-columns: repeat(auto-fit , minmax(260px, 1fr));
-
     margin-top: 6px;
 }
 
@@ -258,4 +257,9 @@ a:hover {
 .nav-pills .nav-link.active {
     background-color: #e8f1fe;
     color: black !important;
+}
+
+#profile-points-list .list-coloring:nth-child(odd) {
+    background-color: #E8F1FE;
+    border-radius: 10px;
 }

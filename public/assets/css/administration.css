@@ -89,9 +89,9 @@
 
 .border {
     border: 1px solid lightgrey;
-    border-radius: 4px;
-    padding: 12px;
+    border-radius: 10px;
     margin-bottom: 12px;
+    padding-bottom: 16px;
 }
 
 .card-body {
@@ -111,4 +111,22 @@
 #last-import-date{
     font-size: 13px;
     padding-left: 2px;
+}
+
+.nav-pills .nav-link.active {
+    background-color: #e8f1fe;
+    color: black !important;
+}
+
+.btn-primary {
+    background-color: #e8f1fe;
+    color: black !important;
+}
+
+a:hover {
+    color: #7CB6E1;
+}
+
+.btn-primary:hover {
+    background-color: #0d6efd;
 }

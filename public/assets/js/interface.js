@@ -237,9 +237,11 @@ async function loadStudentProfile(id) {
         if (log.Reason === 'Green Stamp') log.Reason = `${log.Reason} x${log.Points}`;
         
         document.getElementById('profile-points-list').innerHTML = `
-            <div class="col-4 truncate no-padding">${formatStaffName(log.Staff)}</div>
-            <div class="col-5 truncate no-padding">${log.Reason}</div>
-            <div class="col-3 truncate no-padding">${new Date(log.Time).toString().substring(0, 24)}</div>
+            <div class='list-coloring row'>
+                <div class="col-3 truncate">${formatStaffName(log.Staff)}</div>
+                <div class="col-4 truncate no-padding">${log.Reason}</div>
+                <div class="col-5 truncate no-padding">${new Date(log.Time).toString().substring(0, 21)}</div>
+            </div>
         ` + document.getElementById('profile-points-list').innerHTML;
     });
 
