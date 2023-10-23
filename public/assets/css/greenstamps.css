@@ -87,3 +87,12 @@ input[type=number]::-webkit-outer-spin-button {
     text-align: center;
     width: 85px;
 }
+
+#students-list .student-item:nth-child(odd) {
+    background-color: #E8F1FE;
+    
+  }
+
+.student-item {
+border-radius: 10px;
+}

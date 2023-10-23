@@ -192,6 +192,7 @@ body {
   color: black;
   border: none; 
   border-radius: 15px;
+  box-shadow: 0px 2px 10px rgb(194, 194, 194);
 }
 
 .card-header {
