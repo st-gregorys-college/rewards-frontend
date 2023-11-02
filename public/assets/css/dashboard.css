@@ -140,10 +140,6 @@ option {
     cursor: pointer;
 }
 
-.studentNameHover:hover {
-    font-weight: 600;
-}
-
 .student-search-buttons {
     float: right; 
     padding: 9px;
@@ -262,4 +258,12 @@ a:hover {
 #profile-points-list .list-coloring:nth-child(odd) {
     background-color: #E8F1FE;
     border-radius: 10px;
+}
+
+.boldFont{
+    font-weight: 600;
+}
+
+.studentNameHover:hover {
+    text-shadow: lightskyblue 1px 0 10px;
 }
