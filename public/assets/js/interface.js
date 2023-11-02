@@ -240,7 +240,7 @@ async function loadStudentProfile(id) {
             <div class='list-coloring row'>
                 <div class="col-3 truncate">${formatStaffName(log.Staff)}</div>
                 <div class="col-4 truncate no-padding">${log.Reason}</div>
-                <div class="col-5 truncate no-padding">${new Date(log.Time).toString().substring(0, 21)}</div>
+                <div class="col-5 truncate no-padding">${new Date(log.Time).toString().substring(0, 16)}</div>
             </div>
         ` + document.getElementById('profile-points-list').innerHTML;
     });
@@ -251,7 +251,8 @@ async function loadStudentProfile(id) {
         document.getElementById('profile-data').innerHTML = `
         <p class="profile-item profile-name"><strong style="font-size: 14px;">${student.Name} (${student.StudentNumber})</strong></p>
         <p class="profile-item"><strong>${getYear()} Points:</strong> ${student[getYear()] || 0}</p>
-        <p class="profile-item"><strong>Total/Points: </strong>${student.TotalPoints || 0} / ${student.Points || 0}</p>
+        <p class="profile-item"><strong>Total Points: </strong>${student.TotalPoints || 0}</p>
+        <p class="profile-item"><strong>Points Remaining: </strong>${student.Points || 0}</p>
         <p class="profile-item"><strong>Home Room: </strong>${student.HomeRoom}</p>
         <p class="profile-item"><strong>Year Group: </strong>${student.YearGroup}</p>
         <p class="profile-item"><strong>Rewards Redeemed: </strong>${student.RedeemedRewards || 0}</p>

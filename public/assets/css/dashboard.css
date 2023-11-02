@@ -26,11 +26,6 @@
     display: block;
 }
 
-.sub-title {
-    font-size: 15px;
-    font-weight: 600;
-}
-
 .recent-points-list {
     font-size: 14px;
     margin-top: 6px;
@@ -80,10 +75,6 @@
     font-size: 18px;
     display: none;
     margin-top: 0px;
-}
-
-.no-padding {
-    padding: 0px;
 }
 
 .margin-left {
@@ -180,7 +171,6 @@ option {
 .selected-student-item {
     padding: 10px;
     margin-bottom: 0;
-
     font-size: 14px;
     cursor: pointer;
 }
@@ -253,15 +243,6 @@ a:hover {
 .nav-pills .nav-link.active {
     background-color: #e8f1fe;
     color: black !important;
-}
-
-#profile-points-list .list-coloring:nth-child(odd) {
-    background-color: #E8F1FE;
-    border-radius: 10px;
-}
-
-.boldFont{
-    font-weight: 600;
 }
 
 .studentNameHover:hover {

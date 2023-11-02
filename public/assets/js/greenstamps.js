@@ -116,16 +116,15 @@ async function loadStudentsList() {
     for (i = 0; i < students.length; i++) {
         const { StudentNumber, FirstName, LastName, LastGreenStamp, NumberOfGreenStamps } = students[i];
 
-        // TODO: Handle the case where the student has no greenstamps yet.
-        // At the moment it shows invalid date
-
-        let NumberOfGreenStampsWording = NumberOfGreenStamps || 0
+        let GreenStamps = NumberOfGreenStamps || 0
+        var LastGreenStampDate = LastGreenStamp
+        if (GreenStamps == 0) LastGreenStampDate = "Never"
 
         list.innerHTML += `
             <div class="student-item">
                 <div class="student-info">
-                    <div class="student-name" id="student${i}" studentnumber="${StudentNumber}" onclick="loadStudentProfile(this.id)"><strong>${FirstName} ${LastName}</strong> (${StudentNumber}) - ${NumberOfGreenStampsWording} green stamp(s)</div>
-                    <div class="student-lastreceived"><strong>Last Received: </strong>${LastGreenStamp}</div>
+                    <div class="student-name" id="student${i}" studentnumber="${StudentNumber}" onclick="loadStudentProfile(this.id)"><strong>${FirstName} ${LastName}</strong> (${StudentNumber}) - ${GreenStamps} green stamp(s)</div>
+                    <div class="student-lastreceived"><strong>Last Received: </strong>${LastGreenStampDate}</div>
                 </div>
                 <div class="student-points">
                     <button class="btn btn-secondary btn-sm btn-decrease" id="decrease${i}" disabled onclick="decrease(this.id)">-</button>
