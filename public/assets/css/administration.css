@@ -113,20 +113,14 @@
     padding-left: 2px;
 }
 
-.nav-pills .nav-link.active {
-    background-color: #e8f1fe;
-    color: black !important;
-}
-
-.btn-primary {
-    background-color: #e8f1fe;
-    color: black !important;
+a {
+    color: rgba(255,255,255,.75);
 }
 
 a:hover {
-    color: #7CB6E1;
+    color: white;
 }
 
-.btn-primary:hover {
+/* .btn-primary:hover {
     background-color: #0d6efd;
-}
+} */

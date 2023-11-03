@@ -105,8 +105,8 @@
                                                     <div class="invalid-feedback">Select a Microsoft Excel CSV file</div>
                                                 </div>
                 
-                                                <button class="btn btn-secondary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-default')">Default Import</button>
-                                                <button class="btn btn-primary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-full')">Full Import</button>
+                                                <!-- <button class="btn btn-secondary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-default')">Default Import</button> -->
+                                                <button class="btn btn-primary" type="submit" onclick="document.getElementById('student-import-form').setAttribute('import-type', 'import-student-full')">Import</button>
                                             </form>
                                         </div>
                                     </div>
@@ -206,7 +206,7 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
-                        Clicking <strong>Full Import</strong> will overwrite existing information from the CSV and archive any users who are not present within the CSV.</br></br>
+                        Clicking <strong>Import</strong> will overwrite existing information from the CSV and archive any users who are not present within the CSV.</br></br>
                         The file <strong>must</strong> include <strong>all students</strong> currently enrolled.
                         <form class="was-validated mb-3 mt-3">
                             <select id="leave-year-dropdown" class="form-select" required></select>
@@ -216,7 +216,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                        <button type="button" class="btn btn-danger" onclick="fullStudentImport()">Full Import</button>
+                        <button type="button" class="btn btn-danger" onclick="fullStudentImport()">Import</button>
                     </div>
                 </div>
             </div>

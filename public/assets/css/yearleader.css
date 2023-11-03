@@ -28,7 +28,7 @@
 }
 
 .alert:hover > span:first-child {
-    color: red !important;
+    color: darkred !important;
     text-decoration: line-through !important;
 }
 
@@ -60,4 +60,8 @@
     font-weight: bold;
     font-size: 17px;
     color: black;
+}
+
+a {
+    color: white;
 }

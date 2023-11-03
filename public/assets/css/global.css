@@ -563,7 +563,6 @@ canvas {
   max-width: 1600px;
 }
 
-
 #profile-points-list .list-coloring:nth-child(odd) {
   background-color: #E8F1FE;
   border-radius: 10px;
@@ -586,4 +585,19 @@ canvas {
   white-space: nowrap; 
   overflow: hidden; 
   text-overflow: ellipsis;
+}
+
+.btn-primary {
+  background-color: #02225C;
+  border-color: #02225C;
+}
+
+.nav-pills .nav-link.active {
+  background-color: #02225C;
+  border-color: #02225C;
+}
+
+.btn {
+  font-weight: bold;
+  border-radius: 0.35rem;
 }

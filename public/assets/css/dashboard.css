@@ -7,8 +7,6 @@
     Copyright (c) 2020-2021 Cooper Beltrami and Robert Bisset. All Rights Reserved.
 
 */
-.dashboard {
-}
 
 .wrapper {
     margin: 10px;
@@ -119,6 +117,7 @@ select {
 option {
     color: black;
     background-color:#E8F1FE;
+    padding: .25rem;
 }
 
 .truncate {
@@ -233,16 +232,11 @@ option {
 }
 
 a {
-    color: white;
+    color: rgba(255,255,255,.75);
 }
 
 a:hover {
-    color: #7CB6E1;
-}
-
-.nav-pills .nav-link.active {
-    background-color: #e8f1fe;
-    color: black !important;
+    color: white;
 }
 
 .studentNameHover:hover {

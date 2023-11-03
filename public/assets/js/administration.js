@@ -23,8 +23,8 @@ const hideLoadingModal = document.getElementById('hide-loading-modal');
 // Leave year
 document.getElementById('leave-year-dropdown').innerHTML = `
 	<option value="" hidden selected></option>
-	<option value="${getYear() - 1}">${getYear() - 1}</option>
 	<option value="${getYear()}">${getYear()}</option>
+	<option value="${getYear() - 1}">${getYear() - 1}</option>
 `;
 
 
@@ -662,22 +662,4 @@ async function exportCurrentYearMerits() {
     }
 	
     exportToCSV(array, 'merits_export.csv');
-}
-
-
-// TODO: Remove this and add to automatically triggered cloud function
-async function syncProfilePictures() {
-	const currentStudents = await firebase.database().ref('/Users/').once('value');
-
-    currentStudents.forEach(student => {
-        const { StudentNumber } = student.val();
-
-        firebase.storage().ref(`/student-profile-pictures/${StudentNumber}.jpg`).getDownloadURL().then(url => {
-			firebase.database().ref(`/Users/${StudentNumber}`).update({
-				ProfileURL: url,
-			});
-		}).catch(err => {
-			console.log('Profile Picture for ', StudentNumber,'does not exist');
-		});
-    });
 }

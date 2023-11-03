@@ -172,7 +172,7 @@ function increase(id) {
     const decreaseButton = document.getElementById('decrease' + index);
     const increaseButton = document.getElementById(id);
 
-    if (input.value < POINTS_THRESHOLD) {
+    if (input.value <= POINTS_THRESHOLD) {
         decreaseButton.removeAttribute('disabled');
         return input.value++;
     } else {
@@ -220,7 +220,7 @@ async function saveGreenStamps() {
         await writeLog(logData, true);
     });
 
-    if (overallPoints === 0) return showToast('No Points', 'You have not awarded any points to students.');
+    if (overallPoints === 0) return showToast('No Changes to Save', 'You have not awarded any points to students.');
 
     // Write log for staff member
     await firebase.database().ref(`/Logs/Staff/${getUser()}/`).push({
