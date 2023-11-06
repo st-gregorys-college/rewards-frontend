@@ -21,6 +21,7 @@ body {
   background-size: cover;
   background-attachment: fixed;
   font-family: 'Roboto', sans-serif;
+  letter-spacing: .025rem;
   -webkit-tap-highlight-color: transparent;
   background: linear-gradient(180deg, #02225C, 25%, white);
 }
@@ -91,7 +92,6 @@ body {
   background: linear-gradient(45deg, #820024, 75%, darkred) !important;
   border-bottom: 4px solid gold;
   font-weight: bold;
-  letter-spacing: .03rem;
 }
 
 .navbar-toggler {
