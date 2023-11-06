@@ -90,6 +90,8 @@ body {
   padding-right: 16px;
   background: linear-gradient(45deg, #820024, 75%, darkred) !important;
   border-bottom: 4px solid gold;
+  font-weight: bold;
+  letter-spacing: .03rem;
 }
 
 .navbar-toggler {
