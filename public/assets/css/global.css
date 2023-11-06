@@ -601,3 +601,8 @@ canvas {
   font-weight: bold;
   border-radius: 0.35rem;
 }
+
+.dropdown{
+  font-weight: bold;
+  padding: 0 16px 0 16px;
+}
