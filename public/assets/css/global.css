@@ -608,3 +608,15 @@ canvas {
   font-weight: bold;
   padding: 0 16px 0 16px;
 }
+
+select {
+  font-size: medium;
+  border: none;
+  background-color: transparent;
+  color: white;
+}
+
+option {
+  color: black;
+  background-color:#E8F1FE;
+}

@@ -107,18 +107,6 @@
     margin-top: 2px;
 }
 
-select {
-    font-size: medium;
-    border: none;
-    background-color: transparent;
-    color: white;
-}
-
-option {
-    color: black;
-    background-color:#E8F1FE;
-}
-
 .truncate {
     white-space: nowrap; 
     overflow: hidden; 

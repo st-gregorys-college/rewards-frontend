@@ -12,6 +12,7 @@
 // Merit Lists
 const unactionedMeritsList = document.getElementById('unactioned-merits-list');
 const actionedMeritsList = document.getElementById('actioned-merits-list');
+let meritList = new Array();
 
 // Data
 let currentYear = getYear();
@@ -30,7 +31,8 @@ const yearDropdown = document.getElementById('year-dropdown');
  * @param {String} yearGroup Year group to query
  * @returns {Object} List of actioned and unactioned merits
  */
- async function getStudentMerits(yearGroup) {
+ async function getStudentMerits() {
+    const yearGroup = await (await getUserAuthValue('yearco')).toString();
     const years = { Year7: [], Year8: [], Year9: [], Year10: [], Year11: [], Year12: [] };
     const meritStudents = await firebase.database().ref(`/Logs/Merits/${getYear()}/`).once('value');
 
@@ -49,14 +51,11 @@ const yearDropdown = document.getElementById('year-dropdown');
         });
     });
 
-    const merits = [];
-
     for (i = 7; i <= 12; i++) {
         years['Year' + i].sort(sortArrayByKey('LastName', 'asc'));
-        years['Year' + i].forEach(merit => merits.push(merit));
+        years['Year' + i].forEach(merit => meritList.push(merit));
     }
 
-    return merits;
 }
 
 
@@ -64,8 +63,34 @@ const yearDropdown = document.getElementById('year-dropdown');
  * Load the merits in to the interface
  */ 
 async function loadStudentMerits() {
-    const yearGroup = await (await getUserAuthValue('yearco')).toString();
-    const meritsList = await getStudentMerits(yearGroup);
+    await getStudentMerits();
+
+    meritList.forEach(merit => {
+        const { Merit:tempMerit, Name, StudentNumber, Year, MeritID, Actioned } = merit;
+        const Merit = tempMerit.split(' ')[0].toLowerCase();
+
+        (Actioned ? actionedMeritsList : unactionedMeritsList).innerHTML += `
+            <div class="alert alert-${Actioned ? 'success' : 'primary'}" id="${MeritID}" onclick="${Actioned ? `unactionMerit('${MeritID}', '${StudentNumber}')` : `actionMerit('${MeritID}', '${StudentNumber}')`}">
+                <span>${Name} (${StudentNumber}) ${`- Year ${Year}`}</span>
+                <span class="${Merit}-merit"></span>
+            </div>
+        `.trim();
+    });
+}
+
+/**
+ * Sort  the awards lists.
+ */ 
+async function sortAwards() {
+    actionedMeritsList.innerHTML = "";
+    unactionedMeritsList.innerHTML = "";
+    const meritsList = [...meritList];
+    const sortingSelection = document.getElementById('sortAwards').value;
+
+    if (sortingSelection === 'Merit') 
+    { 
+        meritsList.sort(sortArrayByKey('Merit'));
+    }
 
     meritsList.forEach(merit => {
         const { Merit:tempMerit, Name, StudentNumber, Year, MeritID, Actioned } = merit;
@@ -73,12 +98,13 @@ async function loadStudentMerits() {
 
         (Actioned ? actionedMeritsList : unactionedMeritsList).innerHTML += `
             <div class="alert alert-${Actioned ? 'success' : 'primary'}" id="${MeritID}" onclick="${Actioned ? `unactionMerit('${MeritID}', '${StudentNumber}')` : `actionMerit('${MeritID}', '${StudentNumber}')`}">
-                <span>${Name} (${StudentNumber}) ${(yearGroup === 'all' || yearGroup === 'true') ? `- Year ${Year}` : ''}</span>
+                <span>${Name} (${StudentNumber}) ${`- Year ${Year}`}</span>
                 <span class="${Merit}-merit"></span>
             </div>
         `.trim();
     });
 }
+
 
 
 /**
