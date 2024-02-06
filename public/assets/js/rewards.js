@@ -54,7 +54,7 @@ async function loadRewardList() {
                         ${reward[0]}
                         <button type="button" class="info-button" onclick="loadRewardDescription('${key}')" data-bs-toggle="modal" data-bs-target="#rewardDescriptionModal">?</button>
                     </h5>
-                    <p class="card-text">${reward[2]} points</p>
+                    <p class="card-text" style="color: black">${reward[2]} points</p>
                     <button type="button" id="${reward[0]}" class="btn btn-sm btn-primary btn-redeem hidden" onclick="confirmRedeem('${key}')">Redeem</button>
                 </div>
             </div>
