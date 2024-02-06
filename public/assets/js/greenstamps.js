@@ -13,7 +13,6 @@ const POINTS_THRESHOLD = 30;
 let HOMEROOM_STUDENTS = null;
 let LAST_UPDATED = new Date(0);
 
-
 /**
  * Loads the homeroom buttons for each year group and homeroom letter
  */
@@ -103,6 +102,7 @@ async function getHomeroomStudents(HomeroomID) {
  */
 async function loadStudentsList() {
     const code = pagePath().replace('greenstamps', '').replace('homeroom', '').toUpperCase();
+    const currentYear = new Date().getFullYear().toString();
 
     // Get students list and display
     const students = await getHomeroomStudents(code);
@@ -118,7 +118,7 @@ async function loadStudentsList() {
 
         let GreenStamps = NumberOfGreenStamps || 0
         var LastGreenStampDate = LastGreenStamp
-        if (GreenStamps == 0) LastGreenStampDate = "Never"
+        if (LastGreenStampDate == null) LastGreenStampDate = "Never"
 
         list.innerHTML += `
             <div class="student-item">
@@ -128,7 +128,7 @@ async function loadStudentsList() {
                 </div>
                 <div class="student-points">
                     <button class="btn btn-secondary btn-sm btn-decrease" id="decrease${i}" disabled onclick="decrease(this.id)">-</button>
-                    <input type="number" class="points-input" id="input${i}" disabled value="0">
+                    <input type="number" class="points-input" id="input${i}" disabled value="">
                     <button class="btn btn-primary btn-sm btn-increase" id="increase${i}" onclick="increase(this.id)">+</button>
                 </div>
             </div>
@@ -152,7 +152,10 @@ function decrease(id) {
     const decreaseButton = document.getElementById(id);
     const increaseButton = document.getElementById('increase' + index);
 
-    if (input.value >= 1) {
+    if (input.value == 0) {
+        increaseButton.removeAttribute('disabled');
+        return input.value = "";
+    } else if (input.value >= 1) {
         increaseButton.removeAttribute('disabled');
         return input.value--;
     } else {
@@ -172,7 +175,11 @@ function increase(id) {
     const decreaseButton = document.getElementById('decrease' + index);
     const increaseButton = document.getElementById(id);
 
-    if (input.value <= POINTS_THRESHOLD) {
+    
+    if (input.value == "") {
+        decreaseButton.removeAttribute('disabled');
+        return input.value = 0;
+    } else if (input.value < POINTS_THRESHOLD) {
         decreaseButton.removeAttribute('disabled');
         return input.value++;
     } else {
@@ -199,10 +206,21 @@ async function saveGreenStamps() {
     HOMEROOM_STUDENTS.forEach(async student => {
         const input = document.getElementById('input' + index);
 
-        if (input.value == 0) return index++;
+        // Only do nothing if they have not touched the - or + buttons. If they have, we want to record it, even if it is 0.
+        //if (input.value == null) return index++;
 
+        // If 0, write to lastGreenStamp only.
+        if (input.value == 0) {
+            await firebase.database().ref(`/Users/${student.StudentNumber}/`).update({
+                LastGreenStamp: time
+            });
+            return index++;
+        }
+        
+        
         const points = input.value * pointMod;
         overallPoints += points;
+        console.log("Made it." + overallPoints)
 
         updatePoints(points, student.StudentNumber, 'greenStamp');
 
@@ -234,5 +252,5 @@ async function saveGreenStamps() {
     await createAuditLog(`Awarded Green Stamps for homeroom ${code}`, 'success');
 
     // Changes have been saved, show toast
-    redirect('/');
+    //redirect('/');
 }
