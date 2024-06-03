@@ -324,7 +324,7 @@ async function defaultStudentImport() {
  */
 async function positiveMeritsImport() {
 	const form = document.getElementById('positive-merits-import-form');
-	const testHeader = ['Student Id', 'Confidential', 'Date Created', 'Date of Incident', 'Day', 'Incident', 'Student Was', 'Incident Time', 'Period', 'Subject', 'Category', 'Type', 'Sub Type', 'Incident Records Description', 'Incident Record Details', 'Incident Record Detail Options', 'Follow Up Action Comment', 'Follow Up Actions', 'Teacher', 'Student Surname', 'Student First Name', 'DOB', 'Years', 'Months', 'School Year', 'House', 'Roll Class', 'Location','Agile Domain'];
+	const testHeader = ['Student Id', 'Confidential', 'Date Created', 'Date of Incident', 'Day', 'Incident', 'Student Was', 'Incident Time', 'Period', 'Subject', 'Category', 'Type', 'Sub Type', 'Incident Records Description', 'Incident Record Details', 'Incident Record Detail Options', 'Follow Up Action Comment', 'Follow Up Actions', 'Follow Up Action Status', 'Teacher', 'Student Surname', 'Student First Name', 'DOB', 'Years', 'Months', 'School Year', 'House', 'Roll Class', 'Location','Agile Domain'];
 
 	const data = await getFileData(form);
 
@@ -354,7 +354,7 @@ async function positiveMeritsImport() {
 		const IncidentNumber = data[i][5]
 
 		// Skip the record if someone logs one for a junior student.
-		if (data[i][24] < 7 || data[i][24] === 'K' ) {
+		if (data[i][25] < 7 || data[i][25] === 'K' ) {
 			continue
 		}
 
@@ -366,7 +366,7 @@ async function positiveMeritsImport() {
 		// }
 
 		const staffID = (
-			data[i][18].split(', ')[1][0] + data[i][18].split(' ')[0]
+			data[i][19].split(', ')[1][0] + data[i][19].split(' ')[0]
 		)
 		.replace(',', '')
 		.replace("'", '')
@@ -379,7 +379,7 @@ async function positiveMeritsImport() {
 		const Year = data[i][3].substring(6,10)
 		const dateReceived = new Date(Year + "-" + Month + "-" + Day).getTime()
 	
-		const pointMod = pointMods[data[i][26].split('HR')[0]];
+		const pointMod = pointMods[data[i][27].split('HR')[0]];
 
 		const log = {
 			Reason: "Positive Merit",
@@ -388,7 +388,7 @@ async function positiveMeritsImport() {
 			Time: dateReceived,
 			Points: posVal * pointMod,
 			Staff: staffID,
-			Student: data[i][20] + ' ' + data[i][19].toUpperCase(),
+			Student: data[i][21] + ' ' + data[i][20].toUpperCase(),
 			StudentNumber: data[i][0],
 			Email: emailStudent === 'No' ? false : true,
 			Agility: data[i][15] || "",
