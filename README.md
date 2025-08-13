@@ -14,7 +14,7 @@ The St Greg's Rewards system began development in December 2019. The St Greg's R
 - Sort Merits by Type
 - Add Error Checking to All CSV Importing
 - Data CSV Exporting
-- Ensure user Administration is using API's
+- Ensure user Administration is using APIs
 - Show the Current Positive Merit Value and Changelog
 - Add Dialog to Remove Reward Fields
 - Sorting and Filtering for Audit Logs
