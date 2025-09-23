@@ -324,7 +324,7 @@ async function defaultStudentImport() {
  */
 async function positiveMeritsImport() {
 	const form = document.getElementById('positive-merits-import-form');
-	const testHeader = ['Student Id', 'Confidential', 'Date Created', 'Date of Incident', 'Day', 'Incident', 'Student Was', 'Incident Time', 'Period', 'Subject', 'Category', 'Type', 'Sub Type', 'Incident Records Description', 'Incident Record Details', 'Incident Record Detail Options', 'Follow Up Action Comment', 'Follow Up Actions', 'Follow Up Action Status', 'Teacher', 'Student Surname', 'Student First Name', 'DOB', 'Years', 'Months', 'School Year', 'House', 'Roll Class', 'Location','Agile Domain'];
+	const testHeader = ['Student Id', 'Confidential', 'Date Created', 'Date of Incident', 'Day', 'Incident', 'Student Was', 'Incident Time', 'Period', 'Subject', 'Category', 'Type', 'Sub Type', 'Incident Records Description', 'Incident Record Details', 'Incident Record Detail Options', 'Follow Up Action Comment', 'Follow Up Actions', 'Follow Up Action Status', 'Teacher', 'Student Surname', 'Student First Name', 'DOB', 'Years', 'Months','Historical School Year', 'Current School Year', 'House','Historical Roll Class', 'Current Roll Class', 'Location', 'Link to Activity', 'Agile Domain'];
 
 	const data = await getFileData(form);
 
@@ -354,7 +354,7 @@ async function positiveMeritsImport() {
 		const IncidentNumber = data[i][5]
 
 		// Skip the record if someone logs one for a junior student.
-		if (data[i][25] < 7 || data[i][25] === 'K' ) {
+		if (data[i][26] < 7 || data[i][26] === 'K' ) {
 			continue
 		}
 
@@ -379,7 +379,7 @@ async function positiveMeritsImport() {
 		const Year = data[i][3].substring(6,10)
 		const dateReceived = new Date(Year + "-" + Month + "-" + Day).getTime()
 	
-		const pointMod = pointMods[data[i][27].split('HR')[0]];
+		const pointMod = pointMods[data[i][29].split('HR')[0]];
 
 		const log = {
 			Reason: "Positive Merit",
