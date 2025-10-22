@@ -278,7 +278,7 @@ async function defaultStudentImport() {
 
 	// Create object with students from file
 	// Starts at 1 and is -1 length to negate headers
-	for	(i = 1; i < data.length - 1; i++) {
+	for	(let i = 1; i < data.length - 1; i++) {
 		const student = {
 			YearGroup: data[i][0],
 			HomeRoom: data[i][1],
@@ -302,11 +302,12 @@ async function defaultStudentImport() {
 		}
 	}
 
-	// Update existing users
-	await firebase.database().ref('/Users/').update(tempStudents);
+	// Update new and existing users
+	await firebase.database().ref('/Users/').update({
+		...tempStudents,
+		...tempNewStudents
+	});
 
-	// Add new users
-	await firebase.database().ref('/Users/').update(tempNewStudents);
 
 	await createAuditLog('Default student import', 'success');
 
@@ -324,7 +325,7 @@ async function defaultStudentImport() {
  */
 async function positiveMeritsImport() {
 	const form = document.getElementById('positive-merits-import-form');
-	const testHeader = ['Student Id', 'Confidential', 'Date Created', 'Date of Incident', 'Day', 'Incident', 'Student Was', 'Incident Time', 'Period', 'Subject', 'Category', 'Type', 'Sub Type', 'Incident Records Description', 'Incident Record Details', 'Incident Record Detail Options', 'Follow Up Action Comment', 'Follow Up Actions', 'Follow Up Action Status', 'Teacher', 'Student Surname', 'Student First Name', 'DOB', 'Years', 'Months','Historical School Year', 'Current School Year', 'House','Historical Roll Class', 'Current Roll Class', 'Location', 'Link to Activity', 'Agile Domain'];
+	const testHeader = ['Student Id', 'Confidential', 'Date Created', 'Date of Incident', 'Day', 'Incident', 'Student Was', 'Incident Time', 'Period', 'Subject', 'Category', 'Type', 'Sub Type', 'Incident Records Description', 'Incident Record Details', 'Incident Record Detail Options', 'Follow Up Action Comment', 'Follow Up Actions', 'Follow Up Action Status', 'Teacher', 'Student Surname', 'Student First Name', 'Student Preferred Name', 'DOB', 'Years', 'Months','Historical School Year', 'Current School Year', 'House','Historical Roll Class', 'Current Roll Class', 'Location', 'Link to Activity', 'Agile Domain'];
 
 	const data = await getFileData(form);
 
@@ -349,12 +350,12 @@ async function positiveMeritsImport() {
 	const posVal = await getPositiveMeritValue();
 	const pointMods = await getPointMod();
 
-	for (i = 1; i < data.length - 1; i++) {
+	for (let i = 1; i < data.length - 1; i++) {
 		// We had to store and check the last incident number to avoid duplicates.
 		const IncidentNumber = data[i][5]
 
 		// Skip the record if someone logs one for a junior student.
-		if (data[i][26] < 7 || data[i][26] === 'K' ) {
+		if (data[i][27] < 7 || data[i][27] === 'K' ) {
 			continue
 		}
 
@@ -374,12 +375,10 @@ async function positiveMeritsImport() {
 		.toLowerCase();
 
 		// Change date to an epoch date
-		const Day = data[i][3].substring(0,2)
-		const Month = data[i][3].substring(3,5)
-		const Year = data[i][3].substring(6,10)
-		const dateReceived = new Date(Year + "-" + Month + "-" + Day).getTime()
+		const [day, month, year] = data[i][3].split('/');
+		const dateReceived = new Date(`${year}-${month}-${day}`).getTime();
 	
-		const pointMod = pointMods[data[i][29].split('HR')[0]];
+		const pointMod = pointMods[data[i][30].split('HR')[0]];
 
 		const log = {
 			Reason: "Positive Merit",
