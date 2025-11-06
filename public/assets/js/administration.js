@@ -420,8 +420,8 @@ async function positiveMeritsImport() {
 		Staff: getUser(),
 		Time: getTime(),
 		Type: "POSITIVEMERITS",
-		LastMeritDate: data[1][2],
-		//LastIncidentNumber: LastIncidentNumber,
+		LastMeritDate: data[1][3], // Could change this to data[successfulPositiveMerits][3] to get the last one when they are sorted by ascending date.
+		//LastIncidentNumber: LastIncidentNumber, // Don't know how to handle the fact that incident numbers are not unique to each merit, but to the group that they get put in under.
 	});
 
 	document.getElementById("last-import-date").innerText = `Last imported by ${formatStaffName(getUser())} - ${new Date(getTime()).toString().split(' GMT')[0]}. Most recent merit date - ${data[1][2]}.`; // Last incident number: ${LastIncidentNumber}`;
