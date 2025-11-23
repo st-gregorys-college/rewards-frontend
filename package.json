@@ -24,6 +24,6 @@
   },
   "homepage": "https://github.com/st-gregorys-college/rewards-frontend#readme",
   "dependencies": {
-    "express": "^4.17.1"
+    "express": "^4.21.2"
   }
 }
