@@ -350,6 +350,21 @@ async function positiveMeritsImport() {
 	const posVal = await getPositiveMeritValue();
 	const pointMods = await getPointMod();
 
+	// Sort rows by Date of Incident (column 3, d/mm/yyyy or dd/mm/yyyy) ascending,
+	// so the CSV no longer needs to be manually sorted before importing.
+	const rows = data.slice(1, data.length - 1);
+	rows.sort((a, b) => {
+		const [dayA, monthA, yearA] = a[3].split('/');
+		const [dayB, monthB, yearB] = b[3].split('/');
+		const dateA = new Date(`${yearA}-${monthA.padStart(2, '0')}-${dayA.padStart(2, '0')}`);
+		const dateB = new Date(`${yearB}-${monthB.padStart(2, '0')}-${dayB.padStart(2, '0')}`);
+		return dateA - dateB;
+	});
+	data.splice(1, data.length - 2, ...rows);
+
+	let mostRecentDate = null;      // epoch timestamp
+	let mostRecentDateStr = null;   // always formatted dd/mm/yyyy
+
 	for (let i = 1; i < data.length - 1; i++) {
 		// We had to store and check the last incident number to avoid duplicates.
 		const IncidentNumber = data[i][5]
@@ -359,13 +374,6 @@ async function positiveMeritsImport() {
 			continue
 		}
 
-		//! This won't work as there can be incidents with multiple students and this would only put the first one in.
-		// if ( IncidentNumber > LastIncidentNumber ) { 
-		// 	LastIncidentNumber = IncidentNumber 
-		// } else { 
-		// 	continue 
-		// }
-
 		const staffID = (
 			data[i][19].split(', ')[1][0] + data[i][19].split(' ')[0]
 		)
@@ -374,10 +382,17 @@ async function positiveMeritsImport() {
 		.replace('-', '')
 		.toLowerCase();
 
-		// Change date to an epoch date
+		// Change date to an epoch date, always formatted dd/mm/yyyy
 		const [day, month, year] = data[i][3].split('/');
-		const dateReceived = new Date(`${year}-${month}-${day}`).getTime();
-	
+		const paddedDay = day.padStart(2, '0');
+		const paddedMonth = month.padStart(2, '0');
+		const dateReceived = new Date(`${year}-${paddedMonth}-${paddedDay}`).getTime();
+
+		if (mostRecentDate === null || dateReceived > mostRecentDate) {
+			mostRecentDate = dateReceived;
+			mostRecentDateStr = `${paddedDay}/${paddedMonth}/${year}`;
+		}
+
 		const pointMod = pointMods[data[i][30].split('HR')[0]];
 
 		const log = {
@@ -420,11 +435,11 @@ async function positiveMeritsImport() {
 		Staff: getUser(),
 		Time: getTime(),
 		Type: "POSITIVEMERITS",
-		LastMeritDate: data[1][3], // Could change this to data[successfulPositiveMerits][3] to get the last one when they are sorted by ascending date.
+		LastMeritDate: mostRecentDateStr,
 		//LastIncidentNumber: LastIncidentNumber, // Don't know how to handle the fact that incident numbers are not unique to each merit, but to the group that they get put in under.
 	});
 
-	document.getElementById("last-import-date").innerText = `Last imported by ${formatStaffName(getUser())} - ${new Date(getTime()).toString().split(' GMT')[0]}. Most recent merit date - ${data[1][2]}.`; // Last incident number: ${LastIncidentNumber}`;
+	document.getElementById("last-import-date").innerText = `Last imported by ${formatStaffName(getUser())} - ${new Date(getTime()).toString().split(' GMT')[0]}. Most recent merit date - ${mostRecentDateStr}.`; // Last incident number: ${LastIncidentNumber}`;
 
 	await createAuditLog('Positive merits imported', 'success');
 
